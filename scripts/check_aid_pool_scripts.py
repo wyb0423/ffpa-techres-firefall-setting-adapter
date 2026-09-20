@@ -8,7 +8,6 @@ from fractions import Fraction as F
 from pathlib import Path
 import copy
 import math
-import re
 from compact_script import parse, child, walk
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +60,7 @@ class World:
                 else: raise AssertionError(('unsupported script value', e))
             return result
         if value.startswith('global_var:'): return self.g.get(value[11:], F(0))
+        if value.startswith('scope:') and '.var:' in value: return self.c[country]['v'].get(value.split('.var:', 1)[1], F(0))
         if value.startswith('this.var:'): return self.c[country]['v'].get(value[9:], F(0))
         if value.startswith('var:'): return self.c[country]['v'].get(value[4:], F(0))
         if value in VALUES: return self.number(VALUES[value], country)
@@ -158,6 +158,7 @@ class World:
             elif k in ('remove_global_variable', 'remove_variable'):
                 (self.g if k == 'remove_global_variable' else self.c[country]['v']).pop(v, None)
                 if k == 'remove_variable': self.c[country]['expiry'].pop(v, None)
+            elif k == 'save_scope_as': pass
             elif k == 'add_modifier':
                 fields = {'name': v} if isinstance(v, str) else {x.key: x.value for x in v}
                 assert fields['name'] not in self.c[country]['mods'], ('duplicate add', fields['name'])
@@ -182,7 +183,7 @@ class World:
 def check():
     assert not (set(VALUES) & set(TRIGGERS)), 'Value/trigger name collision can recurse'
     pool_source = (ROOT / 'common/scripted_effects/ffpa_compact_aid_pools.txt').read_text()
-    assert not re.search(r'(?<![\w.])var:', pool_source), 'Global pool engine must bind country variables through this.var'
+    assert 'this.var:' not in pool_source, 'Iterator-local arithmetic must use var; modifiers use saved country scopes'
     # The budget contract depends on the real modifier definitions as well as
     # the allocation multipliers. Do not silently validate just the ledger.
     modifiers = {e.key: e for e in parse((ROOT / 'common/static_modifiers/zzzz_ffpa_survivor_compact.txt').read_text())}
@@ -199,10 +200,17 @@ def check():
         if path.name != 'ffpa_compact_aid_debug.txt':
             assert 'ffpa_sc_aid_debug' not in path.read_text(encoding='utf-8-sig'), 'Debug probe must stay manual'
     settle = parse(EFFECTS['ffpa_sc_aid_settle_pool'])[0]
+    fee_set = next(e for e in walk(settle.value) if e.key == 'set_variable' and isinstance(e.value, list) and child(e, 'name').value == 'ffpa_sc_aid_paid_fee')
+    fee_multiply = next(e for e in walk(settle.value) if e.key == 'change_variable' and isinstance(e.value, list) and child(e, 'name').value == 'ffpa_sc_aid_paid_fee')
     fee_add = next(e for e in walk(settle.value) if e.key == 'add_modifier' and isinstance(e.value, list) and child(e, 'name').value == 'ffpa_sc_aid_fee_modifier')
+    cost_add = next(e for e in walk(settle.value) if e.key == 'add_modifier' and isinstance(e.value, list) and child(e, 'name').value == '$COST$')
     income_add = next(e for e in walk(settle.value) if e.key == 'add_modifier' and isinstance(e.value, list) and child(e, 'name').value == '$INCOME$')
-    assert child(child(fee_add, 'multiplier'), 'value').value == 'this.var:ffpa_sc_aid_paid_fee'
-    assert child(child(income_add, 'multiplier'), 'value').value == 'this.var:ffpa_sc_aid_$POOL$_paid_income'
+    assert {e.value for e in walk(settle.value) if e.key == 'save_scope_as'} >= {'ffpa_sc_aid_recipient', 'ffpa_sc_aid_provider'}
+    assert child(fee_set, 'value').value == 'var:ffpa_sc_aid_quote'
+    assert child(fee_multiply, 'multiply').value == 'var:ffpa_sc_aid_strength'
+    assert child(fee_add, 'multiplier').value == 'scope:ffpa_sc_aid_recipient.var:ffpa_sc_aid_paid_fee'
+    assert child(cost_add, 'multiplier').value == '1'
+    assert child(income_add, 'multiplier').value == 'scope:ffpa_sc_aid_provider.var:ffpa_sc_aid_$POOL$_paid_income'
     for pool in 'education talent production society military'.split():
         assert f'ffpa_sc_aid_{pool}_income_multiplier' not in VALUES
     main = {e.key: e for e in parse((ROOT / 'common/scripted_effects/ffpa_survivor_compact.txt').read_text())}
