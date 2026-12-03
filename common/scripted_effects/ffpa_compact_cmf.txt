@@ -2,6 +2,13 @@
 ffpa_sc_cmf_initialize = {
  if = {
   limit = { has_global_variable = ffpa_sc_founded }
+  # Firefall's global history replaces CMF's default sidebar registration.
+  if = {
+   limit = {
+    NOT = { is_target_in_global_variable_list = { name = custom_button_list_flag target = flag:com_international_organizations_sgui } }
+   }
+   add_to_global_variable_list = { name = custom_button_list_flag target = flag:com_international_organizations_sgui }
+  }
   if = {
    limit = {
     NOT = { is_target_in_global_variable_list = { name = com_international_organization_journal_groups target = flag:je_group_ffpa_sc_cmf } }

@@ -1,0 +1,6 @@
+# Retain the save IDs that the migration removes after Tech & Res stopped defining them.
+extreme_imf_help_modifier = { }
+big_imf_help_modifier = { }
+medium_imf_help_modifier = { }
+small_imf_help_modifier = { }
+tiny_imf_help_modifier = { }

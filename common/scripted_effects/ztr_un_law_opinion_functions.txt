@@ -9,3 +9,6 @@ ztr_un_ai_try_start_possible_vote = { }
 ztr_un_ai_take_neutral_vote_position = { }
 ztr_un_value_law_prepare_country_context = { }
 ztr_un_value_law = { }
+ztr_un_ai_elected_try_proposal = { }
+ztr_un_ai_evaluate_cosign = { }
+ztr_un_random_human_rights_extraction = { }

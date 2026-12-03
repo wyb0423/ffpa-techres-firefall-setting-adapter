@@ -74,3 +74,7 @@ decolonization_korea_decision = { is_shown = { always = no } possible = { always
 decolonization_japan_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
 decolonization_new_zealand_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
 decolonization_new_zealand_decision_gbr = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+decolonization_bahamas_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+decolonization_guyana_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+decolonization_jamaica_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+decolonization_suriname_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }

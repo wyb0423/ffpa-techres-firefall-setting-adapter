@@ -1,0 +1,17 @@
+# The Compact has voluntary reform and does not run Tech & Res UN enforcement.
+ztr_un_can_receive_compliance_request = { always = no }
+ztr_un_can_enact_public_schools = { always = no }
+ztr_un_can_enact_private_schools = { always = no }
+ztr_un_can_enact_religious_schools = { always = no }
+ztr_un_can_enact_compulsory_primary_school = { always = no }
+ztr_un_unesco_has_education_reform = { always = no }
+ztr_un_unesco_education_request_valid = { always = no }
+ztr_un_children_rights_request_valid = { always = no }
+ztr_un_women_rights_request_valid = { always = no }
+ztr_un_environment_standard_applies = { always = no }
+ztr_un_labor_rights_standard_applies = { always = no }
+ztr_un_labor_rights_request_valid = { always = no }
+ztr_un_iaea_investigation_valid = { always = no }
+ztr_un_iaea_has_paused_program = { always = no }
+ztr_un_iaea_case_open = { always = no }
+ztr_un_iaea_needs_the_bomb = { always = no }

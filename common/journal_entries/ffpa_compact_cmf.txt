@@ -8,7 +8,6 @@ ffpa_sc_cmf_organization = {
  progressbar = no
  should_be_involved = { ffpa_sc_member = yes }
  should_show_when_not_involved = { has_global_variable = ffpa_sc_founded }
- complete = { always = no }
  immediate = {
   set_global_variable = { name = ffpa_sc_cmf_public_ref value = scope:journal_entry }
   scope:journal_entry = { com_hide_all_journal_elements_for_interorg_effect = yes }

@@ -4,3 +4,7 @@ ztr_un_open_human_rights_menu = { name = ztr_un_open_human_rights_menu desc = zt
 ztr_un_open_institutions_menu = { name = ztr_un_open_institutions_menu desc = ztr_un_open_institutions_menu_desc visible = { always = no } possible = { always = no } effect = { } ai_chance = { value = 0 } }
 ztr_un_vote_for_statement = { name = ztr_un_vote_for_statement desc = ztr_un_vote_for_statement_desc visible = { always = no } possible = { always = no } effect = { } ai_chance = { value = 0 } }
 ztr_un_vote_against_statement = { name = ztr_un_vote_against_statement desc = ztr_un_vote_against_statement_desc visible = { always = no } possible = { always = no } effect = { } ai_chance = { value = 0 } }
+ztr_un_open_elected_human_rights_menu = { name = ztr_un_open_elected_human_rights_menu desc = ztr_un_open_elected_human_rights_menu_desc visible = { always = no } possible = { always = no } effect = { } ai_chance = { value = 0 } }
+ztr_un_seat_candidacy = { name = ztr_un_seat_candidacy desc = ztr_un_seat_candidacy_desc visible = { always = no } possible = { always = no } effect = { } ai_chance = { value = 0 } }
+ztr_un_vote_veto_statement = { name = ztr_un_vote_veto_statement desc = ztr_un_vote_veto_statement_desc visible = { always = no } possible = { always = no } effect = { } ai_chance = { value = 0 } }
+ztr_un_withhold_dues = { name = ztr_un_withhold_dues desc = ztr_un_withhold_dues_desc visible = { always = no } possible = { always = no } effect = { } ai_chance = { value = 0 } }

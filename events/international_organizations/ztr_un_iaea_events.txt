@@ -1,0 +1,7 @@
+# Retired UN enforcement events. Independent nuclear treaty IDs are untouched.
+namespace = ztr_un_iaea
+ztr_un_iaea.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_iaea.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_iaea.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_iaea.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_iaea.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

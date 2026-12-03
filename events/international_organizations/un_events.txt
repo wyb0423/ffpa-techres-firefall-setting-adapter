@@ -21,4 +21,12 @@ ztr_un_event.43 = { type = country_event hidden = yes trigger = { always = no } 
 ztr_un_event.44 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
 ztr_un_event.45 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
 ztr_un_event.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_event.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
 ztr_un_event.25 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_event.26 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_event.35 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_event.36 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_event.37 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_event.38 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_event.39 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_event.46 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

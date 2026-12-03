@@ -1,0 +1,11 @@
+# Retired UN voting articles. Compact membership still identifies countries in the nuclear treaties.
+ztr_un_vote_commitment_support = {
+ kind = directed
+ icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_support.dds"
+ visible = { always = no }
+}
+ztr_un_vote_commitment_against = {
+ kind = directed
+ icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_against.dds"
+ visible = { always = no }
+}

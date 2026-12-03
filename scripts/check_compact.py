@@ -236,9 +236,16 @@ def check_static(workshop):
     assert {k for k in load('common/journal_entries') if k.startswith('ffpa_sc_')}=={
         'ffpa_sc_overview','ffpa_sc_task_journal','ffpa_sc_cmf_organization'}
     for k,e in load('common/journal_entries').items():
+        assert not {'complete','on_complete','fail','on_fail','invalid','on_invalid','on_timeout'}.intersection(x.key for x in e.value),k
         if k.startswith('ffpa_sc_'):
-            assert not any(x.key=='invalid' for x in e.value),k
             assert child(e,'can_deactivate').value=='yes',k
+        else:
+            assert child(e,'context').value==('none' if k=='je_un_votations' else 'country'),k
+            for field in ('is_shown_when_inactive','possible'):
+                assert child(child(e,field),'always').value=='no',(k,field)
+            outcome=child(e,'outcome')
+            assert {x.key for x in child(outcome,'flags').value}=={'hidden','invalid_outcome'},k
+            assert child(child(outcome,'trigger'),'always').value=='yes',k
     assert 'ztr_un_permanent_member_ranking_effect' not in {e.key for e in walk(EFFECTS['ffpa_sc_select_seats'].value)}
     ticks=[(key,e) for key,eff in EFFECTS.items() for e in walk(eff.value) if e.key=='ffpa_sc_membership_tick']
     assert [key for key,e in ticks]==['ffpa_sc_monthly']
@@ -284,6 +291,7 @@ def check_static(workshop):
             if k.startswith('ffpa_sc_'):assert k in locales['english'],k
     # Event presentation is a separate contract from state effects and localization BOM.
     events=load('events')
+    registrations=dict(zip(('education','talent','production','society','military'),range(4,9)))
     for k,e in events.items():
         if not k.startswith('ffpa_sc.'):continue
         assert child(e,'placement').value.lower()=='root',k
@@ -293,19 +301,31 @@ def check_static(workshop):
         options=[x for x in e.value if x.key=='option']
         assert sum(any(x.key=='default_option' and x.value=='yes' for x in opt.value) for opt in options)==1,k
         for opt in options:
-            assert child(opt,'name').value in locales['english'],k
-            assert not any(x.key=='trigger' for x in opt.value),(k,'hidden option')
-            chance=child(opt,'ai_chance')
-            assert all(x.key in ('base','modifier') for x in chance.value),(k,'event AI syntax')
+            name=child(opt,'name').value
+            assert name in locales['english'],k
+            if k=='ffpa_sc.3' and name.endswith('_register'):
+                pool=name.removeprefix('ffpa_sc_aid_').removesuffix('_register')
+                for field,available in [('trigger','yes'),('show_as_unavailable','no')]:
+                    condition=child(opt,field)
+                    assert child(condition,'global_var:ffpa_sc_last_vote').value==str(registrations[pool]),pool
+                    assert child(condition,'global_var:ffpa_sc_last_result').value=='1',pool
+                    assert child(condition,f'ffpa_sc_aid_{pool}_can_register').value==available,pool
+                assert child(child(opt,'hidden_effect'),name).value=='yes',pool
+            else:
+                assert not any(x.key=='trigger' for x in opt.value),(k,'hidden option')
+                chance=child(opt,'ai_chance')
+                assert all(x.key in ('base','modifier') for x in chance.value),(k,'event AI syntax')
+        if k=='ffpa_sc.3':
+            assert {child(opt,'name').value for opt in options}=={'ffpa_sc_ack',*(f'ffpa_sc_aid_{p}_register' for p in registrations)}
     invitation=events['ffpa_sc.1']
     options=[x for x in invitation.value if x.key=='option']
     assert [child(x,'name').value for x in options]==['ffpa_sc_accept','ffpa_sc_decline']
     assert child(child(options[0],'hidden_effect'),'ffpa_sc_join').value=='yes'
     assert child(options[1],'default_option').value=='yes'
     assert SCALARS['ffpa_sc_vote_duration']==3 and SCALARS['ffpa_sc_cooldown_duration']==9
-    meta=json.loads((ROOT/'.metadata/metadata.json').read_text());assert meta['supported_game_version']=='1.13.*'
+    meta=json.loads((ROOT/'.metadata/metadata.json').read_text());assert meta['supported_game_version']=='1.15.*'
     assert {r['id'] for r in meta['relationships']}=={'tech.res','alter_time_2050_fire_falls',
-        'com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework'}
+        'com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework','com.wyb.2050-firefall-v115-compat'}
     technologies=load('common/technology/technologies')
     population_changes={
         'penicillin': {'state_birth_rate_mult':'0.05'},
@@ -335,14 +355,25 @@ def check_static(workshop):
             assert len(mods)==len(expected) and {e.key:e.value for e in mods}==expected,key
         sources=json.loads((ROOT/'scripts/compact_upstream_sources.json').read_text())
         for rel,digest in sources.items():assert hashlib.sha256((workshop/rel).read_bytes()).hexdigest()==digest,('upstream changed',rel)
-        # Confirm matching event files cover every inherited ID; saves can contain queued events.
-        for p in (ROOT/'events').rglob('*.txt'):
-            if p.name=='ffpa_survivor_compact.txt':continue
-            rel=p.relative_to(ROOT);up=workshop/'3768192009'/rel
-            if not up.exists():up=workshop/'3472248460'/rel
-            before={e.key for e in parse(up.read_text(encoding='utf-8-sig')) if isinstance(e.value,list)}
-            after={e.key for e in parse(p.read_text()) if isinstance(e.value,list)}
-            assert before==after,rel
+        # Matching paths must keep upstream IDs retired and preserve older IDs used by saves.
+        for source in sources:
+            p=ROOT/source.split('/',1)[1]
+            if not p.exists() or p.parent.name=='script_values':
+                continue
+            before={e.key for e in parse((workshop/source).read_text(encoding='utf-8-sig')) if isinstance(e.value,list)}
+            after={e.key:e for e in parse(p.read_text()) if isinstance(e.value,list)}
+            assert before<=after.keys(),(p,before-after.keys())
+            for e in after.values():
+                if p.relative_to(ROOT).parts[0]=='events':
+                    assert child(e,'hidden').value=='yes' and not child(e,'immediate').value,e.key
+                    assert child(child(e,'trigger'),'always').value=='no',e.key
+                if p.parent.name in ('scripted_buttons','treaty_articles','decisions'):
+                    field='is_shown' if p.parent.name=='decisions' else 'visible'
+                    assert child(child(e,field),'always').value=='no',e.key
+                if p.parent.name=='scripted_effects':
+                    assert not e.value,e.key
+                if p.parent.name=='scripted_triggers':
+                    assert child(e,'always').value=='no',e.key
     print(f'PASS static checks: {len(files)} scripts, {len(technologies)} technologies, paired BOM localization, approved effects, upstream fingerprints')
 
 if __name__=='__main__':

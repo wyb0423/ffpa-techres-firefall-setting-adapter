@@ -67,5 +67,9 @@ ztr_decolonization.64 = { type = country_event hidden = yes trigger = { always =
 ztr_decolonization.65 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
 ztr_decolonization.66 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
 ztr_decolonization.67 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_decolonization.68 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_decolonization.69 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_decolonization.70 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_decolonization.71 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
 ztr_decolonization.101 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
 ztr_decolonization.100 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

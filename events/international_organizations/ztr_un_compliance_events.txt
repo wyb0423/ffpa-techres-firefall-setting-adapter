@@ -1,0 +1,8 @@
+# Retired OTL subsystem. Keep IDs to safely consume old queued events.
+namespace = ztr_un_compliance
+ztr_un_compliance.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_compliance.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_compliance.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_compliance.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_compliance.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_un_compliance.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -135,12 +135,15 @@ def check(cmf):
     assert state.journals == ['ffpa_sc_cmf_organization']
     assert state.lists['com_international_organization_journal_groups'] == ['flag:je_group_ffpa_sc_cmf']
     assert state.lists['com_hidden_journal_groups'].count('flag:je_group_ffpa_sc_cmf') == 1
+    assert state.lists['custom_button_list_flag'] == ['flag:com_international_organizations_sgui']
     # Existing CMF sidebars and other mods' registrations are preserved.
     old = Initialization(upstream)
     old.g.update(ffpa_sc_founded=1, com_international_organization_panel_active=1)
     old.lists['com_international_organization_journal_groups'] = ['flag:other_mod']
+    old.lists['custom_button_list_flag'] = ['flag:other_button', 'flag:com_international_organizations_sgui']
     old.run('ffpa_sc_cmf_initialize')
     assert old.lists['com_international_organization_journal_groups'] == ['flag:other_mod', 'flag:je_group_ffpa_sc_cmf']
+    assert old.lists['custom_button_list_flag'] == ['flag:other_button', 'flag:com_international_organizations_sgui']
 
     old = Binding()
     old.v.update(ffpa_sc_membership=1, ffpa_sc_cooperation_months=25)

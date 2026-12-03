@@ -1,6 +1,6 @@
 # FFPA — Tech & Res Firefall Setting Adapter
 
-为 `[1.13] Tech & Res` 与 `2050: The Fire Falls` 提供轻量世界观适配。当前开发版包含十四项社会科技适配，并将联合国机制改造为“幸存者协定”。不改科技树结构、开局科技档位或解锁关系。
+为 `[1.15] Tech & Res` 与 `2050: The Fire Falls` 提供世界观适配。本版包含十四项社会科技适配，并将联合国机制改造为“幸存者协定”。适配目标为 Victoria 3 `1.15.*`，核对版本为 `1.15.3`。
 
 机制脚本已写入当前项目，静态与局部状态检查通过；尚未完成游戏内验收。安装包沿用原 Mod ID，不需要第二个机制 Mod。
 
@@ -11,16 +11,18 @@
 
 ## 必要前置与加载顺序
 
-- `[1.13] Community Mod Framework`，Workshop ID `3385002128`（本次核对 1.65.0）；
-- `[1.13] Tech & Res`，Workshop ID `3472248460`；
-- `2050: The Fire Falls`，Workshop ID `3768192009`。
+- `[1.15] Community Mod Framework`，Workshop ID `3385002128`（本次核对 `1.68.1`）
+- `[1.15] Tech & Res`，Workshop ID `3472248460`
+- `2050: The Fire Falls`，Workshop ID `3768192009`
+- `2050 Firefall — Victoria 3 1.15 Compatibility`，Mod ID `com.wyb.2050-firefall-v115-compat`
 
 推荐顺序：
 
 ```text
-[1.13] Community Mod Framework
-→ [1.13] Tech & Res
+[1.15] Community Mod Framework
+→ [1.15] Tech & Res
 → 2050: The Fire Falls
+→ 2050 Firefall — Victoria 3 1.15 Compatibility
 → FFPA — Tech & Res Firefall Setting Adapter
 ```
 
@@ -97,6 +99,7 @@ AI 区分开放合作渠道与实际参加：表决考虑需求和有限的外�
 
 ```sh
 python3 scripts/check_compact.py --workshop-root "$HOME/Library/Application Support/Steam/steamapps/workshop/content/529340"
+python3 scripts/check_cmf.py --cmf-root "$HOME/Library/Application Support/Steam/steamapps/workshop/content/529340/3385002128"
 python3 scripts/check_compact_votes.py
 python3 scripts/check_compact_agenda.py
 python3 scripts/check_aid_pool_scripts.py

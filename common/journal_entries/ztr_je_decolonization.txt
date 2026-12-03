@@ -1,2 +1,13 @@
 # Retired journals. New overview/tasks are in ffpa_survivor_compact.txt.
-je_decolonization = { icon = "gfx/interface/icons/event_icons/united_nations.dds" possible = { always = no } is_shown_when_inactive = { always = no } invalid = { always = yes } can_deactivate = yes }
+je_decolonization = {
+ icon = "gfx/interface/icons/event_icons/united_nations.dds"
+ context = country
+ possible = { always = no }
+ is_shown_when_inactive = { always = no }
+ can_deactivate = yes
+ outcome = {
+  flags = { hidden invalid_outcome }
+  conclusion_desc = je_standard_failure_conclusion_desc
+  trigger = { always = yes }
+ }
+}
