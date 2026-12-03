@@ -1,0 +1,5 @@
+﻿namespace = british_dictates
+british_dictates.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+british_dictates.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+british_dictates.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+british_dictates.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

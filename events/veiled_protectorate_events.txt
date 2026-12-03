@@ -1,0 +1,2 @@
+﻿namespace = veiled_protectorate
+veiled_protectorate.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

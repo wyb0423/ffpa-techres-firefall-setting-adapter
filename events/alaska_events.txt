@@ -1,0 +1,5 @@
+﻿namespace = alaska
+alaska.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+alaska.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+alaska.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+alaska.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

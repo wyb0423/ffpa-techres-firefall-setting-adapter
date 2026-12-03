@@ -1,0 +1,4 @@
+﻿namespace = eastern_crisis
+eastern_crisis.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+eastern_crisis.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+eastern_crisis.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,5 @@
+﻿namespace = victoria
+victoria.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+victoria.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = britain_monarchy
+britain_monarchy.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

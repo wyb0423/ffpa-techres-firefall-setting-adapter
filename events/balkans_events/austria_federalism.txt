@@ -1,0 +1,21 @@
+﻿namespace = austria_trialism
+austria_trialism.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_trialism.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_trialism.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = austria_federation
+austria_federation.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.14 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.15 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austria_federation.16 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

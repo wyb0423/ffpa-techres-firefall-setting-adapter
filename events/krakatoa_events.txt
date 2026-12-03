@@ -1,0 +1,6 @@
+﻿namespace = krakatoa
+krakatoa.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+krakatoa.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+krakatoa.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+krakatoa.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+krakatoa.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

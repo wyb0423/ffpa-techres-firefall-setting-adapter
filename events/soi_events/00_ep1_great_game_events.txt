@@ -1,0 +1,5 @@
+﻿namespace = gg_core
+gg_core.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_core.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_core.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_core.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,23 @@
+﻿namespace = tibet_expedition_events
+tibet_expedition_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.14 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.18 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.19 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.20 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.21 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.22 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.26 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.27 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tibet_expedition_events.29 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

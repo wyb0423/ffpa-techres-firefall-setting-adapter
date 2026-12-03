@@ -1,0 +1,6 @@
+﻿namespace = raj
+raj.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+raj.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+raj.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+raj.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+raj.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,4 @@
+﻿namespace = rus_prov_gov
+rus_prov_gov.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+rus_prov_gov.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+rus_prov_gov.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

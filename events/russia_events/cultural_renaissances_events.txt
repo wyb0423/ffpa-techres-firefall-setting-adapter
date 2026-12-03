@@ -1,0 +1,11 @@
+﻿namespace = cultural_renaissances_events
+cultural_renaissances_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cultural_renaissances_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cultural_renaissances_events.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cultural_renaissances_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cultural_renaissances_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cultural_renaissances_events.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cultural_renaissances_events.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cultural_renaissances_events.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cultural_renaissances_events.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cultural_renaissances_events.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

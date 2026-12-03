@@ -1,0 +1,7 @@
+﻿namespace = ztr_middle_east
+ztr_middle_east.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_middle_east.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_middle_east.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_middle_east.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_middle_east.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_middle_east.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

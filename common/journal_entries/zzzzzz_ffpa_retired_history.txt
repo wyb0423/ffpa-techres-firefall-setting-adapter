@@ -1,0 +1,3044 @@
+﻿REPLACE:central_america_falls_apart = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_aberdeen_act = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_acquire_korean_protectorate = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_acre_dispute = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_acw_countdown = {
+	group = je_group_usa_american_civil_war
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_acw_equality = {
+	group = je_group_usa_american_civil_war
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_acw_reconstruction = {
+	group = je_group_usa_american_civil_war
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_acw_reincorporate = {
+	group = je_group_usa_american_civil_war
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_acw_war = {
+	group = je_group_usa_american_civil_war
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_acw_wild_wild_west = {
+	group = je_group_usa_american_civil_war
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_age_of_princes = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_alaska = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_antarctica = {
+	group = je_group_expeditions
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_all_for_one = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_arabia_unification = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_australia = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_austrian_empire_collapse = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_austrian_neo_absolutism = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_austrian_neo_absolutism_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_balkan_national_awakenings = {
+	group = je_group_internal_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_balkan_national_awakenings_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_bavarocracy = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_bavarocracy_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_belarus_cultural_renaissance = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_bolsheviks = {
+	group = je_group_socialism
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_boxer_rebellion = {
+	group = je_group_qing
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_brazilian_nation_building = {
+	group = je_group_brazil
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_british_dictate_law = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_british_dictate_military = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_british_dictate_plantations = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_british_dictate_plantations_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_british_dictate_universities = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_canada = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_caucasian_war = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_caucasian_war_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_cement_the_rightful_dynasty = {
+	group = je_group_france_divided_monarchists
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_central_africa_expedition = {
+	group = je_group_expeditions
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_chinese_concessions = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_chinese_missions = {
+	group = je_group_qing
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_christ_of_nations = {
+	group = je_group_poland
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_circassian_expulsions = {
+	group = je_group_russia_expansion
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_circassian_expulsions_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_coffee_with_milk = {
+	group = je_group_brazil
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_coffee_with_milk_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_colonize_korea = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_communal_divides = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_confederation_of_the_rhine = {
+	group = je_group_france_expansion
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_conference_of_london = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_conference_of_london_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_congo_expedition = {
+	group = je_group_expeditions
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_congress_poland = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_conquer_oregon = {
+	group = je_group_usa_manifest_destiny
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_conquest_of_algeria = {
+	group = je_group_france_expansion
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_conquest_of_central_asia = {
+	group = je_group_russia_expansion
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_conquest_of_tetouan = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_consolidate_afghanistan = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_consolidate_british_india = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_consolidate_colonial_rule = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_consolidate_colonial_rule_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_consolidate_persia = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_counter_russian_pacific_influence = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_cuba_espanol = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_cuba_independencia = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_cuba_independencia_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_cuba_la_vida_dulce = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_danubian_federation = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_danubian_federation_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_danubian_federation_observer = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_danubian_federation_observer_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_devorismo = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_disrupt_russian_caucasus = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_divided_monarchists = {
+	group = je_group_france_divided_monarchists
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_donghak_movement = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_dravidian_movement = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_dreyfus_affair = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_eastern_frontier = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_eastern_question_austria = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_eastern_question_russia = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_ethical_policy = {
+	group = je_group_internal_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_expanding_paraguay = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_federation_of_india = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_filipino_ethnogenesis = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_forest_of_bayonets = {
+	group = je_group_global_international_situations
+	context = none
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			remove_global_variable = peoples_springtime_happening
+		}
+	}
+}
+
+REPLACE:je_france_pop = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_francocracia = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_free_state = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_free_state_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_french_foreign_legion = {
+	group = je_group_france_expansion
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_french_natural_borders = {
+	group = je_group_france_expansion
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_german_unification = {
+	group = je_group_german_unification
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_german_unification_idea = {
+	group = je_group_german_unification
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_gran_colombia = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_great_eastern_crisis = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_great_game_control = {
+	group = je_group_great_game
+	context = none
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_great_game_control_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_great_reformer = {
+	group = je_group_russia_great_reformer
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_great_reformer_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_great_reforms_bureaucratic = {
+	group = je_group_russia_great_reformer
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_great_reforms_military = {
+	group = je_group_russia_great_reformer
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_great_reforms_serfdom = {
+	group = je_group_russia_great_reformer
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_grunderzeit = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_guinean_conquest = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_gyojo_shinwon = {
+	group = je_group_crises
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_haitian_debt = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_hawaii = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_hawaiian_interest = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_heavenly_kingdom_main = {
+	group = je_group_qing
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_heavenly_kingdom_main_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_hispanoamerica = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_hungarian_revolution = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_imperialism_of_promise = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_india_home_rule = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_india_nationalism = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_india_nationalism_britain = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_india_non_cooperation_movement = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_indian_removal = {
+	group = je_group_usa_manifest_destiny
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_indochina = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_irish_independence = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_isabel = {
+	group = je_group_brazil_pedro
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_iwakura_mission = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_kaiserforum = {
+	group = je_group_technology
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_korean_rebellion = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_krakatoa = {
+	group = je_group_crises
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_la_trinitaria = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_lands_of_anarchy = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_lands_of_anarchy_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_lion_of_the_zanj = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_maintain_afghan_protectorate = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_maintain_afghan_protectorate_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_manifest_destiny_frontier_wars = {
+	group = je_group_usa_manifest_destiny
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_manifest_destiny_mexico = {
+	group = je_group_usa_manifest_destiny
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_manila_cathedral = {
+	group = je_group_technology
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_matter_of_hungary = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_matter_of_hungary_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_matter_of_slavery = {
+	group = je_group_brazil
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_meiji_army = {
+	group = je_group_meiji_restoration
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_meiji_diplomacy = {
+	group = je_group_meiji_restoration
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_meiji_economy = {
+	group = je_group_meiji_restoration
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_meiji_imperial_marriage = {
+	group = je_group_meiji_restoration
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_meiji_main = {
+	group = je_group_meiji_restoration
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_meiji_restoration = {
+	group = je_group_meiji_restoration
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_meiji_restoration_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_metternich = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_metternich_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_mon_austria_alliance = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_mon_serb_unity = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_mon_state_formation = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_mon_state_formation_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_montenegrin_raiding = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_moroccan_conquest = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_mughal_hindustan = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_new_republic = {
+	group = je_group_brazil
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_niger_river_expedition = {
+	group = je_group_expeditions
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_north_german_unification = {
+	group = je_group_german_unification
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_opium_obsession = {
+	group = je_group_internal_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_opium_obsession_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_opium_wars = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_oregon = {
+	group = je_group_usa_manifest_destiny
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_ottoman_empire_collapse = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			scope:ztr_ottoman_collapse_target_country ?= {
+				remove_variable = ztr_ottoman_collapse_egypt_aid_taken
+				remove_variable = ztr_ottoman_collapse_syria_aid_taken
+				remove_variable = ztr_ottoman_collapse_iraq_aid_taken
+			}
+			every_country = {
+				limit = { OR = { has_variable = ztr_ottoman_collapse_egypt_aid_patron has_variable = ztr_ottoman_collapse_syria_aid_patron has_variable = ztr_ottoman_collapse_iraq_aid_patron } }
+				remove_variable = ztr_ottoman_collapse_egypt_aid_patron
+				remove_variable = ztr_ottoman_collapse_syria_aid_patron
+				remove_variable = ztr_ottoman_collapse_iraq_aid_patron
+			}
+			c:TUR ?= {
+				remove_variable = ottoman_empire_collapse_var
+				remove_variable = ottoman_empire_collapse_arab_var
+				remove_variable = ottoman_empire_collapse_army_var
+				remove_variable = ottoman_empire_collapse_foreign_var
+				remove_variable = ottoman_collapse_arab_congress_var
+				remove_variable = ottoman_collapse_debt_var
+				remove_variable = ottoman_collapse_officer_var
+				remove_variable = ztr_ottoman_collapse_egypt_aid_taken
+				remove_variable = ztr_ottoman_collapse_syria_aid_taken
+				remove_variable = ztr_ottoman_collapse_iraq_aid_taken
+				set_variable = { name = ffpa_tur_ztr_collapse_cleanup_pending_v1 years = 1 }
+			}
+		}
+	}
+}
+
+REPLACE:je_pacify_the_steppes = {
+	group = je_group_russia_expansion
+	context = none
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_pamir_expedition_objective = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_paraguayan_war = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_paris_commune = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_patagonia = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_pedro_brazil = {
+	group = je_group_brazil_pedro
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_pedro_brazil_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_pedro_republic = {
+	group = je_group_brazil_pedro
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_peru_bolivia = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_peru_bolivia_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_philippines_development = {
+	group = je_group_technology
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_philippines_main = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_poland_lithuania = {
+	group = je_group_poland
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_populist_unrest = {
+	group = je_group_brazil
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_portugal_and_brazil = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_portugal_regeneration = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_portugal_regeneration_agriculture = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_portugal_regeneration_institutions = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_portugal_regeneration_public_works = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_portugal_united_kingdom = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_portuguese_colonialism = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_princely_states = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_prussia_of_the_balkans = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_reconquest_of_algeria = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_reconquista = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_red_summer = {
+	group = je_group_crises
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_red_summer_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_reform_indies = {
+	group = je_group_internal_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_reform_or_revolution = {
+	group = je_group_socialism
+	context = none
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_reunify_china = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_risorgimento = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_rlit_crossroads = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_rlit_golden_age = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_russia_civil_war = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_russia_provisional_government = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_russian_revolution = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_russification = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_russification_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_ryukyu_rivalry = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_ryukyu_rivalry_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_sakoku = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sale_of_alaska = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_schleswig_holstein_question = {
+	group = je_group_german_unification
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_scramble_for_africa = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_second_liberalism = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_secure_influence_over_persia = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_secure_influence_over_persia_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_seminole_wars = {
+	group = je_group_usa_manifest_destiny
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sepoy_mutiny = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_serbian_throne = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_serial_killer = {
+	group = je_group_crises
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			scope:target ?= { if = { limit = { has_modifier = serial_killer_state_mod } remove_modifier = serial_killer_state_mod } if = { limit = { has_modifier = modifier_public_worried } remove_modifier = modifier_public_worried } }
+			if = { limit = { has_modifier = serial_killer_active_investigation } remove_modifier = serial_killer_active_investigation }
+			remove_variable = ongoing_serial_killer_je
+			je_serial_killer_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_shinbutsu_bunri = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sick_man_army = {
+	group = je_group_tanzimat
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sick_man_bureaucracy = {
+	group = je_group_tanzimat
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sick_man_economy = {
+	group = je_group_tanzimat
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sick_man_education = {
+	group = je_group_tanzimat
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sick_man_egypt = {
+	group = je_group_tanzimat
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sick_man_main = {
+	group = je_group_tanzimat
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sick_man_separatism = {
+	group = je_group_tanzimat
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sick_man_syria = {
+	group = je_group_tanzimat
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_sikh_sovereignty = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_south_german_unification = {
+	group = je_group_german_unification
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_spain_glorious_revolution_dummy = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_spain_provisional_government = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_spanish_american_independence = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_spanish_new_world_dummy = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_splitting_oman = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_spoils_of_war = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_springtime_of_the_peoples = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			remove_global_variable = peoples_springtime_happening
+		}
+	}
+}
+
+REPLACE:je_standestaat = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_struggle_for_the_highveld = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_taiping = {
+	group = je_group_qing
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_taiping_revolution = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_taming_the_north = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_taming_the_north_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_tenpo_crisis = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_texas_tex = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_texas_tex_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_texas_usa = {
+	group = je_group_usa_manifest_destiny
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_the_algerian_departements = {
+	group = je_group_france_expansion
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_the_balkan_league = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_the_balkan_league_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_the_eastern_border = {
+	group = je_group_russia_expansion
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_the_first_carlist_war = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_the_grand_collapse = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_the_krakow_uprising = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_the_last_kazakh_khan = {
+	group = je_group_russia_expansion
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_the_paris_commune_display = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_the_pink_map = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_the_two_spains = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+		effect = {
+			je_the_two_spains_cleanup = yes
+		}
+	}
+}
+
+REPLACE:je_tibet_expedition = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_fav_bootlicker = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_fav_finance = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_fav_industry = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_fav_parochial = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_fav_rasputin = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_fav_social_justice = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_fav_war = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_fav_worldwide = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_abolish_duma = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_build_army = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_build_navy = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_bureaucratic_reform = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_citizenship_reform = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_cultural_dominance = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_decrease_landowner_influence = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_develop_capital = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_develop_frontier = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_educational_reform = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_establish_duma = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_secret_police = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_pool_suppress_revolts = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_tsar_crown_of_perfection = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_tsar_gendarme_of_europe = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_tsar_great_reform = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_tsar_heir_of_alexander = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tp_tsar_unshakable_autocracy = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tsarpoints_master = {
+	group = je_group_tsarpoints
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_tur_raided = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_ukraine_cultural_renaissance = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_uneasy_raj = {
+	group = je_group_global_international_situations
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_unify_afghanistan = {
+	group = je_group_great_game
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_unite_the_principalities = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_veiled_protectorate = {
+	group = je_group_foreign_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_victoria = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_victoria_terminus = {
+	group = je_group_british_india
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_warlord_china = {
+	group = je_group_qing
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_west_america_expedition = {
+	group = je_group_expeditions
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_western_saharan_conquest = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:je_yugoslavia = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:ragamuffin_war = {
+	group = je_group_brazil
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:ragamuffin_war_minors = {
+	group = je_group_historical_content
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:ztr_je_chinese_communist_front = {
+	group = je_group_chinese_civil_war
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:ztr_je_russian_absolutism = {
+	group = je_group_russian_revolution
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:ztr_je_russian_absolutism_government_petition = {
+	group = je_group_russian_revolution
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:ztr_je_the_future_of_china = {
+	group = je_group_the_future_of_china
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}
+
+REPLACE:ztr_je_two_chinas_accord = {
+	group = je_group_chinese_civil_war
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = { always = yes }
+	}
+}

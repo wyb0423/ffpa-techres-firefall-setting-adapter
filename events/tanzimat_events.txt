@@ -1,0 +1,10 @@
+﻿namespace = tanzimat_events
+tanzimat_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tanzimat_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tanzimat_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tanzimat_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tanzimat_events.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tanzimat_events.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tanzimat_events.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tanzimat_events.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+tanzimat_events.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

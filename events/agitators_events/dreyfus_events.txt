@@ -1,0 +1,10 @@
+﻿namespace = dreyfus
+dreyfus.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+dreyfus.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+dreyfus.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+dreyfus.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+dreyfus.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+dreyfus.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+dreyfus.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+dreyfus.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+dreyfus.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

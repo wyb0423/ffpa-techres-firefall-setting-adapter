@@ -1,0 +1,5 @@
+﻿on_monthly_pulse = { on_actions = { ffpa_history_clear_orphaned_springtime } }
+ffpa_history_clear_orphaned_springtime = {
+ trigger = { has_global_variable = peoples_springtime_happening }
+ effect = { remove_global_variable = peoples_springtime_happening }
+}

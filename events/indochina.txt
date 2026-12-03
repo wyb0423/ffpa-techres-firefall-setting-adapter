@@ -1,0 +1,5 @@
+﻿namespace = indochina
+indochina.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+indochina.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+indochina.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+indochina.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,4 @@
+﻿namespace = arabia_unification
+arabia_unification.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+arabia_unification.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+arabia_unification.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,5 @@
+﻿namespace = romania
+romania.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+romania.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+romania.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+romania.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

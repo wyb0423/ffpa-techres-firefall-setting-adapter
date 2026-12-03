@@ -1,0 +1,4 @@
+﻿namespace = grunderzeit
+grunderzeit.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+grunderzeit.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+grunderzeit.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

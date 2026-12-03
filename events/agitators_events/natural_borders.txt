@@ -1,0 +1,8 @@
+﻿namespace = natural_borders
+natural_borders.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+natural_borders.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+natural_borders.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+natural_borders.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+natural_borders.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = rhine_confederation
+rhine_confederation.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

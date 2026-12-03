@@ -1,0 +1,6 @@
+﻿namespace = austria_events
+austria_events.40 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = austrian_fascism
+austrian_fascism.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_fascism.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_fascism.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

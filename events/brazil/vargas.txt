@@ -1,0 +1,19 @@
+﻿namespace = BRZ_populism
+BRZ_populism.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_populism.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_populism.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_populism.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_populism.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_populism.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_populism.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_populism.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_populism.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = BRZ_vargas
+BRZ_vargas.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_vargas.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_vargas.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_vargas.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_vargas.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_vargas.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_vargas.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+BRZ_vargas.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

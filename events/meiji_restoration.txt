@@ -1,0 +1,15 @@
+﻿namespace = meiji
+meiji.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+meiji.14 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

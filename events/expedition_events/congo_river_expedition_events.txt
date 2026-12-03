@@ -1,0 +1,20 @@
+﻿namespace = expedition_events
+expedition_events.601 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.602 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.604 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.611 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.612 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.620 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.630 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.640 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.641 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.642 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.650 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.651 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.652 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.660 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.670 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.680 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.690 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.695 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.696 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

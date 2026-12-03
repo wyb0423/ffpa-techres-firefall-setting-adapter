@@ -1,0 +1,7 @@
+﻿namespace = africa_colonial_events
+africa_colonial_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+africa_colonial_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+africa_colonial_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+africa_colonial_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+africa_colonial_events.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+africa_colonial_events.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

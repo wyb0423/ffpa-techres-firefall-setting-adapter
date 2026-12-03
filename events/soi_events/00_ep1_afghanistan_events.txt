@@ -1,0 +1,8 @@
+﻿namespace = gg_afghanistan
+gg_afghanistan.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_afghanistan.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_afghanistan.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_afghanistan.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_afghanistan.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_afghanistan.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_afghanistan.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

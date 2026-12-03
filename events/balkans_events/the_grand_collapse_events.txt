@@ -1,0 +1,6 @@
+﻿namespace = the_grand_collapse
+the_grand_collapse.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_grand_collapse.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_grand_collapse.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_grand_collapse.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_grand_collapse.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

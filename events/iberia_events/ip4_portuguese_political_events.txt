@@ -1,0 +1,280 @@
+﻿namespace = devorismo
+
+# Devorismo - Cartist Victory
+devorismo.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Devorismo - September Revolution
+devorismo.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Devorismo - Lisbon Patriotic Society
+devorismo.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Devorismo - Burning of the Royal Exchequer
+devorismo.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Devorismo - Eaten Through
+devorismo.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Devorismo - Liberal Victory
+devorismo.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+namespace = second_liberalism
+
+second_liberalism.1 = { # Second Liberalism - Victory
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	dlc = dlc016
+
+	title = second_liberalism.1.t
+	desc = second_liberalism.1.d
+	flavor = second_liberalism.1.f
+
+    event_image = {
+		video = "southamerica_election"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		# Triggered by Journal Entry
+	}
+
+	fire_only_once = yes
+
+	cancellation_trigger = {
+
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = second_liberalism.1.a
+		default_option = yes
+		if = {
+			limit = {
+				country_has_voting_franchise = yes
+			}
+			add_modifier = {
+				name = modifier_portugal_liberal_hegemony
+				days = stupidly_long_modifier_time
+				is_decaying = yes
+			}
+		}
+		else = {
+			add_modifier = {
+				name = modifier_portugal_liberal_hegemony_no_voting
+				days = stupidly_long_modifier_time
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = second_liberalism.1.b
+		custom_tooltip = second_liberalism_ideologies_tt
+		set_variable = por_second_liberalism_victory
+		add_loyalists = {
+			value = large_radicals
+			strata = middle
+		}
+		add_loyalists = {
+			value = medium_radicals
+			strata = lower
+		}
+	}
+
+	after = {
+		je_second_liberalism_cleanup = yes
+	}
+}
+
+second_liberalism.2 = { # Second Liberalism - Republic
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	dlc = dlc016
+
+	title = second_liberalism.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = second_liberalism.2.d_1
+				trigger = {
+					OR = {
+						has_law = law_type:law_parliamentary_republic
+						has_law = law_type:law_presidential_republic
+						has_law = law_type:law_corporate_state
+					}
+				}
+			}
+			triggered_desc = {
+				desc = second_liberalism.2.d_2
+				trigger = {
+					has_law = law_type:law_council_republic
+				}
+			}
+			triggered_desc = {
+				desc = second_liberalism.2.d_3
+				trigger = {
+					has_law = law_type:law_theocracy
+				}
+			}
+		}
+	}
+	flavor = second_liberalism.2.f
+
+    event_image = {
+		video = "ip4_abdication"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		# Triggered by Journal Entry
+	}
+
+	fire_only_once = yes
+
+	cancellation_trigger = {
+
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = second_liberalism.2.a
+		default_option = yes
+		every_political_movement = {
+			limit = {
+				OR = {
+					is_political_movement_type = movement_royalist_constitutional
+					is_political_movement_type = movement_miguelist
+				}
+			}
+			add_modifier = {
+				name = modifier_second_liberalism_over
+				days = long_modifier_time
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = second_liberalism.2.b
+		add_radicals = {
+			value = medium_radicals
+			strata = middle
+		}
+	}
+}
+
+second_liberalism.3 = { # Second Liberalism - Miguelists
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	dlc = dlc016
+
+	title = second_liberalism.3.t
+	desc = second_liberalism.3.d
+	flavor = second_liberalism.3.f
+
+    event_image = {
+		video = "ip4_abdication"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+		# Triggered by Journal Entry
+	}
+
+	fire_only_once = yes
+
+	cancellation_trigger = {
+
+	}
+
+	immediate = {
+		ruler = {
+			save_scope_as = miguelist_claimant_scope
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+	}
+
+	option = {
+		name = second_liberalism.3.a
+		default_option = yes
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = {
+					any_political_movement = {
+						political_movement_radicalism >= 0.55
+					}
+				}
+				add = -5
+			}
+			modifier = {
+				trigger = {
+					any_political_movement = {
+						political_movement_radicalism >= 0.375
+					}
+				}
+				add = -3
+			}
+		}
+		add_modifier = {
+			name = modifier_unabashed_reaction
+			days = long_modifier_time
+		}
+	}
+
+	option = {
+		name = second_liberalism.3.b
+		ai_chance = {
+			base = 10
+		}
+		add_modifier = {
+			name = modifier_traditionalism_over_conservatism
+			days = long_modifier_time
+		}
+		add_radicals = {
+			value = medium_radicals
+			pop_type = aristocrats
+		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:miguelist_claimant_scope }
+	}
+}
+
+namespace = portugal_regeneration
+
+portugal_regeneration.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+portugal_regeneration.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+portugal_regeneration.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+portugal_regeneration.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+portugal_regeneration.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+portugal_regeneration.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

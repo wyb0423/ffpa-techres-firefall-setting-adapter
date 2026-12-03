@@ -1,0 +1,9 @@
+﻿namespace = shogunate
+shogunate.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+shogunate.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+shogunate.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+shogunate.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+shogunate.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+shogunate.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+shogunate.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+shogunate.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

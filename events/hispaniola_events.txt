@@ -1,0 +1,6 @@
+﻿namespace = hispaniola_events
+hispaniola_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+hispaniola_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+hispaniola_events.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+hispaniola_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+hispaniola_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

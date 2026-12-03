@@ -1,0 +1,21 @@
+﻿namespace = caucasuswar
+caucasuswar.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = caucasuswar_end
+caucasuswar_end.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar_end.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar_end.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar_end.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasuswar_end.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = caucasus_expulsions
+caucasus_expulsions.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasus_expulsions.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+caucasus_expulsions.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

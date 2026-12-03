@@ -1,0 +1,6 @@
+﻿namespace = bolsheviks
+bolsheviks.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+bolsheviks.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+bolsheviks.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+bolsheviks.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+bolsheviks.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

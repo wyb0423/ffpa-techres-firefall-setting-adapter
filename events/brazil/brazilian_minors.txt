@@ -1,0 +1,5 @@
+﻿namespace = brazilian_minors
+brazilian_minors.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_minors.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_minors.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_minors.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

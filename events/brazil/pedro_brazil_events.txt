@@ -1,0 +1,15 @@
+﻿namespace = pedro
+pedro.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+pedro.14 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

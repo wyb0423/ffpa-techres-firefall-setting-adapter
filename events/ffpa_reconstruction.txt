@@ -1,0 +1,61 @@
+﻿namespace = ffpa_reconstruction
+
+ffpa_reconstruction.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = formation.17.t
+	desc = formation.17.d
+	flavor = formation.17.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			c:GER ?= THIS
+			c:ITA ?= THIS
+			c:ARA ?= THIS
+			c:IDN ?= THIS
+			c:BHT ?= THIS
+			c:KAZ ?= THIS
+			c:ETH ?= THIS
+			c:AFG ?= THIS
+		}
+	}
+
+	immediate = {
+		save_scope_as = formation_country
+		capital = {
+			region = {
+				save_scope_as = capital_region_scope
+			}
+		}
+		every_country = {
+			limit = {
+				has_diplomatic_relevance = ROOT
+			}
+			post_notification = unification_notification_generic
+		}
+	}
+
+	option = {
+		name = formation.5.a
+		default_option = yes
+		add_modifier = {
+			name = unification_prestige
+			days = very_long_modifier_time
+		}
+		unification_claims_effect = yes
+		ai_chance = {
+			factor = 1
+		}
+	}
+}

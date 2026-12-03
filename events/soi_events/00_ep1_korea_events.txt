@@ -1,0 +1,15 @@
+﻿namespace = gg_korea
+gg_korea.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_korea.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_korea.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_korea.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_korea.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_korea.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_korea.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_korea.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+gg_korea.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = korea_monarchy
+korea_monarchy.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+korea_monarchy.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+korea_monarchy.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+korea_monarchy.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

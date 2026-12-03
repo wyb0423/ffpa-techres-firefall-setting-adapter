@@ -1,0 +1,13 @@
+﻿namespace = kazakhstan_events
+kazakhstan_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+kazakhstan_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+kazakhstan_events.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+kazakhstan_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+kazakhstan_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+kazakhstan_events.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+kazakhstan_events.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+kazakhstan_events.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = russian_central_asia
+russian_central_asia.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+russian_central_asia.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+russian_central_asia.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

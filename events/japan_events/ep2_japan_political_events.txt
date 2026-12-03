@@ -1,0 +1,75 @@
+﻿namespace = japan_politics
+
+# Rangakusha become Intelligentsia
+japan_politics.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Zaibatsu
+japan_politics.2 = {
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	title = japan_politics.2.t
+	desc = japan_politics.2.d
+	flavor = japan_politics.2.f
+
+    event_image = {
+		video = "unspecific_gears_pistons"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/ig_icons/industrialists.dds"
+
+	fire_only_once = yes
+
+	trigger = {
+		# triggered by on_action - on_yearly_pulse_country
+		c:JAP ?= this
+		ig:ig_industrialists = {
+			ig_counts_as_marginal = no
+		}
+		NOR = {
+			has_law_or_variant = law_type:law_isolationism
+			has_law_or_variant = law_type:law_traditionalism
+			has_law_or_variant = law_type:law_guild_system
+		}
+	}
+
+	cancellation_trigger = {
+
+	}
+
+	immediate = {
+		ig:ig_industrialists = {
+			save_scope_as = industrialists_ig
+		}
+	}
+
+	option = {
+		name = japan_politics.2.a
+		default_option = yes
+		ig:ig_industrialists = {
+			set_interest_group_name = ig_zaibatsu
+		}
+	}
+}
+
+# Chonin
+japan_politics.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+#namespace = harakiri
+
+#harakiri.1 = { # Hidden event to kill all rebelling Daimyo
+#	type = country_event
+#	hidden = yes
+#	immediate = {
+#		every_scope_character = {
+#			limit = {
+#				has_variable = daimyo_to_kill
+#			}
+#			kill_character = { hidden = yes }
+#		}
+#	}
+#}

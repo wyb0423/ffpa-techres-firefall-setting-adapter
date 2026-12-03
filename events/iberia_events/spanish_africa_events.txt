@@ -1,0 +1,11 @@
+﻿namespace = spanish_africa
+spanish_africa.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+spanish_africa.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+spanish_africa.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+spanish_africa.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+spanish_africa.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+spanish_africa.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+spanish_africa.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+spanish_africa.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+spanish_africa.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+spanish_africa.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

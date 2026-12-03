@@ -1,0 +1,87 @@
+﻿REPLACE:antarctica_expedition = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:aus_organise_trialism = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:aus_revisit_federation_proposal = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:bht_end_privy_purse_payments = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:bic_end_company_rule = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:british_raj_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:central_africa_expedition = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:congo_river_expedition = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:decision_demand_hungary_revoke_laws = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:decision_found_budapest = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:decision_restore_kingdom_of_brazil = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:decision_revoke_banishment_law = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:demand_return_of_koh_i_noor = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:durrand_line = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:france_annex_luxembourg = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:france_annex_savoy = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:france_retour_des_cendres = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:goa_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:good_friday_agreement_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:jap_abolish_edo_system = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:jap_upgrade_the_shinsengumi = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:macao_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:manifest_destiny = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:mon_build_biljarda = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:niger_river_expedition = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:pink_map = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:pressure_to_sell_berar_province = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:princely_state_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:revive_olympic_games_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:revoke_fernando_po = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:rom_annex_trs = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:rus_settle_ecumenical_question = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:rus_upgrade_secret_police = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:russia_offer_circassia_recognition = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:sell_savoy = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:shinbutsu_bunri_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:tibet_expedition = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:transfer_ionian_islands_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:west_america_expedition = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:ztr_anschluss_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:ztr_austrian_german_partition_treaty = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:ztr_give_newfoundland_to_canada = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:ztr_super_germany_sphere_of_influence = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
+
+REPLACE:ztr_us_wants_to_buy_west_coast = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }

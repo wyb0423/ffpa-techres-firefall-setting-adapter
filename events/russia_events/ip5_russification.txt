@@ -1,0 +1,7 @@
+﻿namespace = russification
+russification.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+russification.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+russification.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+russification.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+russification.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+russification.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

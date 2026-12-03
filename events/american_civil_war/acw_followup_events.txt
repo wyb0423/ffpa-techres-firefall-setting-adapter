@@ -1,0 +1,9 @@
+﻿namespace = acw_followup_events
+acw_followup_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+acw_followup_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+acw_followup_events.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+acw_followup_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+acw_followup_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+acw_followup_events.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+acw_followup_events.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+acw_followup_events.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,6 @@
+﻿namespace = lands_of_anarchy
+lands_of_anarchy.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+lands_of_anarchy.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+lands_of_anarchy.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+lands_of_anarchy.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+lands_of_anarchy.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

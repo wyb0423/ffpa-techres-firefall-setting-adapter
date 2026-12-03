@@ -1,0 +1,8 @@
+﻿namespace = irish_independence
+irish_independence.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+irish_independence.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+irish_independence.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+irish_independence.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+irish_independence.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+irish_independence.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+irish_independence.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

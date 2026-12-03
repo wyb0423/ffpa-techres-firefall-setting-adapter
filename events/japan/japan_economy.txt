@@ -1,0 +1,2 @@
+﻿namespace = japan_economy
+japan_economy.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

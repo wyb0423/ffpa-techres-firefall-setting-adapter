@@ -1,0 +1,12 @@
+﻿namespace = portuguese_colonialism
+portuguese_colonialism.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_colonialism.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_colonialism.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_colonialism.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_colonialism.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_colonialism.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_colonialism.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_colonialism.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_colonialism.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_colonialism.15 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_colonialism.16 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

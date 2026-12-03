@@ -1,0 +1,8 @@
+﻿namespace = mughal
+mughal.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mughal.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mughal.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mughal.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mughal.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mughal.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mughal.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

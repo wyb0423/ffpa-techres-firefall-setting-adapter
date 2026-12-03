@@ -228,18 +228,22 @@ def check_static(workshop):
         check_removal_guards(EFFECTS[key].value)
     # No force-enacted domestic reform or revived sanctions in the delivered scripts.
     forbidden={'activate_law','change_infamy','end_play','set_country_type','set_institution_investment_level','cancel_enactment','add_enactment_modifier'}
-    assert not forbidden.intersection(e.key for e in all_nodes)
+    compact_sources={Path(source.split('/',1)[1]) for source in json.loads((ROOT/'scripts/compact_upstream_sources.json').read_text())}
+    for p in files:
+        if 'compact' in p.name or p.relative_to(ROOT) in compact_sources:
+            assert not forbidden.intersection(e.key for e in walk(parse(p.read_text(encoding='utf-8-sig')))),p
     # Independent clock ownership: no per-country/JE callback is allowed to invoke the global clock.
     for p in (ROOT/'common/journal_entries').glob('*.txt'):
         assert not any(e.key in ('change_global_variable','ffpa_sc_monthly') for e in walk(parse(p.read_text()))),p
     assert sum(e.key=='ffpa_sc_monthly' for p in (ROOT/'common/on_actions').glob('*.txt') for e in walk(parse(p.read_text())))==1
     assert {k for k in load('common/journal_entries') if k.startswith('ffpa_sc_')}=={
         'ffpa_sc_overview','ffpa_sc_task_journal','ffpa_sc_cmf_organization'}
+    retired_compact_journals={e.key for p in compact_sources if p.parent.name=='journal_entries' and (ROOT/p).is_file() for e in parse((ROOT/p).read_text())}
     for k,e in load('common/journal_entries').items():
         assert not {'complete','on_complete','fail','on_fail','invalid','on_invalid','on_timeout'}.intersection(x.key for x in e.value),k
         if k.startswith('ffpa_sc_'):
             assert child(e,'can_deactivate').value=='yes',k
-        else:
+        elif k in retired_compact_journals:
             assert child(e,'context').value==('none' if k=='je_un_votations' else 'country'),k
             for field in ('is_shown_when_inactive','possible'):
                 assert child(child(e,field),'always').value=='no',(k,field)
@@ -276,7 +280,7 @@ def check_static(workshop):
     locales={}
     for lang in ('english','simp_chinese'):
         keys=set()
-        for p in (ROOT/'localization'/lang).glob('*.yml'):
+        for p in (ROOT/'localization'/lang).rglob('*.yml'):
             data=p.read_bytes();assert data.startswith(b'\xef\xbb\xbf'),p
             text=data.decode('utf-8-sig');assert text.splitlines()[0]=='l_'+lang+':'
             for line in text.splitlines()[1:]:

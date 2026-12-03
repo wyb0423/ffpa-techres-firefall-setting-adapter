@@ -1,0 +1,1 @@
+﻿INJECT:ztr_historical_content = { default = no_ztr_historical_content }

@@ -1,0 +1,5 @@
+﻿namespace = acre_dispute
+acre_dispute.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+acre_dispute.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+acre_dispute.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+acre_dispute.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

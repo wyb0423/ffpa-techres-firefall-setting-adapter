@@ -1,0 +1,285 @@
+﻿namespace = austria_events
+
+# For c:AUS, Austria
+
+# Ferdinand I of Austria abdicates
+austria_events.30 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Birth of Rudolf
+austria_events.31 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# The Mayerling Incident
+austria_events.32 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Grand Exhibition, Austria–Japan relations
+# An event for Japan to decide if they want to participate
+austria_events.33 = {
+	type = country_event
+	placement = root
+	title = austria_events.33.t
+	desc = austria_events.33.d
+	flavor = austria_events.33.f
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	cooldown = { days = stupidly_long_modifier_time }
+
+	duration = 3
+
+	dlc = dlc014
+
+	trigger = {
+		# triggered by on_action - on_yearly_events
+		OR = {
+			has_dlc_feature = ip3_content
+			has_dlc_feature = ep2_content
+		}
+		NAND = {
+			has_law_or_variant = law_type:law_isolationism
+			has_law_or_variant = law_type:law_closed_borders
+		}
+		c:JAP ?= this
+		is_at_war = no
+		c:AUS ?= {
+			relations:root >= relations_threshold:neutral
+			is_at_war = no
+			has_journal_entry = je_grand_exhibition
+		}
+	}
+
+	immediate = {
+		ROOT = {
+			save_scope_as = japan_scope
+		}
+		c:AUS ?= {
+			random_scope_state = {
+				limit = {
+					is_capital = yes
+				}
+				save_scope_as = relevant_state_scope
+			}
+			save_scope_as = austria_scope
+		}
+	}
+
+	cancellation_trigger = {
+		c:AUS ?= {
+			NOT = {
+				has_journal_entry = je_grand_exhibition
+			}
+		}
+		OR = {
+			ROOT = {
+				is_at_war = yes
+			}
+			c:AUS ?= {
+				OR = {
+					relations:root < relations_threshold:neutral
+					is_at_war = yes
+				}
+			}
+		}
+	}
+
+	option = {
+		name = austria_events.33.a
+		default_option = yes
+		custom_tooltip = {
+			text = did_attend_worlds_fair_tt
+		}
+		scope:austria_scope ?= {
+			post_notification = japan_austria_message
+			create_diplomatic_catalyst = {
+				type = catalyst_event_positive
+				target = scope:japan_scope
+			}
+			change_relations = {
+				country = scope:japan_scope
+				value = 5
+			}
+			trigger_event = { id = austria_events.34 days = 15 popup = yes }
+		}
+		add_modifier = {
+			name = grand_exhibition_paticipation_cost #cost money
+			multiplier = money_amount_multiplier_very_small
+			days = short_modifier_time
+		}
+		if = {
+			limit = {
+				any_scope_state = {
+					has_building = building_art_academy
+				}
+			}
+			add_modifier = {
+				name = grand_exhibition_participation_prestige
+				days = normal_modifier_time
+			}
+		}
+	}
+	option = {
+		name = austria_events.33.b
+		custom_tooltip = {
+			text = did_not_attend_worlds_fair_tt
+		}
+	}
+}
+
+# Grand Exhibition, Austria–Japan relations
+austria_events.34 = {
+	type = country_event
+	placement = root
+
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = austria_events.34.t
+				trigger = {
+					scope:japan_scope = {
+						country_has_primary_culture = cu:japanese
+					}
+				}
+			}
+			triggered_desc = {
+				desc = austria_events.34.t2
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+	desc = austria_events.34.d
+	flavor = austria_events.34.f
+
+	event_image = {
+		video = "asia_confucianism_shinto"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	cooldown = { days = stupidly_long_modifier_time }
+
+	duration = 3
+
+	dlc = dlc014
+
+	trigger = { # triggered from austria_events.33.a
+		NOT = { has_variable = japan_attends_vienna_world_fair_var }
+		is_at_war = no
+		c:JAP ?= {
+			AND = {
+				relations:root >= relations_threshold:neutral
+				is_at_war = no
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = japan_attends_vienna_world_fair_var
+		ROOT = {
+			save_scope_as = austria_scope
+		}
+		c:JAP ?= {
+			save_scope_as = japan_scope
+		}
+	}
+
+	cancellation_trigger = {
+		c:AUS ?= {
+			NOT = {
+				has_journal_entry = je_grand_exhibition
+			}
+		}
+		OR = {
+			ROOT = {
+				is_at_war = yes
+			}
+			c:JAP ?= {
+				OR = {
+					relations:root < relations_threshold:neutral
+					is_at_war = yes
+				}
+			}
+		}
+	}
+
+	option = {
+		name = austria_events.34.a
+		default_option = yes
+		add_modifier = {
+			name = cultural_exchange_prestige
+			days = moderately_long_modifier_time
+		}
+		c:JAP ?= {
+			post_notification = austria_japan_message
+			create_diplomatic_catalyst = {
+				type = catalyst_event_positive
+				target = root
+			}
+			change_relations = {
+				country = c:AUS
+				value = 5
+			}
+			add_modifier = {
+				name = cultural_exchange_research_speed
+				days = moderately_long_modifier_time
+			}
+		}
+	}
+	option = {
+		name = austria_events.34.b
+		every_scope_state = {
+			if = {
+				limit = {
+					has_building = building_art_academy
+				}
+				add_modifier = {
+					name = cultural_exchange_art
+					days = moderately_long_modifier_time
+				}
+			}
+		}
+		c:JAP ?= {
+			post_notification = austria_japan_message
+			create_diplomatic_catalyst = {
+				type = catalyst_event_positive
+				target = root
+			}
+			change_relations = {
+				country = c:AUS
+				value = 5
+			}
+			add_modifier = {
+				name = cultural_exchange_research_speed
+				days = moderately_long_modifier_time
+			}
+		}
+	}
+}
+
+### Monuments for IP3 ###
+
+namespace = kaiserforum
+
+# Kaiserforum, je_kaiserforum start event
+kaiserforum.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Kaiserforum Stage 1 Complete, Stage 2 Start
+kaiserforum.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Kaiserforum Stage 2 Complete, Stage 3 Start
+kaiserforum.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Kaiserforum Stage 3 Complete, Stage 4 Start
+kaiserforum.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Kaiserforum, Stage 4 Complete
+
+kaiserforum.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

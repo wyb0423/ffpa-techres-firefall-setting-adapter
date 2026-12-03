@@ -1,0 +1,24 @@
+﻿namespace = montenegrin_raiding
+montenegrin_raiding.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+montenegrin_raiding.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = mon_state_formation
+mon_state_formation.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.14 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.15 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.16 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.17 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.18 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.19 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+mon_state_formation.20 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

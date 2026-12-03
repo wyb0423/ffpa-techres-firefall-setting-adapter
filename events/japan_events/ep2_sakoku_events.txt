@@ -1,0 +1,5 @@
+﻿namespace = ep2_sakoku
+ep2_sakoku.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_sakoku.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_sakoku.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_sakoku.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

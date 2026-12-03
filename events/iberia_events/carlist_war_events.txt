@@ -1,0 +1,8 @@
+﻿namespace = carlist_war
+carlist_war.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+carlist_war.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+carlist_war.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+carlist_war.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+carlist_war.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+carlist_war.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+carlist_war.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,17 @@
+﻿namespace = ztr_ottoman_collapse
+ztr_ottoman_collapse.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.90 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.91 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.100 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.112 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.113 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.114 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.115 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.116 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_ottoman_collapse.117 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

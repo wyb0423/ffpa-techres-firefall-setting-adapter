@@ -1,0 +1,4 @@
+﻿namespace = manifest_destiny
+manifest_destiny.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+manifest_destiny.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+manifest_destiny.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

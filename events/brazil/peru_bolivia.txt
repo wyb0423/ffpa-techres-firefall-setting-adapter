@@ -1,0 +1,10 @@
+﻿namespace = peru_bolivia_events
+peru_bolivia_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+peru_bolivia_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+peru_bolivia_events.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+peru_bolivia_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+peru_bolivia_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+peru_bolivia_events.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+peru_bolivia_events.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+peru_bolivia_events.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+peru_bolivia_events.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,2 @@
+﻿namespace = south_america
+south_america.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

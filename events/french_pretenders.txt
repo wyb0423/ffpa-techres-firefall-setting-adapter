@@ -1,0 +1,10 @@
+﻿namespace = french_pretenders
+french_pretenders.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+french_pretenders.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+french_pretenders.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+french_pretenders.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+french_pretenders.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+french_pretenders.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+french_pretenders.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+french_pretenders.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+french_pretenders.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

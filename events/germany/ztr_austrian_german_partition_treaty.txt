@@ -1,0 +1,5 @@
+﻿namespace = ztr_austrian_german_partition_treaty
+ztr_austrian_german_partition_treaty.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_austrian_german_partition_treaty.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_austrian_german_partition_treaty.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_austrian_german_partition_treaty.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

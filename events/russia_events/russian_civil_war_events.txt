@@ -1,0 +1,10 @@
+﻿namespace = rcw
+rcw.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+rcw.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+rcw.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+rcw.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+rcw.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+rcw.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+rcw.100 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+rcw.101 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+rcw.102 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

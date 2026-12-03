@@ -22,6 +22,10 @@
 - 核条约仅做会员识别与旧档兼容，不擅自解除条约及其退出锁定期。
 - 设计决策与已确认数值见 `docs/2026-09-07-un-system-research-and-options.md` 第 7.8–7.13 节，实施次序见 `docs/superpowers/plans/2026-09-07-survivor-compact-implementation-plan.md`。用户后续指示优先于文档。
 
+## 历史剧情屏蔽
+
+世界观适配还负责原版与 Tech & Res 的史实重演。保留 Firefall 成立表、通用事件和已改写的 Flavor 剧情。更新 1.15 上游时运行 README 中的两组 `scripts/check_history.py`，对照共享成立回调、混合事件文件、旧档静默结算和可选包同路径覆盖。新增可成立国家时同时复核通用成立事件的排除表。
+
 ## 最低验证
 
 提交前校验 `.metadata/metadata.json`、所有修改脚本的括号与顶层键、本地化键集合和 BOM，并运行 `git diff --check`。对机制逻辑保留最小可运行静态／状态检查，不将模型检查当成游戏引擎验证。

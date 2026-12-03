@@ -1,9 +1,9 @@
 {
   "name": "FFPA — Tech & Res Firefall Setting Adapter",
   "id": "com.wyb.ffpa-techres-firefall-setting-adapter",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "supported_game_version": "1.15.*",
-  "short_description": "Adapts Tech & Res society technologies and replaces its UN system with voluntary reconstruction cooperation for 2050: The Fire Falls.",
+  "short_description": "Adapts society technologies, reconstruction cooperation and historical content to the 2050 Firefall setting.",
   "tags": [
     "Gameplay",
     "Technologies",

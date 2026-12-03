@@ -1,0 +1,2 @@
+﻿namespace = ethiopia
+ethiopia.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

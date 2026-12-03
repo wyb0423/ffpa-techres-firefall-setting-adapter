@@ -1,0 +1,4 @@
+﻿namespace = germany_pop
+germany_pop.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+germany_pop.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+germany_pop.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

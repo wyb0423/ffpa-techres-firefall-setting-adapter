@@ -1,0 +1,8 @@
+﻿namespace = cuba_independencia
+cuba_independencia.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cuba_independencia.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cuba_independencia.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cuba_independencia.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cuba_independencia.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cuba_independencia.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cuba_independencia.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

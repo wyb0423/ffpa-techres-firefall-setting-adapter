@@ -1,0 +1,12 @@
+﻿namespace = sikh_empire
+sikh_empire.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sikh_empire.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sikh_empire.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sikh_empire.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sikh_empire.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sikh_empire.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sikh_empire.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sikh_empire.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sikh_empire.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sikh_empire.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sikh_empire.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,207 @@
+﻿namespace = japan_earthquakes
+
+
+# Ansei Great Earthquakes
+# Tōkai/Kansai/Shikoku
+# Tsunami
+japan_earthquakes.1 = {
+	type = country_event
+	placement = s:STATE_TOKAI.region_state:JAP
+	title = japan_earthquakes.1.t
+	desc = japan_earthquakes.1.d
+	flavor = japan_earthquakes.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	dlc = dlc018
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		# triggered by on_action - japan_earthquake_events
+		# Triggered by japan_earthquake_events effect in on_yearly_pulse_country
+		c:JAP ?= this
+		has_dlc_feature = ep2_content
+		year = 1854
+		has_state_in_state_region = STATE_TOKAI
+		has_state_in_state_region = STATE_KANSAI
+		has_state_in_state_region = STATE_SHIKOKU
+		# Check that there are daimyo assigned to all relevant states
+		any_scope_character = {
+			has_variable = daimyo_var
+			var:daimyo_var ?= s:STATE_TOKAI
+		}
+		any_scope_character = {
+			has_variable = daimyo_var
+			var:daimyo_var ?= s:STATE_KANSAI
+		}
+		any_scope_character = {
+			has_variable = daimyo_var
+			var:daimyo_var ?= s:STATE_SHIKOKU
+		}
+	}
+
+	immediate = {
+		s:STATE_TOKAI ?= {
+			start_harvest_condition = tsunami
+		}
+		s:STATE_KANSAI ?= {
+			start_harvest_condition = tsunami
+		}
+		s:STATE_SHIKOKU ?= {
+			start_harvest_condition = tsunami
+		}
+	}
+
+	# Focus reconstruction efforts in Tōkai
+	option = {
+		name = japan_earthquakes.1.a
+		default_option = yes
+		every_scope_character = {
+			limit = {
+				has_variable = daimyo_var
+				NOT = { var:daimyo_var ?= s:STATE_TOKAI }
+				NOT = { var:daimyo_var ?= s:STATE_KANSAI }
+				NOT = { var:daimyo_var ?= s:STATE_SHIKOKU }
+				var:daimyo_var ?= {
+					any_neighbouring_state = {
+						OR = {
+							state_region = s:STATE_TOKAI
+							state_region = s:STATE_KANSAI
+							state_region = s:STATE_SHIKOKU
+						}
+					}
+				}
+			}
+			add_modifier = {
+				name = earthquake_assisting_daimyo
+				days = long_modifier_time
+			}
+		}
+		s:STATE_TOKAI ?= { add_devastation = 10 }
+		s:STATE_KANSAI ?= { add_devastation = 10 }
+		s:STATE_SHIKOKU ?= { add_devastation = 10 }
+	}
+
+	# Focus reconstruction efforts in Kansai
+	option = {
+		name = japan_earthquakes.1.b
+		every_scope_character = {
+			limit = {
+				has_variable = daimyo_var
+				OR = {
+					var:daimyo_var ?= s:STATE_TOKAI
+					var:daimyo_var ?= s:STATE_KANSAI
+					var:daimyo_var ?= s:STATE_SHIKOKU
+				}
+			}
+			add_modifier = {
+				name = earthquake_affected_daimyo
+				days = long_modifier_time
+			}
+		}
+		s:STATE_TOKAI ?= { add_devastation = 15 }
+		s:STATE_KANSAI ?= { add_devastation = 15 }
+		s:STATE_SHIKOKU ?= { add_devastation = 15 }
+	}
+}
+
+# Ansei Edo Earthquake
+# Kantō
+# Earthquake
+japan_earthquakes.2 = {
+	type = country_event
+	placement = s:STATE_KANTO.region_state:JAP
+	title = japan_earthquakes.2.t
+	desc = japan_earthquakes.2.d
+	flavor = japan_earthquakes.2.f
+
+	duration = 3
+
+	fire_only_once = yes
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	dlc = dlc018
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		# triggered by on_action - japan_earthquake_events
+		# Triggered by japan_earthquake_events effect in on_yearly_pulse_country
+		c:JAP ?= this
+		has_dlc_feature = ep2_content
+		year = 1855
+		has_state_in_state_region = STATE_KANTO
+	}
+
+	immediate = {
+		s:STATE_KANTO ?= {
+			start_harvest_condition = earthquake
+			set_variable = {
+				name = natural_disaster_cooldown
+				days = normal_modifier_time
+			}
+			region_state:JAP ?= { save_scope_as = japan_earthquake_state }
+		}
+	}
+
+	option = {
+		name = japan_earthquakes.2.a
+		default_option = yes
+		s:STATE_KANTO ?= { add_devastation = 15 }
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = earthquake_vassal_support
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = earthquake_vassal_support
+				days = normal_modifier_time
+			}
+		}
+	}
+	option = {
+		name = japan_earthquakes.2.b
+		s:STATE_KANTO ?= { add_devastation = 15 }
+		s:STATE_KANTO.region_state:JAP ?= {
+			add_modifier = {
+				name = earthquake_rebuilding_focus
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_trade_unions = {
+			add_modifier = {
+				name = earthquake_rebuilding_redistribution
+				days = normal_modifier_time
+			}
+		}
+	}
+}
+
+# Mino–Owari earthquake
+# Tōkai (Kansei/Kyōto)
+# Earthquake
+japan_earthquakes.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Sanriku Earthquake
+# Tōhoku
+# Tsunami
+japan_earthquakes.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Great Kantō Earthquake
+# Kantō
+# Earthquake
+japan_earthquakes.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

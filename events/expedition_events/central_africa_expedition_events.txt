@@ -1,0 +1,17 @@
+﻿namespace = expedition_events
+expedition_events.501 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.502 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.504 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.511 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.512 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.520 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.530 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.540 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.541 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.542 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.550 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.560 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+expedition_events.570 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = ai_expedition_simulator
+ai_expedition_simulator.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ai_expedition_simulator.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

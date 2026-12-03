@@ -1,0 +1,15 @@
+﻿namespace = balkan_wars
+balkan_wars.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+balkan_wars.14 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

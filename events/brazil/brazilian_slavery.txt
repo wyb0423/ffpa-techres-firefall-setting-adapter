@@ -1,0 +1,14 @@
+﻿namespace = brazilian_slavery
+brazilian_slavery.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+brazilian_slavery.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

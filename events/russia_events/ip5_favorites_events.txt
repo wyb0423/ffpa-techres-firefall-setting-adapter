@@ -1,0 +1,4 @@
+﻿namespace = favorites
+favorites.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+favorites.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+favorites.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

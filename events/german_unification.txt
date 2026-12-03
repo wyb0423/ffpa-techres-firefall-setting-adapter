@@ -1,0 +1,8 @@
+﻿namespace = german_unification
+german_unification.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+german_unification.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+german_unification.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+german_unification.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+german_unification.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+german_unification.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+german_unification.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

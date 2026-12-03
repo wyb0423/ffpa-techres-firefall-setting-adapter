@@ -1,0 +1,2 @@
+﻿namespace = ip5_historical_agitators
+ip5_historical_agitators.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

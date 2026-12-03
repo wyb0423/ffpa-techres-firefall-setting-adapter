@@ -1,0 +1,17 @@
+﻿namespace = serbia
+serbia.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbia.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = serbian_throne
+serbian_throne.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.14 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+serbian_throne.15 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

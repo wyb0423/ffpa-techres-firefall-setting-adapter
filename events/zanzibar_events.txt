@@ -1,0 +1,7 @@
+﻿namespace = zanzibar
+zanzibar.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+zanzibar.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+zanzibar.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+zanzibar.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+zanzibar.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+zanzibar.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

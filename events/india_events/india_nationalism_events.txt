@@ -1,0 +1,8 @@
+﻿namespace = india_nationalism_events
+india_nationalism_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+india_nationalism_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+india_nationalism_events.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+india_nationalism_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+india_nationalism_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+india_nationalism_events.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+india_nationalism_events.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

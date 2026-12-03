@@ -1,0 +1,4 @@
+﻿namespace = sick_man
+sick_man.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sick_man.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sick_man.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

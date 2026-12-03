@@ -1,0 +1,8 @@
+﻿namespace = native_resettlement
+native_resettlement.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+native_resettlement.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+native_resettlement.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+native_resettlement.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+native_resettlement.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+native_resettlement.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+native_resettlement.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

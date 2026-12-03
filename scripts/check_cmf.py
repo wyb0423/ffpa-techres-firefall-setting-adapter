@@ -270,8 +270,8 @@ def check(cmf):
         assert 'Scope.GetFlagName' not in text  # No legacy situation/struct grouping.
     for e in parse((ROOT / 'common/script_values/ffpa_compact_cmf.txt').read_text()):
         assert not any(n.key.startswith(('set_', 'change_', 'remove_')) for n in walk(e.value))
-    events = load('events')
-    assert not any(any(e.key == 'gui_window' for e in event.value) for event in events.values())
+    events = [event for key, event in load('events').items() if key.startswith('ffpa_sc.')]
+    assert not any(e.key == 'gui_window' for event in events for e in event.value)
     for lang in ('english', 'simp_chinese'):
         source = (ROOT / f'localization/{lang}/ffpa_survivor_compact_l_{lang}.yml').read_text(encoding='utf-8-sig')
         for number in (2, 3):

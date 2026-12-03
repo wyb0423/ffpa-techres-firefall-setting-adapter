@@ -1,0 +1,16 @@
+﻿namespace = cold
+cold.101 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.102 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+cold.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

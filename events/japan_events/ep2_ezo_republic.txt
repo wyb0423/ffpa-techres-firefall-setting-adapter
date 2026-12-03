@@ -1,0 +1,3 @@
+﻿namespace = ezo_republic
+ezo_republic.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ezo_republic.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

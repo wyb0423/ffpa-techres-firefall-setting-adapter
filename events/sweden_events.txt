@@ -1,0 +1,118 @@
+﻿namespace = sweden_monarchy
+
+ sweden_monarchy.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+sweden_monarchy.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+sweden_monarchy.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+namespace = sweden_migration
+
+# Swedish Migration
+sweden_migration.1 = {
+	type = country_event
+	placement = scope:migration_target_state
+
+	title = sweden_migration.1.t
+	desc = sweden_migration.1.d
+	flavor = sweden_migration.1.f
+
+	event_image = {
+		video = "asia_westerners_arriving"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	fire_only_once = yes
+
+	trigger = {
+		# triggered by on_action - sweden_events
+		# triggered by on_monthly_pulse_country
+		c:SWE ?= THIS
+		game_date >= 1850.1.1
+		c:USA ?= {
+			save_temporary_scope_as = america_scope
+			average_sol >= root.average_sol
+			ROOT = {
+				any_primary_culture = {
+					culture_can_have_mass_migration_to_country = scope:america_scope
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_NEW_YORK
+				state_is_eligible_as_mass_migration_target = yes
+			}
+			any_scope_state = {
+				state_region = s:STATE_MINNESOTA
+				state_is_eligible_as_mass_migration_target = yes
+			}
+		}
+	}
+
+	immediate = {
+		c:SWE ?= {
+			save_scope_as = migration_country
+		}
+		cu:swedish = {
+			save_scope_as = migration_culture
+		}
+		c:USA ?= {
+			random_scope_state = {
+				limit = {
+					state_region = s:STATE_NEW_YORK
+					state_is_eligible_as_mass_migration_target = yes
+				}
+			save_scope_as = migration_target_state_two
+			}
+			random_scope_state = {
+				limit = {
+					state_region = s:STATE_MINNESOTA
+					state_is_eligible_as_mass_migration_target = yes
+				}
+			save_scope_as = migration_target_state
+			}
+		}
+	}
+
+	option = {
+		name = sweden_migration.1.a
+		default_option = yes
+		scope:migration_target_state = {
+			create_mass_migration = {
+				origin = scope:migration_country
+				culture = scope:migration_culture
+			}
+			add_modifier = {
+				name = sweden_migration
+				days = stupidly_long_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = sweden_migration.1.b
+		scope:migration_target_state_two = {
+			create_mass_migration = {
+				origin = scope:migration_country
+				culture = scope:migration_culture
+			}
+			add_modifier = {
+				name = sweden_migration
+				days = stupidly_long_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+namespace = sweden_law
+
+sweden_law.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

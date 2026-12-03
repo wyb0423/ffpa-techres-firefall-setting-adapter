@@ -1,0 +1,7 @@
+﻿namespace = congo_free_state_events
+congo_free_state_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+congo_free_state_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+congo_free_state_events.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+congo_free_state_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+congo_free_state_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+congo_free_state_events.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

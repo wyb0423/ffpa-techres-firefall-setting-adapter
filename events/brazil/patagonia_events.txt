@@ -1,0 +1,2 @@
+﻿namespace = bp1_patagonia
+bp1_patagonia.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

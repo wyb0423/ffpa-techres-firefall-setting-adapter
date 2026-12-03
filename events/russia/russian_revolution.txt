@@ -1,0 +1,21 @@
+﻿namespace = ztr_russian_revolution
+ztr_russian_revolution.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.14 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.15 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.16 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.17 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.18 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.19 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ztr_russian_revolution.1000 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

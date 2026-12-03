@@ -1,0 +1,418 @@
+﻿namespace = coffee_with_milk
+coffee_with_milk.1 = {
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	dlc = dlc008
+
+	title = coffee_with_milk.1.t
+	desc = coffee_with_milk.1.d
+	flavor = coffee_with_milk.1.f
+
+	event_image = {
+		video = "rp1_amazon_exploitation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/middleeast/middleclass_cafe"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	cooldown = { days = stupidly_long_modifier_time }
+
+	trigger = {
+		# Triggered by JE
+	}
+
+	immediate = {
+		set_strategy = ai_strategy_plantation_economy
+	}
+
+	option = {
+		name = coffee_with_milk.1.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_agricultural_development_trade
+			days = very_long_modifier_time
+			is_decaying = yes
+		}
+	}
+
+	option = {
+		name = coffee_with_milk.1.b
+		add_modifier = {
+			name = modifier_agricultural_development_landowners
+			days = very_long_modifier_time
+			is_decaying = yes
+		}
+	}
+}
+coffee_with_milk.2 = {
+	type = country_event
+	placement = scope:reinvestment_state
+
+	duration = 3
+
+	dlc = dlc008
+
+	title = coffee_with_milk.2.t
+	desc = coffee_with_milk.2.d
+	flavor = coffee_with_milk.2.f
+
+	event_image = {
+		video = "rp1_brazilian_city"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/middleeast/middleclass_cafe"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	cooldown = { days = long_modifier_time }
+
+	trigger = {
+		# triggered by journal entry - je_agricultural_development [on_yearly_pulse]
+		any_scope_state = {
+			OR = {
+				any_scope_building = {
+					is_building_type = building_coffee_plantation
+					level >= 20
+				}
+				any_scope_building = {
+					is_building_type = building_livestock_ranch
+					level >= 20
+				}
+				any_scope_building = {
+					is_building_type = building_sugar_plantation
+					level >= 20
+				}
+			}
+		}
+	}
+
+	immediate = {
+		ordered_scope_state = {
+			limit = {
+				OR = {
+					any_scope_building = {
+						is_building_type = building_coffee_plantation
+						level >= 20
+					}
+					any_scope_building = {
+						is_building_type = building_livestock_ranch
+						level >= 20
+					}
+					any_scope_building = {
+						is_building_type = building_sugar_plantation
+						level >= 20
+					}
+				}
+			}
+			order_by = gdp
+			position = 0
+			check_range_bounds = no
+			save_scope_as = reinvestment_state
+		}
+	}
+
+	option = {
+		name = coffee_with_milk.2.a
+		default_option = yes
+		scope:reinvestment_state = {
+			add_modifier = {
+				name = modifier_plantation_reinvestment
+				days = normal_modifier_time
+			}
+		}
+	}
+
+	option = {
+		name = coffee_with_milk.2.b
+		add_modifier = {
+			name = modifier_taxes_on_plantations
+			days = normal_modifier_time
+		}
+		scope:reinvestment_state = {
+			add_radicals_in_state = {
+				value = medium_radicals
+				strata = upper
+			}
+		}
+	}
+}
+coffee_with_milk.3 = {
+	type = country_event
+	placement = scope:population_state
+
+	duration = 3
+
+	dlc = dlc008
+
+	title = coffee_with_milk.3.t
+	desc = coffee_with_milk.3.d
+	flavor = coffee_with_milk.3.f
+
+	event_image = {
+		video = "rp1_amazon_exploitation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/middleeast/middleclass_cafe"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	cooldown = { days = long_modifier_time }
+
+	trigger = {
+		# triggered by journal entry - je_agricultural_development [on_yearly_pulse]
+		any_scope_state = {
+			OR = {
+				any_scope_building = {
+					is_building_type = building_coffee_plantation
+					level >= 20
+					occupancy <= 0.9
+				}
+				any_scope_building = {
+					is_building_type = building_livestock_ranch
+					level >= 20
+					occupancy <= 0.9
+				}
+				any_scope_building = {
+					is_building_type = building_sugar_plantation
+					level >= 20
+					occupancy <= 0.9
+				}
+			}
+		}
+	}
+
+	immediate = {
+		ordered_scope_state = {
+			limit = {
+				OR = {
+					any_scope_building = {
+						is_building_type = building_coffee_plantation
+						level >= 20
+						occupancy <= 0.9
+					}
+					any_scope_building = {
+						is_building_type = building_livestock_ranch
+						level >= 20
+						occupancy <= 0.9
+					}
+					any_scope_building = {
+						is_building_type = building_sugar_plantation
+						level >= 20
+						occupancy <= 0.9
+					}
+				}
+			}
+			order_by = gdp
+			position = 0
+			check_range_bounds = no
+			save_scope_as = population_state
+			random_scope_building = {
+				limit = {
+					OR = {
+						is_building_type = building_coffee_plantation
+						is_building_type = building_livestock_ranch
+						is_building_type = building_sugar_plantation
+					}
+				}
+				save_scope_as = population_building
+			}
+		}
+	}
+
+	option = {
+		name = coffee_with_milk.3.a
+		default_option = yes
+		scope:population_state = {
+			add_modifier = {
+				name = modifier_population_state_immigration
+				days = normal_modifier_time
+			}
+		}
+	}
+
+	option = {
+		name = coffee_with_milk.3.b
+		trigger = {
+			NOT = {
+				has_law_or_variant = law_type:law_slavery_banned
+			}
+		}
+		random_interest_group = {
+			limit = {
+				law_stance = {
+					law = law_type:law_slave_trade
+					value > neutral
+				}
+			}
+			add_modifier = {
+				name = modifier_supported_slave_imports
+				days = normal_modifier_time
+				is_decaying = yes
+			}
+		}
+		random_interest_group = {
+			limit = {
+				law_stance = {
+					law = law_type:law_slave_trade
+					value < neutral
+				}
+			}
+			add_modifier = {
+				name = modifier_supported_slave_imports_negative
+				days = normal_modifier_time
+				is_decaying = yes
+			}
+		}
+		scope:population_state = {
+			add_modifier = {
+				name = modifier_population_state_slavery
+				days = normal_modifier_time
+			}
+		}
+	}
+}
+coffee_with_milk.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.5 = {
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	dlc = dlc008
+
+	title = coffee_with_milk.5.t
+	desc = coffee_with_milk.5.d
+	flavor = coffee_with_milk.5.f
+
+	event_image = {
+		video = "southamerica_factory_opening"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		# Triggered by JE
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = coffee_with_milk.5.a
+		default_option = yes
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_collectivized_agriculture
+			}
+			add_modifier = {
+				name = modifier_successful_agrarian_production_collectivised
+				days = long_modifier_time
+			}
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_commercialized_agriculture
+			}
+			add_modifier = {
+				name = modifier_successful_agrarian_production_commercialised
+				days = long_modifier_time
+			}
+		}
+		else_if = {
+			limit = {
+				has_law = law_type:law_homesteading
+			}
+			add_modifier = {
+				name = modifier_successful_agrarian_production_homesteading
+				days = long_modifier_time
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_tenant_farmers
+					has_law_or_variant = law_type:law_serfdom
+				}
+			}
+			add_modifier = {
+				name = modifier_successful_agrarian_production_landowners
+				days = long_modifier_time
+			}
+		}
+	}
+
+	option = {
+		name = coffee_with_milk.5.b
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_collectivized_agriculture
+			}
+			add_modifier = {
+				name = modifier_successful_agrarian_production_collectivised
+				days = long_modifier_time
+				multiplier = 0.5
+			}
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_commercialized_agriculture
+			}
+			add_modifier = {
+				name = modifier_successful_agrarian_production_commercialised
+				days = long_modifier_time
+				multiplier = 0.5
+			}
+		}
+		else_if = {
+			limit = {
+				has_law = law_type:law_homesteading
+			}
+			add_modifier = {
+				name = modifier_successful_agrarian_production_homesteading
+				days = long_modifier_time
+				multiplier = 0.5
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_tenant_farmers
+					has_law_or_variant = law_type:law_serfdom
+				}
+			}
+			add_modifier = {
+				name = modifier_successful_agrarian_production_landowners
+				days = long_modifier_time
+				multiplier = 0.5
+			}
+		}
+	}
+
+	after = {
+		je_agricultural_development_cleanup = yes
+	}
+}
+coffee_with_milk.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.14 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.15 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+coffee_with_milk.16 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

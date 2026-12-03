@@ -1,0 +1,9 @@
+﻿namespace = algeria_events
+algeria_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+algeria_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+algeria_events.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+algeria_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+algeria_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+algeria_events.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+algeria_events.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+algeria_events.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

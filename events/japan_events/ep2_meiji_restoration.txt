@@ -1,0 +1,26 @@
+﻿namespace = ep2_meiji
+ep2_meiji.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.41 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.51 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.52 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji.1000 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+namespace = ep2_meiji_pulse
+ep2_meiji_pulse.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji_pulse.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji_pulse.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji_pulse.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji_pulse.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji_pulse.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji_pulse.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji_pulse.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji_pulse.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji_pulse.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+ep2_meiji_pulse.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

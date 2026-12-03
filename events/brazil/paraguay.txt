@@ -1,0 +1,62 @@
+﻿namespace = paraguay
+paraguay.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+paraguay.12 = {
+	type = country_event
+	placement = root
+
+	title = paraguay.12.t
+	desc = paraguay.12.d
+	flavor = paraguay.12.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	dlc = dlc008
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+	option = {
+		name = paraguay.12.a
+		default_option = yes
+
+		s:STATE_CORRIENTES = {
+			if = {
+				limit = {
+					any_scope_state = {
+						 NOT = {
+							owner = ROOT
+						}
+					}
+				}
+				add_claim = ROOT
+			}
+		}
+		add_modifier = {
+			name = war_fervor_modifier
+			days = long_modifier_time
+		}
+	}
+	after = {
+		je_modernizing_paraguay_cleanup = yes
+	}
+}

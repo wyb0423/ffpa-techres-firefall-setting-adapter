@@ -1,0 +1,5 @@
+﻿namespace = portuguese_monarchs
+portuguese_monarchs.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_monarchs.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_monarchs.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+portuguese_monarchs.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

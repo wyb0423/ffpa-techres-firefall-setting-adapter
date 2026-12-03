@@ -1,0 +1,329 @@
+﻿namespace = spain_politics
+
+# Death of Pedro Inguanzo
+spain_politics.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+# Death of Pedro Inguanzo - Papal States
+spain_politics.101 = {
+	type = country_event
+	placement = scope:spain_scope.capital
+
+	duration = 3
+
+	title = spain_politics.101.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = spain_politics.101.d_1
+				trigger = {
+					c:SPA ?= {
+						var:spanish_archbishop_choice = 1
+					}
+				}
+			}
+			triggered_desc = {
+				desc = spain_politics.101.d_2
+				trigger = {
+					c:SPA ?= {
+						var:spanish_archbishop_choice = 2
+					}
+				}
+			}
+		}
+	}
+	flavor = spain_politics.101.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:spanish_archbishop_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		# Fired by spain_politics.1
+	}
+
+	cancellation_trigger = {
+		NOT = {
+			exists = scope:spanish_archbishop_scope
+		}
+	}
+
+	immediate = {
+		save_scope_as = papacy_scope
+		c:SPA ?= {
+			save_scope_as = spain_scope
+			ig:ig_devout ?= {
+				leader = {
+					save_scope_as = spanish_archbishop_scope
+					set_temporary_event_immortality = { DURATION = 3 }
+				}
+			}
+			heir = {
+				save_scope_as = spanish_queen_scope
+				set_temporary_event_immortality = { DURATION = 3 }
+			}
+		}
+		c:SPC ?= {
+			save_scope_as = carlist_spain_scope
+		}
+	}
+
+	# We will not recognise this appointment
+	option = {
+		name = spain_politics.101.a
+		default_option = yes
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					scope:spain_scope ?= {
+						var:spanish_archbishop_choice = 1
+					}
+				}
+				add = 15
+			}
+			modifier = {
+				trigger = {
+					scope:spain_scope ?= {
+						var:spanish_archbishop_choice = 2
+					}
+				}
+				add = -5
+			}
+			modifier = {
+				trigger = {
+					scope:spain_scope ?= {
+						relations:root > -20
+					}
+				}
+				add = -10
+			}
+			modifier = {
+				trigger = {
+					scope:carlist_spain_scope ?= {
+						relations:root < 20
+					}
+				}
+				add = -10
+			}
+		}
+		change_relations = {
+			country = scope:spain_scope
+			value = -10
+		}
+		change_relations = {
+			country = scope:carlist_spain_scope
+			value = 10
+		}
+		scope:spanish_archbishop_scope ?= {
+			add_modifier = {
+				name = modifier_pretender_archbishop
+				days = very_long_modifier_time
+			}
+		}
+		scope:spain_scope ?= {
+			post_notification = pope_rejects_archbishop_of_toledo
+		}
+		scope:carlist_spain_scope ?= {
+			post_notification = pope_rejects_archbishop_of_toledo
+		}
+	}
+
+	# Recognise the appointment
+	option = {
+		name = spain_politics.101.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					scope:spain_scope ?= {
+						var:spanish_archbishop_choice = 1
+					}
+				}
+				add = -15
+			}
+			modifier = {
+				trigger = {
+					scope:spain_scope ?= {
+						var:spanish_archbishop_choice = 2
+					}
+				}
+				add = 5
+			}
+		}
+		change_relations = {
+			country = scope:spain_scope
+			value = 30
+		}
+		change_relations = {
+			country = scope:carlist_spain_scope
+			value = -50
+		}
+		scope:spanish_archbishop_scope ?= {
+			set_variable = cardinal_var
+		}
+		scope:spain_scope ?= {
+			post_notification = pope_confirms_archbishop_of_toledo
+		}
+		scope:carlist_spain_scope ?= {
+			post_notification = pope_confirms_archbishop_of_toledo
+		}
+	}
+
+	# Demand the Archbishop refuse the appointment
+	option = {
+		name = spain_politics.101.c
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = {
+					scope:spain_scope ?= {
+						var:spanish_archbishop_choice = 1
+					}
+				}
+				add = 5
+			}
+			modifier = {
+				trigger = {
+					scope:spain_scope ?= {
+						var:spanish_archbishop_choice = 2
+					}
+				}
+				add = -10
+			}
+			modifier = {
+				trigger = {
+					scope:spain_scope ?= {
+						relations:root > -20
+					}
+				}
+				add = -5
+			}
+			modifier = {
+				trigger = {
+					scope:carlist_spain_scope ?= {
+						relations:root < 20
+					}
+				}
+				add = -5
+			}
+		}
+		change_relations = {
+			country = scope:spain_scope
+			value = -30
+		}
+		change_relations = {
+			country = scope:carlist_spain_scope
+			value = 30
+		}
+		scope:spanish_archbishop_scope ?= {
+			custom_tooltip = {
+				text = archbishop_resign_post_tt
+				revoke_temporary_event_immortality = { CHARACTER = scope:spanish_archbishop_scope }
+				retire_character = yes
+			}
+		}
+		scope:spain_scope ?= {
+			post_notification = pope_super_rejects_archbishop_of_toledo
+		}
+		scope:carlist_spain_scope ?= {
+			post_notification = pope_super_rejects_archbishop_of_toledo
+		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:spanish_archbishop_scope }
+		revoke_temporary_event_immortality = { CHARACTER = scope:spanish_queen_scope }
+	}
+}
+
+spain_politics.2 = { # The Republican Flag
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	title = spain_politics.2.t
+	desc = spain_politics.2.d
+	flavor = spain_politics.2.f
+
+    event_image = {
+		video = "ep1_transfer_of_authority"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	trigger = {
+		# triggered by on_action - on_yearly_pulse_country
+		c:SPA ?= this
+		OR = {
+			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law_or_variant = law_type:law_presidential_republic
+		}
+	}
+
+	cancellation_trigger = {
+		NOR = {
+			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law_or_variant = law_type:law_presidential_republic
+		}
+	}
+
+	fire_only_once = yes
+
+	option = { # Red-yellow-purple
+		default_option = yes
+		name = spain_politics.2.a
+		custom_tooltip = spain_red_yellow_purple_tt
+		set_variable = spain_republic_2
+	}
+
+	option = { # Red-white-purple
+		name = spain_politics.2.b
+		custom_tooltip = spain_red_white_purple_tt
+		set_variable = spain_republic_3
+	}
+
+	option = { # Keep the provisional flag
+		name = spain_politics.2.c
+		custom_tooltip = spain_provisional_flag_tt
+	}
+}
+
+### Provisional Government
+
+namespace = spain_provisional_government
+
+spain_provisional_government.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.31 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.32 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.41 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.71 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+
+spain_provisional_government.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

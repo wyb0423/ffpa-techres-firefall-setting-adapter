@@ -1,0 +1,4 @@
+﻿namespace = oregon
+oregon.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+oregon.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+oregon.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

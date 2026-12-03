@@ -1,0 +1,11 @@
+﻿namespace = philippines
+philippines.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+philippines.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+philippines.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+philippines.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+philippines.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+philippines.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+philippines.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+philippines.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+philippines.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+philippines.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

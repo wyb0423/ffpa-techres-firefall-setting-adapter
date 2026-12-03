@@ -1,0 +1,9 @@
+﻿namespace = iwakura_mission
+iwakura_mission.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+iwakura_mission.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+iwakura_mission.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+iwakura_mission.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+iwakura_mission.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+iwakura_mission.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+iwakura_mission.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+iwakura_mission.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

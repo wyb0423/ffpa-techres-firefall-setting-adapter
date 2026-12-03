@@ -1,0 +1,6 @@
+﻿namespace = congress_poland
+congress_poland.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+congress_poland.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+congress_poland.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+congress_poland.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+congress_poland.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

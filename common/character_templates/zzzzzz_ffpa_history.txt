@@ -1,0 +1,24 @@
+﻿REPLACE:PHI_emilio_aguinaldo = { # Emilio Aguinaldo
+	first_name = Emilio
+	last_name = Aguinaldo
+	historical = yes
+	birth_date = 1869.3.22
+    culture = cu:filipino_mestizo
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_authoritarian
+	home_region = STATE_LUZON
+	traits = {
+		basic_defensive_strategist
+		imposing
+	}
+	commander_usage = {
+		country_trigger = {
+			c:PHI ?= this
+			has_dlc_feature = ip4_content
+		}
+		role = general
+		earliest_usage_date = 1895.1.1
+		latest_usage_date = 2049.12.31 # Firefall starts in 2050.
+	}
+}

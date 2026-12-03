@@ -1,0 +1,11 @@
+﻿namespace = the_future_of_china
+the_future_of_china.201 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_future_of_china.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_future_of_china.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_future_of_china.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_future_of_china.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_future_of_china.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_future_of_china.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_future_of_china.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_future_of_china.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+the_future_of_china.100 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

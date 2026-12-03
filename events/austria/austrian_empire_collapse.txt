@@ -1,0 +1,19 @@
+﻿namespace = austrian_empire_collapse
+austrian_empire_collapse.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.14 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.15 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.16 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.17 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+austrian_empire_collapse.18 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,9 @@
+﻿namespace = opium_wars
+opium_wars.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+opium_wars.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+opium_wars.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+opium_wars.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+opium_wars.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+opium_wars.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+opium_wars.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+opium_wars.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
