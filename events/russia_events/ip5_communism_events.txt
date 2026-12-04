@@ -377,7 +377,15 @@ factory_councils.2 = {
 			}
 		}
 	}
-	desc = factory_councils.2.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:paris_commune_author }
+				desc = factory_councils.2.d
+			}
+			desc = ffpa_workers_revolution_dispatch
+		}
+	}
 	flavor = factory_councils.2.f
 
 	event_image = {
@@ -393,27 +401,18 @@ factory_councils.2 = {
 	}
 
 	immediate = {
-		if = {
+		ordered_character = {
 			limit = {
-				character_marx_is_alive = yes
+				has_socialist_ideology = yes
 			}
-			global_var:big_communism_builder ?= {
-				save_scope_as = paris_commune_author
+			alternative_limit = {
+				has_ideology = ideology:ideology_state_socialist
 			}
+			order_by = prominence
+			position = 0
+			save_scope_as = paris_commune_author
 		}
-		else = {
-			ordered_character = {
-				limit = {
-					has_socialist_ideology = yes
-				}
-				alternative_limit = {
-					has_ideology = ideology:ideology_state_socialist
-				}
-				order_by = prominence
-				position = 0
-				save_scope_as = paris_commune_author
-			}
-		}
+
 		random_key_in_global_variable_map = {
 			variable = first_proletarian_revolution
 			save_scope_as = first_proletarian_revolution_state_region
@@ -434,18 +433,8 @@ factory_councils.2 = {
 				save_scope_as = commune_state
 				owner ?= {
 					save_scope_as = commune_country
-					if = {
-						limit = {
-							c:PRC ?= this
-						}
-						c:FRA ?= {
-							save_scope_as = commune_enemy_country
-						}
-					}
-					else = {
-						civil_war_origin_country ?= {
-							save_scope_as = commune_enemy_country
-						}
+					civil_war_origin_country ?= {
+						save_scope_as = commune_enemy_country
 					}
 				}
 			}

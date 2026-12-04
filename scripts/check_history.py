@@ -56,18 +56,26 @@ def script(path):
     return {n.key: n for n in parse(read(path))}
 
 
+def contents(entries):
+    return [(n.key, n.op, contents(n.value) if isinstance(n.value, list) else n.value) for n in entries]
+
+
 def check_formation(layers, firefall):
     base = sources(layers, 'common/on_actions')
     rel = Path('common/on_actions/00_code_on_actions.txt')
     original, patched = read(base[rel]), read(ROOT / rel)
-    # Two other raw native callbacks replay colonial Philippine identity and Serbian succession.
+    # Remove only the historical branches of these shared callbacks.
     parsed = {e.key: e for e in parse(original)}
     removals = []
-    for callback, marker in [('on_become_independent', 'filipino_mestizo_now_primary_culture'),
-                             ('on_character_death', 'SER_mihailo_obrenovic')]:
-        match = [n for n in child(parsed[callback], 'effect').value if n.key == 'if'
+    for callback, scope, marker in [('on_become_independent', 'if', 'filipino_mestizo_now_primary_culture'),
+                                    ('on_character_death', 'if', 'SER_mihailo_obrenovic'),
+                                    ('on_law_activated', 'owner', 'japan_religion.10')]:
+        match = [n for n in child(parsed[callback], 'effect').value if n.key == scope
                  and any(v.value == marker for v in walk(n.value))]
         assert len(match) == 1, callback
+        if callback == 'on_law_activated':
+            (law_branch,) = match[0].value
+            assert [n.key for n in law_branch.value] == ['limit', 'trigger_event']
         removals.append((match[0].start, match[0].end))
     for start, end in sorted(removals, reverse=True):
         original = original[:start] + original[end:]
@@ -81,9 +89,8 @@ def check_formation(layers, firefall):
     vanilla = script(layers[0] / 'events/misc_unifications.txt')
     generic = vanilla['formation.17']
     rebuilt = script(ROOT / 'events/ffpa_reconstruction.txt')['ffpa_reconstruction.1']
-    def fields(e):
-        return [(n.key, n.op, fields(n) if isinstance(n.value, list) else n.value) for n in e.value]
-    assert [v for v in fields(generic) if v[0] != 'trigger'] == [v for v in fields(rebuilt) if v[0] != 'trigger']
+    assert [v for v in contents(generic.value) if v[0] != 'trigger'] == [
+        v for v in contents(rebuilt.value) if v[0] != 'trigger']
     def tags(e):
         return {n.key[2:] for n in walk(child(e, 'trigger').value) if n.key.startswith('c:')}
     assert tags(rebuilt) == REBUILT and REBUILT <= tags(generic)
@@ -98,10 +105,64 @@ def check_formation(layers, firefall):
     return len(formables)
 
 
+def check_political_movements(layers, mixed):
+    folder = 'common/political_movements'
+    patches = script(ROOT / folder / 'zzzzzz_ffpa_history.txt')
+    assert set(patches) == {'INJECT:movement_communist'}
+    movement = patches['INJECT:movement_communist']
+    assert [n.key for n in movement.value] == ['creation_trigger', 'disband_trigger']
+    # Check each visible definition, including CMF's replacement. All other fields are inherited.
+    upstream = []
+    for path in sources(layers, folder).values():
+        text = read(path)
+        if re.search(r'(?m)^\s*(?:(?:REPLACE|INJECT):)?movement_communist\s*=', text):
+            upstream.extend(n for n in parse(text) if n.key.split(':')[-1] == 'movement_communist')
+    assert upstream
+    history_gate = 'global_var:reform_or_revolution_conclusion'
+    for definition in upstream:
+        creation = child(definition, 'creation_trigger')
+        domestic = [n for n in creation.value if n.key != history_gate]
+        assert len(creation.value) == len(domestic) + 1
+        assert contents(child(movement, 'creation_trigger').value) == contents(domestic)
+        alternatives = child(child(definition, 'disband_trigger'), 'OR').value
+        assert len(alternatives) == 2 and all(n.key == 'NOT' and len(n.value) == 1 for n in alternatives)
+        assert {n.value[0].key for n in alternatives} == {'has_technology_researched', history_gate}
+        assert contents(child(movement, 'disband_trigger').value) == contents(
+            [n for n in alternatives if n.value[0].key == 'has_technology_researched'])
+
+    journals = sources(layers, 'common/journal_entries')
+    nihilists = script(journals[Path('common/journal_entries/01_nihilism.txt')])['je_nihilist_movement']
+    pool = child(child(nihilists, 'on_monthly_pulse'), 'random_events')
+    assert {n.value for n in pool.value} >= {'nihilism.4', 'nihilism.7', 'nihilism.8', 'nihilism.10'}
+    events = script(ROOT / 'events/nihilism.txt')
+    opening = child(child(events['nihilism.1'], 'immediate'), 'create_character')
+    assert child(opening, 'is_agitator').value == 'yes' and child(opening, 'ideology').value == 'ideology_nihilist'
+    book = mixed['nihilism.4']
+    original_book = script(sources(layers, 'events')[Path('events/nihilism.txt')])[book.key]
+    assert contents(child(book, 'trigger').value) == contents(child(original_book, 'trigger').value)
+    assert [child(n, 'name').value for n in book.value if n.key == 'option'] == ['nihilism.4.a', 'nihilism.4.b']
+    assert child(child(child(book, 'immediate'), 'set_variable'), 'name').value == 'nihilism_level_one'
+    for i in range(5, 12):
+        stage = 'nihilism_level_one' if i <= 8 else 'nihilism_level_two'
+        assert child(child(events[f'nihilism.{i}'], 'trigger'), 'has_variable').value == stage
+    for i in (7, 8):
+        assert any(n.key == 'set_variable' and child(n, 'name').value == 'nihilism_level_two'
+                   for n in walk(child(events[f'nihilism.{i}'], 'immediate').value))
+
+    rel = Path('events/russia_events/ip5_communism_events.txt')
+    councils = mixed['factory_councils.2']
+    original = script(sources(layers, 'events')[rel])[councils.key]
+    assert contents([n for n in original.value if n.key == 'option']) == contents(
+        [n for n in councils.value if n.key == 'option'])
+    assert 'ffpa_workers_revolution_dispatch' in {n.value for n in walk(child(councils, 'desc').value) if n.key == 'desc'}
+    assert not {'character_marx_is_alive', 'c:PRC', 'c:FRA'} & {n.key for n in walk(child(councils, 'immediate').value)}
+
+
 def check_history(layers, flavor):
     upstream = sources(layers, 'events')
     local = sources([ROOT], 'events')
-    changed = {'oscar_wilde_events.1', 'psychology_events.5', 'caste_conflict.1', 'caste_conflict.5', 'positivism.1', 'paraguay.12'}
+    changed = {'oscar_wilde_events.1', 'psychology_events.5', 'caste_conflict.1', 'caste_conflict.5',
+               'positivism.1', 'paraguay.12', 'nihilism.1', 'nihilism.4', 'nihilism.10', 'factory_councils.2'}
     retired = set()
     for rel, patch in local.items():
         if rel.parts[1] in ('decolonization', 'international_organizations') or rel.name in (
@@ -134,6 +195,13 @@ def check_history(layers, flavor):
                 'peoples_springtime.1', 'opium_wars.1', 'paris_commune.1', 'ip5_historical_agitators.1'):
         assert key in retired, key
     assert not retired.intersection('greece.1 greece.4 greece.5 1848.1 1848.2 1848.3 1848.6 1848.10 1848.11 1848.12 central_america.1 coffee_with_milk.2 crime_events.1 crime_events.2 plague.1 strike.1'.split())
+    assert {f'japan_events.{i}' for i in range(1, 6)} <= retired
+    assert {f'japan_religion.{i}' for i in range(1, 14)} <= retired
+    assert 'spain_politics.101' in retired
+    yearly = sources(layers + [ROOT], 'common/on_actions')[Path('common/on_actions/00_on_actions_yearly.txt')]
+    pool = child(script(yearly)['japan_yearly_events'], 'random_events')
+    regional = {f'japan_events.{i}' for i in range(32, 36)}
+    assert {n.value for n in pool.value} >= regional and retired.isdisjoint(regional)
     for folder in ('common/country_formation', 'common/country_definitions', 'common/production_methods'):
         assert not (ROOT / folder).exists(), folder
 
@@ -159,7 +227,8 @@ def check_history(layers, flavor):
     orphan = script(ROOT / 'common/on_actions/ffpa_history_cleanup.txt')
     branch = child(orphan['ffpa_history_clear_orphaned_springtime'], 'trigger')
     assert child(branch, 'has_global_variable').value == 'peoples_springtime_happening'
-    for key in ('manifest_destiny','revive_olympic_games_decision'):
+    for key in ('manifest_destiny','revive_olympic_games_decision', 'elevate_buddhism_decision',
+                'shinto_decision', 'shinbutsu_bunri_decision'):
         assert 'REPLACE:'+key in script(ROOT / DECISIONS)
     special = Path('common/character_templates/zzzzzz_ffpa_history.txt')
     philippine = script(ROOT / special)['REPLACE:PHI_emilio_aguinaldo']
@@ -170,20 +239,42 @@ def check_history(layers, flavor):
         for key in ('titanic.1.t','titanic.2.d','titanic.3.d'):
             assert f'{key}: "${key}2$"' in loc, (language, key)
         assert 'formation.6.f3:' in loc and 'custom_titanic:' in loc
+        for key in ('nihilism.4.t', 'nihilism.4.d', 'nihilism.4.f', 'nihilism.5.t', 'nihilism.5.f',
+                    'factory_councils.2.f', 'ffpa_workers_revolution_dispatch'):
+            assert f' {key}: "' in loc, (language, key)
     mixed = {key: e for p in local.values() for key, e in script(p).items() if key in changed}
     for event, e in mixed.items():
         assert not any(n.key == 'template' for n in walk(e.value)), event
     assert child(child(mixed['positivism.1'], 'immediate'), 'set_global_variable').value == 'positivism_invented'
     assert 'add_journal_entry' not in {n.key for n in walk(mixed['paraguay.12'].value)}
     assert len(mixed) == len(changed)
+    check_political_movements(layers, mixed)
+    heirs = script(sources(layers, 'common/scripted_effects')[Path('common/scripted_effects/00_victoria_heir_generation.txt')])
+    overrides = script(ROOT / EFFECTS)
+    for country in ('britain', 'france', 'japan', 'portugal', 'spain'):
+        key = country + '_generate_scripted_heirs'
+        assert not overrides['REPLACE:' + key].value
+        births = [n for n in walk(heirs[key].value) if n.key == 'create_character' or
+                  (isinstance(n.value, list) and any(c.key == 'TEMPLATE' for c in n.value))]
+        assert births and all(any(c.key.lower() == 'template' for c in n.value) for n in births), key
     if flavor:
+        expected_shadows = set()
         for p in (flavor / 'events').glob('zzzz_ffpa_global_ig_compat_*.txt'):
             keys = set(event_blocks(read(p)))
             shadow = ROOT / p.relative_to(flavor)
             if keys & retired:
                 assert keys <= retired and shadow.exists() and not tokens(read(shadow)), p
+                expected_shadows.add(shadow)
             else:
                 assert not shadow.exists(), p
+        assert expected_shadows and expected_shadows == set((ROOT / 'events').glob('zzzz_ffpa_global_ig_compat_*.txt'))
+        final_journals = sources(layers + [ROOT], 'common/journal_entries')
+        for name in ('ffpa_byzantine_restoration_campaigns', 'ffpa_turkish_reconstruction_programs',
+                     'ffpa_north_american_economy', 'ffpa_north_american_governance'):
+            rel = Path('common/journal_entries') / (name + '.txt')
+            assert final_journals[rel] == flavor / rel
+            for key in script(flavor / rel):
+                assert 'REPLACE:' + key not in journals, key
         for name in ('ffpa_eastern_mediterranean_on_actions.txt', 'ffpa_north_american_on_actions.txt'):
             rel = Path('common/on_actions') / name
             assert 'on_country_formed' in script(flavor / rel) and not (ROOT / rel).exists()
@@ -204,9 +295,13 @@ if __name__ == '__main__':
     for arg in ('game','techres','firefall','compat'):
         parser.add_argument('--'+arg+'-root', type=Path, required=True)
     parser.add_argument('--core-root', type=Path)
+    parser.add_argument('--cmf-root', type=Path, help='Defaults to the CMF Workshop folder alongside Tech & Res.')
     parser.add_argument('--flavor-root', type=Path)
     args = parser.parse_args()
-    layers = [p for p in (args.game_root,args.techres_root,args.firefall_root,args.compat_root,args.core_root) if p]
+    cmf = args.cmf_root or args.techres_root.parent / '3385002128'
+    if not cmf.is_dir():
+        parser.error('CMF not found; pass --cmf-root pointing to the installed mod.')
+    layers = [p for p in (args.game_root,cmf,args.techres_root,args.firefall_root,args.compat_root,args.core_root) if p]
     if args.flavor_root:
         layers.append(args.flavor_root)
     assert all(p.is_dir() for p in layers)

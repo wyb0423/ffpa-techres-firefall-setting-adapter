@@ -1,0 +1,8 @@
+﻿namespace = japan_events
+
+# These five episodes follow the Meiji Restoration. Other Japanese yearly events use separate files.
+japan_events.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_events.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_events.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_events.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_events.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

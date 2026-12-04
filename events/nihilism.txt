@@ -22,103 +22,10 @@ nihilism.1 = {
 	}
 
 	immediate = {
-		if = {
-			limit = {
-				has_dlc_feature = voice_of_the_people_content
-			}
-			if = {
-				limit = {
-					c:RUS ?= THIS
-					AND = {
-						game_date >= 1862.1.1
-						game_date <= 1882.1.1
-					}
-				}
-				create_character = {
-					template = RUS_varfolomey_zaitsev
-				}
-			}
-			else_if = {
-				limit = {
-					OR = {
-						country_has_primary_culture = cu:north_german
-						country_has_primary_culture = cu:south_german
-					}
-					AND = {
-						game_date >= 1844.1.1
-						game_date <= 1866.1.1
-					}
-					OR = { #So that the player always has first dibs on Stirner if they're playing a German country.
-						is_player = yes
-						NOT = {
-							any_country = {
-								OR = {
-									country_has_primary_culture = cu:north_german
-									country_has_primary_culture = cu:south_german
-								}
-								is_player = yes
-							}
-						}
-					}
-					NOT = { is_template_used = BAV_max_stirner }
-				}
-				create_character = {
-					template = BAV_max_stirner
-					on_created = {
-						set_variable = is_stirner_var
-					}
-				}
-			}
-			else_if = {
-				limit = {
-					c:USA ?= THIS
-					AND = {
-						game_date >= 1876.1.1
-						game_date <= 1930.1.1
-					}
-				}
-				create_character = {
-					template = USA_benjamin_tucker
-				}
-			}
-			else_if = {
-				limit = {
-					c:GBR ?= THIS
-					AND = {
-						game_date >= 1846.1.1
-						game_date <= 1906.1.1
-					}
-				}
-				create_character = {
-					template = GBR_george_holyoake
-				}
-			}
-			else_if = {
-				limit = {
-					c:JAP ?= THIS
-					AND = {
-						game_date >= 1878.1.1
-						game_date <= 1908.1.1
-					}
-				}
-				create_character = {
-					template = JAP_kume_kunitake
-				}
-			}
-			else = {
-				create_character = {
-					is_agitator = yes
-					interest_group = ig_intelligentsia
-					ideology = ideology_nihilist
-				}
-			}
-		}
-		else = {
-			create_character = {
-				is_agitator = yes
-				interest_group = ig_intelligentsia
-				ideology = ideology_nihilist
-			}
+		create_character = {
+			is_agitator = yes
+			interest_group = ig_intelligentsia
+			ideology = ideology_nihilist
 		}
 
 		random_scope_character = {
@@ -424,7 +331,95 @@ nihilism.3 = {
 
 ### Random Events ###
 
-nihilism.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+nihilism.4 = {
+	type = country_event
+
+	title = nihilism.4.t
+	desc = nihilism.4.d
+	flavor = nihilism.4.f
+
+	event_image = {
+		video = "middleeast_middleclass_cafe"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	cooldown = { days = long_modifier_time }
+
+	trigger = {
+		# triggered by journal entry - je_nihilist_movement [on_monthly_pulse]
+		ig:ig_intelligentsia ?= {
+			ig_approval < 0
+		}
+		any_scope_character = {
+			has_role_of_type = agitator
+			has_ideology = ideology:ideology_nihilist
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = nihilism_level_one
+		}
+		ig:ig_intelligentsia ?= {
+			save_scope_as = intelligentsia_ig
+		}
+		random_scope_character = {
+			limit = {
+				has_role_of_type = agitator
+				has_ideology = ideology:ideology_nihilist
+			}
+			save_scope_as = nihilist_scope
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:nihilist_scope }
+	}
+
+	option = {
+		name = nihilism.4.a
+		default_option = yes
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = modifier_fathers_and_sons
+				days = normal_modifier_time
+			}
+			add_modifier = {
+				name = conservative_intelligentsia
+				days = normal_modifier_time
+			}
+			leader = {
+				set_ideology = ideology:ideology_royalist
+			}
+		}
+
+		set_variable = { name = royalist_ig_leader_cooldown days = short_modifier_time }
+	}
+
+	option = {
+		name = nihilism.4.b
+		ai_chance = {
+			base = 1
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = modifier_fathers_and_sons_ignored
+				days = normal_modifier_time
+			}
+		}
+		scope:nihilist_scope = {
+			add_modifier = {
+				name = modifier_dashing_character
+			}
+		}
+	}
+}
 
 nihilism.5 = { #University Nihilists
 	type = country_event
@@ -1037,84 +1032,20 @@ nihilism.10 = { #Intellectual leader becomes a nihilist
 			}
 		}
 		else = {
-			if = {
-				limit = {
-					c:RUS ?= THIS
-					AND = {
-						game_date >= 1858.1.1
-						game_date <= 1875.1.1
+			create_character = {
+				role = character_role_politician
+				interest_group = ig_intelligentsia
+				ideology = ideology_nihilist
+				on_created = {
+					set_temporary_event_immortality = { DURATION = 3 }
+					set_career_length = {
+						years = 20
+						random_range = { 1.0 1.5 } # 20-30 years
 					}
 				}
-				create_character = {
-					template = RUS_dimitry_pisarev
-					on_created = {
-						set_temporary_event_immortality = { DURATION = 3 }
-						set_career_length = {
-							years = 20
-							random_range = { 1.0 1.5 } # 20-30 years
-						}
-					}
-					save_scope_as = nihilist_leader
-				}
+				save_scope_as = nihilist_leader
 			}
-			else_if = {
-				limit = {
-					OR = {
-						country_has_primary_culture = cu:north_german
-						country_has_primary_culture = cu:south_german
-					}
-					AND = {
-						game_date >= 1840.1.1
-						game_date <= 1882.1.1
-					}
-				}
-				create_character = {
-					template = PRU_bruno_bauer
-					on_created = {
-						set_temporary_event_immortality = { DURATION = 3 }
-						set_career_length = {
-							years = 20
-							random_range = { 1.0 1.5 } # 20-30 years
-						}
-					}
-					save_scope_as = nihilist_leader
-				}
-			}
-			else_if = {
-				limit = {
-					c:GBR ?= THIS
-					AND = {
-						game_date >= 1853.1.1
-						game_date <= 1891.1.1
-					}
-				}
-				create_character = {
-					template = GBR_charles_bradlaugh
-					on_created = {
-						set_temporary_event_immortality = { DURATION = 3 }
-						set_career_length = {
-							years = 20
-							random_range = { 1.0 1.5 } # 20-30 years
-						}
-					}
-					save_scope_as = nihilist_leader
-				}
-			}
-			else = {
-				create_character = {
-					role = character_role_politician
-					interest_group = ig_intelligentsia
-					ideology = ideology_nihilist
-					on_created = {
-						set_temporary_event_immortality = { DURATION = 3 }
-						set_career_length = {
-							years = 20
-							random_range = { 1.0 1.5 } # 20-30 years
-						}
-					}
-					save_scope_as = nihilist_leader
-				}
-			}
+
 		}
 	}
 

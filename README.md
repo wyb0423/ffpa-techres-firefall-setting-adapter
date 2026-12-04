@@ -23,6 +23,7 @@
 → [1.15] Tech & Res
 → 2050: The Fire Falls
 → 2050 Firefall — Victoria 3 1.15 Compatibility
+→ FFPA Firefall Flavor Pack（如启用）
 → FFPA — Tech & Res Firefall Setting Adapter
 ```
 
@@ -42,13 +43,15 @@ CMF 接入增加国际组织侧栏中的“幸存者协定 · 议会”，用于
 - 屏蔽美国昭昭天命的决议、宣称、墨西哥和边疆战争日志。全球「刺刀之林」及其后续人民之春停用。政治运动、革命和废土美国的联邦接续继续使用各自的触发条件。
 - 其余屏蔽涉及明治维新、法国王位与巴黎公社、德雷福斯案、沙皇与俄国内战、奥斯曼解体、东印度公司、鸦片战争、美国南北战争、瓜分非洲、具名远征与灾害，以及真实人物再次登场。海运、随机地震、流感、罢工、警务、将领招募和科技系统保留。原版作家审判与心理学事件使用当代生成的人物，客轮可在首航中成功或遇险。
 - 可选 Flavor Pack 的希腊民族纲领、拜占庭复归、土耳其治理和美国重建仍由该包提供。未启用该包时，原版希腊民族主义日志停用。「幸存者协定」继续使用原有入口。
+- 虚无主义运动以本局人物和匿名小说推进。共产主义运动按社会主义科技、国内法律和工会地位出现。其他国家仍可收到本局工人革命的消息。
+- 日本改法后不会再安排十年后的解禁肉食事件。维新后的历法改革和宗教政策事件停用，日本地区的灾害、防火等年度事件仍在原事件池内。英、法、日、西、葡五组具名继承人停用，普通王位继承沿用游戏规则。
 - 存档中仍活动的目标日志在引擎下次评估结局时静默失效。屏蔽事件沿用原 ID，已经排队的事件失去历史效果。已经划转的领土、发出的宣称、人物和既成政治结果保留。Tech & Res 历史内容规则仅调整新局默认选项，重点事件的屏蔽也适用于选过旧规则的存档。
 
 完整的日志和决议 ID 分别列在 [日志清单](common/journal_entries/zzzzzz_ffpa_retired_history.txt) 与 [决议清单](common/decisions/zzzzzz_ffpa_retired_history.txt)。事件按上游同路径和原 ID 存放，混合文件保留其他事件。可用以下命令分别复核基础与可选组合，目录参数由本机安装位置提供。
 
 ```sh
-python3 scripts/check_history.py --game-root "$GAME" --techres-root "$TECHRES" --firefall-root "$FIREFALL" --compat-root "$COMPAT" --core-root "$CORE"
-python3 scripts/check_history.py --game-root "$GAME" --techres-root "$TECHRES" --firefall-root "$FIREFALL" --compat-root "$COMPAT" --core-root "$CORE" --flavor-root "$FLAVOR"
+python3 scripts/check_history.py --game-root "$GAME" --cmf-root "$CMF" --techres-root "$TECHRES" --firefall-root "$FIREFALL" --compat-root "$COMPAT" --core-root "$CORE"
+python3 scripts/check_history.py --game-root "$GAME" --cmf-root "$CMF" --techres-root "$TECHRES" --firefall-root "$FIREFALL" --compat-root "$COMPAT" --core-root "$CORE" --flavor-root "$FLAVOR"
 ```
 
 ## 首版改动

@@ -1,0 +1,16 @@
+﻿namespace = japan_religion
+
+# Meiji religious policy journals, their proclamation button, and the delayed meat decree.
+japan_religion.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.4 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.6 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.7 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.8 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.9 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.10 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.11 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.12 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+japan_religion.13 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

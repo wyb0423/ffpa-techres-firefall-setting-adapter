@@ -26,6 +26,7 @@ REPLACE:demand_return_of_koh_i_noor = { is_shown = { always = no } possible = { 
 
 REPLACE:durrand_line = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
 
+REPLACE:elevate_buddhism_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
 REPLACE:france_annex_luxembourg = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
 
 REPLACE:france_annex_savoy = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
@@ -70,6 +71,7 @@ REPLACE:sell_savoy = { is_shown = { always = no } possible = { always = no } whe
 
 REPLACE:shinbutsu_bunri_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
 
+REPLACE:shinto_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
 REPLACE:tibet_expedition = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }
 
 REPLACE:transfer_ionian_islands_decision = { is_shown = { always = no } possible = { always = no } when_taken = { } ai_chance = { value = 0 } }

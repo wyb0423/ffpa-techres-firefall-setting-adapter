@@ -1,0 +1,11 @@
+﻿# Keep domestic eligibility while the historical Reform or Revolution journal is disabled.
+INJECT:movement_communist = {
+	creation_trigger = {
+		has_technology_researched = socialism
+		country_has_laws_in_need_of_critical_modernization = no
+		ig:ig_trade_unions ?= { is_marginal = no }
+	}
+	disband_trigger = {
+		NOT = { has_technology_researched = socialism }
+	}
+}

@@ -24,6 +24,11 @@ REPLACE:on_monthly_pulse_country_morocco_monarchs_effect = { }
 REPLACE:on_monthly_pulse_country_sweden_monarchs_effect = { }
 REPLACE:on_monthly_pulse_country_britain_monarchs_effect = { }
 REPLACE:on_monthly_pulse_country_montenegro_state_formation_effect = { }
+REPLACE:japan_generate_scripted_heirs = { }
+REPLACE:portugal_generate_scripted_heirs = { }
+REPLACE:britain_generate_scripted_heirs = { }
+REPLACE:france_generate_scripted_heirs = { }
+REPLACE:spain_generate_scripted_heirs = { }
 REPLACE:on_heir_born_french_heir_ideology_effect = { }
 REPLACE:meiji_civil_war_effects = { }
 
