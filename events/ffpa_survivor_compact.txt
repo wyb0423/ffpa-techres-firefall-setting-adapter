@@ -1,7 +1,7 @@
 namespace = ffpa_sc
 
 ffpa_sc.1 = {
- gui_window = event_window_widescreen_classic
+ gui_window = event_window_superevent_modern
  type = country_event
  placement = root
  title = ffpa_sc.1.t
@@ -36,7 +36,7 @@ ffpa_sc.1 = {
 }
 
 ffpa_sc.2 = {
- gui_window = event_window_widescreen_classic
+ gui_window = event_window_superevent_modern
  type = country_event
  placement = root
  title = ffpa_sc.2.t
