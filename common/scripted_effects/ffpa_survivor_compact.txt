@@ -82,7 +82,7 @@ ffpa_sc_join_education = {
 }
 ffpa_sc_leave_education = {
  remove_variable = ffpa_sc_education_joined
- if = { limit = { var:ffpa_sc_task = 1 } remove_variable = ffpa_sc_task }
+ if = { limit = { var:ffpa_sc_task ?= 1 } remove_variable = ffpa_sc_task }
  ffpa_sc_refresh = yes
 }
 
@@ -106,7 +106,7 @@ ffpa_sc_join_trade = {
 }
 ffpa_sc_leave_trade = {
  remove_variable = ffpa_sc_trade_joined
- if = { limit = { var:ffpa_sc_task = 2 } remove_variable = ffpa_sc_task }
+ if = { limit = { var:ffpa_sc_task ?= 2 } remove_variable = ffpa_sc_task }
  ffpa_sc_refresh = yes
 }
 
@@ -118,10 +118,10 @@ ffpa_sc_refresh = {
   set_variable = ffpa_sc_education_served
   remove_variable = ffpa_sc_education_window
   remove_variable = ffpa_sc_education_retry
-  if = { limit = { var:ffpa_sc_task = 1 } remove_variable = ffpa_sc_task }
+  if = { limit = { var:ffpa_sc_task ?= 1 } remove_variable = ffpa_sc_task }
  }
  else_if = {
-  limit = { var:ffpa_sc_task = 1 NOT = { has_variable = ffpa_sc_education_window } NOT = { has_variable = ffpa_sc_education_served } }
+  limit = { var:ffpa_sc_task ?= 1 NOT = { has_variable = ffpa_sc_education_window } NOT = { has_variable = ffpa_sc_education_served } }
   remove_variable = ffpa_sc_task
   remove_variable = ffpa_sc_education_joined
   if = { limit = { is_ai = no ffpa_sc_member = yes } trigger_event = ffpa_sc.4 }
@@ -132,17 +132,17 @@ ffpa_sc_refresh = {
   set_variable = ffpa_sc_trade_served
   remove_variable = ffpa_sc_trade_window
   remove_variable = ffpa_sc_trade_retry
-  if = { limit = { var:ffpa_sc_task = 2 } remove_variable = ffpa_sc_task }
+  if = { limit = { var:ffpa_sc_task ?= 2 } remove_variable = ffpa_sc_task }
  }
  else_if = {
-  limit = { var:ffpa_sc_task = 2 NOT = { has_variable = ffpa_sc_trade_window } NOT = { has_variable = ffpa_sc_trade_served } }
+  limit = { var:ffpa_sc_task ?= 2 NOT = { has_variable = ffpa_sc_trade_window } NOT = { has_variable = ffpa_sc_trade_served } }
   remove_variable = ffpa_sc_task
   remove_variable = ffpa_sc_trade_joined
   if = { limit = { is_ai = no ffpa_sc_member = yes } trigger_event = ffpa_sc.4 }
  }
 
  if = {
-  limit = { var:ffpa_sc_task = 3 OR = { NOT = { has_variable = ffpa_sc_works_window } ffpa_sc_operational = no } }
+  limit = { var:ffpa_sc_task ?= 3 OR = { NOT = { has_variable = ffpa_sc_works_window } ffpa_sc_operational = no } }
   remove_variable = ffpa_sc_task
   remove_variable = ffpa_sc_works_window
  }
@@ -187,7 +187,7 @@ ffpa_sc_refresh = {
  else = { if = { limit = { has_modifier = ffpa_sc_trade_modifier } remove_modifier = ffpa_sc_trade_modifier } }
 
  if = {
-  limit = { ffpa_sc_member = yes ffpa_sc_operational = yes var:ffpa_sc_task = 3 has_variable = ffpa_sc_works_window }
+  limit = { ffpa_sc_member = yes ffpa_sc_operational = yes var:ffpa_sc_task ?= 3 has_variable = ffpa_sc_works_window }
   if = { limit = { NOT = { has_modifier = ffpa_sc_works_modifier } } add_modifier = ffpa_sc_works_modifier }
  }
  else = { if = { limit = { has_modifier = ffpa_sc_works_modifier } remove_modifier = ffpa_sc_works_modifier } }

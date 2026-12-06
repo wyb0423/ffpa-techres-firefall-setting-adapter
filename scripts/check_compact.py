@@ -44,6 +44,9 @@ class State:
             elif k=='has_global_variable':ok=v in self.g
             elif k=='has_variable':ok=v in self.v
             elif k=='has_modifier':ok=v in self.mod
+            elif e.op=='?=':
+                assert k.startswith('var:'),('unsupported optional comparison',k)
+                ok=k[4:] in self.v and self.value(k)==self.value(v)
             elif k=='ffpa_sc_member':ok=('ffpa_sc_membership' in self.v)==(v=='yes')
             elif k=='is_ai':ok=self.inputs.get('is_ai',False)==(v=='yes')
             elif k in self.inputs:ok=self.inputs[k]==(v=='yes')
@@ -106,6 +109,21 @@ class State:
 TRIGGERS=load('common/scripted_triggers')
 
 def check_states():
+    # Missing task state is normal on invitation, completed protocols and exit.
+    class StrictState(State):
+        def value(self,s):
+            if s.startswith('var:'):assert s[4:] in self.v,('unset variable read',s)
+            return super().value(s)
+    for member in (False,True):
+        for ready in (False,True):
+            s=StrictState()
+            if member:s.v['ffpa_sc_membership']=1
+            if ready:
+                s.v.update(ffpa_sc_education_joined=1,ffpa_sc_trade_joined=1)
+                s.inputs.update(ffpa_sc_education_ready=True,ffpa_sc_trade_ready=True)
+            s.run('ffpa_sc_refresh');s.run('ffpa_sc_refresh')
+            s.run('ffpa_sc_leave_education');s.run('ffpa_sc_leave_trade')
+            assert 'ffpa_sc_task' not in s.v
     # Read the actual resolver branches; quorum, ties and abstention are not reimplemented.
     for tally,expected in [((1,0,3),False),((2,0,10),False),((4,3,10),True),((2,2,3),False),((0,0,3),False),((2,0,2),True)]:
         s=State();s.g['ffpa_sc_vote']=1;s.tally=tally;s.run('ffpa_sc_resolve_vote')

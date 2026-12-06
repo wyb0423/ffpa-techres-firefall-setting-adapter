@@ -31,7 +31,7 @@ ffpa_sc_agenda_withdraw = {
 }
 ffpa_sc_agenda_count_choice = {
  if = {
-  limit = { var:ffpa_sc_agenda_choice = $ID$ }
+  limit = { var:ffpa_sc_agenda_choice ?= $ID$ }
   if = { limit = { ffpa_sc_motion_$ID$_available = yes }
    change_global_variable = { name = ffpa_sc_motion_$ID$_support add = 1 }
   }
@@ -133,7 +133,7 @@ ffpa_sc_agenda_select = {
    # Representative only: prestige never affects endorsements or the motion draw.
    every_country = { remove_variable = ffpa_sc_proposer }
    ordered_country = {
-    limit = { ffpa_sc_member = yes ffpa_sc_eligible = yes var:ffpa_sc_agenda_choice = global_var:ffpa_sc_pending }
+    limit = { ffpa_sc_member = yes ffpa_sc_eligible = yes var:ffpa_sc_agenda_choice ?= global_var:ffpa_sc_pending }
     order_by = prestige max = 1 check_range_bounds = no
     set_variable = ffpa_sc_proposer
    }

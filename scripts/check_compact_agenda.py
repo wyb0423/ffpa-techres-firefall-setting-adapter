@@ -106,6 +106,22 @@ def world():
 
 
 def check():
+    # A removed/unset endorsement must never be read as an implicit zero.
+    class StrictAssembly(Assembly):
+        def number(self,value,country):
+            if isinstance(value,str) and value.startswith('var:'):
+                assert value[4:] in self.c[country]['v'],('unset variable read',value)
+            return super().number(value,country)
+    w=StrictAssembly()
+    for n in 'ABC':w.country(n)
+    w.run('ffpa_sc_agenda_tally')
+    assert w.g['ffpa_sc_agenda_members']==3
+    assert all(w.g[f'ffpa_sc_motion_{i}_support']==0 for i in range(1,9))
+    w.g.pop('ffpa_sc_education_open');w.c['A']['v']['ffpa_sc_agenda_choice']=1
+    w.run('ffpa_sc_agenda_tally');assert w.g['ffpa_sc_motion_1_support']==1
+    w.g['ffpa_sc_education_open']=1
+    w.run('ffpa_sc_agenda_tally');w.run('ffpa_sc_agenda_tally')
+    assert 'ffpa_sc_agenda_choice' not in w.c['A']['v'] and w.g['ffpa_sc_motion_1_support']==0
     # The original protocol IDs use the same nominations and still open correctly.
     for ident,name in enumerate(('education','trade','works'),1):
         w=Assembly();w.g.pop('ffpa_sc_'+name+'_open')

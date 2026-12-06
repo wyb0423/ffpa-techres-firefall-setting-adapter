@@ -79,6 +79,9 @@ class World:
             elif k == 'has_variable': ok = v in c['v']
             elif k == 'has_global_variable': ok = v in self.g
             elif k == 'has_modifier': ok = v in c['mods']
+            elif e.op == '?=':
+                assert k.startswith('var:'), ('unsupported optional comparison', k)
+                ok = k[4:] in c['v'] and self.number(k, country) == self.number(v, country)
             elif k == 'always': ok = v == 'yes'
             elif k == 'is_ai': ok = c['ai'] == (v == 'yes')
             elif k == 'institution_investment_level':
