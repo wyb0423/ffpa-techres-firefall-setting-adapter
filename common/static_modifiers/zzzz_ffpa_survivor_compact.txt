@@ -1,34 +1,34 @@
 # Retire upstream membership effects; new stages use independent IDs.
 REPLACE:ztr_onu_member = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
 }
 REPLACE:ztr_onu_permanent_member = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
 }
 ffpa_sc_membership_1_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
  country_tech_spread_mult = 0.05
  country_weekly_innovation_mult = 0.02
  country_influence_mult = -0.05
 }
 ffpa_sc_membership_2_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
  country_tech_spread_mult = 0.10
  country_weekly_innovation_mult = 0.04
  country_influence_mult = -0.10
 }
 ffpa_sc_membership_3_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
  country_tech_spread_mult = 0.15
  country_weekly_innovation_mult = 0.06
  country_influence_mult = -0.10
 }
 ffpa_sc_coordinator_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
  country_influence_mult = -0.05
 }
 ffpa_sc_education_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_book_positive.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
  country_tech_spread_mult = 0.25
  state_education_access_add = 0.05
  state_pop_qualifications_mult = 0.25
@@ -36,7 +36,7 @@ ffpa_sc_education_modifier = {
  country_government_wages_mult = 0.10
 }
 ffpa_sc_trade_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_trade_positive.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
  state_import_advantage_mult = 0.25
  state_export_advantage_mult = 0.25
  state_trade_capacity_mult = 0.20
@@ -45,7 +45,7 @@ ffpa_sc_trade_modifier = {
  country_bureaucracy_mult = -0.05
 }
 ffpa_sc_works_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_industry_positive.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
  state_construction_mult = 0.20
  state_devastation_decay_mult = 0.25
  country_construction_goods_cost_mult = 0.10
@@ -53,99 +53,99 @@ ffpa_sc_works_modifier = {
 }
 # Applied only while the corresponding pool has active providers and recipients.
 ffpa_sc_aid_education_provider_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_book_positive.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
  country_weekly_innovation_mult = -0.10
  country_weekly_innovation_max_add = -30
 }
 ffpa_sc_aid_fee_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_expenses_add = 1
 }
 ffpa_sc_aid_education_benefit_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
  state_education_access_add = 0.05
  # Initial comparison value; not a promised annual literacy gain.
  state_literacy_growth_add = 0.005
 }
 ffpa_sc_aid_education_income_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
  country_tax_income_add = 1
 }
 ffpa_sc_aid_talent_benefit_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  state_pop_qualifications_mult = 0.50
 }
 ffpa_sc_aid_talent_provider_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  state_pop_qualifications_mult = -0.10
 }
 ffpa_sc_aid_talent_income_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_tax_income_add = 1
 }
 ffpa_sc_aid_production_benefit_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_production_tech_research_speed_mult = 0.25
 }
 ffpa_sc_aid_production_provider_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_production_tech_research_speed_mult = -0.05
 }
 ffpa_sc_aid_production_income_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_tax_income_add = 1
 }
 ffpa_sc_aid_society_benefit_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_society_tech_research_speed_mult = 0.25
 }
 ffpa_sc_aid_society_provider_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_society_tech_research_speed_mult = -0.05
 }
 ffpa_sc_aid_society_income_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_tax_income_add = 1
 }
 ffpa_sc_aid_military_benefit_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_military_tech_research_speed_mult = 0.25
 }
 ffpa_sc_aid_military_provider_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_military_tech_research_speed_mult = -0.05
 }
 ffpa_sc_aid_military_income_modifier = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_tax_income_add = 1
 }
 
 ffpa_sc_aid_education_benefit_modifier_alternative = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
  state_education_access_add = 0.075
  state_literacy_growth_add = 0.0025
 }
 
 ffpa_sc_aid_talent_benefit_modifier_alternative = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  state_pop_qualifications_mult = 0.30
  state_education_access_add = 0.025
 }
 
 ffpa_sc_aid_production_benefit_modifier_alternative = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_production_tech_research_speed_mult = 0.10
  country_production_tech_spread_mult = 0.20
 }
 
 ffpa_sc_aid_society_benefit_modifier_alternative = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_society_tech_research_speed_mult = 0.10
  country_society_tech_spread_mult = 0.20
 }
 
 ffpa_sc_aid_military_benefit_modifier_alternative = {
- icon = gfx/interface/icons/timed_modifier_icons/tech_agreement.dds
+ icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
  country_military_tech_research_speed_mult = 0.10
  country_military_tech_spread_mult = 0.20
 }

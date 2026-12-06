@@ -1,12 +1,14 @@
 namespace = ffpa_sc
 
 ffpa_sc.1 = {
+ gui_window = event_window_widescreen_classic
  type = country_event
  placement = root
  title = ffpa_sc.1.t
  desc = ffpa_sc.1.d
  flavor = ffpa_sc.1.f
- event_image = { video = "unspecific_signed_contract" }
+ event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_wide.dds" }
+ icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = {
@@ -34,12 +36,14 @@ ffpa_sc.1 = {
 }
 
 ffpa_sc.2 = {
+ gui_window = event_window_widescreen_classic
  type = country_event
  placement = root
  title = ffpa_sc.2.t
  desc = ffpa_sc.2.d
  flavor = ffpa_sc.2.f
- event_image = { video = "unspecific_signed_contract" }
+ event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_wide.dds" }
+ icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  option = {
@@ -55,36 +59,52 @@ ffpa_sc.3 = {
  title = ffpa_sc.3.t
  desc = ffpa_sc.3.d
  flavor = ffpa_sc.3.f
- event_image = { video = "unspecific_signed_contract" }
+ event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_wide.dds" }
+ icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  option = {
   name = ffpa_sc_aid_education_register
-  trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 4 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_education_can_register = yes }
+  trigger = {
+   hidden_trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 4 global_var:ffpa_sc_last_result = 1 }
+   custom_tooltip = { text = ffpa_sc_tt_can_register_aid ffpa_sc_aid_education_can_register = yes }
+  }
   show_as_unavailable = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 4 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_education_can_register = no }
   hidden_effect = { ffpa_sc_aid_education_register = yes }
  }
  option = {
   name = ffpa_sc_aid_talent_register
-  trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 5 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_talent_can_register = yes }
+  trigger = {
+   hidden_trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 5 global_var:ffpa_sc_last_result = 1 }
+   custom_tooltip = { text = ffpa_sc_tt_can_register_aid ffpa_sc_aid_talent_can_register = yes }
+  }
   show_as_unavailable = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 5 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_talent_can_register = no }
   hidden_effect = { ffpa_sc_aid_talent_register = yes }
  }
  option = {
   name = ffpa_sc_aid_production_register
-  trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 6 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_production_can_register = yes }
+  trigger = {
+   hidden_trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 6 global_var:ffpa_sc_last_result = 1 }
+   custom_tooltip = { text = ffpa_sc_tt_can_register_aid ffpa_sc_aid_production_can_register = yes }
+  }
   show_as_unavailable = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 6 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_production_can_register = no }
   hidden_effect = { ffpa_sc_aid_production_register = yes }
  }
  option = {
   name = ffpa_sc_aid_society_register
-  trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 7 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_society_can_register = yes }
+  trigger = {
+   hidden_trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 7 global_var:ffpa_sc_last_result = 1 }
+   custom_tooltip = { text = ffpa_sc_tt_can_register_aid ffpa_sc_aid_society_can_register = yes }
+  }
   show_as_unavailable = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 7 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_society_can_register = no }
   hidden_effect = { ffpa_sc_aid_society_register = yes }
  }
  option = {
   name = ffpa_sc_aid_military_register
-  trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 8 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_military_can_register = yes }
+  trigger = {
+   hidden_trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 8 global_var:ffpa_sc_last_result = 1 }
+   custom_tooltip = { text = ffpa_sc_tt_can_register_aid ffpa_sc_aid_military_can_register = yes }
+  }
   show_as_unavailable = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 8 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_military_can_register = no }
   hidden_effect = { ffpa_sc_aid_military_register = yes }
  }
@@ -102,6 +122,7 @@ ffpa_sc.4 = {
  desc = ffpa_sc.4.d
  flavor = ffpa_sc.4.f
  event_image = { video = "unspecific_signed_contract" }
+ icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_active_task.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  option = {
@@ -118,6 +139,7 @@ ffpa_sc.5 = {
  desc = ffpa_sc.5.d
  flavor = ffpa_sc.5.f
  event_image = { video = "unspecific_signed_contract" }
+ icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  option = {
@@ -131,6 +153,7 @@ ffpa_sc.6 = {
  type = country_event placement = root
  title = ffpa_sc.6.t desc = ffpa_sc.6.d flavor = ffpa_sc.6.f
  event_image = { video = "unspecific_signed_contract" }
+ icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_active_task.dds"
  duration = 1
  option = { name = ffpa_sc_aid_keep default_option = yes
   ffpa_sc_aid_keep_commitment = yes ai_chance = { base = 1 }

@@ -1,1 +1,5 @@
-je_group_ffpa_sc_cmf = { context = none }
+je_group_ffpa_sc_cmf = {
+	context = none
+	illustration = "gfx/interface/illustrations/journal/ffsc_je_group_illu_reconstruction_compact.dds"
+	themed = yes
+}

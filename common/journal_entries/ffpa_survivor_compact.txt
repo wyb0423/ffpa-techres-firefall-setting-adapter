@@ -10,10 +10,10 @@ ffpa_sc_overview = {
   com_save_journal_to_variable = { name = ffpa_sc_cmf_overview_ref }
  }
  on_yearly_pulse = { effect = { ztr_un_permanent_member_ranking_variables = yes ztr_un_permanent_member_ranking_effect = yes } }
- icon = "gfx/interface/icons/event_icons/united_nations.dds"
+ icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
  group = je_group_foreign_affairs
  is_shown_when_inactive = { ffpa_sc_member = yes }
- possible = { ffpa_sc_member = yes }
+ possible = { custom_tooltip = { text = ffpa_sc_tt_is_member ffpa_sc_member = yes } }
  can_deactivate = yes
  transferable = no
  progressbar = no
@@ -57,10 +57,13 @@ ffpa_sc_task_journal = {
   name = "ffpa_sc_cmf_task_widget"
   container = "com_custom_widget_container_scripted_progress_bars"
  }
- icon = "gfx/interface/icons/event_icons/academia.dds"
+ icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_active_task.dds"
  group = je_group_foreign_affairs
  is_shown_when_inactive = { ffpa_sc_member = yes has_variable = ffpa_sc_task }
- possible = { ffpa_sc_member = yes has_variable = ffpa_sc_task }
+ possible = {
+  custom_tooltip = { text = ffpa_sc_tt_is_member ffpa_sc_member = yes }
+  custom_tooltip = { text = ffpa_sc_tt_has_active_task has_variable = ffpa_sc_task }
+ }
  can_deactivate = yes
  transferable = no
  progressbar = no

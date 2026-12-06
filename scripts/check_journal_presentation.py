@@ -73,7 +73,7 @@ def check():
                     depth -= 1
                     assert depth >= 0, (lang, key, 'extra closure')
                 else:
-                    assert match[1] in {'header', 'b', 'V', 'P', 'N', 'lore', 'yellow'}, (key, match[1])
+                    assert match[1] in {'header', 'b', 'V', 'O', 'P', 'N', 'lore', 'yellow'}, (key, match[1])
                     depth += 1
             assert depth == 0, (lang, key, 'unclosed style')
             assert set(CALL.findall(text)) <= CUSTOM.keys(), (lang, key)

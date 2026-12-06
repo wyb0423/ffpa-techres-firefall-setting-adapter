@@ -301,7 +301,14 @@ def check_static(workshop):
         assert child(e,'placement').value.lower()=='root',k
         for field in ('title','desc','flavor'):
             assert child(e,field).value in locales['english'],(k,field)
-        assert child(child(e,'event_image'),'video').value=='"unspecific_signed_contract"',k
+        img=child(e,'event_image')
+        if any(x.key=='texture' for x in img.value):
+            tex=child(img,'texture').value.strip('"')
+            assert (ROOT/tex).is_file(),(k,tex)
+        else:
+            assert child(img,'video').value=='"unspecific_signed_contract"',k
+        ico=child(e,'icon').value.strip('"')
+        assert (ROOT/ico).is_file(),(k,ico)
         options=[x for x in e.value if x.key=='option']
         assert sum(any(x.key=='default_option' and x.value=='yes' for x in opt.value) for opt in options)==1,k
         for opt in options:
@@ -311,9 +318,10 @@ def check_static(workshop):
                 pool=name.removeprefix('ffpa_sc_aid_').removesuffix('_register')
                 for field,available in [('trigger','yes'),('show_as_unavailable','no')]:
                     condition=child(opt,field)
-                    assert child(condition,'global_var:ffpa_sc_last_vote').value==str(registrations[pool]),pool
-                    assert child(condition,'global_var:ffpa_sc_last_result').value=='1',pool
-                    assert child(condition,f'ffpa_sc_aid_{pool}_can_register').value==available,pool
+                    flat={x.key:x.value for x in walk(condition.value) if isinstance(x.value,str)}
+                    assert flat.get('global_var:ffpa_sc_last_vote')==str(registrations[pool]),pool
+                    assert flat.get('global_var:ffpa_sc_last_result')=='1',pool
+                    assert flat.get(f'ffpa_sc_aid_{pool}_can_register')==available,pool
                 assert child(child(opt,'hidden_effect'),name).value=='yes',pool
             else:
                 assert not any(x.key=='trigger' for x in opt.value),(k,'hidden option')
