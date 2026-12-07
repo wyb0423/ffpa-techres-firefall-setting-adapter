@@ -123,7 +123,10 @@ python3 scripts/check_compact_agenda.py
 python3 scripts/check_aid_pool_scripts.py
 python3 scripts/check_aid_pool_model.py
 python3 scripts/check_journal_presentation.py
+python3 scripts/ffpa_png_to_dds.py --verify
 git diff --check
 ```
 
 当前证据与实机待验项目见 [0.3.0 验证记录](docs/2026-09-07-survivor-compact-validation.md)。上游来源摘要在 `scripts/compact_upstream_sources.json`；依赖更新后检查会提示重新核对。
+
+事件场景图由 `scripts/ffpa_png_to_dds.py` 从仓库外的 `../ffpa-art-src/ffpa-techres-firefall-setting-adapter/scenes/` 母图生成，窗口尺寸、裁切框与母图主体水平中心（`subject_center_x`）写在 `scripts/ffpa_art_crops.json`，裁切按主体中心居中取景（偏离成品中线不超过 5%），规格见[美术规格](docs/superpowers/specs/2026-12-06-setting-adapter-art-spec.md)第 4 节。`--dry-run` 只报告裁切几何，不带参数时重建全部 DDS，`--verify` 只检查现有 DDS，`--verify --preview DIR` 另输出带标线的预览图（黄色虚线为安全框，品红为文字面板边，青色为主体中心线）。

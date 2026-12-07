@@ -1,0 +1,20 @@
+{
+  "source_root": "../ffpa-art-src/ffpa-techres-firefall-setting-adapter",
+  "source_size": [2560, 1440],
+  "subject_safe_box": [230, 220, 1700, 1220],
+  "subject_center_x": {
+    "scenes/ffsc_scene_compact_assembly.png": 1065,
+    "scenes/ffsc_scene_compact_founding.png": 1135
+  },
+  "subject_center_tolerance": 0.05,
+  "text_panel_x": 1760,
+  "windows": {
+    "event_window": {"size": [1700, 1200], "suffix": "_event"},
+    "event_window_superevent_modern": {"size": [1280, 800], "suffix": "_milestone"}
+  },
+  "outputs": [
+    {"source": "scenes/ffsc_scene_compact_assembly.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds", "window": "event_window", "crop": [45, 0, 2040, 1440], "events": ["ffpa_sc.3"]},
+    {"source": "scenes/ffsc_scene_compact_founding.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds", "window": "event_window_superevent_modern", "crop": [0, 0, 2304, 1440], "events": ["ffpa_sc.1"]},
+    {"source": "scenes/ffsc_scene_compact_assembly.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_milestone.dds", "window": "event_window_superevent_modern", "crop": [0, 0, 2304, 1440], "events": ["ffpa_sc.2"]}
+  ]
+}

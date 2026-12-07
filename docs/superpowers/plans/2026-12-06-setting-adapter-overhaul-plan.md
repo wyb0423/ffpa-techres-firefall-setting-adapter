@@ -55,8 +55,8 @@
    - 保持 `ffpa_compact_cmf.gui` 与 `ffpa_compact_cmf_details.gui` 现有的 CMF 只读容器挂载（注意：它们采用 `widget = { ... }` 挂载而非覆写 CMF 全局类型，与 `myflavor` 12-05 规约兼容；仅微调文字层次与图标引用，不破坏 CMF 布局）。
    - 新增静态检查项（并入或配套 `scripts/check_journal_presentation.py`），确保所有玩家可见 `possible` / `show_as_unavailable` 零裸变量，同时验证 `#header`/`#b`/`#V`/`#O`/`#P`/`#N`/`#lore`/`#yellow` 闭合与中英动态 token 100% 一致。
 2. **事件窗口收口**：
-   - `ffpa_sc.1`（幸存者协定成立邀请）与 `ffpa_sc.2`（协定议会开议）升级为 `gui_window = event_window_widescreen_classic`，接入 2 张定制 C 类宽屏场景图（`ffsc_scene_compact_founding_wide.dds`、`ffsc_scene_compact_assembly_wide.dds`）及定制 B 类事件图标；
-   - `ffpa_sc.3`（表决结算）、`ffpa_sc.4`（履约准备期满）、`ffpa_sc.5`（旧档适配）、`ffpa_sc.6`（援助年度预算复核）保持 Victoria 3 原版默认事件窗，全部接入专属 B 类事件图标（保留原版视频或为 `.3` 复用 `ffsc_scene_compact_assembly_wide.dds`，其余用默认视频）。
+   - `ffpa_sc.1`（幸存者协定成立邀请）与 `ffpa_sc.2`（协定议会开议）使用 `gui_window = event_window_superevent_modern`（原定的 `event_window_widescreen_classic` 已弃用），接入 2 张 1280×800（8:5）C 类场景图（`ffsc_scene_compact_founding_milestone.dds`、`ffsc_scene_compact_assembly_milestone.dds`）及定制 B 类事件图标；
+   - `ffpa_sc.3`（表决结算）、`ffpa_sc.4`（履约准备期满）、`ffpa_sc.5`（旧档适配）、`ffpa_sc.6`（援助年度预算复核）保持 Victoria 3 原版默认事件窗，全部接入专属 B 类事件图标（`.3` 使用按默认事件窗裁切的 1700×1200（17:12）静态图 `ffsc_scene_compact_assembly_event.dds`，其余用默认视频）。
 
 ### 2.3 美术资产接入映射（共 10 件，详见配套 Art Spec）
 
@@ -73,8 +73,10 @@
 | `ffsc_icon_trade_corridor_compact` | B 图标 | `gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds` | `ffpa_sc_trade_modifier` |
 | `ffsc_icon_public_works_compact` | B 图标 | `gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds` | `ffpa_sc_works_modifier` |
 | `ffsc_icon_technical_aid` | B 图标 | `gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds` | 人才培养与生产/社会/军事科研援助及服务费/资金池修正 |
-| `ffsc_scene_compact_founding` | C 场景 | `gfx/event_pictures/ffsc/ffsc_scene_compact_founding_wide.dds` | `ffpa_sc.1`（`event_window_widescreen_classic`） |
-| `ffsc_scene_compact_assembly` | C 场景 | `gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_wide.dds` | `ffpa_sc.2`（`event_window_widescreen_classic`）及 `ffpa_sc.3`（默认窗静态图） |
+| `ffsc_scene_compact_founding` | C 场景 | `gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds` | `ffpa_sc.1`（`event_window_superevent_modern`，1280×800） |
+| `ffsc_scene_compact_assembly` | C 场景 | `gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_milestone.dds`、`gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds` | `ffpa_sc.2`（`event_window_superevent_modern`，1280×800，`_milestone`）及 `ffpa_sc.3`（默认 `event_window`，1700×1200，`_event`） |
+
+一张场景母图可裁出多份成品：窗口尺寸与裁切框以 `scripts/ffpa_art_crops.json` 为准，由 `scripts/ffpa_png_to_dds.py` 生成并校验（命令见 README）。
 
 ---
 

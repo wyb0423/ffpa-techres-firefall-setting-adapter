@@ -3,6 +3,7 @@
 from pathlib import Path
 import argparse, hashlib, json, re
 from compact_script import parse, walk, child
+from ffpa_png_to_dds import geometry as art_geometry, load_config as load_art_config, validate_dds
 ROOT=Path(__file__).resolve().parents[1]
 
 def load(folder):
@@ -313,6 +314,7 @@ def check_static(workshop):
             if k.startswith('ffpa_sc_'):assert k in locales['english'],k
     # Event presentation is a separate contract from state effects and localization BOM.
     events=load('events')
+    art_cfg=load_art_config();art_outputs={a['output']:a for a in art_cfg['outputs']};textured=set()
     registrations=dict(zip(('education','talent','production','society','military'),range(4,9)))
     for k,e in events.items():
         if not k.startswith('ffpa_sc.'):continue
@@ -323,6 +325,11 @@ def check_static(workshop):
         if any(x.key=='texture' for x in img.value):
             tex=child(img,'texture').value.strip('"')
             assert (ROOT/tex).is_file(),(k,tex)
+            # Static art must match the real window ratio; a stretched texture is the bug this guards.
+            window=next((x.value for x in e.value if x.key=='gui_window'),'event_window')
+            art=art_outputs.get(tex);assert art and art['window']==window and k in art['events'],(k,tex,window)
+            dds_errors,_=validate_dds(ROOT/tex,*art_cfg['windows'][window]['size']);assert not dds_errors,(k,tex,dds_errors)
+            textured.add(k)
         else:
             assert child(img,'video').value=='"unspecific_signed_contract"',k
         ico=child(e,'icon').value.strip('"')
@@ -347,6 +354,11 @@ def check_static(workshop):
                 assert all(x.key in ('base','modifier') for x in chance.value),(k,'event AI syntax')
         if k=='ffpa_sc.3':
             assert {child(opt,'name').value for opt in options}=={'ffpa_sc_ack',*(f'ffpa_sc_aid_{p}_register' for p in registrations)}
+    for out,art in art_outputs.items():
+        geo_errors=art_geometry(art_cfg,art)[0];assert not geo_errors,(out,geo_errors)
+        assert set(art['events'])<=textured,(out,art['events'])
+    pictures={x.relative_to(ROOT).as_posix() for x in (ROOT/'gfx/event_pictures').rglob('*.dds')}
+    assert pictures==set(art_outputs),('unregistered or missing event pictures',pictures^set(art_outputs))
     invitation=events['ffpa_sc.1']
     options=[x for x in invitation.value if x.key=='option']
     assert [child(x,'name').value for x in options]==['ffpa_sc_accept','ffpa_sc_decline']

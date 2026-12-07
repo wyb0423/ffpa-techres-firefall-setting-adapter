@@ -7,7 +7,7 @@ ffpa_sc.1 = {
  title = ffpa_sc.1.t
  desc = ffpa_sc.1.d
  flavor = ffpa_sc.1.f
- event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_wide.dds" }
+ event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds" }
  icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -42,7 +42,7 @@ ffpa_sc.2 = {
  title = ffpa_sc.2.t
  desc = ffpa_sc.2.d
  flavor = ffpa_sc.2.f
- event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_wide.dds" }
+ event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_milestone.dds" }
  icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -59,7 +59,7 @@ ffpa_sc.3 = {
  title = ffpa_sc.3.t
  desc = ffpa_sc.3.d
  flavor = ffpa_sc.3.f
- event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_wide.dds" }
+ event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
  icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
