@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'''FFSC scene art pipeline (standard library only, Python 3.9+).
+'''FFSC scene and headquarters art pipeline (Python 3.9+).
 
 Crops the 2560x1440 source PNGs in ffpa-art-src to the exact aspect ratio of
 the target event window, resamples with an area filter and writes DXT5 DDS
@@ -7,7 +7,8 @@ files with a full mip chain. Crop boxes and window sizes live in
 scripts/ffpa_art_crops.json. Every crop must contain the art-spec subject safe
 box and keep the measured subject centre (subject_center_x, the column
 detail-energy centroid of each source) within subject_center_tolerance of the
-frame centre, so each scene reads as a centred composition.
+frame centre, so each scene reads as a centred composition. HQ icons match
+the existing uncompressed BGRA format. Only building icons requires Pillow 9.1+.
 
   python3 scripts/ffpa_png_to_dds.py --dry-run      # geometry report only
   python3 scripts/ffpa_png_to_dds.py                # rebuild all DDS files
@@ -426,8 +427,49 @@ def write_preview(cfg, entry, dds_path, out_dir):
     print('  preview: %s' % target)
 
 
+def icon_header():
+    # Match the seven existing 150px BGRA icons, including their complete mip chain.
+    return (struct.pack('<4s7I', b'DDS ', 124, 0x2100f, 150, 150, 600, 0, 8)
+            + bytes(44)
+            + struct.pack('<8I', 32, 0x41, 0, 32, 0xff0000, 0xff00, 0xff, 0xff000000)
+            + struct.pack('<5I', DDS_CAPS, 0, 0, 0, 0))
+
+
+def icon_alpha(alpha, width):
+    solid = [i for i, value in enumerate(alpha) if value >= 128]
+    coverage = len(solid) / width**2
+    if not .25 <= coverage <= .40:
+        raise ValueError('solid area %.1f%% outside 25-40%%' % (100 * coverage))
+    x = (sum(i % width for i in solid) / len(solid) + .5) / width
+    y = (sum(i // width for i in solid) / len(solid) + .5) / width
+    if max(abs(x - .5), abs(y - .5)) > .05:
+        raise ValueError('solid centre (%.1f%%, %.1f%%) outside centre tolerance' % (100 * x, 100 * y))
+    return 'solid %.1f%%, centre (%.1f%%, %.1f%%)' % (100 * coverage, 100 * x, 100 * y)
+
+
+def build_icon(source):
+    from PIL import Image
+    with Image.open(source) as im:
+        if im.format != 'PNG' or im.mode != 'RGBA' or im.size != (600, 600):
+            raise ValueError('expected 600x600 RGBA PNG')
+        icon_alpha(im.getchannel('A').tobytes(), 600)
+        # Filter premultiplied colours to keep transparent edges free of dark halos.
+        master = im.convert('RGBa')
+        return icon_header() + b''.join(
+            master.resize(size, Image.Resampling.LANCZOS).convert('RGBA').tobytes('raw', 'BGRA')
+            for size in mip_dims(150, 150))
+
+
+def verify_icon(data):
+    size = 128 + sum(w * h * 4 for w, h in mip_dims(150, 150))
+    if len(data) != size or data[:128] != icon_header():
+        raise ValueError('expected 150x150 BGRA DDS with 8 complete mip levels')
+    level_zero = data[128:128 + 150 * 150 * 4]
+    return icon_alpha(level_zero[3::4], 150)
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Build FFSC event scene DDS files.')
+    ap = argparse.ArgumentParser(description='Build FFSC event scenes and HQ icons.')
     ap.add_argument('--config', default=str(CONFIG))
     ap.add_argument('--src-root', help='source PNG root (default: config source_root)')
     ap.add_argument('--only', action='append', default=[], help='output file stem to process')
@@ -438,10 +480,24 @@ def main(argv=None):
     cfg = load_config(args.config)
     src_root = Path(args.src_root) if args.src_root else (ROOT / cfg['source_root']).resolve()
     entries = [e for e in cfg['outputs'] if not args.only or Path(e['output']).stem in args.only]
-    if not entries:
+    icons = [name for name in cfg.get('hq_icons', []) if not args.only or name in args.only]
+    if not entries and not icons:
         print('no matching outputs')
         return 1
     errors = []
+    for name in icons:
+        out = ROOT / 'gfx/interface/icons/ffsc_icons' / (name + '.dds')
+        print('[HQ] %s (600x600 RGBA -> 150x150 BGRA)' % out.relative_to(ROOT))
+        if args.dry_run:
+            continue
+        try:
+            data = out.read_bytes() if args.verify else build_icon(src_root / 'icons' / (name + '.png'))
+            print('  ' + verify_icon(data))
+            if not args.verify:
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_bytes(data)
+        except (OSError, ValueError, ImportError) as exc:
+            errors.append('%s: %s' % (name, exc))
     for entry in entries:
         geo_errors, lines = geometry(cfg, entry)
         print('[%s] %s <- %s (%s)' % (entry['window'], entry['output'], entry['source'],
