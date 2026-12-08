@@ -1,0 +1,156 @@
+ffpa_sc_v2_ai_law = {
+    law_is_available = yes
+    owner = { enacting_any_law = no NOT = { has_law = prev.type } "enactment_chance_for_law(prev.type)" > 0.10 }
+    OR = {
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_market_status = -1
+                global_var:ffpa_sc_charter_market = -1
+                has_law_or_variant = law_type:law_isolationism
+            }
+            OR = {
+                type = law_type:law_free_trade
+                type = law_type:law_mercantilism
+            }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_market_status = -1
+                global_var:ffpa_sc_charter_market = -1
+                has_law_or_variant = law_type:law_command_economy
+            }
+            OR = {
+                type = law_type:law_laissez_faire
+                type = law_type:law_interventionism
+            }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_market_status = -1
+                global_var:ffpa_sc_charter_market = 1
+                has_law_or_variant = law_type:law_laissez_faire
+            }
+            OR = {
+                type = law_type:law_interventionism
+                type = law_type:law_cooperative_ownership
+                type = law_type:law_command_economy
+            }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_welfare_status = -1
+                global_var:ffpa_sc_charter_welfare = -1
+                NOT = { has_law_or_variant = law_type:law_slavery_banned }
+            }
+            OR = { type = law_type:law_slavery_banned }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_welfare_status = -1
+                global_var:ffpa_sc_charter_welfare = -1
+                has_law_or_variant = law_type:law_child_labor_allowed
+            }
+            OR = {
+                type = law_type:law_restricted_child_labor
+                type = law_type:law_compulsory_primary_school
+            }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_welfare_status = -1
+                global_var:ffpa_sc_charter_welfare = -1
+                has_law_or_variant = law_type:law_no_health_system
+            }
+            OR = {
+                type = law_type:law_public_health_insurance
+                type = law_type:law_charitable_health_system
+            }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_welfare_status = -1
+                global_var:ffpa_sc_charter_welfare = 1
+                has_law_or_variant = law_type:law_worker_protections
+            }
+            OR = {
+                type = law_type:law_regulatory_bodies
+                type = law_type:law_no_workers_rights
+            }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_welfare_status = -1
+                global_var:ffpa_sc_charter_welfare = 1
+                has_law_or_variant = law_type:law_wage_subsidies
+            }
+            OR = { type = law_type:law_poor_laws }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_welfare_status = -1
+                global_var:ffpa_sc_charter_welfare = 1
+                has_law_or_variant = law_type:law_old_age_pension
+            }
+            OR = { type = law_type:law_poor_laws }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_migration_status = -1
+                global_var:ffpa_sc_charter_migration = -1
+                has_law_or_variant = law_type:law_closed_borders
+            }
+            OR = { type = law_type:law_no_migration_controls }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_migration_status = -1
+                global_var:ffpa_sc_charter_migration = -1
+                has_law_or_variant = law_type:law_ethnostate
+            }
+            OR = {
+                type = law_type:law_cultural_exclusion
+                type = law_type:law_multicultural
+            }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_migration_status = -1
+                global_var:ffpa_sc_charter_migration = -1
+                has_law_or_variant = law_type:law_national_supremacy
+            }
+            OR = {
+                type = law_type:law_cultural_exclusion
+                type = law_type:law_multicultural
+            }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_migration_status = -1
+                global_var:ffpa_sc_charter_migration = 1
+                has_law_or_variant = law_type:law_no_migration_controls
+            }
+            OR = { type = law_type:law_migration_controls }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_migration_status = -1
+                global_var:ffpa_sc_charter_migration = 1
+                has_law_or_variant = law_type:law_multicultural
+            }
+            OR = {
+                type = law_type:law_racial_segregation
+                type = law_type:law_national_supremacy
+            }
+        }
+        AND = {
+            owner = {
+                var:ffpa_sc_charter_security_status = -1
+                global_var:ffpa_sc_charter_security = 1
+            }
+            OR = {
+                type = law_type:law_professional_army
+                type = law_type:law_mass_conscription
+            }
+        }
+    }
+}

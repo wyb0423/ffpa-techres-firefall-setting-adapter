@@ -1,0 +1,115 @@
+ffpa_sc_v2_gdp_tier = {
+    value = 1
+    if = {
+        limit = { gdp >= 400000000 }
+        value = 6
+    }
+    else_if = {
+        limit = { gdp >= 120000000 }
+        value = 5
+    }
+    else_if = {
+        limit = { gdp >= 40000000 }
+        value = 4
+    }
+    else_if = {
+        limit = { gdp >= 10000000 }
+        value = 3
+    }
+    else_if = {
+        limit = { gdp >= 2000000 }
+        value = 2
+    }
+}
+
+ffpa_sc_v2_loan_quote_tier = {
+    value = 0
+    if = {
+        limit = { ffpa_sc_v2_can_borrow = yes }
+        value = ffpa_sc_v2_gdp_tier
+    }
+}
+
+ffpa_sc_v2_loan_quote_cash = {
+    value = 0
+    if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 1 }
+        value = 13000
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 2 }
+        value = 65000
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 3 }
+        value = 260000
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 4 }
+        value = 780000
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 5 }
+        value = 2600000
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 6 }
+        value = 7800000
+    }
+}
+
+ffpa_sc_v2_loan_quote_weekly = {
+    value = 0
+    if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 1 }
+        value = 54
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 2 }
+        value = 270
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 3 }
+        value = 1080
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 4 }
+        value = 3240
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 5 }
+        value = 10800
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 6 }
+        value = 32400
+    }
+}
+
+ffpa_sc_v2_loan_quote_dividend = {
+    value = 0
+    if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 1 }
+        value = 4
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 2 }
+        value = 20
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 3 }
+        value = 80
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 4 }
+        value = 240
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 5 }
+        value = 800
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_loan_quote_tier = 6 }
+        value = 2400
+    }
+}

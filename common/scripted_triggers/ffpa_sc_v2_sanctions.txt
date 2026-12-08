@@ -1,0 +1,79 @@
+ffpa_sc_v2_aggressor = {
+    is_at_war = yes
+    any_diplomatic_play = {
+        initiator = prev
+        is_war = yes
+        target = { ffpa_sc_member = yes }
+    }
+    infamy >= 25
+}
+
+ffpa_sc_v2_liable = {
+    OR = {
+        infamy >= 50
+        AND = {
+            global_var:ffpa_sc_charter_security = -1
+            infamy >= 35
+        }
+        ffpa_sc_v2_aggressor = yes
+        has_variable = ffpa_sc_hq_breach
+    }
+}
+
+ffpa_sc_v2_emergency_target_1 = {
+    ffpa_sc_eligible = yes
+    OR = {
+        ffpa_sc_member = yes
+        ffpa_sc_v2_major = yes
+    }
+    var:ffpa_sc_sanction_months <= 0
+    ffpa_sc_v2_liable = yes
+}
+
+ffpa_sc_v2_emergency_target_2 = { var:ffpa_sc_sanction_months > 0 }
+
+ffpa_sc_v2_can_emergency = {
+    ffpa_sc_operational = yes
+    has_variable = ffpa_sc_council_member
+    var:ffpa_sc_sanction_months = 0
+    var:ffpa_sc_emergency_cooldown = 0
+    NOT = { has_global_variable = ffpa_sc_emergency_ballot_open }
+    NOT = { has_global_variable = ffpa_sc_emergency_settled_this_month }
+    exists = $TARGET$
+    NOT = { this = $TARGET$ }
+    $TARGET$ = { ffpa_sc_v2_emergency_target_$KIND$ = yes }
+}
+
+ffpa_sc_v2_can_hegemony = {
+    trigger_if = {
+        limit = { exists = scope:ffpa_sc_event_epoch }
+        scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
+    }
+    ffpa_sc_operational = yes
+    ffpa_sc_eligible = yes
+    ffpa_sc_v2_major = yes
+    NOT = { has_variable = ffpa_sc_hegemony_active }
+    OR = {
+        ffpa_sc_member = no
+        var:ffpa_sc_sanction_months > 0
+    }
+}
+
+ffpa_sc_v2_can_end_hegemony = {
+    has_variable = ffpa_sc_hegemony_active
+    var:ffpa_sc_hegemony_months <= 0
+}
+
+ffpa_sc_v2_can_sanction_response = {
+    var:ffpa_sc_sanction_months > 0
+    this = scope:ffpa_sc_event_target
+    scope:ffpa_sc_event_round = var:ffpa_sc_sanction_round
+    NOT = { has_variable = ffpa_sc_sanction_answered }
+    OR = {
+        ffpa_sc_v2_const_1 = $MODE$
+        AND = {
+            ffpa_sc_v2_const_2 = $MODE$
+            ffpa_sc_v2_can_hegemony = yes
+        }
+    }
+}

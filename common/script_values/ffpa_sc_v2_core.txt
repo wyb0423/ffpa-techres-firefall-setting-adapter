@@ -1,0 +1,92 @@
+ffpa_sc_v2_credibility_value = { value = global_var:ffpa_sc_credibility }
+
+ffpa_sc_v2_collapse_progress = { value = global_var:ffpa_sc_collapse_months }
+
+ffpa_sc_v2_weight = {
+    value = 10
+    if = {
+        limit = { country_rank = rank_value:great_power }
+        add = 40
+    }
+    else_if = {
+        limit = { country_rank = rank_value:major_power }
+        add = 20
+    }
+    else_if = {
+        limit = { country_rank = rank_value:minor_power }
+        add = 8
+    }
+    else_if = {
+        limit = { country_rank = rank_value:unrecognized_major_power }
+        add = 15
+    }
+    add = {
+        value = prestige
+        every_direct_subject = {
+            add = {
+                value = prestige
+                multiply = 0.5
+            }
+        }
+        divide = 20
+        min = 120
+    }
+    add = {
+        value = gdp
+        every_direct_subject = {
+            add = {
+                value = gdp
+                multiply = 0.5
+            }
+        }
+        divide = 5000000
+        min = 120
+    }
+    add = {
+        value = 0
+        every_direct_subject = { add = 4 }
+        min = 24
+    }
+    if = {
+        limit = { is_power_bloc_leader = yes }
+        add = 20
+        add = {
+            value = -3
+            add = {
+                value = power_bloc.num_power_bloc_members
+                multiply = 3
+            }
+            min = 18
+            max = 0
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_hq_kind = 4 }
+        if = {
+            limit = { global_var:ffpa_sc_hq_maritime_pm = 3 }
+            multiply = 1.25
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_hq_maritime_pm = 2 }
+            multiply = 1.15
+        }
+    }
+    if = {
+        limit = {
+            var:ffpa_sc_sanction_months > 0
+            global_var:ffpa_sc_credibility_tier > 0
+        }
+        multiply = 0.5
+    }
+    if = {
+        limit = { var:ffpa_sc_crisis_hegemony_side = 1 }
+        multiply = 1.1
+    }
+    round = yes
+}
+
+ffpa_sc_v2_rank_order = {
+    value = var:ffpa_sc_diplo_weight
+    multiply = 10000
+    subtract = var:ffpa_sc_prestige_rank
+}

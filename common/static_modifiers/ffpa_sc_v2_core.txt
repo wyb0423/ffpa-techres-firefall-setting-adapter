@@ -1,0 +1,37 @@
+ffpa_sc_v2_subject_trade_full_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_trade_capacity_mult = 0.1
+}
+
+ffpa_sc_v2_subject_sanction_full_normal_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_trade_capacity_mult = -0.25
+    state_import_advantage_mult = -0.35
+    state_export_advantage_mult = -0.35
+}
+
+ffpa_sc_v2_subject_sanction_full_enforced_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_trade_capacity_mult = -0.325
+    state_import_advantage_mult = -0.455
+    state_export_advantage_mult = -0.455
+}
+
+ffpa_sc_v2_subject_trade_mid_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_trade_capacity_mult = 0.07
+}
+
+ffpa_sc_v2_subject_sanction_mid_normal_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_trade_capacity_mult = -0.175
+    state_import_advantage_mult = -0.245
+    state_export_advantage_mult = -0.245
+}
+
+ffpa_sc_v2_subject_sanction_mid_enforced_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_trade_capacity_mult = -0.2275
+    state_import_advantage_mult = -0.3185
+    state_export_advantage_mult = -0.3185
+}

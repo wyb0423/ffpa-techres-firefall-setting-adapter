@@ -1,0 +1,392 @@
+ffpa_sc_v2_loan_repay_1_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_expenses_add = 54
+}
+
+ffpa_sc_v2_loan_dividend_1_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 4
+}
+
+ffpa_sc_v2_loan_dividend_1_n2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 8
+}
+
+ffpa_sc_v2_loan_dividend_1_n4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 16
+}
+
+ffpa_sc_v2_loan_dividend_1_n8_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 32
+}
+
+ffpa_sc_v2_loan_dividend_1_n16_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 64
+}
+
+ffpa_sc_v2_loan_dividend_1_n32_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 128
+}
+
+ffpa_sc_v2_loan_dividend_1_n64_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 256
+}
+
+ffpa_sc_v2_loan_dividend_1_n128_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 512
+}
+
+ffpa_sc_v2_loan_dividend_1_n256_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 1024
+}
+
+ffpa_sc_v2_loan_dividend_1_n512_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 2048
+}
+
+ffpa_sc_v2_loan_dividend_1_n1024_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 4096
+}
+
+ffpa_sc_v2_loan_repay_2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_expenses_add = 270
+}
+
+ffpa_sc_v2_loan_dividend_2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 20
+}
+
+ffpa_sc_v2_loan_dividend_2_n2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 40
+}
+
+ffpa_sc_v2_loan_dividend_2_n4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 80
+}
+
+ffpa_sc_v2_loan_dividend_2_n8_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 160
+}
+
+ffpa_sc_v2_loan_dividend_2_n16_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 320
+}
+
+ffpa_sc_v2_loan_dividend_2_n32_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 640
+}
+
+ffpa_sc_v2_loan_dividend_2_n64_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 1280
+}
+
+ffpa_sc_v2_loan_dividend_2_n128_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 2560
+}
+
+ffpa_sc_v2_loan_dividend_2_n256_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 5120
+}
+
+ffpa_sc_v2_loan_dividend_2_n512_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 10240
+}
+
+ffpa_sc_v2_loan_dividend_2_n1024_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 20480
+}
+
+ffpa_sc_v2_loan_repay_3_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_expenses_add = 1080
+}
+
+ffpa_sc_v2_loan_dividend_3_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 80
+}
+
+ffpa_sc_v2_loan_dividend_3_n2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 160
+}
+
+ffpa_sc_v2_loan_dividend_3_n4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 320
+}
+
+ffpa_sc_v2_loan_dividend_3_n8_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 640
+}
+
+ffpa_sc_v2_loan_dividend_3_n16_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 1280
+}
+
+ffpa_sc_v2_loan_dividend_3_n32_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 2560
+}
+
+ffpa_sc_v2_loan_dividend_3_n64_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 5120
+}
+
+ffpa_sc_v2_loan_dividend_3_n128_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 10240
+}
+
+ffpa_sc_v2_loan_dividend_3_n256_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 20480
+}
+
+ffpa_sc_v2_loan_dividend_3_n512_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 40960
+}
+
+ffpa_sc_v2_loan_dividend_3_n1024_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 81920
+}
+
+ffpa_sc_v2_loan_repay_4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_expenses_add = 3240
+}
+
+ffpa_sc_v2_loan_dividend_4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 240
+}
+
+ffpa_sc_v2_loan_dividend_4_n2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 480
+}
+
+ffpa_sc_v2_loan_dividend_4_n4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 960
+}
+
+ffpa_sc_v2_loan_dividend_4_n8_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 1920
+}
+
+ffpa_sc_v2_loan_dividend_4_n16_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 3840
+}
+
+ffpa_sc_v2_loan_dividend_4_n32_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 7680
+}
+
+ffpa_sc_v2_loan_dividend_4_n64_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 15360
+}
+
+ffpa_sc_v2_loan_dividend_4_n128_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 30720
+}
+
+ffpa_sc_v2_loan_dividend_4_n256_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 61440
+}
+
+ffpa_sc_v2_loan_dividend_4_n512_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 122880
+}
+
+ffpa_sc_v2_loan_dividend_4_n1024_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 245760
+}
+
+ffpa_sc_v2_loan_repay_5_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_expenses_add = 10800
+}
+
+ffpa_sc_v2_loan_dividend_5_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 800
+}
+
+ffpa_sc_v2_loan_dividend_5_n2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 1600
+}
+
+ffpa_sc_v2_loan_dividend_5_n4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 3200
+}
+
+ffpa_sc_v2_loan_dividend_5_n8_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 6400
+}
+
+ffpa_sc_v2_loan_dividend_5_n16_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 12800
+}
+
+ffpa_sc_v2_loan_dividend_5_n32_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 25600
+}
+
+ffpa_sc_v2_loan_dividend_5_n64_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 51200
+}
+
+ffpa_sc_v2_loan_dividend_5_n128_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 102400
+}
+
+ffpa_sc_v2_loan_dividend_5_n256_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 204800
+}
+
+ffpa_sc_v2_loan_dividend_5_n512_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 409600
+}
+
+ffpa_sc_v2_loan_dividend_5_n1024_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 819200
+}
+
+ffpa_sc_v2_loan_repay_6_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_expenses_add = 32400
+}
+
+ffpa_sc_v2_loan_dividend_6_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 2400
+}
+
+ffpa_sc_v2_loan_dividend_6_n2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 4800
+}
+
+ffpa_sc_v2_loan_dividend_6_n4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 9600
+}
+
+ffpa_sc_v2_loan_dividend_6_n8_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 19200
+}
+
+ffpa_sc_v2_loan_dividend_6_n16_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 38400
+}
+
+ffpa_sc_v2_loan_dividend_6_n32_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 76800
+}
+
+ffpa_sc_v2_loan_dividend_6_n64_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 153600
+}
+
+ffpa_sc_v2_loan_dividend_6_n128_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 307200
+}
+
+ffpa_sc_v2_loan_dividend_6_n256_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 614400
+}
+
+ffpa_sc_v2_loan_dividend_6_n512_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 1228800
+}
+
+ffpa_sc_v2_loan_dividend_6_n1024_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_minting_add = 2457600
+}
+
+ffpa_sc_v2_certify_production_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
+    country_production_tech_research_speed_mult = 0.25
+    country_tech_spread_mult = 0.15
+}
+
+ffpa_sc_v2_certify_society_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
+    country_society_tech_research_speed_mult = 0.25
+    country_tech_spread_mult = 0.15
+}
+
+ffpa_sc_v2_certify_military_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_technical_aid.dds
+    country_military_tech_research_speed_mult = 0.25
+    country_tech_spread_mult = 0.15
+}
+
+ffpa_sc_v2_recovery_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    state_devastation_decay_mult = 0.6
+    state_mortality_mult = -0.08
+    state_birth_rate_mult = 0.05
+}
+
+ffpa_sc_v2_escort_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_trade_capacity_mult = 0.25
+    state_import_advantage_mult = 0.15
+    state_export_advantage_mult = 0.15
+    country_influence_mult = -0.04
+}

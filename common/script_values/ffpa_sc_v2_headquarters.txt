@@ -1,0 +1,19 @@
+ffpa_sc_v2_ports = {
+    value = 0
+    every_scope_building = {
+        limit = { is_building_type = building_port }
+        add = level
+    }
+}
+
+ffpa_sc_v2_bid_priority = {
+    value = var:ffpa_sc_diplo_weight
+    if = {
+        limit = { has_variable = ffpa_sc_council_member }
+        add = 25
+    }
+    if = {
+        limit = { var:ffpa_sc_hq_kind > 0 }
+        add = 100000
+    }
+}

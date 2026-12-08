@@ -1,0 +1,143 @@
+ffpa_sc_v2_hq_recon_bank_commitment_1_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 50
+}
+
+ffpa_sc_v2_hq_recon_bank_commitment_2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 250
+}
+
+ffpa_sc_v2_hq_recon_bank_commitment_3_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 1000
+}
+
+ffpa_sc_v2_hq_recon_bank_commitment_4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 3000
+}
+
+ffpa_sc_v2_hq_recon_bank_commitment_5_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 10000
+}
+
+ffpa_sc_v2_hq_recon_bank_commitment_6_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 30000
+}
+
+ffpa_sc_v2_hq_academy_commitment_1_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 50
+}
+
+ffpa_sc_v2_hq_academy_commitment_2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 250
+}
+
+ffpa_sc_v2_hq_academy_commitment_3_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 1000
+}
+
+ffpa_sc_v2_hq_academy_commitment_4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 3000
+}
+
+ffpa_sc_v2_hq_academy_commitment_5_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 10000
+}
+
+ffpa_sc_v2_hq_academy_commitment_6_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 30000
+}
+
+ffpa_sc_v2_hq_health_commitment_1_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 50
+}
+
+ffpa_sc_v2_hq_health_commitment_2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 250
+}
+
+ffpa_sc_v2_hq_health_commitment_3_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 1000
+}
+
+ffpa_sc_v2_hq_health_commitment_4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 3000
+}
+
+ffpa_sc_v2_hq_health_commitment_5_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 10000
+}
+
+ffpa_sc_v2_hq_health_commitment_6_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 30000
+}
+
+ffpa_sc_v2_hq_maritime_commitment_1_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 50
+}
+
+ffpa_sc_v2_hq_maritime_commitment_2_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 250
+}
+
+ffpa_sc_v2_hq_maritime_commitment_3_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 1000
+}
+
+ffpa_sc_v2_hq_maritime_commitment_4_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 3000
+}
+
+ffpa_sc_v2_hq_maritime_commitment_5_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 10000
+}
+
+ffpa_sc_v2_hq_maritime_commitment_6_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_expenses_add = 30000
+}
+
+ffpa_sc_v2_bid_campaign_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_prestige_mult = 0.1
+}
+
+ffpa_sc_v2_bid_diplomacy_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_influence_mult = 0.12
+}
+
+ffpa_sc_v2_hq_relief_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_influence_mult = -0.1
+    country_loan_interest_rate_mult = -0.15
+    state_education_access_add = 0.05
+    state_standard_of_living_add = 0.5
+    building_port_throughput_add = 0.1
+}
+
+ffpa_sc_v2_hq_breach_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_prestige_mult = -0.1
+}

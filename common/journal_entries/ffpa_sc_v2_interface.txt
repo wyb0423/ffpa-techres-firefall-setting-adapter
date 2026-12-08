@@ -1,0 +1,105 @@
+ffpa_sc_cmf_crisis_hegemony = {
+    group = je_group_global_international_situations
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    weight = 110
+    transferable = no
+    can_deactivate = yes
+    should_be_involved = { ffpa_sc_v2_crisis_participant_hegemony = yes }
+    should_show_when_not_involved = { always = yes }
+    immediate = {
+        set_global_variable = { name = ffpa_sc_crisis_hegemony_ref value = scope:journal_entry }
+        scope:journal_entry = {
+            com_hide_all_journal_elements_for_situation_effect = yes
+            com_situation_start_date_today_effect = yes
+            com_set_situation_left_title = { title = ffpa_sc_v2_crisis_hegemony_left }
+            com_set_indexed_situation_phase_progress_details_effect = {
+                index = 1
+                next_phase_name = ffpa_sc_v2_crisis_hegemony_left
+                next_phase_icon = ffpa_sc_v2_crisis_hegemony_left_icon
+                progress_value = 50
+                min_value = 0
+                max_value = 100
+                factors = ffpa_sc_v2_crisis_hegemony_factors
+            }
+            com_set_situation_right_title = { title = ffpa_sc_v2_crisis_hegemony_right }
+            com_set_indexed_situation_phase_progress_details_effect = {
+                index = 2
+                next_phase_name = ffpa_sc_v2_crisis_hegemony_right
+                next_phase_icon = ffpa_sc_v2_crisis_hegemony_right_icon
+                progress_value = 50
+                min_value = 0
+                max_value = 100
+                factors = ffpa_sc_v2_crisis_hegemony_factors
+            }
+        }
+        ffpa_sc_v2_update_crisis_bar = { CRISIS = hegemony }
+    }
+    outcome = {
+        flags = { hidden invalid_outcome }
+        conclusion_desc = je_standard_failure_conclusion_desc
+        trigger = {
+            OR = {
+                NOT = { has_global_variable = ffpa_sc_crisis_hegemony_active }
+                NOT = { scope:journal_entry ?= global_var:ffpa_sc_crisis_hegemony_ref }
+            }
+        }
+    }
+    scripted_button = ffpa_sc_v2_choose_side_button_hegemony_0
+    scripted_button = ffpa_sc_v2_choose_side_button_hegemony_1
+    scripted_button = ffpa_sc_v2_contribute_button_hegemony_1
+    scripted_button = ffpa_sc_v2_choose_side_button_hegemony_2
+    scripted_button = ffpa_sc_v2_contribute_button_hegemony_2
+}
+
+ffpa_sc_cmf_crisis_migration = {
+    group = je_group_global_international_situations
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    weight = 110
+    transferable = no
+    can_deactivate = yes
+    should_be_involved = { ffpa_sc_v2_crisis_participant_migration = yes }
+    should_show_when_not_involved = { always = yes }
+    immediate = {
+        set_global_variable = { name = ffpa_sc_crisis_migration_ref value = scope:journal_entry }
+        scope:journal_entry = {
+            com_hide_all_journal_elements_for_situation_effect = yes
+            com_situation_start_date_today_effect = yes
+            com_set_situation_left_title = { title = ffpa_sc_v2_crisis_migration_left }
+            com_set_indexed_situation_phase_progress_details_effect = {
+                index = 1
+                next_phase_name = ffpa_sc_v2_crisis_migration_left
+                next_phase_icon = ffpa_sc_v2_crisis_migration_left_icon
+                progress_value = 50
+                min_value = 0
+                max_value = 100
+                factors = ffpa_sc_v2_crisis_migration_factors
+            }
+            com_set_situation_right_title = { title = ffpa_sc_v2_crisis_migration_right }
+            com_set_indexed_situation_phase_progress_details_effect = {
+                index = 2
+                next_phase_name = ffpa_sc_v2_crisis_migration_right
+                next_phase_icon = ffpa_sc_v2_crisis_migration_right_icon
+                progress_value = 50
+                min_value = 0
+                max_value = 100
+                factors = ffpa_sc_v2_crisis_migration_factors
+            }
+        }
+        ffpa_sc_v2_update_crisis_bar = { CRISIS = migration }
+    }
+    outcome = {
+        flags = { hidden invalid_outcome }
+        conclusion_desc = je_standard_failure_conclusion_desc
+        trigger = {
+            OR = {
+                NOT = { has_global_variable = ffpa_sc_crisis_migration_active }
+                NOT = { scope:journal_entry ?= global_var:ffpa_sc_crisis_migration_ref }
+            }
+        }
+    }
+    scripted_button = ffpa_sc_v2_choose_side_button_migration_0
+    scripted_button = ffpa_sc_v2_choose_side_button_migration_1
+    scripted_button = ffpa_sc_v2_contribute_button_migration_1
+    scripted_button = ffpa_sc_v2_choose_side_button_migration_2
+    scripted_button = ffpa_sc_v2_contribute_button_migration_2
+}

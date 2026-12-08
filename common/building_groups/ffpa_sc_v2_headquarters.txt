@@ -1,0 +1,6 @@
+bg_ffpa_compact_hq = {
+    parent_group = bg_government
+    always_possible = yes
+    is_government_funded = yes
+    economy_of_scale = no
+}

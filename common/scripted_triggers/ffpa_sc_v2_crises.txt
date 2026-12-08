@@ -1,0 +1,106 @@
+ffpa_sc_v2_revisionist = {
+    ffpa_sc_v2_major = yes
+    OR = {
+        AND = {
+            infamy >= 60
+            is_at_war = yes
+            any_country = {
+                ffpa_sc_member = yes
+                has_war_with = prev
+            }
+        }
+        AND = {
+            has_variable = ffpa_sc_hegemony_active
+            has_variable = ffpa_sc_seized_member_state
+        }
+    }
+}
+
+ffpa_sc_v2_migration_pressure = {
+    OR = {
+        global_var:ffpa_sc_charter_migration != 0
+        any_state = {
+            count >= 3
+            devastation >= 0.15
+        }
+        global_var:ffpa_sc_sol_gap >= 3.5
+    }
+}
+
+ffpa_sc_v2_crisis_participant_hegemony = {
+    OR = {
+        ffpa_sc_member = yes
+        this = global_var:ffpa_sc_crisis_hegemony_right
+    }
+}
+
+ffpa_sc_v2_crisis_participant_migration = { ffpa_sc_member = yes }
+
+ffpa_sc_v2_side_hegemony_0 = {
+    NOT = { this = global_var:ffpa_sc_crisis_hegemony_left }
+    NOT = { this = global_var:ffpa_sc_crisis_hegemony_right }
+}
+
+ffpa_sc_v2_side_hegemony_1 = { NOT = { this = global_var:ffpa_sc_crisis_hegemony_right } }
+
+ffpa_sc_v2_side_hegemony_2 = { NOT = { this = global_var:ffpa_sc_crisis_hegemony_left } }
+
+ffpa_sc_v2_side_migration_0 = {
+    NOT = { this = global_var:ffpa_sc_crisis_migration_left }
+    NOT = { this = global_var:ffpa_sc_crisis_migration_right }
+}
+
+ffpa_sc_v2_side_migration_1 = { NOT = { this = global_var:ffpa_sc_crisis_migration_right } }
+
+ffpa_sc_v2_side_migration_2 = { NOT = { this = global_var:ffpa_sc_crisis_migration_left } }
+
+ffpa_sc_v2_can_choose_side = {
+    has_global_variable = ffpa_sc_crisis_$CRISIS$_active
+    ffpa_sc_v2_crisis_participant_$CRISIS$ = yes
+    ffpa_sc_v2_valid_context_$CRISIS$ = yes
+    ffpa_sc_v2_side_$CRISIS$_$SIDE$ = yes
+    var:ffpa_sc_crisis_$CRISIS$_side != $SIDE$
+    NOT = { has_variable = ffpa_sc_crisis_$CRISIS$_switch_lock }
+}
+
+ffpa_sc_v2_can_contribute = {
+    has_global_variable = ffpa_sc_crisis_$CRISIS$_active
+    ffpa_sc_v2_crisis_participant_$CRISIS$ = yes
+    ffpa_sc_v2_valid_context_$CRISIS$ = yes
+    var:ffpa_sc_crisis_$CRISIS$_side = $SIDE$
+    ffpa_sc_v2_const_1 <= $SIDE$
+    ffpa_sc_v2_const_2 >= $SIDE$
+    var:ffpa_sc_crisis_$CRISIS$_action_cooldown <= 0
+    in_default = no
+}
+
+ffpa_sc_v2_valid_context_hegemony = {
+    trigger_if = {
+        limit = { exists = scope:ffpa_sc_event_crisis_serial }
+        scope:ffpa_sc_event_crisis_serial = global_var:ffpa_sc_crisis_hegemony_serial
+        scope:ffpa_sc_event_crisis = 1
+    }
+}
+
+ffpa_sc_v2_valid_context_migration = {
+    trigger_if = {
+        limit = { exists = scope:ffpa_sc_event_crisis_serial }
+        scope:ffpa_sc_event_crisis_serial = global_var:ffpa_sc_crisis_migration_serial
+        scope:ffpa_sc_event_crisis = 2
+    }
+}
+
+ffpa_sc_v2_can_dissolve = {
+    has_global_variable = ffpa_sc_collapse_pending
+    global_var:ffpa_sc_credibility < 15
+    exists = scope:ffpa_sc_event_epoch
+    scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
+    this = global_var:ffpa_sc_chair_country
+    has_variable = ffpa_sc_council_member
+}
+
+ffpa_sc_v2_can_rescue = {
+    ffpa_sc_v2_can_dissolve = yes
+    in_default = no
+    scaled_debt < 0.85
+}

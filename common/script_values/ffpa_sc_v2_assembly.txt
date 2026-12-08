@@ -1,0 +1,7 @@
+ffpa_sc_v2_zero = { value = 0 }
+
+ffpa_sc_v2_const_1 = { value = 1 }
+
+ffpa_sc_v2_const_2 = { value = 2 }
+
+ffpa_sc_v2_const_3 = { value = 3 }

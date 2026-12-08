@@ -1,0 +1,157 @@
+ffpa_sc_v2_select_target_1 = {
+    if = {
+        limit = { ffpa_sc_v2_can_select_target_1 = yes }
+        save_scope_as = ffpa_sc_sponsor
+        set_variable = { name = ffpa_sc_target_cursor value = 0 }
+        set_variable = { name = ffpa_sc_target_found value = 0 }
+        ordered_country = {
+            limit = {
+                ffpa_sc_v2_emergency_target_1 = yes
+                NOT = { this = scope:ffpa_sc_sponsor }
+            }
+            order_by = prestige
+            save_scope_as = ffpa_sc_candidate
+            scope:ffpa_sc_sponsor = {
+                if = {
+                    limit = { var:ffpa_sc_target_cursor = 0 }
+                    set_variable = { name = ffpa_sc_first_target value = scope:ffpa_sc_candidate }
+                }
+                if = {
+                    limit = {
+                        var:ffpa_sc_target_found = 1
+                        var:ffpa_sc_target_cursor > 0
+                    }
+                    set_variable = { name = ffpa_sc_next_target value = scope:ffpa_sc_candidate }
+                    set_variable = { name = ffpa_sc_target_found value = 2 }
+                }
+                if = {
+                    limit = { var:ffpa_sc_target_1 ?= scope:ffpa_sc_candidate }
+                    set_variable = { name = ffpa_sc_target_found value = 1 }
+                }
+                change_variable = { name = ffpa_sc_target_cursor add = 1 }
+            }
+        }
+        if = {
+            limit = { var:ffpa_sc_target_found = 2 }
+            set_variable = { name = ffpa_sc_target_1 value = var:ffpa_sc_next_target }
+        }
+        else = { set_variable = { name = ffpa_sc_target_1 value = var:ffpa_sc_first_target } }
+        remove_variable = ffpa_sc_first_target
+        remove_variable = ffpa_sc_next_target
+    }
+}
+
+ffpa_sc_v2_select_target_2 = {
+    if = {
+        limit = { ffpa_sc_v2_can_select_target_2 = yes }
+        save_scope_as = ffpa_sc_sponsor
+        set_variable = { name = ffpa_sc_target_cursor value = 0 }
+        set_variable = { name = ffpa_sc_target_found value = 0 }
+        ordered_country = {
+            limit = {
+                ffpa_sc_v2_emergency_target_2 = yes
+                NOT = { this = scope:ffpa_sc_sponsor }
+            }
+            order_by = prestige
+            save_scope_as = ffpa_sc_candidate
+            scope:ffpa_sc_sponsor = {
+                if = {
+                    limit = { var:ffpa_sc_target_cursor = 0 }
+                    set_variable = { name = ffpa_sc_first_target value = scope:ffpa_sc_candidate }
+                }
+                if = {
+                    limit = {
+                        var:ffpa_sc_target_found = 1
+                        var:ffpa_sc_target_cursor > 0
+                    }
+                    set_variable = { name = ffpa_sc_next_target value = scope:ffpa_sc_candidate }
+                    set_variable = { name = ffpa_sc_target_found value = 2 }
+                }
+                if = {
+                    limit = { var:ffpa_sc_target_2 ?= scope:ffpa_sc_candidate }
+                    set_variable = { name = ffpa_sc_target_found value = 1 }
+                }
+                change_variable = { name = ffpa_sc_target_cursor add = 1 }
+            }
+        }
+        if = {
+            limit = { var:ffpa_sc_target_found = 2 }
+            set_variable = { name = ffpa_sc_target_2 value = var:ffpa_sc_next_target }
+        }
+        else = { set_variable = { name = ffpa_sc_target_2 value = var:ffpa_sc_first_target } }
+        remove_variable = ffpa_sc_first_target
+        remove_variable = ffpa_sc_next_target
+    }
+}
+
+ffpa_sc_v2_refresh_cmf = {
+    if = {
+        limit = { has_global_variable = ffpa_sc_founded }
+        if = {
+            limit = {
+                NOT = { is_target_in_global_variable_list = { name = custom_button_list_flag target = flag:com_international_organizations_sgui } }
+            }
+            add_to_global_variable_list = { name = custom_button_list_flag target = flag:com_international_organizations_sgui }
+        }
+        if = {
+            limit = {
+                NOT = { is_target_in_global_variable_list = { name = com_international_organization_journal_groups target = flag:je_group_ffpa_sc_cmf } }
+            }
+            com_add_journal_group_to_interorg_list_and_hide_from_journal = { name = je_group_ffpa_sc_cmf }
+        }
+        if = { limit = { NOT = { has_global_variable = com_international_organization_panel_active } } com_activate_interorg_sidebar = yes }
+        if = {
+            limit = { NOT = { exists = global_var:ffpa_sc_v2_public_ref } }
+            com_add_interorg_journal_entry = { type = ffpa_sc_cmf_organization }
+        }
+        global_var:ffpa_sc_v2_public_ref ?= {
+            if = {
+                limit = { exists = global_var:ffpa_sc_chair_country }
+                set_variable = { name = com_interorg_leader_var value = global_var:ffpa_sc_chair_country }
+                com_set_international_organization_headquaters_effect = { state_region = global_var:ffpa_sc_chair_country.capital.state_region }
+            }
+            else = {
+                remove_variable = com_interorg_leader_var
+                remove_variable = com_interorg_headquarters_var
+            }
+            if = {
+                limit = { exists = global_var:ffpa_sc_chair_country.ruler }
+                set_variable = { name = com_interorg_chair_var value = global_var:ffpa_sc_chair_country.ruler }
+            }
+            else = { remove_variable = com_interorg_chair_var }
+        }
+    }
+}
+
+ffpa_sc_v2_register_situation = {
+    if = {
+        limit = {
+            NOT = { is_target_in_global_variable_list = { name = com_international_situation_journal_groups target = flag:je_group_global_international_situations } }
+        }
+        com_add_journal_group_to_situations_list = { name = je_group_global_international_situations }
+    }
+}
+
+ffpa_sc_v2_update_crisis_bar = {
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score value = { value = global_var:ffpa_sc_crisis_$CRISIS$_score min = 100 max = 0 } }
+    global_var:ffpa_sc_crisis_$CRISIS$_ref ?= {
+        if = {
+            limit = { exists = global_var:ffpa_sc_crisis_$CRISIS$_left.ruler }
+            com_set_situation_left_character = { character = global_var:ffpa_sc_crisis_$CRISIS$_left.ruler }
+        }
+        else = { com_remove_situation_left_character = yes }
+        com_update_indexed_situation_phase_progress_effect = {
+            index = 1
+            progress_value = global_var:ffpa_sc_crisis_$CRISIS$_score
+        }
+        if = {
+            limit = { exists = global_var:ffpa_sc_crisis_$CRISIS$_right.ruler }
+            com_set_situation_right_character = { character = global_var:ffpa_sc_crisis_$CRISIS$_right.ruler }
+        }
+        else = { com_remove_situation_right_character = yes }
+        com_update_indexed_situation_phase_progress_effect = {
+            index = 2
+            progress_value = { value = 100 subtract = global_var:ffpa_sc_crisis_$CRISIS$_score }
+        }
+    }
+}

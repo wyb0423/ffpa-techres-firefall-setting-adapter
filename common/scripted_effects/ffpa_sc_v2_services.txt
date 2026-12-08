@@ -1,0 +1,436 @@
+# A loan belongs to its borrower. The signing bank remains the payee after relocation or withdrawal.
+ffpa_sc_v2_borrow = {
+    if = {
+        limit = { ffpa_sc_v2_can_borrow = yes }
+        set_global_variable = ffpa_sc_loans_issued
+        set_variable = { name = ffpa_sc_loan_bank value = global_var:ffpa_sc_hq_recon_bank_host }
+        set_variable = { name = ffpa_sc_loan_tier value = ffpa_sc_v2_gdp_tier }
+        set_variable = { name = ffpa_sc_loan_months value = 60 }
+        set_variable = { name = ffpa_sc_bank_action_cooldown value = 60 }
+        if = {
+            limit = { var:ffpa_sc_loan_tier = 1 }
+            add_treasury = 13000
+            add_modifier = { name = ffpa_sc_v2_loan_repay_1_modifier }
+            var:ffpa_sc_loan_bank = {
+                if = {
+                    limit = { NOT = { has_variable = ffpa_sc_lender } }
+                    set_variable = ffpa_sc_lender
+                    set_variable = { name = ffpa_sc_loan_count_1 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_2 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_3 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_4 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_5 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_6 value = 0 }
+                }
+                change_variable = { name = ffpa_sc_loan_count_1 add = 1 }
+                ffpa_sc_v2_pay_dividend = { TIER = 1 }
+            }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_loan_tier = 2 }
+            add_treasury = 65000
+            add_modifier = { name = ffpa_sc_v2_loan_repay_2_modifier }
+            var:ffpa_sc_loan_bank = {
+                if = {
+                    limit = { NOT = { has_variable = ffpa_sc_lender } }
+                    set_variable = ffpa_sc_lender
+                    set_variable = { name = ffpa_sc_loan_count_1 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_2 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_3 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_4 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_5 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_6 value = 0 }
+                }
+                change_variable = { name = ffpa_sc_loan_count_2 add = 1 }
+                ffpa_sc_v2_pay_dividend = { TIER = 2 }
+            }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_loan_tier = 3 }
+            add_treasury = 260000
+            add_modifier = { name = ffpa_sc_v2_loan_repay_3_modifier }
+            var:ffpa_sc_loan_bank = {
+                if = {
+                    limit = { NOT = { has_variable = ffpa_sc_lender } }
+                    set_variable = ffpa_sc_lender
+                    set_variable = { name = ffpa_sc_loan_count_1 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_2 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_3 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_4 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_5 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_6 value = 0 }
+                }
+                change_variable = { name = ffpa_sc_loan_count_3 add = 1 }
+                ffpa_sc_v2_pay_dividend = { TIER = 3 }
+            }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_loan_tier = 4 }
+            add_treasury = 780000
+            add_modifier = { name = ffpa_sc_v2_loan_repay_4_modifier }
+            var:ffpa_sc_loan_bank = {
+                if = {
+                    limit = { NOT = { has_variable = ffpa_sc_lender } }
+                    set_variable = ffpa_sc_lender
+                    set_variable = { name = ffpa_sc_loan_count_1 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_2 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_3 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_4 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_5 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_6 value = 0 }
+                }
+                change_variable = { name = ffpa_sc_loan_count_4 add = 1 }
+                ffpa_sc_v2_pay_dividend = { TIER = 4 }
+            }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_loan_tier = 5 }
+            add_treasury = 2600000
+            add_modifier = { name = ffpa_sc_v2_loan_repay_5_modifier }
+            var:ffpa_sc_loan_bank = {
+                if = {
+                    limit = { NOT = { has_variable = ffpa_sc_lender } }
+                    set_variable = ffpa_sc_lender
+                    set_variable = { name = ffpa_sc_loan_count_1 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_2 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_3 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_4 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_5 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_6 value = 0 }
+                }
+                change_variable = { name = ffpa_sc_loan_count_5 add = 1 }
+                ffpa_sc_v2_pay_dividend = { TIER = 5 }
+            }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_loan_tier = 6 }
+            add_treasury = 7800000
+            add_modifier = { name = ffpa_sc_v2_loan_repay_6_modifier }
+            var:ffpa_sc_loan_bank = {
+                if = {
+                    limit = { NOT = { has_variable = ffpa_sc_lender } }
+                    set_variable = ffpa_sc_lender
+                    set_variable = { name = ffpa_sc_loan_count_1 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_2 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_3 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_4 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_5 value = 0 }
+                    set_variable = { name = ffpa_sc_loan_count_6 value = 0 }
+                }
+                change_variable = { name = ffpa_sc_loan_count_6 add = 1 }
+                ffpa_sc_v2_pay_dividend = { TIER = 6 }
+            }
+        }
+    }
+}
+
+ffpa_sc_v2_loan_tick = {
+    if = {
+        limit = { var:ffpa_sc_loan_months > 0 }
+        change_variable = { name = ffpa_sc_loan_months add = -1 }
+        if = {
+            limit = { var:ffpa_sc_loan_months = 0 }
+            if = {
+                limit = { var:ffpa_sc_loan_tier = 1 }
+                remove_modifier = ffpa_sc_v2_loan_repay_1_modifier
+            }
+            else_if = {
+                limit = { var:ffpa_sc_loan_tier = 2 }
+                remove_modifier = ffpa_sc_v2_loan_repay_2_modifier
+            }
+            else_if = {
+                limit = { var:ffpa_sc_loan_tier = 3 }
+                remove_modifier = ffpa_sc_v2_loan_repay_3_modifier
+            }
+            else_if = {
+                limit = { var:ffpa_sc_loan_tier = 4 }
+                remove_modifier = ffpa_sc_v2_loan_repay_4_modifier
+            }
+            else_if = {
+                limit = { var:ffpa_sc_loan_tier = 5 }
+                remove_modifier = ffpa_sc_v2_loan_repay_5_modifier
+            }
+            else_if = {
+                limit = { var:ffpa_sc_loan_tier = 6 }
+                remove_modifier = ffpa_sc_v2_loan_repay_6_modifier
+            }
+            set_variable = { name = ffpa_sc_loan_tier value = 0 }
+            remove_variable = ffpa_sc_loan_bank
+        }
+    }
+}
+
+ffpa_sc_v2_pay_dividend = {
+    set_variable = { name = ffpa_sc_loan_remainder value = var:ffpa_sc_loan_count_$TIER$ }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 1024 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -1024 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n1024_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_n1024_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n1024_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n1024_modifier
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 512 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -512 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n512_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_n512_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n512_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n512_modifier
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 256 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -256 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n256_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_n256_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n256_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n256_modifier
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 128 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -128 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n128_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_n128_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n128_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n128_modifier
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 64 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -64 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n64_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_n64_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n64_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n64_modifier
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 32 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -32 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n32_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_n32_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n32_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n32_modifier
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 16 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -16 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n16_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_n16_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n16_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n16_modifier
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 8 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -8 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n8_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_n8_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n8_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n8_modifier
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 4 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -4 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n4_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_n4_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n4_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n4_modifier
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 2 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -2 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n2_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_n2_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n2_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_n2_modifier
+        }
+    }
+    if = {
+        limit = { var:ffpa_sc_loan_remainder >= 1 }
+        change_variable = { name = ffpa_sc_loan_remainder add = -1 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_modifier } }
+            add_modifier = { name = ffpa_sc_v2_loan_dividend_$TIER$_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_loan_dividend_$TIER$_modifier }
+            remove_modifier = ffpa_sc_v2_loan_dividend_$TIER$_modifier
+        }
+    }
+    remove_variable = ffpa_sc_loan_remainder
+}
+
+ffpa_sc_v2_reconcile_loans = {
+    if = {
+        limit = { has_global_variable = ffpa_sc_loans_issued }
+        every_country = {
+            limit = { has_variable = ffpa_sc_lender }
+            set_variable = { name = ffpa_sc_ledger_1 value = 0 }
+            set_variable = { name = ffpa_sc_ledger_2 value = 0 }
+            set_variable = { name = ffpa_sc_ledger_3 value = 0 }
+            set_variable = { name = ffpa_sc_ledger_4 value = 0 }
+            set_variable = { name = ffpa_sc_ledger_5 value = 0 }
+            set_variable = { name = ffpa_sc_ledger_6 value = 0 }
+        }
+        every_country = {
+            limit = {
+                var:ffpa_sc_loan_months > 0
+                exists = var:ffpa_sc_loan_bank
+            }
+            if = {
+                limit = { var:ffpa_sc_loan_tier = 1 }
+                var:ffpa_sc_loan_bank = { change_variable = { name = ffpa_sc_ledger_1 add = 1 } }
+            }
+            else_if = {
+                limit = { var:ffpa_sc_loan_tier = 2 }
+                var:ffpa_sc_loan_bank = { change_variable = { name = ffpa_sc_ledger_2 add = 1 } }
+            }
+            else_if = {
+                limit = { var:ffpa_sc_loan_tier = 3 }
+                var:ffpa_sc_loan_bank = { change_variable = { name = ffpa_sc_ledger_3 add = 1 } }
+            }
+            else_if = {
+                limit = { var:ffpa_sc_loan_tier = 4 }
+                var:ffpa_sc_loan_bank = { change_variable = { name = ffpa_sc_ledger_4 add = 1 } }
+            }
+            else_if = {
+                limit = { var:ffpa_sc_loan_tier = 5 }
+                var:ffpa_sc_loan_bank = { change_variable = { name = ffpa_sc_ledger_5 add = 1 } }
+            }
+            else_if = {
+                limit = { var:ffpa_sc_loan_tier = 6 }
+                var:ffpa_sc_loan_bank = { change_variable = { name = ffpa_sc_ledger_6 add = 1 } }
+            }
+        }
+        every_country = {
+            limit = { has_variable = ffpa_sc_lender }
+            if = {
+                limit = { var:ffpa_sc_loan_count_1 != var:ffpa_sc_ledger_1 }
+                set_variable = { name = ffpa_sc_loan_count_1 value = var:ffpa_sc_ledger_1 }
+                ffpa_sc_v2_pay_dividend = { TIER = 1 }
+            }
+            if = {
+                limit = { var:ffpa_sc_loan_count_2 != var:ffpa_sc_ledger_2 }
+                set_variable = { name = ffpa_sc_loan_count_2 value = var:ffpa_sc_ledger_2 }
+                ffpa_sc_v2_pay_dividend = { TIER = 2 }
+            }
+            if = {
+                limit = { var:ffpa_sc_loan_count_3 != var:ffpa_sc_ledger_3 }
+                set_variable = { name = ffpa_sc_loan_count_3 value = var:ffpa_sc_ledger_3 }
+                ffpa_sc_v2_pay_dividend = { TIER = 3 }
+            }
+            if = {
+                limit = { var:ffpa_sc_loan_count_4 != var:ffpa_sc_ledger_4 }
+                set_variable = { name = ffpa_sc_loan_count_4 value = var:ffpa_sc_ledger_4 }
+                ffpa_sc_v2_pay_dividend = { TIER = 4 }
+            }
+            if = {
+                limit = { var:ffpa_sc_loan_count_5 != var:ffpa_sc_ledger_5 }
+                set_variable = { name = ffpa_sc_loan_count_5 value = var:ffpa_sc_ledger_5 }
+                ffpa_sc_v2_pay_dividend = { TIER = 5 }
+            }
+            if = {
+                limit = { var:ffpa_sc_loan_count_6 != var:ffpa_sc_ledger_6 }
+                set_variable = { name = ffpa_sc_loan_count_6 value = var:ffpa_sc_ledger_6 }
+                ffpa_sc_v2_pay_dividend = { TIER = 6 }
+            }
+        }
+    }
+}
+
+ffpa_sc_v2_certify = {
+    if = {
+        limit = { ffpa_sc_v2_can_certify = { CATEGORY = $CATEGORY$ } }
+        add_treasury = { value = gdp multiply = -0.001 }
+        set_variable = { name = ffpa_sc_academy_action_cooldown value = 48 }
+        if = {
+            limit = { ffpa_sc_v2_const_1 = $CATEGORY$ }
+            add_modifier = { name = ffpa_sc_v2_certify_production_modifier months = 36 }
+        }
+        else_if = {
+            limit = { ffpa_sc_v2_const_2 = $CATEGORY$ }
+            add_modifier = { name = ffpa_sc_v2_certify_society_modifier months = 36 }
+        }
+        else_if = {
+            limit = { ffpa_sc_v2_const_3 = $CATEGORY$ }
+            add_modifier = { name = ffpa_sc_v2_certify_military_modifier months = 36 }
+        }
+    }
+}
+
+ffpa_sc_v2_recover = {
+    if = {
+        limit = { ffpa_sc_v2_can_recover = yes }
+        add_treasury = { value = gdp multiply = -0.0005 }
+        set_variable = { name = ffpa_sc_health_action_cooldown value = 48 }
+        add_modifier = { name = ffpa_sc_v2_recovery_modifier months = 36 }
+    }
+}
+
+ffpa_sc_v2_escort = {
+    if = {
+        limit = { ffpa_sc_v2_can_escort = yes }
+        add_treasury = { value = gdp multiply = -0.0005 }
+        set_variable = { name = ffpa_sc_maritime_action_cooldown value = 48 }
+        add_modifier = { name = ffpa_sc_v2_escort_modifier months = 36 }
+    }
+}

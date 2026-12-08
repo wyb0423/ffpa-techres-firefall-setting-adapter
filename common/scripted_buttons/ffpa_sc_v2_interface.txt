@@ -1,0 +1,778 @@
+ffpa_sc_v2_endorse_button = {
+    name = ffpa_sc_v2_endorse_button
+    desc = ffpa_sc_v2_endorse_button_desc
+    visible = {
+        ffpa_sc_member = yes
+        global_var:ffpa_sc_regular_month < 36
+        NOT = { has_variable = ffpa_sc_agenda_menu }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = {
+                ffpa_sc_member = yes
+                global_var:ffpa_sc_regular_month < 36
+                NOT = { has_variable = ffpa_sc_agenda_menu }
+            }
+        }
+    }
+    effect = { set_variable = ffpa_sc_agenda_menu }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_close = {
+    name = ffpa_sc_v2_endorse_button_close
+    desc = ffpa_sc_v2_endorse_button_close_desc
+    visible = { has_variable = ffpa_sc_agenda_menu }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { has_variable = ffpa_sc_agenda_menu }
+        }
+    }
+    effect = { remove_variable = ffpa_sc_agenda_menu }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_1 = {
+    name = ffpa_sc_v2_endorse_button_1
+    desc = ffpa_sc_v2_endorse_button_1_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 1 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 1 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 1 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_2 = {
+    name = ffpa_sc_v2_endorse_button_2
+    desc = ffpa_sc_v2_endorse_button_2_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 2 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 2 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 2 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_3 = {
+    name = ffpa_sc_v2_endorse_button_3
+    desc = ffpa_sc_v2_endorse_button_3_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 3 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 3 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 3 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_4 = {
+    name = ffpa_sc_v2_endorse_button_4
+    desc = ffpa_sc_v2_endorse_button_4_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 4 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 4 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 4 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_5 = {
+    name = ffpa_sc_v2_endorse_button_5
+    desc = ffpa_sc_v2_endorse_button_5_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 5 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 5 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 5 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_6 = {
+    name = ffpa_sc_v2_endorse_button_6
+    desc = ffpa_sc_v2_endorse_button_6_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 6 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 6 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 6 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_7 = {
+    name = ffpa_sc_v2_endorse_button_7
+    desc = ffpa_sc_v2_endorse_button_7_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 7 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 7 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 7 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_8 = {
+    name = ffpa_sc_v2_endorse_button_8
+    desc = ffpa_sc_v2_endorse_button_8_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 8 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 8 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 8 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_9 = {
+    name = ffpa_sc_v2_endorse_button_9
+    desc = ffpa_sc_v2_endorse_button_9_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 9 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 9 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 9 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_10 = {
+    name = ffpa_sc_v2_endorse_button_10
+    desc = ffpa_sc_v2_endorse_button_10_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 10 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 10 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 10 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_11 = {
+    name = ffpa_sc_v2_endorse_button_11
+    desc = ffpa_sc_v2_endorse_button_11_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 11 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 11 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 11 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_endorse_button_12 = {
+    name = ffpa_sc_v2_endorse_button_12
+    desc = ffpa_sc_v2_endorse_button_12_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_endorse = { MOTION = 12 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_endorse
+            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 12 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_endorse = { MOTION = 12 }
+        remove_variable = ffpa_sc_agenda_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_withdraw_endorsement_button = {
+    name = ffpa_sc_v2_withdraw_endorsement_button
+    desc = ffpa_sc_v2_withdraw_endorsement_button_desc
+    visible = {
+        has_variable = ffpa_sc_agenda_menu
+        ffpa_sc_v2_can_withdraw_endorsement = yes
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_withdraw_endorsement
+            hidden_trigger = { ffpa_sc_v2_can_withdraw_endorsement = yes }
+        }
+    }
+    effect = { ffpa_sc_v2_withdraw_endorsement = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_regular_button_against = {
+    name = ffpa_sc_v2_vote_regular_button_against
+    desc = ffpa_sc_v2_vote_regular_button_against_desc
+    visible = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = -1 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_vote
+            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = -1 } }
+        }
+    }
+    effect = { ffpa_sc_v2_vote = { TRACK = regular CHOICE = -1 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_regular_button_neutral = {
+    name = ffpa_sc_v2_vote_regular_button_neutral
+    desc = ffpa_sc_v2_vote_regular_button_neutral_desc
+    visible = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 0 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_vote
+            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 0 } }
+        }
+    }
+    effect = { ffpa_sc_v2_vote = { TRACK = regular CHOICE = 0 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_regular_button_support = {
+    name = ffpa_sc_v2_vote_regular_button_support
+    desc = ffpa_sc_v2_vote_regular_button_support_desc
+    visible = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 1 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_vote
+            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 1 } }
+        }
+    }
+    effect = { ffpa_sc_v2_vote = { TRACK = regular CHOICE = 1 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_emergency_button_against = {
+    name = ffpa_sc_v2_vote_emergency_button_against
+    desc = ffpa_sc_v2_vote_emergency_button_against_desc
+    visible = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = -1 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_vote
+            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = -1 } }
+        }
+    }
+    effect = { ffpa_sc_v2_vote = { TRACK = emergency CHOICE = -1 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_emergency_button_neutral = {
+    name = ffpa_sc_v2_vote_emergency_button_neutral
+    desc = ffpa_sc_v2_vote_emergency_button_neutral_desc
+    visible = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = 0 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_vote
+            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = 0 } }
+        }
+    }
+    effect = { ffpa_sc_v2_vote = { TRACK = emergency CHOICE = 0 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_emergency_button_support = {
+    name = ffpa_sc_v2_vote_emergency_button_support
+    desc = ffpa_sc_v2_vote_emergency_button_support_desc
+    visible = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = 1 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_vote
+            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = 1 } }
+        }
+    }
+    effect = { ffpa_sc_v2_vote = { TRACK = emergency CHOICE = 1 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_bid_button_0 = {
+    name = ffpa_sc_v2_vote_bid_button_0
+    desc = ffpa_sc_v2_vote_bid_button_0_desc
+    visible = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 0 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_vote_bid
+            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 0 } }
+        }
+    }
+    effect = { ffpa_sc_v2_vote_bid = { CANDIDATE = 0 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_bid_button_1 = {
+    name = ffpa_sc_v2_vote_bid_button_1
+    desc = ffpa_sc_v2_vote_bid_button_1_desc
+    visible = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 1 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_vote_bid
+            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 1 } }
+        }
+    }
+    effect = { ffpa_sc_v2_vote_bid = { CANDIDATE = 1 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_bid_button_2 = {
+    name = ffpa_sc_v2_vote_bid_button_2
+    desc = ffpa_sc_v2_vote_bid_button_2_desc
+    visible = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 2 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_vote_bid
+            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 2 } }
+        }
+    }
+    effect = { ffpa_sc_v2_vote_bid = { CANDIDATE = 2 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_bid_button_3 = {
+    name = ffpa_sc_v2_vote_bid_button_3
+    desc = ffpa_sc_v2_vote_bid_button_3_desc
+    visible = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 3 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_vote_bid
+            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 3 } }
+        }
+    }
+    effect = { ffpa_sc_v2_vote_bid = { CANDIDATE = 3 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_reform_button = {
+    name = ffpa_sc_v2_reform_button
+    desc = ffpa_sc_v2_reform_button_desc
+    visible = { ffpa_sc_v2_can_reform = yes }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_reform
+            hidden_trigger = { ffpa_sc_v2_can_reform = yes }
+        }
+    }
+    effect = { ffpa_sc_v2_reform = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_relinquish_hq_button = {
+    name = ffpa_sc_v2_relinquish_hq_button
+    desc = ffpa_sc_v2_relinquish_hq_button_desc
+    visible = { ffpa_sc_v2_can_relinquish_hq = yes }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_relinquish_hq
+            hidden_trigger = { ffpa_sc_v2_can_relinquish_hq = yes }
+        }
+    }
+    effect = { ffpa_sc_v2_relinquish_hq = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_borrow_button = {
+    name = ffpa_sc_v2_borrow_button
+    desc = ffpa_sc_v2_borrow_button_desc
+    visible = { ffpa_sc_v2_can_borrow = yes }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_borrow
+            hidden_trigger = { ffpa_sc_v2_can_borrow = yes }
+        }
+    }
+    effect = { ffpa_sc_v2_borrow = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_recover_button = {
+    name = ffpa_sc_v2_recover_button
+    desc = ffpa_sc_v2_recover_button_desc
+    visible = { ffpa_sc_v2_can_recover = yes }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_recover
+            hidden_trigger = { ffpa_sc_v2_can_recover = yes }
+        }
+    }
+    effect = { ffpa_sc_v2_recover = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_escort_button = {
+    name = ffpa_sc_v2_escort_button
+    desc = ffpa_sc_v2_escort_button_desc
+    visible = { ffpa_sc_v2_can_escort = yes }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_escort
+            hidden_trigger = { ffpa_sc_v2_can_escort = yes }
+        }
+    }
+    effect = { ffpa_sc_v2_escort = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_certify_button = {
+    name = ffpa_sc_v2_certify_button
+    desc = ffpa_sc_v2_certify_button_desc
+    visible = {
+        ffpa_sc_v2_can_certify = { CATEGORY = 1 }
+        NOT = { has_variable = ffpa_sc_certify_menu }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_certify
+            hidden_trigger = {
+                ffpa_sc_v2_can_certify = { CATEGORY = 1 }
+                NOT = { has_variable = ffpa_sc_certify_menu }
+            }
+        }
+    }
+    effect = { set_variable = ffpa_sc_certify_menu }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_certify_button_1 = {
+    name = ffpa_sc_v2_certify_button_1
+    desc = ffpa_sc_v2_certify_button_1_desc
+    visible = {
+        has_variable = ffpa_sc_certify_menu
+        ffpa_sc_v2_can_certify = { CATEGORY = 1 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_certify
+            hidden_trigger = { ffpa_sc_v2_can_certify = { CATEGORY = 1 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_certify = { CATEGORY = 1 }
+        remove_variable = ffpa_sc_certify_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_certify_button_2 = {
+    name = ffpa_sc_v2_certify_button_2
+    desc = ffpa_sc_v2_certify_button_2_desc
+    visible = {
+        has_variable = ffpa_sc_certify_menu
+        ffpa_sc_v2_can_certify = { CATEGORY = 2 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_certify
+            hidden_trigger = { ffpa_sc_v2_can_certify = { CATEGORY = 2 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_certify = { CATEGORY = 2 }
+        remove_variable = ffpa_sc_certify_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_certify_button_3 = {
+    name = ffpa_sc_v2_certify_button_3
+    desc = ffpa_sc_v2_certify_button_3_desc
+    visible = {
+        has_variable = ffpa_sc_certify_menu
+        ffpa_sc_v2_can_certify = { CATEGORY = 3 }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_certify
+            hidden_trigger = { ffpa_sc_v2_can_certify = { CATEGORY = 3 } }
+        }
+    }
+    effect = {
+        ffpa_sc_v2_certify = { CATEGORY = 3 }
+        remove_variable = ffpa_sc_certify_menu
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_start_emergency_button_select_1 = {
+    name = ffpa_sc_v2_start_emergency_button_select_1
+    desc = ffpa_sc_v2_start_emergency_button_select_1_desc
+    visible = { ffpa_sc_v2_can_select_target_1 = yes }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_select_target
+            hidden_trigger = { ffpa_sc_v2_can_select_target_1 = yes }
+        }
+    }
+    effect = { ffpa_sc_v2_select_target_1 = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_start_emergency_button_1 = {
+    name = ffpa_sc_v2_start_emergency_button_1
+    desc = ffpa_sc_v2_start_emergency_button_1_desc
+    visible = { ffpa_sc_v2_can_emergency = { KIND = 1 TARGET = var:ffpa_sc_target_1 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_start_emergency
+            hidden_trigger = { ffpa_sc_v2_can_emergency = { KIND = 1 TARGET = var:ffpa_sc_target_1 } }
+        }
+    }
+    effect = { ffpa_sc_v2_start_emergency = { KIND = 1 TARGET = var:ffpa_sc_target_1 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_start_emergency_button_select_2 = {
+    name = ffpa_sc_v2_start_emergency_button_select_2
+    desc = ffpa_sc_v2_start_emergency_button_select_2_desc
+    visible = { ffpa_sc_v2_can_select_target_2 = yes }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_select_target
+            hidden_trigger = { ffpa_sc_v2_can_select_target_2 = yes }
+        }
+    }
+    effect = { ffpa_sc_v2_select_target_2 = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_start_emergency_button_2 = {
+    name = ffpa_sc_v2_start_emergency_button_2
+    desc = ffpa_sc_v2_start_emergency_button_2_desc
+    visible = { ffpa_sc_v2_can_emergency = { KIND = 2 TARGET = var:ffpa_sc_target_2 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_start_emergency
+            hidden_trigger = { ffpa_sc_v2_can_emergency = { KIND = 2 TARGET = var:ffpa_sc_target_2 } }
+        }
+    }
+    effect = { ffpa_sc_v2_start_emergency = { KIND = 2 TARGET = var:ffpa_sc_target_2 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_choose_side_button_hegemony_0 = {
+    name = ffpa_sc_v2_choose_side_button_hegemony_0
+    desc = ffpa_sc_v2_choose_side_button_hegemony_0_desc
+    visible = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 0 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_choose_side
+            hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 0 } }
+        }
+    }
+    effect = { ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 0 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_choose_side_button_hegemony_1 = {
+    name = ffpa_sc_v2_choose_side_button_hegemony_1
+    desc = ffpa_sc_v2_choose_side_button_hegemony_1_desc
+    visible = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 1 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_choose_side
+            hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 1 } }
+        }
+    }
+    effect = { ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 1 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_contribute_button_hegemony_1 = {
+    name = ffpa_sc_v2_contribute_button_hegemony_1
+    desc = ffpa_sc_v2_contribute_button_hegemony_1_desc
+    visible = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 1 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_contribute
+            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 1 } }
+        }
+    }
+    effect = { ffpa_sc_v2_contribute = { CRISIS = hegemony SIDE = 1 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_choose_side_button_hegemony_2 = {
+    name = ffpa_sc_v2_choose_side_button_hegemony_2
+    desc = ffpa_sc_v2_choose_side_button_hegemony_2_desc
+    visible = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 2 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_choose_side
+            hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 2 } }
+        }
+    }
+    effect = { ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 2 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_contribute_button_hegemony_2 = {
+    name = ffpa_sc_v2_contribute_button_hegemony_2
+    desc = ffpa_sc_v2_contribute_button_hegemony_2_desc
+    visible = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 2 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_contribute
+            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 2 } }
+        }
+    }
+    effect = { ffpa_sc_v2_contribute = { CRISIS = hegemony SIDE = 2 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_choose_side_button_migration_0 = {
+    name = ffpa_sc_v2_choose_side_button_migration_0
+    desc = ffpa_sc_v2_choose_side_button_migration_0_desc
+    visible = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 0 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_choose_side
+            hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 0 } }
+        }
+    }
+    effect = { ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 0 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_choose_side_button_migration_1 = {
+    name = ffpa_sc_v2_choose_side_button_migration_1
+    desc = ffpa_sc_v2_choose_side_button_migration_1_desc
+    visible = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 1 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_choose_side
+            hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 1 } }
+        }
+    }
+    effect = { ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 1 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_contribute_button_migration_1 = {
+    name = ffpa_sc_v2_contribute_button_migration_1
+    desc = ffpa_sc_v2_contribute_button_migration_1_desc
+    visible = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 1 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_contribute
+            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 1 } }
+        }
+    }
+    effect = { ffpa_sc_v2_contribute = { CRISIS = migration SIDE = 1 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_choose_side_button_migration_2 = {
+    name = ffpa_sc_v2_choose_side_button_migration_2
+    desc = ffpa_sc_v2_choose_side_button_migration_2_desc
+    visible = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 2 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_choose_side
+            hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 2 } }
+        }
+    }
+    effect = { ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 2 } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_contribute_button_migration_2 = {
+    name = ffpa_sc_v2_contribute_button_migration_2
+    desc = ffpa_sc_v2_contribute_button_migration_2_desc
+    visible = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 2 } }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_contribute
+            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 2 } }
+        }
+    }
+    effect = { ffpa_sc_v2_contribute = { CRISIS = migration SIDE = 2 } }
+    ai_chance = { value = 0 }
+}

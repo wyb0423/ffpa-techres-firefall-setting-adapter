@@ -1,0 +1,262 @@
+# Lists belong to the seller. Each list contains the buyers for one direction of one live round.
+ffpa_sc_v2_register_pledge = {
+    if = {
+        limit = { ffpa_sc_v2_can_pledge = { TRACK = $TRACK$ CHOICE = $CHOICE$ BUYER = $BUYER$ } }
+        add_to_variable_list = { name = ffpa_sc_$TRACK$_buyers_$CHOICE$ target = $BUYER$ }
+        $BUYER$ = { change_variable = { name = ffpa_sc_$TRACK$_purchases add = 1 } }
+        ffpa_sc_v2_tally = { TRACK = $TRACK$ }
+    }
+}
+
+ffpa_sc_v2_unregister_pledge = {
+    if = {
+        limit = { is_target_in_variable_list = { name = ffpa_sc_$TRACK$_buyers_$CHOICE$ target = $BUYER$ } }
+        remove_list_variable = { name = ffpa_sc_$TRACK$_buyers_$CHOICE$ target = $BUYER$ }
+        ffpa_sc_v2_tally = { TRACK = $TRACK$ }
+    }
+}
+
+ffpa_sc_v2_refresh_pledges = {
+    remove_variable = ffpa_sc_$TRACK$_pledge_support
+    remove_variable = ffpa_sc_$TRACK$_pledge_against
+    remove_variable = ffpa_sc_$TRACK$_forced_neutral
+    set_variable = { name = ffpa_sc_$TRACK$_effective_vote value = var:ffpa_sc_$TRACK$_vote }
+    if = {
+        limit = {
+            any_in_list = {
+                variable = ffpa_sc_$TRACK$_buyers_support
+                ffpa_sc_member = yes
+                has_variable = ffpa_sc_$TRACK$_eligible
+            }
+        }
+        set_variable = ffpa_sc_$TRACK$_pledge_support
+    }
+    if = {
+        limit = {
+            any_in_list = {
+                variable = ffpa_sc_$TRACK$_buyers_against
+                ffpa_sc_member = yes
+                has_variable = ffpa_sc_$TRACK$_eligible
+            }
+        }
+        set_variable = ffpa_sc_$TRACK$_pledge_against
+    }
+    if = {
+        limit = {
+            has_variable = ffpa_sc_$TRACK$_pledge_support
+            has_variable = ffpa_sc_$TRACK$_pledge_against
+        }
+        set_variable = ffpa_sc_$TRACK$_forced_neutral
+        set_variable = { name = ffpa_sc_$TRACK$_effective_vote value = 0 }
+    }
+    else_if = {
+        limit = { has_variable = ffpa_sc_$TRACK$_pledge_support }
+        set_variable = { name = ffpa_sc_$TRACK$_effective_vote value = 1 }
+    }
+    else_if = {
+        limit = { has_variable = ffpa_sc_$TRACK$_pledge_against }
+        set_variable = { name = ffpa_sc_$TRACK$_effective_vote value = -1 }
+    }
+    ffpa_sc_v2_refresh_$TRACK$_bid = yes
+}
+
+ffpa_sc_v2_refresh_emergency_bid = {
+    # The emergency track has no candidates.
+}
+
+ffpa_sc_v2_refresh_regular_bid = {
+    remove_variable = ffpa_sc_bid_forced_neutral
+    set_variable = { name = ffpa_sc_bid_effective_choice value = 0 }
+    if = {
+        limit = { global_var:ffpa_sc_regular_motion >= 9 }
+        if = {
+            limit = {
+                var:ffpa_sc_bid_choice = 1
+                ffpa_sc_v2_slot_1 = yes
+            }
+            set_variable = { name = ffpa_sc_bid_effective_choice value = 1 }
+        }
+        else_if = {
+            limit = {
+                var:ffpa_sc_bid_choice = 2
+                ffpa_sc_v2_slot_2 = yes
+            }
+            set_variable = { name = ffpa_sc_bid_effective_choice value = 2 }
+        }
+        else_if = {
+            limit = {
+                var:ffpa_sc_bid_choice = 3
+                ffpa_sc_v2_slot_3 = yes
+            }
+            set_variable = { name = ffpa_sc_bid_effective_choice value = 3 }
+        }
+        set_variable = { name = ffpa_sc_promised_candidates value = 0 }
+        if = {
+            limit = {
+                ffpa_sc_v2_slot_1 = yes
+                is_target_in_variable_list = { name = ffpa_sc_regular_buyers_bid target = global_var:ffpa_sc_bid_candidate_1 }
+            }
+            change_variable = { name = ffpa_sc_promised_candidates add = 1 }
+            set_variable = { name = ffpa_sc_bid_effective_choice value = 1 }
+        }
+        if = {
+            limit = {
+                ffpa_sc_v2_slot_2 = yes
+                is_target_in_variable_list = { name = ffpa_sc_regular_buyers_bid target = global_var:ffpa_sc_bid_candidate_2 }
+            }
+            change_variable = { name = ffpa_sc_promised_candidates add = 1 }
+            set_variable = { name = ffpa_sc_bid_effective_choice value = 2 }
+        }
+        if = {
+            limit = {
+                ffpa_sc_v2_slot_3 = yes
+                is_target_in_variable_list = { name = ffpa_sc_regular_buyers_bid target = global_var:ffpa_sc_bid_candidate_3 }
+            }
+            change_variable = { name = ffpa_sc_promised_candidates add = 1 }
+            set_variable = { name = ffpa_sc_bid_effective_choice value = 3 }
+        }
+        if = {
+            limit = { var:ffpa_sc_promised_candidates > 1 }
+            set_variable = { name = ffpa_sc_bid_effective_choice value = 0 }
+            set_variable = ffpa_sc_bid_forced_neutral
+            set_variable = ffpa_sc_regular_forced_neutral
+        }
+    }
+}
+
+ffpa_sc_v2_verify_regular_articles = {
+    every_country = {
+        limit = {
+            has_variable = ffpa_sc_regular_eligible
+            OR = {
+                has_variable_list = ffpa_sc_regular_buyers_support
+                has_variable_list = ffpa_sc_regular_buyers_against
+                has_variable_list = ffpa_sc_regular_buyers_bid
+            }
+        }
+        save_scope_as = ffpa_sc_seller
+        clear_variable_list = ffpa_sc_expired_regular_support
+        every_in_list = {
+            variable = ffpa_sc_regular_buyers_support
+            limit = {
+                NOT = {
+                    any_scope_treaty = {
+                        binds = scope:ffpa_sc_seller
+                        any_scope_article = {
+                            has_type = ffpa_sc_pledge_support
+                            source_country = scope:ffpa_sc_seller
+                            target_country = prev.prev
+                        }
+                    }
+                }
+            }
+            scope:ffpa_sc_seller = { add_to_variable_list = { name = ffpa_sc_expired_regular_support target = prev } }
+        }
+        every_in_list = {
+            variable = ffpa_sc_expired_regular_support
+            scope:ffpa_sc_seller = { remove_list_variable = { name = ffpa_sc_regular_buyers_support target = prev } }
+        }
+        clear_variable_list = ffpa_sc_expired_regular_support
+        clear_variable_list = ffpa_sc_expired_regular_against
+        every_in_list = {
+            variable = ffpa_sc_regular_buyers_against
+            limit = {
+                NOT = {
+                    any_scope_treaty = {
+                        binds = scope:ffpa_sc_seller
+                        any_scope_article = {
+                            has_type = ffpa_sc_pledge_against
+                            source_country = scope:ffpa_sc_seller
+                            target_country = prev.prev
+                        }
+                    }
+                }
+            }
+            scope:ffpa_sc_seller = { add_to_variable_list = { name = ffpa_sc_expired_regular_against target = prev } }
+        }
+        every_in_list = {
+            variable = ffpa_sc_expired_regular_against
+            scope:ffpa_sc_seller = { remove_list_variable = { name = ffpa_sc_regular_buyers_against target = prev } }
+        }
+        clear_variable_list = ffpa_sc_expired_regular_against
+        clear_variable_list = ffpa_sc_expired_regular_bid
+        every_in_list = {
+            variable = ffpa_sc_regular_buyers_bid
+            limit = {
+                NOT = {
+                    any_scope_treaty = {
+                        binds = scope:ffpa_sc_seller
+                        any_scope_article = {
+                            has_type = ffpa_sc_pledge_bid
+                            source_country = scope:ffpa_sc_seller
+                            target_country = prev.prev
+                        }
+                    }
+                }
+            }
+            scope:ffpa_sc_seller = { add_to_variable_list = { name = ffpa_sc_expired_regular_bid target = prev } }
+        }
+        every_in_list = {
+            variable = ffpa_sc_expired_regular_bid
+            scope:ffpa_sc_seller = { remove_list_variable = { name = ffpa_sc_regular_buyers_bid target = prev } }
+        }
+        clear_variable_list = ffpa_sc_expired_regular_bid
+    }
+}
+
+ffpa_sc_v2_verify_emergency_articles = {
+    every_country = {
+        limit = {
+            has_variable = ffpa_sc_emergency_eligible
+            OR = {
+                has_variable_list = ffpa_sc_emergency_buyers_support
+                has_variable_list = ffpa_sc_emergency_buyers_against
+            }
+        }
+        save_scope_as = ffpa_sc_seller
+        clear_variable_list = ffpa_sc_expired_emergency_support
+        every_in_list = {
+            variable = ffpa_sc_emergency_buyers_support
+            limit = {
+                NOT = {
+                    any_scope_treaty = {
+                        binds = scope:ffpa_sc_seller
+                        any_scope_article = {
+                            has_type = ffpa_sc_pledge_emergency_support
+                            source_country = scope:ffpa_sc_seller
+                            target_country = prev.prev
+                        }
+                    }
+                }
+            }
+            scope:ffpa_sc_seller = { add_to_variable_list = { name = ffpa_sc_expired_emergency_support target = prev } }
+        }
+        every_in_list = {
+            variable = ffpa_sc_expired_emergency_support
+            scope:ffpa_sc_seller = { remove_list_variable = { name = ffpa_sc_emergency_buyers_support target = prev } }
+        }
+        clear_variable_list = ffpa_sc_expired_emergency_support
+        clear_variable_list = ffpa_sc_expired_emergency_against
+        every_in_list = {
+            variable = ffpa_sc_emergency_buyers_against
+            limit = {
+                NOT = {
+                    any_scope_treaty = {
+                        binds = scope:ffpa_sc_seller
+                        any_scope_article = {
+                            has_type = ffpa_sc_pledge_emergency_against
+                            source_country = scope:ffpa_sc_seller
+                            target_country = prev.prev
+                        }
+                    }
+                }
+            }
+            scope:ffpa_sc_seller = { add_to_variable_list = { name = ffpa_sc_expired_emergency_against target = prev } }
+        }
+        every_in_list = {
+            variable = ffpa_sc_expired_emergency_against
+            scope:ffpa_sc_seller = { remove_list_variable = { name = ffpa_sc_emergency_buyers_against target = prev } }
+        }
+        clear_variable_list = ffpa_sc_expired_emergency_against
+    }
+}

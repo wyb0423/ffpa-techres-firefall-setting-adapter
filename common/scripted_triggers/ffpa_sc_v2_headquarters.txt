@@ -1,0 +1,162 @@
+ffpa_sc_v2_qualification_1 = {
+    ffpa_sc_v2_major = yes
+    var:ffpa_sc_gdp_rank <= 10
+    has_technology_researched = central_banking
+    in_default = no
+    scaled_debt < 0.50
+}
+
+ffpa_sc_v2_retain_recon_bank = {
+    ffpa_sc_member = yes
+    var:ffpa_sc_sanction_months <= 0
+    var:ffpa_sc_hq_kind = 1
+    exists = capital
+    capital = global_var:ffpa_sc_hq_recon_bank_state
+    capital = { has_building = building_ffpa_hq_recon_bank }
+    in_default = no
+}
+
+ffpa_sc_v2_qualification_2 = {
+    var:ffpa_sc_tech_rank <= 8
+    literacy_rate >= 0.60
+    capital = {
+        any_scope_building = {
+            is_building_type = building_university
+            level >= 10
+        }
+    }
+}
+
+ffpa_sc_v2_retain_academy = {
+    ffpa_sc_member = yes
+    var:ffpa_sc_sanction_months <= 0
+    var:ffpa_sc_hq_kind = 2
+    exists = capital
+    capital = global_var:ffpa_sc_hq_academy_state
+    capital = { has_building = building_ffpa_hq_academy }
+    literacy_rate >= 0.45
+    capital = {
+        any_scope_building = {
+            is_building_type = building_university
+            level >= 5
+        }
+    }
+}
+
+ffpa_sc_v2_qualification_3 = {
+    OR = {
+        has_law_or_variant = law_type:law_public_health_insurance
+        has_law_or_variant = law_type:law_charitable_health_system
+    }
+    NOT = { has_law_or_variant = law_type:law_no_health_system }
+    NOT = { has_law_or_variant = law_type:law_private_health_insurance }
+    has_law_or_variant = law_type:law_slavery_banned
+    NOT = { has_law_or_variant = law_type:law_child_labor_allowed }
+    institution_investment_level = { institution = institution_health_system value >= 3 }
+    average_sol >= 12
+}
+
+ffpa_sc_v2_retain_health = {
+    ffpa_sc_member = yes
+    var:ffpa_sc_sanction_months <= 0
+    var:ffpa_sc_hq_kind = 3
+    exists = capital
+    capital = global_var:ffpa_sc_hq_health_state
+    capital = { has_building = building_ffpa_hq_health }
+    NOT = { has_law_or_variant = law_type:law_no_health_system }
+    NOT = { has_law_or_variant = law_type:law_private_health_insurance }
+    has_law_or_variant = law_type:law_slavery_banned
+    NOT = { has_law_or_variant = law_type:law_child_labor_allowed }
+}
+
+ffpa_sc_v2_qualification_4 = {
+    any_scope_state = { is_coastal = yes has_building = building_port }
+    ffpa_sc_v2_ports >= 15
+    NOT = { has_law_or_variant = law_type:law_isolationism }
+    var:ffpa_sc_prestige_rank <= 10
+}
+
+ffpa_sc_v2_retain_maritime = {
+    ffpa_sc_member = yes
+    var:ffpa_sc_sanction_months <= 0
+    var:ffpa_sc_hq_kind = 4
+    exists = capital
+    capital = global_var:ffpa_sc_hq_maritime_state
+    capital = { has_building = building_ffpa_hq_maritime }
+    any_scope_state = { is_coastal = yes has_building = building_port }
+    NOT = { has_law_or_variant = law_type:law_isolationism }
+}
+
+ffpa_sc_v2_can_bid = {
+    ffpa_sc_member = yes
+    var:ffpa_sc_sanction_months <= 0
+    OR = {
+        var:ffpa_sc_hq_kind = 0
+        var:ffpa_sc_hq_kind = $HQ$
+    }
+    ffpa_sc_v2_qualification_$HQ$ = yes
+}
+
+ffpa_sc_v2_bid_eligible_now = {
+    OR = {
+        AND = {
+            global_var:ffpa_sc_regular_hq = 1
+            ffpa_sc_v2_can_bid = { HQ = 1 }
+        }
+        AND = {
+            global_var:ffpa_sc_regular_hq = 2
+            ffpa_sc_v2_can_bid = { HQ = 2 }
+        }
+        AND = {
+            global_var:ffpa_sc_regular_hq = 3
+            ffpa_sc_v2_can_bid = { HQ = 3 }
+        }
+        AND = {
+            global_var:ffpa_sc_regular_hq = 4
+            ffpa_sc_v2_can_bid = { HQ = 4 }
+        }
+    }
+}
+
+ffpa_sc_v2_can_relinquish_hq = { var:ffpa_sc_hq_kind > 0 }
+
+ffpa_sc_v2_can_bid_commit = {
+    has_variable = ffpa_sc_regular_eligible
+    has_global_variable = ffpa_sc_ballot_open
+    var:ffpa_sc_hq_bid_rank > 0
+    ffpa_sc_v2_bid_eligible_now = yes
+    scope:ffpa_sc_event_round = global_var:ffpa_sc_regular_round
+    scope:ffpa_sc_event_hq = global_var:ffpa_sc_regular_hq
+    NOT = { var:ffpa_sc_bid_committed_round ?= global_var:ffpa_sc_regular_round }
+    ffpa_sc_v2_zero <= $MODE$
+    ffpa_sc_v2_const_2 >= $MODE$
+}
+
+ffpa_sc_v2_can_hq_choice = {
+    exists = scope:ffpa_sc_event_hq
+    scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
+    scope:ffpa_sc_event_hq = var:ffpa_sc_hq_kind
+    ffpa_sc_v2_hq_choice_mode_$MODE$ = yes
+}
+
+ffpa_sc_v2_hq_choice_mode_1 = {
+    var:ffpa_sc_hq_kind > 0
+    NOT = { has_variable = ffpa_sc_hq_opening_handled }
+    scope:ffpa_sc_event_round = var:ffpa_sc_hq_awarded_round
+}
+
+ffpa_sc_v2_hq_choice_mode_2 = {
+    var:ffpa_sc_hq_kind > 0
+    NOT = { has_variable = ffpa_sc_hq_opening_handled }
+    scope:ffpa_sc_event_round = var:ffpa_sc_hq_awarded_round
+}
+
+ffpa_sc_v2_hq_choice_mode_3 = {
+    has_variable = ffpa_sc_hq_warning
+    NOT = { has_variable = ffpa_sc_hq_warning_handled }
+}
+
+ffpa_sc_v2_hq_choice_mode_4 = {
+    has_variable = ffpa_sc_hq_warning
+    NOT = { has_variable = ffpa_sc_hq_warning_handled }
+}

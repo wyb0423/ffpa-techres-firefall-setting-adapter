@@ -1,0 +1,39 @@
+pmg_ffpa_hq_recon_bank = {
+    texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+    ai_selection = most_productive
+    production_methods = {
+        pm_ffpa_bank_sovereign_credit
+        pm_ffpa_bank_capital_hub
+        pm_ffpa_bank_clearing_reserve
+    }
+}
+
+pmg_ffpa_hq_academy = {
+    texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+    ai_selection = most_productive
+    production_methods = {
+        pm_ffpa_academy_frontier
+        pm_ffpa_academy_applied
+        pm_ffpa_academy_open_net
+    }
+}
+
+pmg_ffpa_hq_health = {
+    texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+    ai_selection = most_productive
+    production_methods = {
+        pm_ffpa_health_recovery
+        pm_ffpa_health_resettlement
+        pm_ffpa_health_public_assim
+    }
+}
+
+pmg_ffpa_hq_maritime = {
+    texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+    ai_selection = most_productive
+    production_methods = {
+        pm_ffpa_maritime_freeport
+        pm_ffpa_maritime_escort
+        pm_ffpa_maritime_arbitration
+    }
+}

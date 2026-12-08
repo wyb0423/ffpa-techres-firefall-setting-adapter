@@ -149,13 +149,7 @@ institution_scores = {
 			value = 10
 		}
 		institution_schools = {
-   value = 10
-   if = {
-    limit = { var:ffpa_sc_task = 1 ffpa_sc_member = yes relative_bureaucracy >= 0.20 NOT = { institution_investment_level = { institution = institution_schools value >= 1 } } }
-    add = 100
-   }
-
-
+			value = 10
 		}
 		institution_police = {
 			value = 10

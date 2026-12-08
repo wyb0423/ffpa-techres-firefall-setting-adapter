@@ -1,0 +1,21 @@
+ffpa_sc_v2_can_select_target_1 = {
+    ffpa_sc_operational = yes
+    has_variable = ffpa_sc_council_member
+    var:ffpa_sc_emergency_cooldown = 0
+    NOT = { has_global_variable = ffpa_sc_emergency_ballot_open }
+    any_country = {
+        ffpa_sc_v2_emergency_target_1 = yes
+        NOT = { this = prev }
+    }
+}
+
+ffpa_sc_v2_can_select_target_2 = {
+    ffpa_sc_operational = yes
+    has_variable = ffpa_sc_council_member
+    var:ffpa_sc_emergency_cooldown = 0
+    NOT = { has_global_variable = ffpa_sc_emergency_ballot_open }
+    any_country = {
+        ffpa_sc_v2_emergency_target_2 = yes
+        NOT = { this = prev }
+    }
+}

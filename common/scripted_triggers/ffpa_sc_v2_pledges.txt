@@ -1,0 +1,205 @@
+ffpa_sc_v2_pledge_window_regular_support = {
+    ffpa_sc_v2_open_regular = yes
+    global_var:ffpa_sc_regular_motion <= 8
+}
+
+ffpa_sc_v2_ai_buy_regular_support = {
+    ffpa_sc_v2_pledge_window_regular_support = yes
+    OR = {
+        has_variable = ffpa_sc_council_member
+        ffpa_sc_v2_major = yes
+    }
+    NOT = { var:ffpa_sc_regular_purchases >= 2 }
+    global_var:ffpa_sc_regular_month <= 39
+    ffpa_sc_v2_close_vote = { TRACK = regular }
+    var:ffpa_sc_regular_vote = 1
+}
+
+ffpa_sc_v2_pair_regular_support = {
+    ffpa_sc_v2_pledge_window_regular_support = yes
+    has_variable = ffpa_sc_regular_eligible
+    var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+    $BUYER$ = {
+        ffpa_sc_member = yes
+        has_variable = ffpa_sc_regular_eligible
+        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+    }
+    NOT = { is_target_in_variable_list = { name = ffpa_sc_regular_buyers_support target = $BUYER$ } }
+    NOT = { is_target_in_variable_list = { name = ffpa_sc_regular_buyers_against target = $BUYER$ } }
+}
+
+ffpa_sc_v2_buyer_regular_support = {
+    trigger_if = {
+        limit = { $BUYER$ = { is_ai = yes } }
+        $BUYER$ = { ffpa_sc_v2_ai_buy_regular_support = yes }
+        var:ffpa_sc_diplo_weight >= 25
+        var:ffpa_sc_regular_vote = 0
+    }
+}
+
+ffpa_sc_v2_pledge_window_regular_against = {
+    ffpa_sc_v2_open_regular = yes
+    global_var:ffpa_sc_regular_motion <= 8
+}
+
+ffpa_sc_v2_ai_buy_regular_against = {
+    ffpa_sc_v2_pledge_window_regular_against = yes
+    OR = {
+        has_variable = ffpa_sc_council_member
+        ffpa_sc_v2_major = yes
+    }
+    NOT = { var:ffpa_sc_regular_purchases >= 2 }
+    global_var:ffpa_sc_regular_month <= 39
+    ffpa_sc_v2_close_vote = { TRACK = regular }
+    var:ffpa_sc_regular_vote = -1
+}
+
+ffpa_sc_v2_pair_regular_against = {
+    ffpa_sc_v2_pledge_window_regular_against = yes
+    has_variable = ffpa_sc_regular_eligible
+    var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+    $BUYER$ = {
+        ffpa_sc_member = yes
+        has_variable = ffpa_sc_regular_eligible
+        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+    }
+    NOT = { is_target_in_variable_list = { name = ffpa_sc_regular_buyers_against target = $BUYER$ } }
+    NOT = { is_target_in_variable_list = { name = ffpa_sc_regular_buyers_support target = $BUYER$ } }
+}
+
+ffpa_sc_v2_buyer_regular_against = {
+    trigger_if = {
+        limit = { $BUYER$ = { is_ai = yes } }
+        $BUYER$ = { ffpa_sc_v2_ai_buy_regular_against = yes }
+        var:ffpa_sc_diplo_weight >= 25
+        var:ffpa_sc_regular_vote = 0
+    }
+}
+
+ffpa_sc_v2_pledge_window_regular_bid = {
+    ffpa_sc_v2_open_regular = yes
+    global_var:ffpa_sc_regular_motion >= 9
+}
+
+ffpa_sc_v2_ai_buy_regular_bid = {
+    ffpa_sc_v2_pledge_window_regular_bid = yes
+    OR = {
+        has_variable = ffpa_sc_council_member
+        ffpa_sc_v2_major = yes
+    }
+    NOT = { var:ffpa_sc_regular_purchases >= 2 }
+    global_var:ffpa_sc_regular_month <= 39
+    ffpa_sc_v2_close_bid = yes
+    var:ffpa_sc_hq_bid_rank > 0
+}
+
+ffpa_sc_v2_pair_regular_bid = {
+    ffpa_sc_v2_pledge_window_regular_bid = yes
+    has_variable = ffpa_sc_regular_eligible
+    var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+    $BUYER$ = {
+        ffpa_sc_member = yes
+        has_variable = ffpa_sc_regular_eligible
+        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+        ffpa_sc_v2_bid_eligible_now = yes
+        var:ffpa_sc_hq_bid_rank > 0
+    }
+    NOT = { is_target_in_variable_list = { name = ffpa_sc_regular_buyers_bid target = $BUYER$ } }
+}
+
+ffpa_sc_v2_buyer_regular_bid = {
+    trigger_if = {
+        limit = { $BUYER$ = { is_ai = yes } }
+        $BUYER$ = { ffpa_sc_v2_ai_buy_regular_bid = yes }
+        var:ffpa_sc_diplo_weight >= 25
+        var:ffpa_sc_bid_choice = 0
+    }
+}
+
+ffpa_sc_v2_pledge_window_emergency_support = { ffpa_sc_v2_open_emergency = yes }
+
+ffpa_sc_v2_ai_buy_emergency_support = {
+    ffpa_sc_v2_pledge_window_emergency_support = yes
+    OR = {
+        has_variable = ffpa_sc_council_member
+        ffpa_sc_v2_major = yes
+    }
+    NOT = { var:ffpa_sc_emergency_purchases >= 2 }
+    ffpa_sc_v2_close_vote = { TRACK = emergency }
+    var:ffpa_sc_emergency_vote = 1
+}
+
+ffpa_sc_v2_pair_emergency_support = {
+    ffpa_sc_v2_pledge_window_emergency_support = yes
+    has_variable = ffpa_sc_emergency_eligible
+    var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+    $BUYER$ = {
+        ffpa_sc_member = yes
+        has_variable = ffpa_sc_emergency_eligible
+        var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+    }
+    NOT = { is_target_in_variable_list = { name = ffpa_sc_emergency_buyers_support target = $BUYER$ } }
+    NOT = { is_target_in_variable_list = { name = ffpa_sc_emergency_buyers_against target = $BUYER$ } }
+}
+
+ffpa_sc_v2_buyer_emergency_support = {
+    trigger_if = {
+        limit = { $BUYER$ = { is_ai = yes } }
+        $BUYER$ = { ffpa_sc_v2_ai_buy_emergency_support = yes }
+        var:ffpa_sc_diplo_weight >= 25
+        var:ffpa_sc_emergency_vote = 0
+    }
+}
+
+ffpa_sc_v2_pledge_window_emergency_against = { ffpa_sc_v2_open_emergency = yes }
+
+ffpa_sc_v2_ai_buy_emergency_against = {
+    ffpa_sc_v2_pledge_window_emergency_against = yes
+    OR = {
+        has_variable = ffpa_sc_council_member
+        ffpa_sc_v2_major = yes
+    }
+    NOT = { var:ffpa_sc_emergency_purchases >= 2 }
+    ffpa_sc_v2_close_vote = { TRACK = emergency }
+    var:ffpa_sc_emergency_vote = -1
+}
+
+ffpa_sc_v2_pair_emergency_against = {
+    ffpa_sc_v2_pledge_window_emergency_against = yes
+    has_variable = ffpa_sc_emergency_eligible
+    var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+    $BUYER$ = {
+        ffpa_sc_member = yes
+        has_variable = ffpa_sc_emergency_eligible
+        var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+    }
+    NOT = { is_target_in_variable_list = { name = ffpa_sc_emergency_buyers_against target = $BUYER$ } }
+    NOT = { is_target_in_variable_list = { name = ffpa_sc_emergency_buyers_support target = $BUYER$ } }
+}
+
+ffpa_sc_v2_buyer_emergency_against = {
+    trigger_if = {
+        limit = { $BUYER$ = { is_ai = yes } }
+        $BUYER$ = { ffpa_sc_v2_ai_buy_emergency_against = yes }
+        var:ffpa_sc_diplo_weight >= 25
+        var:ffpa_sc_emergency_vote = 0
+    }
+}
+
+ffpa_sc_v2_close_vote = {
+    global_var:ffpa_sc_$TRACK$_total_weight > 0
+    global_var:ffpa_sc_$TRACK$_support_weight <= { value = global_var:ffpa_sc_$TRACK$_against_weight add = { value = global_var:ffpa_sc_$TRACK$_total_weight multiply = 0.25 } }
+    global_var:ffpa_sc_$TRACK$_against_weight <= { value = global_var:ffpa_sc_$TRACK$_support_weight add = { value = global_var:ffpa_sc_$TRACK$_total_weight multiply = 0.25 } }
+}
+
+ffpa_sc_v2_close_bid = {
+    global_var:ffpa_sc_bid_candidate_count >= 2
+    global_var:ffpa_sc_bid_lead <= { value = global_var:ffpa_sc_regular_total_weight multiply = 0.25 }
+}
+
+ffpa_sc_v2_can_pledge = {
+    ffpa_sc_member = yes
+    NOT = { this = $BUYER$ }
+    ffpa_sc_v2_pair_$TRACK$_$CHOICE$ = { BUYER = $BUYER$ }
+    ffpa_sc_v2_buyer_$TRACK$_$CHOICE$ = { BUYER = $BUYER$ }
+}

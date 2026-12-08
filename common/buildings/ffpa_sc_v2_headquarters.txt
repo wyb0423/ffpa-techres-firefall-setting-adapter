@@ -1,0 +1,55 @@
+building_ffpa_hq_recon_bank = {
+    building_group = bg_ffpa_compact_hq
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_building_hq_recon_bank.dds"
+    city_type = city
+    unique = yes
+    expandable = no
+    downsizeable = no
+    buildable = no
+    can_build_government = { always = no }
+    can_build_private = { always = no }
+    required_construction = construction_cost_medium
+    production_method_groups = { pmg_ffpa_hq_recon_bank }
+}
+
+building_ffpa_hq_academy = {
+    building_group = bg_ffpa_compact_hq
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_building_hq_academy.dds"
+    city_type = city
+    unique = yes
+    expandable = no
+    downsizeable = no
+    buildable = no
+    can_build_government = { always = no }
+    can_build_private = { always = no }
+    required_construction = construction_cost_medium
+    production_method_groups = { pmg_ffpa_hq_academy }
+}
+
+building_ffpa_hq_health = {
+    building_group = bg_ffpa_compact_hq
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_building_hq_health.dds"
+    city_type = city
+    unique = yes
+    expandable = no
+    downsizeable = no
+    buildable = no
+    can_build_government = { always = no }
+    can_build_private = { always = no }
+    required_construction = construction_cost_medium
+    production_method_groups = { pmg_ffpa_hq_health }
+}
+
+building_ffpa_hq_maritime = {
+    building_group = bg_ffpa_compact_hq
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_building_hq_maritime.dds"
+    city_type = city
+    unique = yes
+    expandable = no
+    downsizeable = no
+    buildable = no
+    can_build_government = { always = no }
+    can_build_private = { always = no }
+    required_construction = construction_cost_medium
+    production_method_groups = { pmg_ffpa_hq_maritime }
+}

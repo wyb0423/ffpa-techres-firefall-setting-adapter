@@ -1,0 +1,80 @@
+ffpa_sc_v2_sanction_full_normal_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_import_advantage_mult = -0.35
+    state_export_advantage_mult = -0.35
+    state_trade_capacity_mult = -0.25
+    country_loan_interest_rate_mult = 0.35
+    country_infamy_decay_mult = -0.3
+}
+
+ffpa_sc_v2_sanction_full_enforced_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_import_advantage_mult = -0.455
+    state_export_advantage_mult = -0.455
+    state_trade_capacity_mult = -0.325
+    country_loan_interest_rate_mult = 0.455
+    country_infamy_decay_mult = -0.39
+}
+
+ffpa_sc_v2_sanction_mid_normal_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_import_advantage_mult = -0.245
+    state_export_advantage_mult = -0.245
+    state_trade_capacity_mult = -0.175
+    country_loan_interest_rate_mult = 0.245
+    country_infamy_decay_mult = -0.21
+}
+
+ffpa_sc_v2_sanction_mid_enforced_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_import_advantage_mult = -0.3185
+    state_export_advantage_mult = -0.3185
+    state_trade_capacity_mult = -0.2275
+    country_loan_interest_rate_mult = 0.3185
+    country_infamy_decay_mult = -0.273
+}
+
+ffpa_sc_v2_containment_full_normal_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_import_advantage_mult = -0.42
+    state_export_advantage_mult = -0.42
+    state_trade_capacity_mult = -0.3
+    country_loan_interest_rate_mult = 0.42
+    country_infamy_decay_mult = -0.36
+}
+
+ffpa_sc_v2_containment_full_enforced_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_import_advantage_mult = -0.546
+    state_export_advantage_mult = -0.546
+    state_trade_capacity_mult = -0.39
+    country_loan_interest_rate_mult = 0.546
+    country_infamy_decay_mult = -0.468
+}
+
+ffpa_sc_v2_containment_mid_normal_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_import_advantage_mult = -0.294
+    state_export_advantage_mult = -0.294
+    state_trade_capacity_mult = -0.21
+    country_loan_interest_rate_mult = 0.294
+    country_infamy_decay_mult = -0.252
+}
+
+ffpa_sc_v2_containment_mid_enforced_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_import_advantage_mult = -0.3822
+    state_export_advantage_mult = -0.3822
+    state_trade_capacity_mult = -0.273
+    country_loan_interest_rate_mult = 0.3822
+    country_infamy_decay_mult = -0.3276
+}
+
+ffpa_sc_v2_hegemony_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_authority_mult = 0.2
+    country_military_goods_cost_mult = -0.15
+    state_incorporation_speed_mult = 0.2
+    country_prestige_from_army_power_projection_mult = 0.2
+    country_diplomatic_play_maneuvers_add = 20
+}

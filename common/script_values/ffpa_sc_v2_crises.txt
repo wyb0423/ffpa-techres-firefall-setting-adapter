@@ -1,0 +1,24 @@
+ffpa_sc_v2_corridor_score = {
+    value = average_sol
+    if = {
+        limit = { ffpa_sc_v2_migration_left_aligned = yes }
+        add = 50
+    }
+    if = {
+        limit = { ffpa_sc_v2_major = yes }
+        add = 10
+    }
+}
+
+ffpa_sc_v2_border_score = {
+    value = prestige
+    min = 30
+    if = {
+        limit = { ffpa_sc_v2_migration_left_opposed = yes }
+        add = 60
+    }
+    if = {
+        limit = { ffpa_sc_v2_major = yes }
+        add = 10
+    }
+}

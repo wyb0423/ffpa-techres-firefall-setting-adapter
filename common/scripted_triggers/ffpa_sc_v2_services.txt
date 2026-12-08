@@ -1,0 +1,59 @@
+ffpa_sc_v2_service = {
+    ffpa_sc_member = yes
+    var:ffpa_sc_sanction_months <= 0
+    global_var:ffpa_sc_credibility_tier > 0
+    var:ffpa_sc_$CD$_action_cooldown <= 0
+    global_var:ffpa_sc_hq_$K$_host ?= { ffpa_sc_v2_retain_$K$ = yes }
+}
+
+ffpa_sc_v2_can_borrow = {
+    ffpa_sc_v2_service = { K = recon_bank CD = bank }
+    NOT = { this = global_var:ffpa_sc_hq_recon_bank_host }
+    var:ffpa_sc_loan_months <= 0
+    gdp > 0
+    in_default = no
+    scaled_debt < 0.80
+    OR = {
+        AND = {
+            ffpa_sc_v2_gdp_tier = 1
+            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_1 >= 2047 } }
+        }
+        AND = {
+            ffpa_sc_v2_gdp_tier = 2
+            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_2 >= 2047 } }
+        }
+        AND = {
+            ffpa_sc_v2_gdp_tier = 3
+            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_3 >= 2047 } }
+        }
+        AND = {
+            ffpa_sc_v2_gdp_tier = 4
+            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_4 >= 2047 } }
+        }
+        AND = {
+            ffpa_sc_v2_gdp_tier = 5
+            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_5 >= 2047 } }
+        }
+        AND = {
+            ffpa_sc_v2_gdp_tier = 6
+            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_6 >= 2047 } }
+        }
+    }
+}
+
+ffpa_sc_v2_can_certify = {
+    ffpa_sc_v2_service = { K = academy CD = academy }
+    ffpa_sc_v2_const_1 <= $CATEGORY$
+    ffpa_sc_v2_const_3 >= $CATEGORY$
+    in_default = no
+}
+
+ffpa_sc_v2_can_recover = {
+    ffpa_sc_v2_service = { K = health CD = health }
+    in_default = no
+}
+
+ffpa_sc_v2_can_escort = {
+    ffpa_sc_v2_service = { K = maritime CD = maritime }
+    in_default = no
+}

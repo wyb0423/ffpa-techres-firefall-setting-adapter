@@ -1,0 +1,356 @@
+ffpa_sc_v2_diagnose_market = {
+    set_variable = { name = ffpa_sc_old_status value = var:ffpa_sc_charter_market_status }
+    set_variable = { name = ffpa_sc_charter_market_status value = 0 }
+    if = {
+        limit = { ffpa_sc_member = yes }
+        if = {
+            limit = { global_var:ffpa_sc_charter_market = -1 }
+            if = {
+                limit = { ffpa_sc_v2_market_left_opposed = yes }
+                if = {
+                    limit = { ffpa_sc_v2_market_left_reforming = yes }
+                    set_variable = { name = ffpa_sc_charter_market_status value = 2 }
+                }
+                else = { set_variable = { name = ffpa_sc_charter_market_status value = -1 } }
+            }
+            else_if = {
+                limit = { ffpa_sc_v2_market_left_aligned = yes }
+                set_variable = { name = ffpa_sc_charter_market_status value = 1 }
+            }
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_charter_market = 1 }
+            if = {
+                limit = { ffpa_sc_v2_market_right_opposed = yes }
+                if = {
+                    limit = { ffpa_sc_v2_market_right_reforming = yes }
+                    set_variable = { name = ffpa_sc_charter_market_status value = 2 }
+                }
+                else = { set_variable = { name = ffpa_sc_charter_market_status value = -1 } }
+            }
+            else_if = {
+                limit = { ffpa_sc_v2_market_right_aligned = yes }
+                set_variable = { name = ffpa_sc_charter_market_status value = 1 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            var:ffpa_sc_charter_market_status = 2
+            var:ffpa_sc_old_status != 2
+            NOT = { has_variable = ffpa_sc_observer_market_rest }
+            global_var:ffpa_sc_credibility_tier > 0
+            is_ai = no
+        }
+        set_variable = { name = ffpa_sc_observer_market_rest months = 12 }
+        currently_enacting_law = { save_scope_as = ffpa_sc_event_law }
+        save_scope_value_as = { name = ffpa_sc_event_axis value = 1 }
+        save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
+        trigger_event = ffpa_sc.106
+    }
+}
+
+ffpa_sc_v2_diagnose_welfare = {
+    set_variable = { name = ffpa_sc_old_status value = var:ffpa_sc_charter_welfare_status }
+    set_variable = { name = ffpa_sc_charter_welfare_status value = 0 }
+    if = {
+        limit = { ffpa_sc_member = yes }
+        if = {
+            limit = { global_var:ffpa_sc_charter_welfare = -1 }
+            if = {
+                limit = { ffpa_sc_v2_welfare_left_opposed = yes }
+                if = {
+                    limit = { ffpa_sc_v2_welfare_left_reforming = yes }
+                    set_variable = { name = ffpa_sc_charter_welfare_status value = 2 }
+                }
+                else = { set_variable = { name = ffpa_sc_charter_welfare_status value = -1 } }
+            }
+            else_if = {
+                limit = { ffpa_sc_v2_welfare_left_aligned = yes }
+                set_variable = { name = ffpa_sc_charter_welfare_status value = 1 }
+            }
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_charter_welfare = 1 }
+            if = {
+                limit = { ffpa_sc_v2_welfare_right_opposed = yes }
+                if = {
+                    limit = { ffpa_sc_v2_welfare_right_reforming = yes }
+                    set_variable = { name = ffpa_sc_charter_welfare_status value = 2 }
+                }
+                else = { set_variable = { name = ffpa_sc_charter_welfare_status value = -1 } }
+            }
+            else_if = {
+                limit = { ffpa_sc_v2_welfare_right_aligned = yes }
+                set_variable = { name = ffpa_sc_charter_welfare_status value = 1 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            var:ffpa_sc_charter_welfare_status = 2
+            var:ffpa_sc_old_status != 2
+            NOT = { has_variable = ffpa_sc_observer_welfare_rest }
+            global_var:ffpa_sc_credibility_tier > 0
+            is_ai = no
+        }
+        set_variable = { name = ffpa_sc_observer_welfare_rest months = 12 }
+        currently_enacting_law = { save_scope_as = ffpa_sc_event_law }
+        save_scope_value_as = { name = ffpa_sc_event_axis value = 2 }
+        save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
+        trigger_event = ffpa_sc.106
+    }
+}
+
+ffpa_sc_v2_diagnose_migration = {
+    set_variable = { name = ffpa_sc_old_status value = var:ffpa_sc_charter_migration_status }
+    set_variable = { name = ffpa_sc_charter_migration_status value = 0 }
+    if = {
+        limit = { ffpa_sc_member = yes }
+        if = {
+            limit = { global_var:ffpa_sc_charter_migration = -1 }
+            if = {
+                limit = { ffpa_sc_v2_migration_left_opposed = yes }
+                if = {
+                    limit = { ffpa_sc_v2_migration_left_reforming = yes }
+                    set_variable = { name = ffpa_sc_charter_migration_status value = 2 }
+                }
+                else = { set_variable = { name = ffpa_sc_charter_migration_status value = -1 } }
+            }
+            else_if = {
+                limit = { ffpa_sc_v2_migration_left_aligned = yes }
+                set_variable = { name = ffpa_sc_charter_migration_status value = 1 }
+            }
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_charter_migration = 1 }
+            if = {
+                limit = { ffpa_sc_v2_migration_right_opposed = yes }
+                if = {
+                    limit = { ffpa_sc_v2_migration_right_reforming = yes }
+                    set_variable = { name = ffpa_sc_charter_migration_status value = 2 }
+                }
+                else = { set_variable = { name = ffpa_sc_charter_migration_status value = -1 } }
+            }
+            else_if = {
+                limit = { ffpa_sc_v2_migration_right_aligned = yes }
+                set_variable = { name = ffpa_sc_charter_migration_status value = 1 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            var:ffpa_sc_charter_migration_status = 2
+            var:ffpa_sc_old_status != 2
+            NOT = { has_variable = ffpa_sc_observer_migration_rest }
+            global_var:ffpa_sc_credibility_tier > 0
+            is_ai = no
+        }
+        set_variable = { name = ffpa_sc_observer_migration_rest months = 12 }
+        currently_enacting_law = { save_scope_as = ffpa_sc_event_law }
+        save_scope_value_as = { name = ffpa_sc_event_axis value = 3 }
+        save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
+        trigger_event = ffpa_sc.106
+    }
+}
+
+ffpa_sc_v2_diagnose_security = {
+    set_variable = { name = ffpa_sc_old_status value = var:ffpa_sc_charter_security_status }
+    set_variable = { name = ffpa_sc_charter_security_status value = 0 }
+    if = {
+        limit = { ffpa_sc_member = yes }
+        if = {
+            limit = { global_var:ffpa_sc_charter_security = -1 }
+            if = {
+                limit = { ffpa_sc_v2_security_left_opposed = yes }
+                if = {
+                    limit = { ffpa_sc_v2_security_left_reforming = yes }
+                    set_variable = { name = ffpa_sc_charter_security_status value = 2 }
+                }
+                else = { set_variable = { name = ffpa_sc_charter_security_status value = -1 } }
+            }
+            else_if = {
+                limit = { ffpa_sc_v2_security_left_aligned = yes }
+                set_variable = { name = ffpa_sc_charter_security_status value = 1 }
+            }
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_charter_security = 1 }
+            if = {
+                limit = { ffpa_sc_v2_security_right_opposed = yes }
+                if = {
+                    limit = { ffpa_sc_v2_security_right_reforming = yes }
+                    set_variable = { name = ffpa_sc_charter_security_status value = 2 }
+                }
+                else = { set_variable = { name = ffpa_sc_charter_security_status value = -1 } }
+            }
+            else_if = {
+                limit = { ffpa_sc_v2_security_right_aligned = yes }
+                set_variable = { name = ffpa_sc_charter_security_status value = 1 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            var:ffpa_sc_charter_security_status = 2
+            var:ffpa_sc_old_status != 2
+            NOT = { has_variable = ffpa_sc_observer_security_rest }
+            global_var:ffpa_sc_credibility_tier > 0
+            is_ai = no
+        }
+        set_variable = { name = ffpa_sc_observer_security_rest months = 12 }
+        currently_enacting_law = { save_scope_as = ffpa_sc_event_law }
+        save_scope_value_as = { name = ffpa_sc_event_axis value = 4 }
+        save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
+        trigger_event = ffpa_sc.106
+    }
+}
+
+ffpa_sc_v2_apply_charters = {
+    ffpa_sc_v2_diagnose_market = yes
+    ffpa_sc_v2_diagnose_welfare = yes
+    ffpa_sc_v2_diagnose_migration = yes
+    ffpa_sc_v2_diagnose_security = yes
+    if = {
+        limit = {
+            ffpa_sc_member = yes
+            var:ffpa_sc_sanction_months = 0
+        }
+        ffpa_sc_v2_scale_modifier = { ID = member }
+    }
+    else = { ffpa_sc_v2_remove_pair = { ID = member } }
+    ffpa_sc_v2_charter_variant = { AXIS = market DIRECTION = -1 STATUS = 1 ID = charter_market_left_aligned }
+    ffpa_sc_v2_charter_variant = { AXIS = market DIRECTION = -1 STATUS = -1 ID = charter_market_left_opposed }
+    ffpa_sc_v2_charter_variant = { AXIS = market DIRECTION = 1 STATUS = 1 ID = charter_market_right_aligned }
+    ffpa_sc_v2_charter_variant = { AXIS = market DIRECTION = 1 STATUS = -1 ID = charter_market_right_opposed }
+    ffpa_sc_v2_charter_variant = { AXIS = welfare DIRECTION = -1 STATUS = 1 ID = charter_welfare_left_aligned }
+    ffpa_sc_v2_charter_variant = { AXIS = welfare DIRECTION = -1 STATUS = -1 ID = charter_welfare_left_opposed }
+    ffpa_sc_v2_charter_variant = { AXIS = welfare DIRECTION = 1 STATUS = 1 ID = charter_welfare_right_aligned }
+    ffpa_sc_v2_charter_variant = { AXIS = welfare DIRECTION = 1 STATUS = -1 ID = charter_welfare_right_opposed }
+    ffpa_sc_v2_charter_variant = { AXIS = migration DIRECTION = -1 STATUS = 1 ID = charter_migration_left_aligned }
+    ffpa_sc_v2_charter_variant = { AXIS = migration DIRECTION = -1 STATUS = -1 ID = charter_migration_left_opposed }
+    ffpa_sc_v2_charter_variant = { AXIS = migration DIRECTION = 1 STATUS = 1 ID = charter_migration_right_aligned }
+    ffpa_sc_v2_charter_variant = { AXIS = migration DIRECTION = 1 STATUS = -1 ID = charter_migration_right_opposed }
+    ffpa_sc_v2_charter_variant = { AXIS = security DIRECTION = -1 STATUS = 1 ID = charter_security_left_aligned }
+    ffpa_sc_v2_charter_variant = { AXIS = security DIRECTION = -1 STATUS = -1 ID = charter_security_left_opposed }
+    ffpa_sc_v2_charter_variant = { AXIS = security DIRECTION = 1 STATUS = 1 ID = charter_security_right_aligned }
+    if = {
+        limit = {
+            ffpa_sc_member = yes
+            global_var:ffpa_sc_credibility_tier > 0
+            OR = {
+                ffpa_sc_v2_is_reforming = yes
+                var:ffpa_sc_reform_months > 0
+            }
+        }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_reform_modifier } }
+            add_modifier = { name = ffpa_sc_v2_reform_modifier }
+        }
+    }
+    else = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_reform_modifier }
+            remove_modifier = ffpa_sc_v2_reform_modifier
+        }
+    }
+    if = {
+        limit = { ffpa_sc_member = yes }
+        set_variable = ffpa_sc_modifiers_live
+    }
+    else = { remove_variable = ffpa_sc_modifiers_live }
+}
+
+ffpa_sc_v2_reform = {
+    if = {
+        limit = { ffpa_sc_v2_can_reform = yes }
+        set_variable = { name = ffpa_sc_reform_months value = 36 }
+        set_variable = { name = ffpa_sc_reform_cooldown value = 48 }
+        ffpa_sc_v2_apply_charters = yes
+    }
+}
+
+ffpa_sc_v2_reform_observer = {
+    if = {
+        limit = {
+            ffpa_sc_v2_is_reforming = yes
+            currently_enacting_law = scope:ffpa_sc_event_law
+            scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
+            OR = {
+                AND = {
+                    scope:ffpa_sc_event_axis = 1
+                    var:ffpa_sc_charter_market_status = 2
+                }
+                AND = {
+                    scope:ffpa_sc_event_axis = 2
+                    var:ffpa_sc_charter_welfare_status = 2
+                }
+                AND = {
+                    scope:ffpa_sc_event_axis = 3
+                    var:ffpa_sc_charter_migration_status = 2
+                }
+                AND = {
+                    scope:ffpa_sc_event_axis = 4
+                    var:ffpa_sc_charter_security_status = 2
+                }
+            }
+            global_var:ffpa_sc_credibility_tier > 0
+            NOT = { has_modifier = ffpa_sc_v2_observer_modifier }
+        }
+        add_modifier = { name = ffpa_sc_v2_observer_modifier months = 12 }
+        if = {
+            limit = { enactment_phase < 2 }
+            add_enactment_phase = 1
+        }
+    }
+}
+
+
+ffpa_sc_v2_remove_pair = {
+    if = {
+        limit = { has_modifier = ffpa_sc_v2_$ID$_full_modifier }
+        remove_modifier = ffpa_sc_v2_$ID$_full_modifier
+    }
+    if = {
+        limit = { has_modifier = ffpa_sc_v2_$ID$_mid_modifier }
+        remove_modifier = ffpa_sc_v2_$ID$_mid_modifier
+    }
+}
+
+ffpa_sc_v2_scale_modifier = {
+    if = {
+        limit = { global_var:ffpa_sc_credibility_tier = 2 }
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_$ID$_mid_modifier }
+            remove_modifier = ffpa_sc_v2_$ID$_mid_modifier
+        }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_$ID$_full_modifier } }
+            add_modifier = { name = ffpa_sc_v2_$ID$_full_modifier }
+        }
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_credibility_tier = 1 }
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_$ID$_full_modifier }
+            remove_modifier = ffpa_sc_v2_$ID$_full_modifier
+        }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_$ID$_mid_modifier } }
+            add_modifier = { name = ffpa_sc_v2_$ID$_mid_modifier }
+        }
+    }
+    else = { ffpa_sc_v2_remove_pair = { ID = $ID$ } }
+}
+
+ffpa_sc_v2_charter_variant = {
+    if = {
+        limit = {
+            ffpa_sc_member = yes
+            global_var:ffpa_sc_charter_$AXIS$ = $DIRECTION$
+            var:ffpa_sc_charter_$AXIS$_status = $STATUS$
+        }
+        ffpa_sc_v2_scale_modifier = { ID = $ID$ }
+    }
+    else = { ffpa_sc_v2_remove_pair = { ID = $ID$ } }
+}

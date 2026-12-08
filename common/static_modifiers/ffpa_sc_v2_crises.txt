@@ -1,0 +1,58 @@
+ffpa_sc_v2_crisis_hegemony_left_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_prestige_mult = 0.08
+    state_trade_capacity_mult = -0.05
+}
+
+ffpa_sc_v2_crisis_hegemony_right_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_minting_mult = 0.08
+    state_trade_capacity_mult = 0.12
+}
+
+ffpa_sc_v2_crisis_migration_left_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    state_migration_pull_mult = 0.25
+    state_pop_qualifications_mult = 0.15
+    state_radicals_from_political_movements_mult = 0.12
+}
+
+ffpa_sc_v2_crisis_migration_right_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    state_assimilation_mult = 0.2
+    state_devastation_decay_mult = 0.2
+    country_bureaucracy_mult = -0.02
+}
+
+ffpa_sc_v2_legacy_order_maker_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_prestige_mult = 0.15
+    state_trade_capacity_mult = 0.15
+}
+
+ffpa_sc_v2_legacy_iron_order_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_prestige_mult = 0.25
+    country_infamy_generation_mult = -0.2
+    country_authority_mult = 0.15
+}
+
+ffpa_sc_v2_legacy_great_migration_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    state_migration_pull_mult = 0.35
+    state_migration_quota_mult = 0.4
+    country_tech_spread_mult = 0.2
+}
+
+ffpa_sc_v2_legacy_native_revival_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    state_assimilation_mult = 0.3
+    state_birth_rate_mult = 0.08
+    state_devastation_decay_mult = 0.35
+}
+
+ffpa_sc_v2_migration_exodus_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
+    state_migration_pull_mult = -0.15
+    state_pop_qualifications_mult = -0.1
+}

@@ -1,0 +1,454 @@
+# The two crisis references, clocks and participant ledgers have independent lifetimes.
+ffpa_sc_v2_measure_sol = {
+    set_global_variable = { name = ffpa_sc_median_low value = { value = global_var:ffpa_sc_member_count subtract = 1 divide = 2 floor = yes } }
+    set_global_variable = { name = ffpa_sc_median_high value = { value = global_var:ffpa_sc_member_count divide = 2 floor = yes } }
+    set_global_variable = { name = ffpa_sc_median_sum value = 0 }
+    set_global_variable = { name = ffpa_sc_sol_index value = 0 }
+    ordered_country = {
+        limit = { ffpa_sc_member = yes }
+        order_by = average_sol
+        if = {
+            limit = { global_var:ffpa_sc_sol_index = 0 }
+            set_global_variable = { name = ffpa_sc_sol_gap value = average_sol }
+        }
+        if = {
+            limit = { global_var:ffpa_sc_sol_index = global_var:ffpa_sc_median_low }
+            change_global_variable = { name = ffpa_sc_median_sum add = average_sol }
+        }
+        if = {
+            limit = { global_var:ffpa_sc_sol_index = global_var:ffpa_sc_median_high }
+            change_global_variable = { name = ffpa_sc_median_sum add = average_sol }
+        }
+        change_global_variable = { name = ffpa_sc_sol_index add = 1 }
+    }
+    change_global_variable = { name = ffpa_sc_sol_gap add = { value = global_var:ffpa_sc_median_sum multiply = -0.5 } }
+}
+
+ffpa_sc_v2_crisis_tick = {
+    if = {
+        limit = { has_global_variable = ffpa_sc_crisis_hegemony_active }
+        ffpa_sc_v2_advance_crisis = { CRISIS = hegemony }
+    }
+    if = {
+        limit = { has_global_variable = ffpa_sc_crisis_migration_active }
+        ffpa_sc_v2_advance_crisis = { CRISIS = migration }
+    }
+    if = {
+        limit = {
+            NOT = { has_global_variable = ffpa_sc_crisis_hegemony_active }
+            global_var:ffpa_sc_age_months >= 120
+            global_var:ffpa_sc_credibility_tier > 0
+            global_var:ffpa_sc_crisis_hegemony_cooldown = 0
+            has_global_variable = ffpa_sc_chair_country
+        }
+        ordered_country = {
+            limit = { ffpa_sc_v2_revisionist = yes }
+            order_by = prestige
+            position = 0
+            check_range_bounds = no
+            set_global_variable = { name = ffpa_sc_crisis_hegemony_right value = this }
+        }
+        if = {
+            limit = { has_global_variable = ffpa_sc_crisis_hegemony_right }
+            ordered_country = {
+                limit = {
+                    has_variable = ffpa_sc_council_member
+                    NOT = { this = global_var:ffpa_sc_crisis_hegemony_right }
+                }
+                order_by = ffpa_sc_v2_rank_order
+                position = 0
+                check_range_bounds = no
+                set_global_variable = { name = ffpa_sc_crisis_hegemony_left value = this }
+            }
+            if = {
+                limit = { has_global_variable = ffpa_sc_crisis_hegemony_left }
+                ffpa_sc_v2_start_crisis = { CRISIS = hegemony }
+            }
+            else = { remove_global_variable = ffpa_sc_crisis_hegemony_right }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { has_global_variable = ffpa_sc_crisis_migration_active }
+            global_var:ffpa_sc_age_months >= 72
+            global_var:ffpa_sc_member_count >= 10
+            global_var:ffpa_sc_crisis_migration_count < 2
+            global_var:ffpa_sc_crisis_migration_cooldown = 0
+            global_var:ffpa_sc_quarter = 0
+        }
+        ffpa_sc_v2_measure_sol = yes
+        if = {
+            limit = { ffpa_sc_v2_migration_pressure = yes }
+            random = {
+                chance = 75
+                ordered_country = {
+                    limit = { ffpa_sc_member = yes }
+                    order_by = ffpa_sc_v2_corridor_score
+                    position = 0
+                    check_range_bounds = no
+                    set_global_variable = { name = ffpa_sc_crisis_migration_left value = this }
+                }
+                ordered_country = {
+                    limit = {
+                        ffpa_sc_member = yes
+                        NOT = { this = global_var:ffpa_sc_crisis_migration_left }
+                    }
+                    order_by = ffpa_sc_v2_border_score
+                    position = 0
+                    check_range_bounds = no
+                    set_global_variable = { name = ffpa_sc_crisis_migration_right value = this }
+                }
+                ffpa_sc_v2_start_crisis = { CRISIS = migration }
+            }
+        }
+    }
+}
+
+ffpa_sc_v2_choose_side = {
+    if = {
+        limit = { ffpa_sc_v2_can_choose_side = { CRISIS = $CRISIS$ SIDE = $SIDE$ } }
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_crisis_$CRISIS$_left_modifier }
+            remove_modifier = ffpa_sc_v2_crisis_$CRISIS$_left_modifier
+        }
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_crisis_$CRISIS$_right_modifier }
+            remove_modifier = ffpa_sc_v2_crisis_$CRISIS$_right_modifier
+        }
+        set_variable = { name = ffpa_sc_crisis_$CRISIS$_side value = $SIDE$ }
+        set_variable = { name = ffpa_sc_crisis_$CRISIS$_switch_lock months = 3 }
+        if = {
+            limit = { ffpa_sc_v2_const_1 = $SIDE$ }
+            add_modifier = { name = ffpa_sc_v2_crisis_$CRISIS$_left_modifier }
+        }
+        else_if = {
+            limit = { ffpa_sc_v2_const_2 = $SIDE$ }
+            add_modifier = { name = ffpa_sc_v2_crisis_$CRISIS$_right_modifier }
+            ffpa_sc_v2_cost_$CRISIS$_right = yes
+        }
+        if = {
+            limit = { NOT = { has_global_variable = ffpa_sc_batch } }
+            ffpa_sc_v2_rebuild_ranks = yes
+            ffpa_sc_v2_refresh_public = yes
+        }
+    }
+}
+
+ffpa_sc_v2_cost_hegemony_right = {
+    if = {
+        limit = { NOT = { this = global_var:ffpa_sc_crisis_hegemony_right } }
+        change_global_variable = { name = ffpa_sc_credibility add = -1 }
+        global_var:ffpa_sc_crisis_hegemony_left ?= { change_relations = { country = prev value = -10 } }
+    }
+}
+
+ffpa_sc_v2_cost_migration_right = { add_treasury = { value = gdp multiply = -0.00025 } }
+
+ffpa_sc_v2_contribute = {
+    if = {
+        limit = { ffpa_sc_v2_can_contribute = { CRISIS = $CRISIS$ SIDE = $SIDE$ } }
+        add_treasury = { value = gdp multiply = -0.001 }
+        set_variable = { name = ffpa_sc_crisis_$CRISIS$_action_cooldown value = 6 }
+        change_variable = { name = ffpa_sc_crisis_$CRISIS$_contribution add = 1 }
+        if = {
+            limit = { ffpa_sc_v2_const_1 = $SIDE$ }
+            change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score add = 1 }
+        }
+        else = { change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score add = -1 } }
+        ffpa_sc_v2_update_crisis_bar = { CRISIS = $CRISIS$ }
+    }
+}
+
+ffpa_sc_v2_start_crisis = {
+    set_global_variable = ffpa_sc_crisis_$CRISIS$_active
+    change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_serial add = 1 }
+    change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_count add = 1 }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_months value = 36 }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score value = 50 }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_outcome value = 0 }
+    set_global_variable = ffpa_sc_batch
+    ffpa_sc_v2_register_situation = yes
+    add_contextless_journal_entry = ffpa_sc_cmf_crisis_$CRISIS$
+    global_var:ffpa_sc_crisis_$CRISIS$_left = { ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 1 } }
+    global_var:ffpa_sc_crisis_$CRISIS$_right = { ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 2 } }
+    ffpa_sc_v2_invite_$CRISIS$ = yes
+    remove_global_variable = ffpa_sc_batch
+    ffpa_sc_v2_rebuild_ranks = yes
+    ffpa_sc_v2_refresh_public = yes
+}
+
+ffpa_sc_v2_invite_hegemony = {
+    if = {
+        limit = { global_var:ffpa_sc_crisis_hegemony_right ?= { has_variable = ffpa_sc_council_member } }
+        change_global_variable = { name = ffpa_sc_credibility add = -10 }
+    }
+    global_var:ffpa_sc_crisis_hegemony_right = { save_scope_as = ffpa_sc_event_target }
+    every_country = {
+        limit = { ffpa_sc_v2_crisis_participant_hegemony = yes }
+        if = {
+            limit = { is_ai = no }
+            save_scope_value_as = { name = ffpa_sc_event_crisis value = 1 }
+            save_scope_value_as = { name = ffpa_sc_event_crisis_serial value = global_var:ffpa_sc_crisis_hegemony_serial }
+            trigger_event = ffpa_sc.112
+        }
+        else = { ffpa_sc_v2_ai_side_hegemony = yes }
+    }
+}
+
+ffpa_sc_v2_invite_migration = {
+    every_country = {
+        limit = { ffpa_sc_v2_crisis_participant_migration = yes }
+        if = {
+            limit = { is_ai = no }
+            save_scope_value_as = { name = ffpa_sc_event_crisis value = 2 }
+            save_scope_value_as = { name = ffpa_sc_event_crisis_serial value = global_var:ffpa_sc_crisis_migration_serial }
+            trigger_event = ffpa_sc.114
+        }
+        else = { ffpa_sc_v2_ai_side_migration = yes }
+    }
+}
+
+ffpa_sc_v2_advance_crisis = {
+    change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_months add = -1 }
+    set_global_variable = { name = ffpa_sc_left_power value = 0 }
+    set_global_variable = { name = ffpa_sc_right_power value = 0 }
+    set_global_variable = ffpa_sc_batch
+    every_country = {
+        limit = { ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
+        if = {
+            limit = {
+                is_ai = yes
+                global_var:ffpa_sc_quarter = 0
+            }
+            ffpa_sc_v2_ai_side_$CRISIS$ = yes
+        }
+        if = {
+            limit = { var:ffpa_sc_crisis_$CRISIS$_side = 1 }
+            change_global_variable = { name = ffpa_sc_left_power add = { value = var:ffpa_sc_diplo_weight max = 25 } }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_crisis_$CRISIS$_side = 2 }
+            change_global_variable = { name = ffpa_sc_right_power add = { value = var:ffpa_sc_diplo_weight max = 25 } }
+        }
+    }
+    remove_global_variable = ffpa_sc_batch
+    if = {
+        limit = { global_var:ffpa_sc_left_power > global_var:ffpa_sc_right_power }
+        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score add = 1 }
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_right_power > global_var:ffpa_sc_left_power }
+        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score add = -1 }
+    }
+    ffpa_sc_v2_update_crisis_bar = { CRISIS = $CRISIS$ }
+    if = {
+        limit = {
+            OR = {
+                global_var:ffpa_sc_crisis_$CRISIS$_months <= 0
+                global_var:ffpa_sc_crisis_$CRISIS$_score >= 100
+                global_var:ffpa_sc_crisis_$CRISIS$_score <= 0
+                NOT = { exists = global_var:ffpa_sc_crisis_$CRISIS$_right }
+            }
+        }
+        ffpa_sc_v2_finish_$CRISIS$ = yes
+    }
+}
+
+ffpa_sc_v2_finish_hegemony = {
+    if = {
+        limit = {
+            OR = {
+                global_var:ffpa_sc_crisis_hegemony_score >= 50
+                NOT = { exists = global_var:ffpa_sc_crisis_hegemony_right }
+            }
+        }
+        set_global_variable = { name = ffpa_sc_crisis_hegemony_outcome value = 1 }
+        change_global_variable = { name = ffpa_sc_credibility add = 25 }
+        set_global_variable = { name = ffpa_sc_charter_security value = { value = global_var:ffpa_sc_charter_security add = -1 min = 1 max = -1 } }
+        global_var:ffpa_sc_crisis_hegemony_right ?= {
+            set_variable = { name = ffpa_sc_sanction_months value = 96 }
+            set_variable = ffpa_sc_severe_sanction
+        }
+        every_country = {
+            limit = {
+                ffpa_sc_member = yes
+                var:ffpa_sc_crisis_hegemony_side = 1
+            }
+            add_modifier = { name = ffpa_sc_v2_legacy_order_maker_modifier months = 120 }
+        }
+    }
+    else = {
+        set_global_variable = { name = ffpa_sc_crisis_hegemony_outcome value = -1 }
+        change_global_variable = { name = ffpa_sc_credibility add = -35 }
+        set_global_variable = { name = ffpa_sc_charter_security value = { value = global_var:ffpa_sc_charter_security add = 1 min = 1 max = -1 } }
+        global_var:ffpa_sc_crisis_hegemony_right = {
+            set_variable = { name = ffpa_sc_sanction_months value = 0 }
+            remove_variable = ffpa_sc_severe_sanction
+            ffpa_sc_v2_apply_sanction = yes
+            add_modifier = { name = ffpa_sc_v2_legacy_iron_order_modifier months = 120 }
+        }
+    }
+    set_global_variable = { name = ffpa_sc_crisis_hegemony_cooldown value = 240 }
+    every_country = {
+        limit = { ffpa_sc_v2_crisis_participant_hegemony = yes }
+        save_scope_value_as = { name = ffpa_sc_event_crisis value = 1 }
+        save_scope_value_as = { name = ffpa_sc_event_crisis_serial value = global_var:ffpa_sc_crisis_hegemony_serial }
+        save_scope_value_as = { name = ffpa_sc_event_result value = global_var:ffpa_sc_crisis_hegemony_outcome }
+        trigger_event = ffpa_sc.113
+    }
+    ffpa_sc_v2_close_crisis = { CRISIS = hegemony }
+    ffpa_sc_v2_membership_changed = yes
+}
+
+ffpa_sc_v2_finish_migration = {
+    if = {
+        limit = { global_var:ffpa_sc_crisis_migration_score >= 50 }
+        set_global_variable = { name = ffpa_sc_crisis_migration_outcome value = 1 }
+        set_global_variable = { name = ffpa_sc_charter_migration value = { value = global_var:ffpa_sc_charter_migration add = -1 min = 1 max = -1 } }
+        every_country = {
+            limit = { ffpa_sc_member = yes }
+            if = {
+                limit = {
+                    OR = {
+                        var:ffpa_sc_crisis_migration_side = 1
+                        has_law_or_variant = law_type:law_no_migration_controls
+                    }
+                }
+                add_modifier = { name = ffpa_sc_v2_legacy_great_migration_modifier months = 120 }
+            }
+            else = { add_modifier = { name = ffpa_sc_v2_migration_exodus_modifier months = 120 } }
+        }
+    }
+    else = {
+        set_global_variable = { name = ffpa_sc_crisis_migration_outcome value = -1 }
+        set_global_variable = { name = ffpa_sc_charter_migration value = { value = global_var:ffpa_sc_charter_migration add = 1 min = 1 max = -1 } }
+        every_country = {
+            limit = { ffpa_sc_member = yes }
+            add_modifier = { name = ffpa_sc_v2_legacy_native_revival_modifier months = 120 }
+        }
+    }
+    set_global_variable = { name = ffpa_sc_crisis_migration_cooldown value = 216 }
+    every_country = {
+        limit = { ffpa_sc_v2_crisis_participant_migration = yes }
+        save_scope_value_as = { name = ffpa_sc_event_crisis value = 2 }
+        save_scope_value_as = { name = ffpa_sc_event_crisis_serial value = global_var:ffpa_sc_crisis_migration_serial }
+        save_scope_value_as = { name = ffpa_sc_event_result value = global_var:ffpa_sc_crisis_migration_outcome }
+        trigger_event = ffpa_sc.115
+    }
+    ffpa_sc_v2_close_crisis = { CRISIS = migration }
+}
+
+ffpa_sc_v2_close_crisis = {
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_active
+    every_country = {
+        limit = {
+            OR = {
+                var:ffpa_sc_crisis_$CRISIS$_side != 0
+                var:ffpa_sc_crisis_$CRISIS$_contribution > 0
+            }
+        }
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_crisis_$CRISIS$_left_modifier }
+            remove_modifier = ffpa_sc_v2_crisis_$CRISIS$_left_modifier
+        }
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_crisis_$CRISIS$_right_modifier }
+            remove_modifier = ffpa_sc_v2_crisis_$CRISIS$_right_modifier
+        }
+        set_variable = { name = ffpa_sc_crisis_$CRISIS$_side value = 0 }
+        set_variable = { name = ffpa_sc_crisis_$CRISIS$_contribution value = 0 }
+        set_variable = { name = ffpa_sc_crisis_$CRISIS$_action_cooldown value = 0 }
+    }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_months value = 0 }
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_ref
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_left
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_right
+}
+
+ffpa_sc_v2_rescue = {
+    if = {
+        limit = { ffpa_sc_v2_can_rescue = yes }
+        add_treasury = { value = gdp multiply = -0.008 }
+        set_global_variable = { name = ffpa_sc_credibility value = 35 }
+        set_global_variable = { name = ffpa_sc_collapse_months value = 0 }
+        remove_global_variable = ffpa_sc_collapse_pending
+        ffpa_sc_v2_refresh_public = yes
+    }
+}
+
+ffpa_sc_v2_dissolve = {
+    if = {
+        limit = { ffpa_sc_v2_can_dissolve = yes }
+        ffpa_sc_v2_wind_up = yes
+    }
+}
+
+ffpa_sc_v2_collapse_tick = {
+    if = {
+        limit = { has_global_variable = ffpa_sc_collapse_pending }
+        if = {
+            limit = { global_var:ffpa_sc_credibility >= 15 }
+            remove_global_variable = ffpa_sc_collapse_pending
+            set_global_variable = { name = ffpa_sc_collapse_months value = 0 }
+        }
+        else = { ffpa_sc_v2_wind_up = yes }
+    }
+    else = {
+        if = {
+            limit = { global_var:ffpa_sc_credibility < 15 }
+            change_global_variable = { name = ffpa_sc_collapse_months add = 1 }
+            if = {
+                limit = { global_var:ffpa_sc_collapse_months >= 60 }
+                set_global_variable = ffpa_sc_collapse_pending
+                if = {
+                    limit = { exists = global_var:ffpa_sc_chair_country }
+                    global_var:ffpa_sc_chair_country = {
+                        save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
+                        trigger_event = ffpa_sc.116
+                    }
+                }
+                else = { ffpa_sc_v2_wind_up = yes }
+            }
+        }
+        else = { set_global_variable = { name = ffpa_sc_collapse_months value = 0 } }
+    }
+}
+
+ffpa_sc_v2_wind_up = {
+    remove_global_variable = ffpa_sc_founded
+    remove_global_variable = ffpa_sc_collapse_pending
+    remove_global_variable = ffpa_sc_ballot_open
+    remove_global_variable = ffpa_sc_emergency_ballot_open
+    remove_global_variable = ffpa_sc_emergency_target
+    remove_global_variable = ffpa_sc_emergency_proposer
+    remove_global_variable = ffpa_sc_v2_public_ref
+    ffpa_sc_v2_vacate = { K = recon_bank }
+    ffpa_sc_v2_vacate = { K = academy }
+    ffpa_sc_v2_vacate = { K = health }
+    ffpa_sc_v2_vacate = { K = maritime }
+    ffpa_sc_v2_close_crisis = { CRISIS = hegemony }
+    ffpa_sc_v2_close_crisis = { CRISIS = migration }
+    every_country = {
+        ffpa_sc_v2_remove_member = yes
+        set_variable = { name = ffpa_sc_sanction_months value = 0 }
+        remove_variable = ffpa_sc_severe_sanction
+        remove_variable = ffpa_sc_hegemony_active
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_hegemony_modifier }
+            remove_modifier = ffpa_sc_v2_hegemony_modifier
+        }
+        ffpa_sc_v2_apply_sanction = yes
+        if = {
+            limit = { has_variable = ffpa_sc_subject_exposure }
+            ffpa_sc_v2_refresh_subject = yes
+        }
+        set_variable = { name = ffpa_sc_reform_months value = 0 }
+    }
+    remove_global_variable = ffpa_sc_bid_candidate_1
+    remove_global_variable = ffpa_sc_bid_candidate_2
+    remove_global_variable = ffpa_sc_bid_candidate_3
+    ffpa_sc_v2_reset_session = yes
+    ffpa_sc_v2_rebuild_ranks = yes
+    ffpa_sc_v2_seat_council = yes
+    set_global_variable = { name = ffpa_sc_rebuild_cooldown value = 120 }
+}
