@@ -1,0 +1,739 @@
+# Survivor Compact 2.0 - national journal read-only scripted GUIs (Wave 1B).
+# Scope: GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope). Triggers only: no effect blocks,
+# no every_country loops. Reads 1A modifiers and the frozen ffpa_sc_ caches; it never decides
+# whether a modifier should apply. Called from gui/ffpa_compact_cmf.gui through IsValid.
+
+# Hosted headquarters: the country is the current host in the global host reference.
+ffpa_sc_v2_ui_hq_host_recon_bank = {
+	scope = country
+	is_valid = {
+		has_global_variable = ffpa_sc_hq_recon_bank_host
+		this = global_var:ffpa_sc_hq_recon_bank_host
+	}
+}
+
+ffpa_sc_v2_ui_hq_host_academy = {
+	scope = country
+	is_valid = {
+		has_global_variable = ffpa_sc_hq_academy_host
+		this = global_var:ffpa_sc_hq_academy_host
+	}
+}
+
+ffpa_sc_v2_ui_hq_host_health = {
+	scope = country
+	is_valid = {
+		has_global_variable = ffpa_sc_hq_health_host
+		this = global_var:ffpa_sc_hq_health_host
+	}
+}
+
+ffpa_sc_v2_ui_hq_host_maritime = {
+	scope = country
+	is_valid = {
+		has_global_variable = ffpa_sc_hq_maritime_host
+		this = global_var:ffpa_sc_hq_maritime_host
+	}
+}
+
+# Membership tier: full wins over 70%.
+ffpa_sc_v2_ui_mod_member_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_member_full_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_member_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_member_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_member_full_modifier } }
+	}
+}
+
+# Charter axes: one icon per axis; earlier variants win if 1A ever leaves two.
+ffpa_sc_v2_ui_mod_charter_market_left_aligned_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_market_left_aligned_full_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_market_left_aligned_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_market_left_aligned_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_market_left_aligned_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_market_left_opposed_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_market_left_opposed_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_market_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_market_left_aligned_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_market_left_opposed_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_market_left_opposed_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_market_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_market_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_market_left_opposed_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_market_right_aligned_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_market_right_aligned_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_market_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_market_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_market_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_market_left_opposed_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_market_right_aligned_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_market_right_aligned_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_market_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_market_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_market_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_market_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_market_right_aligned_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_market_right_opposed_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_market_right_opposed_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_market_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_market_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_market_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_market_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_market_right_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_market_right_aligned_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_market_right_opposed_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_market_right_opposed_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_market_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_market_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_market_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_market_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_market_right_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_market_right_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_market_right_opposed_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_welfare_left_aligned_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_full_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_welfare_left_aligned_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_welfare_left_opposed_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_welfare_left_opposed_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_welfare_right_aligned_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_welfare_right_aligned_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_welfare_right_aligned_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_welfare_right_aligned_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_welfare_right_aligned_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_welfare_right_opposed_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_welfare_right_opposed_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_welfare_right_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_right_aligned_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_welfare_right_opposed_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_welfare_right_opposed_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_welfare_right_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_welfare_right_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_welfare_right_opposed_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_migration_left_aligned_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_migration_left_aligned_full_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_migration_left_aligned_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_migration_left_aligned_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_migration_left_aligned_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_migration_left_opposed_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_migration_left_opposed_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_migration_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_migration_left_aligned_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_migration_left_opposed_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_migration_left_opposed_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_migration_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_migration_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_migration_left_opposed_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_migration_right_aligned_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_migration_right_aligned_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_migration_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_migration_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_migration_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_migration_left_opposed_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_migration_right_aligned_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_migration_right_aligned_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_migration_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_migration_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_migration_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_migration_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_migration_right_aligned_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_migration_right_opposed_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_migration_right_opposed_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_migration_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_migration_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_migration_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_migration_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_migration_right_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_migration_right_aligned_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_migration_right_opposed_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_migration_right_opposed_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_migration_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_migration_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_migration_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_migration_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_migration_right_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_migration_right_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_migration_right_opposed_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_security_left_aligned_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_security_left_aligned_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_security_left_aligned_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_security_left_opposed_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_security_left_opposed_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_aligned_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_security_left_opposed_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_security_left_opposed_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_security_right_aligned_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_security_right_aligned_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_security_right_aligned_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_security_right_aligned_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_security_right_aligned_full_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_security_right_opposed_full = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_security_right_opposed_full_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_security_right_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_right_aligned_mid_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_charter_security_right_opposed_mid = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_charter_security_right_opposed_mid_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_security_right_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_right_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_security_right_opposed_full_modifier } }
+	}
+}
+
+# Legislative tailwind: manual reform wins over the E06 observer option.
+ffpa_sc_v2_ui_mod_reform = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_reform_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_observer = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_observer_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_reform_modifier } }
+	}
+}
+
+# Sanctions and containment: enforced over normal, full over 70%.
+ffpa_sc_v2_ui_mod_sanction_full_enforced = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_sanction_full_enforced_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_sanction_full_normal = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_sanction_full_normal_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_sanction_full_enforced_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_sanction_mid_enforced = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_sanction_mid_enforced_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_sanction_full_enforced_modifier has_modifier = ffpa_sc_v2_sanction_full_normal_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_sanction_mid_normal = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_sanction_mid_normal_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_sanction_full_enforced_modifier has_modifier = ffpa_sc_v2_sanction_full_normal_modifier has_modifier = ffpa_sc_v2_sanction_mid_enforced_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_containment_full_enforced = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_containment_full_enforced_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_containment_full_normal = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_containment_full_normal_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_containment_full_enforced_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_containment_mid_enforced = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_containment_mid_enforced_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_containment_full_enforced_modifier has_modifier = ffpa_sc_v2_containment_full_normal_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_containment_mid_normal = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_containment_mid_normal_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_containment_full_enforced_modifier has_modifier = ffpa_sc_v2_containment_full_normal_modifier has_modifier = ffpa_sc_v2_containment_mid_enforced_modifier } }
+	}
+}
+
+# Autonomous hegemony.
+ffpa_sc_v2_ui_mod_hegemony = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_hegemony_modifier
+	}
+}
+
+# Headquarters construction grant (contract base names, one HQ per country).
+ffpa_sc_v2_ui_mod_hq_recon_bank_commitment = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_hq_recon_bank_commitment_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_hq_academy_commitment = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_hq_academy_commitment_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_hq_recon_bank_commitment_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_hq_health_commitment = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_hq_health_commitment_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_hq_recon_bank_commitment_modifier has_modifier = ffpa_sc_v2_hq_academy_commitment_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_hq_maritime_commitment = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_hq_maritime_commitment_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_hq_recon_bank_commitment_modifier has_modifier = ffpa_sc_v2_hq_academy_commitment_modifier has_modifier = ffpa_sc_v2_hq_health_commitment_modifier } }
+	}
+}
+
+# Loan repayment (one loan at a time) and dividends (highest active tier only).
+ffpa_sc_v2_ui_mod_loan_repay_6 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_repay_6_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_repay_5 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_repay_5_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_repay_6_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_repay_4 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_repay_4_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_repay_6_modifier has_modifier = ffpa_sc_v2_loan_repay_5_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_repay_3 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_repay_3_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_repay_6_modifier has_modifier = ffpa_sc_v2_loan_repay_5_modifier has_modifier = ffpa_sc_v2_loan_repay_4_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_repay_2 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_repay_2_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_repay_6_modifier has_modifier = ffpa_sc_v2_loan_repay_5_modifier has_modifier = ffpa_sc_v2_loan_repay_4_modifier has_modifier = ffpa_sc_v2_loan_repay_3_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_repay_1 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_repay_1_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_repay_6_modifier has_modifier = ffpa_sc_v2_loan_repay_5_modifier has_modifier = ffpa_sc_v2_loan_repay_4_modifier has_modifier = ffpa_sc_v2_loan_repay_3_modifier has_modifier = ffpa_sc_v2_loan_repay_2_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_dividend_6 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_dividend_6_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_dividend_5 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_dividend_5_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_dividend_6_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_dividend_4 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_dividend_4_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_dividend_6_modifier has_modifier = ffpa_sc_v2_loan_dividend_5_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_dividend_3 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_dividend_3_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_dividend_6_modifier has_modifier = ffpa_sc_v2_loan_dividend_5_modifier has_modifier = ffpa_sc_v2_loan_dividend_4_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_dividend_2 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_dividend_2_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_dividend_6_modifier has_modifier = ffpa_sc_v2_loan_dividend_5_modifier has_modifier = ffpa_sc_v2_loan_dividend_4_modifier has_modifier = ffpa_sc_v2_loan_dividend_3_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_loan_dividend_1 = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_loan_dividend_1_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_dividend_6_modifier has_modifier = ffpa_sc_v2_loan_dividend_5_modifier has_modifier = ffpa_sc_v2_loan_dividend_4_modifier has_modifier = ffpa_sc_v2_loan_dividend_3_modifier has_modifier = ffpa_sc_v2_loan_dividend_2_modifier } }
+	}
+}
+
+# Institutional services: independent icons.
+ffpa_sc_v2_ui_mod_certify_production = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_certify_production_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_certify_society = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_certify_society_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_certify_military = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_certify_military_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_recovery = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_recovery_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_escort = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_escort_modifier
+	}
+}
+
+# International situations: one camp per situation; legacies are independent.
+ffpa_sc_v2_ui_mod_crisis_hegemony_left = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_crisis_hegemony_left_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_crisis_hegemony_right = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_crisis_hegemony_right_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_crisis_hegemony_left_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_crisis_migration_left = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_crisis_migration_left_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_crisis_migration_right = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_crisis_migration_right_modifier
+		NOT = { OR = { has_modifier = ffpa_sc_v2_crisis_migration_left_modifier } }
+	}
+}
+
+ffpa_sc_v2_ui_mod_legacy_order_maker = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_legacy_order_maker_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_legacy_iron_order = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_legacy_iron_order_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_legacy_great_migration = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_legacy_great_migration_modifier
+	}
+}
+
+ffpa_sc_v2_ui_mod_legacy_native_revival = {
+	scope = country
+	is_valid = {
+		has_modifier = ffpa_sc_v2_legacy_native_revival_modifier
+	}
+}
+
+# Banner strip: any icon above. With none, the gradient strip hides.
+ffpa_sc_v2_ui_header_visible = {
+	scope = country
+	is_valid = {
+		OR = {
+			AND = { has_global_variable = ffpa_sc_hq_recon_bank_host this = global_var:ffpa_sc_hq_recon_bank_host }
+			AND = { has_global_variable = ffpa_sc_hq_academy_host this = global_var:ffpa_sc_hq_academy_host }
+			AND = { has_global_variable = ffpa_sc_hq_health_host this = global_var:ffpa_sc_hq_health_host }
+			AND = { has_global_variable = ffpa_sc_hq_maritime_host this = global_var:ffpa_sc_hq_maritime_host }
+			has_modifier = ffpa_sc_v2_member_full_modifier
+			has_modifier = ffpa_sc_v2_member_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_market_left_aligned_full_modifier
+			has_modifier = ffpa_sc_v2_charter_market_left_aligned_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_market_left_opposed_full_modifier
+			has_modifier = ffpa_sc_v2_charter_market_left_opposed_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_market_right_aligned_full_modifier
+			has_modifier = ffpa_sc_v2_charter_market_right_aligned_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_market_right_opposed_full_modifier
+			has_modifier = ffpa_sc_v2_charter_market_right_opposed_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_full_modifier
+			has_modifier = ffpa_sc_v2_charter_welfare_left_aligned_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_full_modifier
+			has_modifier = ffpa_sc_v2_charter_welfare_left_opposed_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_welfare_right_aligned_full_modifier
+			has_modifier = ffpa_sc_v2_charter_welfare_right_aligned_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_welfare_right_opposed_full_modifier
+			has_modifier = ffpa_sc_v2_charter_welfare_right_opposed_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_migration_left_aligned_full_modifier
+			has_modifier = ffpa_sc_v2_charter_migration_left_aligned_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_migration_left_opposed_full_modifier
+			has_modifier = ffpa_sc_v2_charter_migration_left_opposed_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_migration_right_aligned_full_modifier
+			has_modifier = ffpa_sc_v2_charter_migration_right_aligned_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_migration_right_opposed_full_modifier
+			has_modifier = ffpa_sc_v2_charter_migration_right_opposed_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier
+			has_modifier = ffpa_sc_v2_charter_security_left_aligned_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_security_left_opposed_full_modifier
+			has_modifier = ffpa_sc_v2_charter_security_left_opposed_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_security_right_aligned_full_modifier
+			has_modifier = ffpa_sc_v2_charter_security_right_aligned_mid_modifier
+			has_modifier = ffpa_sc_v2_charter_security_right_opposed_full_modifier
+			has_modifier = ffpa_sc_v2_charter_security_right_opposed_mid_modifier
+			has_modifier = ffpa_sc_v2_reform_modifier
+			has_modifier = ffpa_sc_v2_observer_modifier
+			has_modifier = ffpa_sc_v2_sanction_full_enforced_modifier
+			has_modifier = ffpa_sc_v2_sanction_full_normal_modifier
+			has_modifier = ffpa_sc_v2_sanction_mid_enforced_modifier
+			has_modifier = ffpa_sc_v2_sanction_mid_normal_modifier
+			has_modifier = ffpa_sc_v2_containment_full_enforced_modifier
+			has_modifier = ffpa_sc_v2_containment_full_normal_modifier
+			has_modifier = ffpa_sc_v2_containment_mid_enforced_modifier
+			has_modifier = ffpa_sc_v2_containment_mid_normal_modifier
+			has_modifier = ffpa_sc_v2_hegemony_modifier
+			has_modifier = ffpa_sc_v2_hq_recon_bank_commitment_modifier
+			has_modifier = ffpa_sc_v2_hq_academy_commitment_modifier
+			has_modifier = ffpa_sc_v2_hq_health_commitment_modifier
+			has_modifier = ffpa_sc_v2_hq_maritime_commitment_modifier
+			has_modifier = ffpa_sc_v2_loan_repay_6_modifier
+			has_modifier = ffpa_sc_v2_loan_repay_5_modifier
+			has_modifier = ffpa_sc_v2_loan_repay_4_modifier
+			has_modifier = ffpa_sc_v2_loan_repay_3_modifier
+			has_modifier = ffpa_sc_v2_loan_repay_2_modifier
+			has_modifier = ffpa_sc_v2_loan_repay_1_modifier
+			has_modifier = ffpa_sc_v2_loan_dividend_6_modifier
+			has_modifier = ffpa_sc_v2_loan_dividend_5_modifier
+			has_modifier = ffpa_sc_v2_loan_dividend_4_modifier
+			has_modifier = ffpa_sc_v2_loan_dividend_3_modifier
+			has_modifier = ffpa_sc_v2_loan_dividend_2_modifier
+			has_modifier = ffpa_sc_v2_loan_dividend_1_modifier
+			has_modifier = ffpa_sc_v2_certify_production_modifier
+			has_modifier = ffpa_sc_v2_certify_society_modifier
+			has_modifier = ffpa_sc_v2_certify_military_modifier
+			has_modifier = ffpa_sc_v2_recovery_modifier
+			has_modifier = ffpa_sc_v2_escort_modifier
+			has_modifier = ffpa_sc_v2_crisis_hegemony_left_modifier
+			has_modifier = ffpa_sc_v2_crisis_hegemony_right_modifier
+			has_modifier = ffpa_sc_v2_crisis_migration_left_modifier
+			has_modifier = ffpa_sc_v2_crisis_migration_right_modifier
+			has_modifier = ffpa_sc_v2_legacy_order_maker_modifier
+			has_modifier = ffpa_sc_v2_legacy_iron_order_modifier
+			has_modifier = ffpa_sc_v2_legacy_great_migration_modifier
+			has_modifier = ffpa_sc_v2_legacy_native_revival_modifier
+		}
+	}
+}
+
+# Crisis strip rows. Healthy state: all false, the strip takes zero height.
+# Credibility tier 0 (below 35): charters, sanctions and new services are paused.
+ffpa_sc_v2_ui_crisis_credibility_visible = {
+	scope = country
+	is_valid = {
+		has_global_variable = ffpa_sc_founded has_global_variable = ffpa_sc_credibility_tier global_var:ffpa_sc_credibility_tier = 0
+	}
+}
+
+# Consecutive months below 15 credibility (0-60).
+ffpa_sc_v2_ui_crisis_collapse_visible = {
+	scope = country
+	is_valid = {
+		has_global_variable = ffpa_sc_founded has_global_variable = ffpa_sc_collapse_months global_var:ffpa_sc_collapse_months > 0
+	}
+}
+
+# Own headquarters disqualification warning (E10 can still remedy it).
+ffpa_sc_v2_ui_crisis_hq_warning_visible = {
+	scope = country
+	is_valid = {
+		has_variable = ffpa_sc_hq_warning
+	}
+}
+
+ffpa_sc_v2_ui_crisis_visible = {
+	scope = country
+	is_valid = {
+		OR = {
+			AND = { has_global_variable = ffpa_sc_founded has_global_variable = ffpa_sc_credibility_tier global_var:ffpa_sc_credibility_tier = 0 }
+			AND = { has_global_variable = ffpa_sc_founded has_global_variable = ffpa_sc_collapse_months global_var:ffpa_sc_collapse_months > 0 }
+			has_variable = ffpa_sc_hq_warning
+		}
+	}
+}
+

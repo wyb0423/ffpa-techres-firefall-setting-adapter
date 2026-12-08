@@ -1,0 +1,28 @@
+# Survivor Compact 2.0 - native journal progress bars (Wave 1B, presentation only).
+# Frozen IDs from contracts section 6. These bars carry no monthly/weekly progress
+# blocks: the 1A global monthly pulse is the only clock and writes the values with
+#   set_bar_progress = { name = ffpa_sc_v2_credibility_bar value = ffpa_sc_v2_credibility_value }
+#   set_bar_progress = { name = ffpa_sc_v2_collapse_bar value = ffpa_sc_v2_collapse_progress }
+# on the journal entries that attach them via scripted_progress_bar.
+# name/desc keys are registered for Wave 2B; descriptions must never expose variables.
+# Do not attach these to com_custom_widget_container_scripted_progress_bars.
+
+# Global credibility 0-100, founded at 60. Tiers: <35 / 35-69 / >=70.
+ffpa_sc_v2_credibility_bar = {
+	name = "ffpa_sc_v2_credibility_bar"
+	desc = "ffpa_sc_v2_credibility_bar_desc"
+	default_green = yes
+	start_value = 60
+	min_value = 0
+	max_value = 100
+}
+
+# Consecutive months below 15 credibility, 0-60. Shown only in the national crisis strip.
+ffpa_sc_v2_collapse_bar = {
+	name = "ffpa_sc_v2_collapse_bar"
+	desc = "ffpa_sc_v2_collapse_bar_desc"
+	default_bad = yes
+	start_value = 0
+	min_value = 0
+	max_value = 60
+}
