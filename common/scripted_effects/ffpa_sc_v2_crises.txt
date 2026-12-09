@@ -264,7 +264,7 @@ ffpa_sc_v2_finish_hegemony = {
         }
         set_global_variable = { name = ffpa_sc_crisis_hegemony_outcome value = 1 }
         change_global_variable = { name = ffpa_sc_credibility add = 25 }
-        set_global_variable = { name = ffpa_sc_charter_security value = { value = global_var:ffpa_sc_charter_security add = -1 min = 1 max = -1 } }
+        set_global_variable = { name = ffpa_sc_charter_security value = { value = global_var:ffpa_sc_charter_security add = -1 max = 1 min = -1 } }
         global_var:ffpa_sc_crisis_hegemony_right ?= {
             set_variable = { name = ffpa_sc_sanction_months value = 96 }
             set_variable = ffpa_sc_severe_sanction
@@ -280,7 +280,7 @@ ffpa_sc_v2_finish_hegemony = {
     else = {
         set_global_variable = { name = ffpa_sc_crisis_hegemony_outcome value = -1 }
         change_global_variable = { name = ffpa_sc_credibility add = -35 }
-        set_global_variable = { name = ffpa_sc_charter_security value = { value = global_var:ffpa_sc_charter_security add = 1 min = 1 max = -1 } }
+        set_global_variable = { name = ffpa_sc_charter_security value = { value = global_var:ffpa_sc_charter_security add = 1 max = 1 min = -1 } }
         global_var:ffpa_sc_crisis_hegemony_right = {
             set_variable = { name = ffpa_sc_sanction_months value = 0 }
             remove_variable = ffpa_sc_severe_sanction
@@ -304,7 +304,7 @@ ffpa_sc_v2_finish_migration = {
     if = {
         limit = { global_var:ffpa_sc_crisis_migration_score >= 50 }
         set_global_variable = { name = ffpa_sc_crisis_migration_outcome value = 1 }
-        set_global_variable = { name = ffpa_sc_charter_migration value = { value = global_var:ffpa_sc_charter_migration add = -1 min = 1 max = -1 } }
+        set_global_variable = { name = ffpa_sc_charter_migration value = { value = global_var:ffpa_sc_charter_migration add = -1 max = 1 min = -1 } }
         every_country = {
             limit = { ffpa_sc_member = yes }
             if = {
@@ -321,7 +321,7 @@ ffpa_sc_v2_finish_migration = {
     }
     else = {
         set_global_variable = { name = ffpa_sc_crisis_migration_outcome value = -1 }
-        set_global_variable = { name = ffpa_sc_charter_migration value = { value = global_var:ffpa_sc_charter_migration add = 1 min = 1 max = -1 } }
+        set_global_variable = { name = ffpa_sc_charter_migration value = { value = global_var:ffpa_sc_charter_migration add = 1 max = 1 min = -1 } }
         every_country = {
             limit = { ffpa_sc_member = yes }
             add_modifier = { name = ffpa_sc_v2_legacy_native_revival_modifier months = 120 }

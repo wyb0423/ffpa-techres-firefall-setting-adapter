@@ -202,8 +202,18 @@ def check_history(layers, flavor):
     pool = child(script(yearly)['japan_yearly_events'], 'random_events')
     regional = {f'japan_events.{i}' for i in range(32, 36)}
     assert {n.value for n in pool.value} >= regional and retired.isdisjoint(regional)
-    for folder in ('common/country_formation', 'common/country_definitions', 'common/production_methods'):
+    for folder in ('common/country_formation', 'common/country_definitions'):
         assert not (ROOT / folder).exists(), folder
+    pm = ROOT / 'common/production_methods'
+    assert {p.relative_to(pm).as_posix() for p in pm.rglob('*') if p.is_file()} == {'ffpa_sc_v2_headquarters.txt'}
+    approved = {
+        'bank': ('sovereign_credit', 'capital_hub', 'clearing_reserve'),
+        'academy': ('frontier', 'applied', 'open_net'),
+        'health': ('recovery', 'resettlement', 'public_assim'),
+        'maritime': ('freeport', 'escort', 'arbitration'),
+    }
+    assert set(script(pm / 'ffpa_sc_v2_headquarters.txt')) == {
+        f'pm_ffpa_{kind}_{mode}' for kind, modes in approved.items() for mode in modes}
 
     for rel in (JOURNALS, DECISIONS, EFFECTS):
         definitions = {key.removeprefix('REPLACE:'): e for key, e in script(ROOT / rel).items()}

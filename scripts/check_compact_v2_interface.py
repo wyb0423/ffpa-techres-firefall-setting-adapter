@@ -4,17 +4,13 @@ import json
 import re
 from pathlib import Path
 
-from check_compact import State, load
-from compact_script import child, parse, walk
+from compact_v2_simulation import World
+from compact_script import bind, child, definitions, parse, walk
 from compact_v2_loc_manifest import ROOT, parse_gui
 
 
-def definitions(folder):
-    return {key.split(":")[-1]: entry for key, entry in load(f"common/{folder}").items()}
-
-
 def check_crisis_visibility(sguis):
-    state = State()
+    state = World()
     state.g["ffpa_sc_founded"] = 1
     strip = child(sguis["ffpa_sc_v2_ui_crisis_visible"], "is_valid").value
     timer = child(sguis["ffpa_sc_v2_ui_crisis_collapse_visible"], "is_valid").value
@@ -24,20 +20,29 @@ def check_crisis_visibility(sguis):
         (1, 0, False, (False, False)),
     ):
         state.g.update(ffpa_sc_credibility_tier=tier, ffpa_sc_collapse_months=months)
-        state.v = {"ffpa_sc_hq_warning": 1} if warning else {}
-        assert (state.test(strip), state.test(timer)) == expected, (tier, months, warning)
+        state.vars["player"] = {"ffpa_sc_hq_warning": 1} if warning else {}
+        assert (state.test(strip, "player"), state.test(timer, "player")) == expected, (tier, months, warning)
 
 
 def check_conditions(nodes, triggers, protected=False, tooltip=False, chain=()):
+    values = definitions("script_values")
     for node in nodes:
         value = node.value if isinstance(node.value, str) else ""
-        if re.search(r"\b(?:has_(?:global_)?variable\b|(?:global_)?var:)", node.key + " " + value):
+        if re.search(r"\b(?:\w*variable(?:_list)?\b|(?:global_)?var:)", node.key + " " + value):
             assert protected and tooltip, ("exposed condition", chain, node.key, value)
         if isinstance(node.value, list):
+            if node.key == "custom_tooltip":
+                assert any(x.key == "text" and isinstance(x.value, str) for x in node.value), chain
             check_conditions(node.value, triggers, protected or node.key == "hidden_trigger",
                              tooltip or node.key == "custom_tooltip", chain)
-        if node.key in triggers and node.key not in chain and not (protected and tooltip):
-            check_conditions(triggers[node.key].value, triggers, protected, tooltip, (*chain, node.key))
+        if node.key in triggers and not (protected and tooltip):
+            assert node.key not in chain, ("recursive visible condition", chain, node.key)
+            args = {e.key: e.value for e in node.value} if isinstance(node.value, list) else {}
+            check_conditions(bind(triggers[node.key].value, args), triggers, protected, tooltip, (*chain, node.key))
+        for key in (node.key, value):
+            if key in values and isinstance(values[key].value, list) and not (protected and tooltip):
+                assert key not in chain, ("recursive visible value", chain, key)
+                check_conditions(values[key].value, triggers, protected, tooltip, (*chain, key))
 
 
 def check(roots):
@@ -96,7 +101,7 @@ def check(roots):
     effects_by_name = definitions("scripted_effects")
     modifiers = definitions("static_modifiers")
     fields = {"visible", "is_shown", "possible", "should_be_involved", "should_show_when_not_involved",
-              "is_shown_when_inactive", "trigger", "show_as_unavailable"}
+              "is_shown_when_inactive", "potential", "allow", "is_valid", "complete", "invalid", "trigger", "show_as_unavailable"}
     checked = 0
     event_text = (ROOT / "events/ffpa_survivor_compact.txt").read_text()
     events = {e.key: e for e in parse(event_text) if e.key.startswith("ffpa_sc.")}
@@ -114,6 +119,11 @@ def check(roots):
                 if node.key in fields and isinstance(node.value, list):
                     check_conditions(node.value, triggers, chain=(key,))
                     checked += 1
+            if key in events:
+                for option in (n for n in obj.value if n.key == "option"):
+                    for branch in (n for n in walk(option.value) if n.key == "limit"):
+                        check_conditions(branch.value, triggers, chain=(key, "option"))
+                        checked += 1
     check_conditions(triggers["ztr_is_un_member"].value, triggers)
     speaking = {key for key, obj in events.items() if not any(e.key == "hidden" and e.value == "yes" for e in obj.value)}
     effects = "\n".join(p.read_text() for p in (ROOT / "common/scripted_effects").glob("ffpa_sc_v2_*.txt"))
@@ -134,12 +144,12 @@ def check(roots):
             covered.add(key)
     assert covered == speaking
     paths = set()
-    for path in [*(ROOT / "common").rglob("*.txt"), ROOT / "events/ffpa_survivor_compact.txt", *(ROOT / "gui").glob("*.gui")]:
+    for path in [*(ROOT / "common").rglob("*.txt"), *(ROOT / "events").rglob("*.txt"), *(ROOT / "gui").glob("*.gui")]:
         source = path.read_text(encoding="utf-8-sig")
-        if "ffpa_sc" in source or "ffsc_" in source:
-            paths.update(re.findall(r'\b(g(?:fx|ui)/[^\s"{}]+\.(?:dds|gui))\b', source))
+        assert set(re.findall(r'"(event:/[^"]+)"', source)) <= guids, path
+        paths.update(re.findall(r'\b(g(?:fx|ui)/[^\s"{}]+\.(?:dds|gui))\b', source))
     for path in paths:
-        for root in (ROOT, *roots):
+        for root in (ROOT, *reversed(roots)):
             if not (root / path).is_file():
                 continue
             directory = root

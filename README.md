@@ -2,10 +2,7 @@
 
 为 `[1.15] Tech & Res` 与 `2050: The Fire Falls` 提供世界观适配。本版适配十四项社会科技，将联合国机制改造为“幸存者协定”，并屏蔽会在 2050 年后重新上演的历史剧情。适配目标为 Victoria 3 `1.15.*`，核对版本为 `1.15.3`。
 
-机制脚本已写入当前项目，静态与局部状态检查通过；尚未完成游戏内验收。安装包沿用原 Mod ID，不需要第二个机制 Mod。
-
-当前决策见[联合国改造设计](docs/2026-09-07-un-system-research-and-options.md)，施工顺序见[实施计划](docs/superpowers/plans/2026-09-07-survivor-compact-implementation-plan.md)。
-后续资金池、AI 与年度执行方向以[玩法扩展记录](docs/2026-09-08-un-gameplay-inventory-and-expansion-options.md)的最新章节为准。
+当前机制为幸存者协定 2.0。开发机已通过静态门禁和离线仿真，游戏内验收由玩家在 Victoria 3 1.15 完成。沿用原 Mod ID。玩法与脚本接口见[设计](docs/superpowers/specs/2026-12-08-survivor-compact-rework-v2-design.md)和[冻结契约](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-contracts.md)。
 
 人口恢复批次增加六项科技效果：五项出生率各 +5%，劳动力比例合计净增 10 个百分点，死亡率额外降低 4%。其他科技收益保留；具体改前／改后数值见[人口恢复设计](docs/superpowers/specs/2026-09-09-population-recovery-design.md)。游戏内人口和就业表现由另一台机器验收。
 
@@ -29,11 +26,7 @@
 
 同时使用 Core Balance 或可选的 1.15 版 FFPA Firefall Flavor Pack 时，将它们放在本适配包之前。适配包最后加载，覆盖同路径的原版历史事件和风味包中少数仅修改利益集团的历史事件。
 
-CMF 接入增加国际组织侧栏中的“幸存者协定 · 议会”，用于查看会员、协调国和表决状态。投票、提案及履约仍在本国原有日志中操作。投票条显示当前门槛；任务条显示阶段已用时间，不代表改革成功。邀请采用简洁信件，开议与结算采用默认字体的窄版电报。详见 [CMF 接入设计](docs/superpowers/specs/2026-09-09-compact-cmf-design.md)。
-
-既有存档会在初始化或下一次全局月脉冲补建一次公共组织页；不重置合作年限、投票、援助或原定期限。发布 Workshop 时还需在发布页面设置 CMF 为 required item；本地元数据不能代替发布页面设置。
-
-公共页还提供投票分类名单、提案国标记与五类援助明细。报名期的供给为预计值，执行期显示结算供给及实际周收支。本国总览按“议会／长期协议／工程与援助”分组原按钮，并与公共页双向跳转；弃权和未表态继续合并展示。检查与实机验收清单见 [CMF 验证记录](docs/2026-09-09-compact-cmf-validation.md)。
+从 CMF 国际组织侧栏进入协定公共页，切换理事会、宪章、机构三个标签。本国日志提供联署、投票、竞标和机构服务入口。两个国际局势各自显示进度和选边操作。
 
 如同时启用文化定居等会覆盖共享法律的可选 Mod，本适配包仍放在它们之后，并核对最终法律定义；不新增硬依赖，不复制其定居逻辑。
 
@@ -47,12 +40,7 @@ CMF 接入增加国际组织侧栏中的“幸存者协定 · 议会”，用于
 - 日本改法后不会再安排十年后的解禁肉食事件。维新后的历法改革和宗教政策事件停用，日本地区的灾害、防火等年度事件仍在原事件池内。英、法、日、西、葡五组具名继承人停用，普通王位继承沿用游戏规则。
 - 存档中仍活动的目标日志在引擎下次评估结局时静默失效。屏蔽事件沿用原 ID，已经排队的事件失去历史效果。已经划转的领土、发出的宣称、人物和既成政治结果保留。Tech & Res 历史内容规则仅调整新局默认选项，重点事件的屏蔽也适用于选过旧规则的存档。
 
-完整的日志和决议 ID 分别列在 [日志清单](common/journal_entries/zzzzzz_ffpa_retired_history.txt) 与 [决议清单](common/decisions/zzzzzz_ffpa_retired_history.txt)。事件按上游同路径和原 ID 存放，混合文件保留其他事件。可用以下命令分别复核基础与可选组合，目录参数由本机安装位置提供。
-
-```sh
-python3 scripts/check_history.py --game-root "$GAME" --cmf-root "$CMF" --techres-root "$TECHRES" --firefall-root "$FIREFALL" --compat-root "$COMPAT" --core-root "$CORE"
-python3 scripts/check_history.py --game-root "$GAME" --cmf-root "$CMF" --techres-root "$TECHRES" --firefall-root "$FIREFALL" --compat-root "$COMPAT" --core-root "$CORE" --flavor-root "$FLAVOR"
-```
+完整的日志和决议 ID 分别列在 [日志清单](common/journal_entries/zzzzzz_ffpa_retired_history.txt) 与 [决议清单](common/decisions/zzzzzz_ffpa_retired_history.txt)。事件按上游同路径和原 ID 存放，混合文件保留其他事件。基础组合的校验命令见下文。复核可选组合时，向同一历史检查依次追加已启用包的 `--core-root` 与 `--flavor-root` 参数。
 
 ## 首版改动
 
@@ -66,7 +54,7 @@ python3 scripts/check_history.py --game-root "$GAME" --cmf-root "$CMF" --techres
 
 ## 兼容与验收
 
-Tech & Res 或 Firefall 更新后，需要重新比较这八个完整科技对象并吸收上游新增字段。建议在新游戏与已研究相关科技的旧存档中检查科技名称、说明、tooltip 与实际修正，并在用户日志目录的 `error.log`、`game.log`、`debug.log` 中搜索本适配包相关解析错误。
+Tech & Res 或 Firefall 更新后，需要重新比较十四个完整科技对象并吸收上游新增字段。建议在新游戏与已研究相关科技的旧存档中检查科技名称、说明、tooltip 与实际修正，并在用户日志目录的 `error.log`、`game.log`、`debug.log` 中搜索本适配包相关解析错误。
 
 设计与验证边界见 [`docs/superpowers/specs/2026-09-04-techres-firefall-setting-adapter-design.md`](docs/superpowers/specs/2026-09-04-techres-firefall-setting-adapter-design.md)。
 
@@ -80,53 +68,47 @@ Tech & Res 或 Firefall 更新后，需要重新比较这八个完整科技对�
 
 三项原有布尔 modifier 均保留；0.3.0 另通过机制脚本接管联合国及其非殖民化附加规则。研究科技不代表组织已经成立。一般恶名加成不会判断战争正当性。
 
-中等科技档案开局包含第一项，先进档案包含三项。0.3.0 移除了上游因国际组织科技／会员身份而额外压低领土、殖民扩张 AI 权重的规则；其余策略条件保留。和平统一外交行动、核条约、生产方式及开局科技档案均未修改。
+中等科技档案开局包含第一项，先进档案包含三项。0.3.0 移除了上游因国际组织科技／会员身份而额外压低领土、殖民扩张 AI 权重的规则；其余策略条件保留。和平统一外交行动、核条约、既有生产方式及开局科技档案均沿用上游。
 
 本轮设计、数值汇总与验收记录见 [B1 设计与实施记录](docs/superpowers/specs/2026-09-07-b1-state-reconstruction-design.md)。
 
-## 0.3.0：幸存者协定
+## 幸存者协定 2.0
 
-- **成立与加入**：独立、非分裂／革命、非分散国家可参加；拥有国际组织科技的合格国家可发起。至少两个实际会员启用合作。晚入会只显示总览，专项合作自选。
-- **协调席位**：最多三国，自愿报名、按威望排序，每年复核；空缺递补。拥有直接立案权，但仍按实际联署数竞争议程；每国一票，无否决权。可辞去职责而不退会。
-- **议会**：九个月休会期间成员联署候选议题，每国支持一项；普通动议需成员 10%（向上取整，最低 2 国、最高 5 国），协调国可直接立案。休会结束后支持最多的合格动议开议，同票等概率抽签；没有合格动议则继续征集。开议后完整表决三个月，结算后冷却九个月。赞成多于反对，且不少于有效投票资格国家的三分之一、至少两国才能通过；弃权计入资格分母。中途加入下轮投票，退出清除本轮资格。
-- **教育与贸易**：达标后可直接参加；不达标可自选五年准备期，沿用正常立法、学校投资。准备期没有专项效果和额外收费；到期失败后三年重试。达标后制度倒退会同步暂停该项收益和成本。
-- **三年工程**：需有在建建筑；持续三年，两次启动至少间隔五年。与未完成的协议准备共用一个活动任务名额，已达标持续协议不占名额。
-- **援助资金池**：教育普及、人才培养和生产／社会／军事科研共五池。表决通过后报名一个月，有供援国和受援国才启动三年执行。受援方支付服务费，按威望向提供国分账；提供国承担对应服务代价。与工程共用活动名额及五年启动间隔。
-- **年度执行选择**：援助运行满一年，可维持、精简、采用替代方向或退出。科研可转为知识推广，人才可转为师资培养，教育可扩大覆盖。替代方向替换原收益、费用不变，每轮只能选择一次；期限和冷却不重置。供援国数量变化时，费用与收益同步缩放。
-- **退出与旧档**：退出清除当前组织效果，保留原期限和重试限制。旧会员迁移为普通会员，旧机构映射为已开放选项；旧议案、强制执行与自动任务停用。旧法律、建筑、科技、领土和核条约不回滚。
+| 环节 | 规则 |
+|---|---|
+| 成立 | 独立合格国家中，至少 22 国已研究国际组织，且其中至少有 3 个主要列强或列强。满足条件的强国可发起。连续达标 12 个月后由合格 AI 兜底。至少两名正式会员时常规时钟开始运转。 |
+| 议会 | 每届 42 个月，前 36 个月联署、后 6 个月表决。紧急制裁另投 3 个月。普通议案需赞成权重高于反对，且至少占有效总权重的 35%。理事会最多 5 席，附庸部分威望与 GDP 计入宗主国。 |
+| 条约买票 | 票约随本轨表决结算失效。同轨对立买家同时有效时，卖方强制中立，其权重仍计入分母。总部票同时承诺给两名有效候选人也按中立计。 |
+| 宪章与公信力 | 市场、福利、迁徙、安全四轴影响会员。公信力 ≥70 时全额生效，35 至不足 70 时按七折，低于 35 暂停宪章与制裁。正在审议能解除一项现存冲突的法律时，暂停该轴摩擦并给予立法顺风。连续 60 个月低于 15 时裁决挽救或解体，解体后 120 个月才能重建。 |
+| 总部与服务 | 四种总部各有三套生产方式，每国最多一座。常规任期 96 个月，硬失格时拆除原州建筑。重建银行以金融、投资池和贸易为主。低息贷按签约时 GDP 分六档，一次拨付、60 个月偿付，签约主办国按在贷笔数收取定额利息。 |
+| 国际局势 | 霸权危机最早在建会 120 个月后发生。迁徙局势最早在第 72 个月、至少 10 位会员时进入触发池，三个压力条件满足一项即可。两局势有独立进度，最长 36 个月，结局可留下十年遗产。 |
 
-| 合作 | 收益 | 对应成本 |
-|---|---|---|
-| 会员：有效合作 0–23 个月 | 科技扩散 +5%、创新力产出 +2% | 影响力 −5% |
-| 会员：有效合作 24–71 个月 | 科技扩散 +10%、创新力产出 +4% | 影响力 −10% |
-| 会员：有效合作 72 个月起 | 科技扩散 +15%、创新力产出 +6% | 影响力 −10% |
-| 主要协调国 | 沿用本国会员阶段收益 | 额外影响力 −5% |
-| 教育 | 科技扩散 +25%、受教育机会 +5 个百分点、资质 +25% | 学校制度官僚成本 +25%、政府工资 +10% |
-| 贸易 | 进口／出口优势各 +25%、贸易容量 +20% | 最大进口／出口关税各 −10 个百分点、官僚产出 −5% |
-| 工程 | 地区建造力效率 +20%、荒废度恢复 +25% | 建造商品花费 +10%、官僚产出 −5% |
+旧档首次迁移清理旧制会员修正、议程与五类援助池，保留旧会员的邀请标记。核条约继续经 `ztr_is_un_member` 识别会员。普通开议和落槌使用常规事件窗口。四个超事件用于成立、两场局势爆发和瓦解决断。
 
-贸易修正适用于本国对外贸易，无法仅限定成员之间的交易。受教育机会不会即时转为识字率，荒废度恢复也不清除辐射。工程和贸易同时生效时官僚产出合计 −10%，教育另有学校成本。
+## 离线验证
 
-会员阶段只在组织正常运作时累计，退会重置；协调身份变化不重置进度。援助资金池的费率和教育增长仍是试用参数；提供国实际收入仅 +1 的反馈尚未结案，诊断方法见[资金池排查记录](docs/2026-09-09-aid-pool-modifier-investigation.md)。
-
-AI 区分开放合作渠道与实际参加：表决考虑需求和有限的外交关系影响；参约检查改革可行性、官僚、债务与战争状态。正常立法入口不取消其他立法、不保证通过；学校投资通过原生 AI 优先级引导。财政判断使用当前账面余量，后续实际表现仍需游戏观察。
-
-旧档首次月度检查执行一次迁移；无法可靠读取的旧四年议会冷却清除一次。教育／工程期限由游戏日期变量管理，日志剩余月份是按月更新的近似显示。成员不足两国时合作暂停，工程中止且原启动冷却保留。
-
-验证命令（Python 3.9+，仅标准库）：
+在仓库根目录以 Bash 或 zsh 运行。路径示例使用 macOS 的默认 Steam 库。多处安装或独立工具链可替换相应根目录。Python 3.9 及以上可执行下列检查。
 
 ```sh
-python3 scripts/check_compact.py --workshop-root "$HOME/Library/Application Support/Steam/steamapps/workshop/content/529340"
-python3 scripts/check_cmf.py --cmf-root "$HOME/Library/Application Support/Steam/steamapps/workshop/content/529340/3385002128"
-python3 scripts/check_compact_votes.py
-python3 scripts/check_compact_agenda.py
-python3 scripts/check_aid_pool_scripts.py
-python3 scripts/check_aid_pool_model.py
-python3 scripts/check_journal_presentation.py
+STEAM_APPS="$HOME/Library/Application Support/Steam/steamapps"
+GAME="$STEAM_APPS/common/Victoria 3/game"
+WORKSHOP="$STEAM_APPS/workshop/content/529340"
+CMF="$WORKSHOP/3385002128"
+TECHRES="$WORKSHOP/3472248460"
+FIREFALL="$WORKSHOP/3768192009"
+COMPAT="../2050-firefall-v115-compat"
+roots=(--game-root "$GAME" --cmf-root "$CMF" --techres-root "$TECHRES" --firefall-root "$FIREFALL" --compat-root "$COMPAT")
+
+python3 scripts/check_compact.py "${roots[@]}"
+python3 scripts/check_compact_v2_interface.py "${roots[@]}"
+python3 scripts/check_cmf.py --cmf-root "$CMF"
+python3 scripts/compact_v2_loc_manifest.py
+python3 scripts/check_compact_v2_model.py
+python3 scripts/check_history.py "${roots[@]}"
 python3 scripts/ffpa_png_to_dds.py --verify
 git diff --check
 ```
 
-当前证据与实机待验项目见 [0.3.0 验证记录](docs/2026-09-07-survivor-compact-validation.md)。上游来源摘要在 `scripts/compact_upstream_sources.json`；依赖更新后检查会提示重新核对。
+本次检查结果、仿真输入和待实机复核的操作见[2.0 验收清单](docs/2026-12-09-survivor-compact-v2-validation.md)。本地化清单支持追加 JSON 输出路径以定位具体缺键。旧五池的验证记录保存在项目历史中。
 
 事件场景图由 `scripts/ffpa_png_to_dds.py` 从仓库外的 `../ffpa-art-src/ffpa-techres-firefall-setting-adapter/scenes/` 母图生成，窗口尺寸、裁切框与母图主体水平中心（`subject_center_x`）写在 `scripts/ffpa_art_crops.json`，裁切按主体中心居中取景（偏离成品中线不超过 5%），规格见[美术规格](docs/superpowers/specs/2026-12-06-setting-adapter-art-spec.md)第 4 节。`--dry-run` 只报告裁切几何，不带参数时重建全部 DDS，`--verify` 只检查现有 DDS，`--verify --preview DIR` 另输出带标线的预览图（黄色虚线为安全框，品红为文字面板边，青色为主体中心线）。

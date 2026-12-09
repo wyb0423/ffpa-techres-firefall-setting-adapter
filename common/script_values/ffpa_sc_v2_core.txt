@@ -29,7 +29,7 @@ ffpa_sc_v2_weight = {
             }
         }
         divide = 20
-        min = 120
+        max = 120
     }
     add = {
         value = gdp
@@ -40,12 +40,12 @@ ffpa_sc_v2_weight = {
             }
         }
         divide = 5000000
-        min = 120
+        max = 120
     }
     add = {
         value = 0
         every_direct_subject = { add = 4 }
-        min = 24
+        max = 24
     }
     if = {
         limit = { is_power_bloc_leader = yes }
@@ -56,8 +56,8 @@ ffpa_sc_v2_weight = {
                 value = power_bloc.num_power_bloc_members
                 multiply = 3
             }
-            min = 18
-            max = 0
+            max = 18
+            min = 0
         }
     }
     if = {

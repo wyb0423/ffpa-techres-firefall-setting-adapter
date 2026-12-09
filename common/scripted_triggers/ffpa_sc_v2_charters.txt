@@ -17,25 +17,27 @@ ffpa_sc_v2_market_left_reforming = {
     enacting_any_law = yes
     NOT = { has_variable = ffpa_sc_law_ending }
     OR = {
-        NOT = { has_law_or_variant = law_type:law_isolationism }
-        OR = {
-            currently_enacting_law.type = law_type:law_mercantilism
-            currently_enacting_law.type = law_type:law_protectionism
-            currently_enacting_law.type = law_type:law_free_trade
-            currently_enacting_law.type = law_type:law_canton_system
-            currently_enacting_law.type = law_type:law_sakoku
+        AND = {
+            has_law_or_variant = law_type:law_isolationism
+            OR = {
+                currently_enacting_law.type = law_type:law_mercantilism
+                currently_enacting_law.type = law_type:law_protectionism
+                currently_enacting_law.type = law_type:law_free_trade
+                currently_enacting_law.type = law_type:law_canton_system
+                currently_enacting_law.type = law_type:law_sakoku
+            }
         }
-    }
-    OR = {
-        NOT = { has_law_or_variant = law_type:law_command_economy }
-        OR = {
-            currently_enacting_law.type = law_type:law_traditionalism
-            currently_enacting_law.type = law_type:law_interventionism
-            currently_enacting_law.type = law_type:law_agrarianism
-            currently_enacting_law.type = law_type:law_industry_banned
-            currently_enacting_law.type = law_type:law_extraction_economy
-            currently_enacting_law.type = law_type:law_laissez_faire
-            currently_enacting_law.type = law_type:law_cooperative_ownership
+        AND = {
+            has_law_or_variant = law_type:law_command_economy
+            OR = {
+                currently_enacting_law.type = law_type:law_traditionalism
+                currently_enacting_law.type = law_type:law_interventionism
+                currently_enacting_law.type = law_type:law_agrarianism
+                currently_enacting_law.type = law_type:law_industry_banned
+                currently_enacting_law.type = law_type:law_extraction_economy
+                currently_enacting_law.type = law_type:law_laissez_faire
+                currently_enacting_law.type = law_type:law_cooperative_ownership
+            }
         }
     }
 }
@@ -53,17 +55,15 @@ ffpa_sc_v2_market_right_opposed = { has_law_or_variant = law_type:law_laissez_fa
 ffpa_sc_v2_market_right_reforming = {
     enacting_any_law = yes
     NOT = { has_variable = ffpa_sc_law_ending }
+    has_law_or_variant = law_type:law_laissez_faire
     OR = {
-        NOT = { has_law_or_variant = law_type:law_laissez_faire }
-        OR = {
-            currently_enacting_law.type = law_type:law_traditionalism
-            currently_enacting_law.type = law_type:law_interventionism
-            currently_enacting_law.type = law_type:law_agrarianism
-            currently_enacting_law.type = law_type:law_industry_banned
-            currently_enacting_law.type = law_type:law_extraction_economy
-            currently_enacting_law.type = law_type:law_cooperative_ownership
-            currently_enacting_law.type = law_type:law_command_economy
-        }
+        currently_enacting_law.type = law_type:law_traditionalism
+        currently_enacting_law.type = law_type:law_interventionism
+        currently_enacting_law.type = law_type:law_agrarianism
+        currently_enacting_law.type = law_type:law_industry_banned
+        currently_enacting_law.type = law_type:law_extraction_economy
+        currently_enacting_law.type = law_type:law_cooperative_ownership
+        currently_enacting_law.type = law_type:law_command_economy
     }
 }
 
@@ -87,22 +87,24 @@ ffpa_sc_v2_welfare_left_reforming = {
     enacting_any_law = yes
     NOT = { has_variable = ffpa_sc_law_ending }
     OR = {
-        has_law_or_variant = law_type:law_slavery_banned
-        OR = { currently_enacting_law.type = law_type:law_slavery_banned }
-    }
-    OR = {
-        NOT = { has_law_or_variant = law_type:law_child_labor_allowed }
-        OR = {
-            currently_enacting_law.type = law_type:law_restricted_child_labor
-            currently_enacting_law.type = law_type:law_compulsory_primary_school
+        AND = {
+            NOT = { has_law_or_variant = law_type:law_slavery_banned }
+            currently_enacting_law.type = law_type:law_slavery_banned
         }
-    }
-    OR = {
-        NOT = { has_law_or_variant = law_type:law_no_health_system }
-        OR = {
-            currently_enacting_law.type = law_type:law_charitable_health_system
-            currently_enacting_law.type = law_type:law_private_health_insurance
-            currently_enacting_law.type = law_type:law_public_health_insurance
+        AND = {
+            has_law_or_variant = law_type:law_child_labor_allowed
+            OR = {
+                currently_enacting_law.type = law_type:law_restricted_child_labor
+                currently_enacting_law.type = law_type:law_compulsory_primary_school
+            }
+        }
+        AND = {
+            has_law_or_variant = law_type:law_no_health_system
+            OR = {
+                currently_enacting_law.type = law_type:law_charitable_health_system
+                currently_enacting_law.type = law_type:law_private_health_insurance
+                currently_enacting_law.type = law_type:law_public_health_insurance
+            }
         }
     }
 }
@@ -128,16 +130,22 @@ ffpa_sc_v2_welfare_right_reforming = {
     enacting_any_law = yes
     NOT = { has_variable = ffpa_sc_law_ending }
     OR = {
-        OR = {
-            NOT = { has_law_or_variant = law_type:law_worker_protections }
+        AND = {
+            has_law_or_variant = law_type:law_worker_protections
             OR = {
                 currently_enacting_law.type = law_type:law_no_workers_rights
                 currently_enacting_law.type = law_type:law_regulatory_bodies
             }
         }
-        OR = {
-            currently_enacting_law.type = law_type:law_poor_laws
-            currently_enacting_law.type = law_type:law_no_social_security
+        AND = {
+            OR = {
+                has_law_or_variant = law_type:law_wage_subsidies
+                has_law_or_variant = law_type:law_old_age_pension
+            }
+            OR = {
+                currently_enacting_law.type = law_type:law_poor_laws
+                currently_enacting_law.type = law_type:law_no_social_security
+            }
         }
     }
 }
@@ -162,32 +170,25 @@ ffpa_sc_v2_migration_left_reforming = {
     enacting_any_law = yes
     NOT = { has_variable = ffpa_sc_law_ending }
     OR = {
-        NOT = { has_law_or_variant = law_type:law_closed_borders }
-        OR = {
-            currently_enacting_law.type = law_type:law_no_migration_controls
-            currently_enacting_law.type = law_type:law_migration_controls
+        AND = {
+            has_law_or_variant = law_type:law_closed_borders
+            OR = {
+                currently_enacting_law.type = law_type:law_no_migration_controls
+                currently_enacting_law.type = law_type:law_migration_controls
+            }
         }
-    }
-    OR = {
-        NOT = { has_law_or_variant = law_type:law_ethnostate }
-        OR = {
-            currently_enacting_law.type = law_type:law_subjecthood
-            currently_enacting_law.type = law_type:law_official_nationality
-            currently_enacting_law.type = law_type:law_national_supremacy
-            currently_enacting_law.type = law_type:law_racial_segregation
-            currently_enacting_law.type = law_type:law_cultural_exclusion
-            currently_enacting_law.type = law_type:law_multicultural
-        }
-    }
-    OR = {
-        NOT = { has_law_or_variant = law_type:law_national_supremacy }
-        OR = {
-            currently_enacting_law.type = law_type:law_subjecthood
-            currently_enacting_law.type = law_type:law_official_nationality
-            currently_enacting_law.type = law_type:law_ethnostate
-            currently_enacting_law.type = law_type:law_racial_segregation
-            currently_enacting_law.type = law_type:law_cultural_exclusion
-            currently_enacting_law.type = law_type:law_multicultural
+        AND = {
+            OR = {
+                has_law_or_variant = law_type:law_ethnostate
+                has_law_or_variant = law_type:law_national_supremacy
+            }
+            OR = {
+                currently_enacting_law.type = law_type:law_subjecthood
+                currently_enacting_law.type = law_type:law_official_nationality
+                currently_enacting_law.type = law_type:law_racial_segregation
+                currently_enacting_law.type = law_type:law_cultural_exclusion
+                currently_enacting_law.type = law_type:law_multicultural
+            }
         }
     }
 }
@@ -211,15 +212,15 @@ ffpa_sc_v2_migration_right_reforming = {
     enacting_any_law = yes
     NOT = { has_variable = ffpa_sc_law_ending }
     OR = {
-        OR = {
-            NOT = { has_law_or_variant = law_type:law_no_migration_controls }
+        AND = {
+            has_law_or_variant = law_type:law_no_migration_controls
             OR = {
                 currently_enacting_law.type = law_type:law_migration_controls
                 currently_enacting_law.type = law_type:law_closed_borders
             }
         }
-        OR = {
-            NOT = { has_law_or_variant = law_type:law_multicultural }
+        AND = {
+            has_law_or_variant = law_type:law_multicultural
             OR = {
                 currently_enacting_law.type = law_type:law_subjecthood
                 currently_enacting_law.type = law_type:law_official_nationality

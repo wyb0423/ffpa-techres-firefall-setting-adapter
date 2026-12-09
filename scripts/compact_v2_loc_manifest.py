@@ -41,9 +41,33 @@ def locale(language):
     path = ROOT / "localization" / language / f"ffpa_survivor_compact_l_{language}.yml"
     data = path.read_bytes()
     assert data.startswith(b"\xef\xbb\xbf"), path
-    rows = re.findall(r'^\s*([^\s:#]+):\d*\s+"(.*)"\s*(?:#.*)?$', data.decode("utf-8-sig"), re.M)
-    assert len(dict(rows)) == len(rows), f"Duplicate keys in {path}"
-    return dict(rows)
+    header, *lines = data.decode("utf-8-sig").splitlines()
+    assert header == f"l_{language}:", path
+    rows = {}
+    for number, line in enumerate(lines, 2):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        match = re.fullmatch(r'\s*([\w.-]+):\d*\s+"((?:[^"\\]|\\.)*)"\s*(?:#.*)?', line)
+        assert match and match[1] not in rows, (path, number, line)
+        rows[match[1]] = match[2]
+    return rows
+
+
+def check_text():
+    en, zh = (locale(lang) for lang in LANGUAGES)
+    assert en.keys() == zh.keys(), en.keys() ^ zh.keys()
+    for key in en:
+        tokens = r"\[[^\[\]]+\]|\$[^$]+\$"
+        assert sorted(re.findall(tokens, en[key])) == sorted(re.findall(tokens, zh[key])), key
+        for lang, value in (("english", en[key]), ("simp_chinese", zh[key])):
+            assert not any(ch in re.sub(tokens, "", value) for ch in "[]$"), (lang, key)
+            depth = 0
+            for tag in re.findall(r"#(?:!|[A-Za-z_][\w.-]*)", value):
+                assert not tag.startswith("#ffpa_"), (lang, key, tag)
+                depth += -1 if tag == "#!" else 1
+                assert depth >= 0, (lang, key)
+            assert depth == 0, (lang, key)
+        assert not re.search(r"大火|烈火|天火|复归|经研究决定|请予审批|特此批复|呈请审批", zh[key]), key
 
 
 def inventory():
@@ -148,8 +172,14 @@ def inventory():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, nargs="?")
     args = parser.parse_args()
     manifest = inventory()
-    args.output.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{manifest['required_total']} required, {manifest['missing_total']} missing", manifest["missing_counts"])
+    if args.output:
+        args.output.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    check_text()
+    assert not manifest["missing_total"], manifest["missing_by_language"]
+    assert not manifest["obsolete"], manifest["obsolete"]
+    assert not any(manifest["existing_text_with_retired_bindings"].values()), manifest["existing_text_with_retired_bindings"]
+    print(f"PASS {manifest['required_total']} required, {len(manifest['keep_for_legacy'])} legacy, "
+          "0 missing, obsolete or retired bindings; bilingual tokens, tags and BOM OK")

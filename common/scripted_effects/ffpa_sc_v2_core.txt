@@ -598,7 +598,7 @@ ffpa_sc_v2_membership_changed = {
 }
 
 ffpa_sc_v2_tier = {
-    set_global_variable = { name = ffpa_sc_credibility value = { value = global_var:ffpa_sc_credibility min = 100 max = 0 } }
+    set_global_variable = { name = ffpa_sc_credibility value = { value = global_var:ffpa_sc_credibility max = 100 min = 0 } }
     if = {
         limit = { global_var:ffpa_sc_credibility >= 70 }
         set_global_variable = { name = ffpa_sc_credibility_tier value = 2 }
@@ -624,7 +624,7 @@ ffpa_sc_v2_rebuild_ranks = {
         change_global_variable = { name = ffpa_sc_member_count add = 1 }
         change_global_variable = { name = ffpa_sc_total_weight add = var:ffpa_sc_diplo_weight }
     }
-    set_global_variable = { name = ffpa_sc_other_member_count value = { value = global_var:ffpa_sc_member_count subtract = 10 max = 0 } }
+    set_global_variable = { name = ffpa_sc_other_member_count value = { value = global_var:ffpa_sc_member_count subtract = 10 min = 0 } }
     remove_global_variable = ffpa_sc_weight_rank_1
     remove_global_variable = ffpa_sc_weight_rank_2
     remove_global_variable = ffpa_sc_weight_rank_3
@@ -985,10 +985,10 @@ ffpa_sc_v2_session_tick = {
 }
 
 ffpa_sc_v2_annual_credibility = {
-    set_global_variable = { name = ffpa_sc_natural_room value = { value = 100 subtract = global_var:ffpa_sc_credibility max = 0 } }
+    set_global_variable = { name = ffpa_sc_natural_room value = { value = 100 subtract = global_var:ffpa_sc_credibility min = 0 } }
     if = {
         limit = { global_var:ffpa_sc_charter_security = 1 }
-        set_global_variable = { name = ffpa_sc_natural_room value = { value = 75 subtract = global_var:ffpa_sc_credibility max = 0 } }
+        set_global_variable = { name = ffpa_sc_natural_room value = { value = 75 subtract = global_var:ffpa_sc_credibility min = 0 } }
     }
     if = {
         limit = {

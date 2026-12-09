@@ -35,7 +35,7 @@ ffpa_sc_v2_align_regular = {
             }
         }
     }
-    change_variable = { name = ffpa_sc_ai_lean add = { value = var:ffpa_sc_allied_lean min = 40 max = -40 } }
+    change_variable = { name = ffpa_sc_ai_lean add = { value = var:ffpa_sc_allied_lean max = 40 min = -40 } }
     if = {
         limit = {
             exists = power_bloc.power_bloc_leader
@@ -92,7 +92,7 @@ ffpa_sc_v2_align_emergency = {
             }
         }
     }
-    change_variable = { name = ffpa_sc_ai_lean add = { value = var:ffpa_sc_allied_lean min = 40 max = -40 } }
+    change_variable = { name = ffpa_sc_ai_lean add = { value = var:ffpa_sc_allied_lean max = 40 min = -40 } }
     if = {
         limit = {
             exists = power_bloc.power_bloc_leader
@@ -238,7 +238,7 @@ else = { set_variable = { name = ffpa_sc_regular_vote value = 0 } }
                     limit = { global_var:ffpa_sc_bid_candidate_1 = { has_modifier = ffpa_sc_v2_bid_campaign_modifier } }
                     change_variable = { name = ffpa_sc_bid_score add = 15 }
                 }
-                change_variable = { name = ffpa_sc_bid_score add = { value = global_var:ffpa_sc_bid_candidate_1.prestige divide = 20 min = 20 } }
+                change_variable = { name = ffpa_sc_bid_score add = { value = global_var:ffpa_sc_bid_candidate_1.prestige divide = 20 max = 20 } }
                 if = {
                     limit = { var:ffpa_sc_bid_score > var:ffpa_sc_best_bid_score }
                     set_variable = { name = ffpa_sc_bid_choice value = 1 }
@@ -264,7 +264,7 @@ else = { set_variable = { name = ffpa_sc_regular_vote value = 0 } }
                     limit = { global_var:ffpa_sc_bid_candidate_2 = { has_modifier = ffpa_sc_v2_bid_campaign_modifier } }
                     change_variable = { name = ffpa_sc_bid_score add = 15 }
                 }
-                change_variable = { name = ffpa_sc_bid_score add = { value = global_var:ffpa_sc_bid_candidate_2.prestige divide = 20 min = 20 } }
+                change_variable = { name = ffpa_sc_bid_score add = { value = global_var:ffpa_sc_bid_candidate_2.prestige divide = 20 max = 20 } }
                 if = {
                     limit = { var:ffpa_sc_bid_score > var:ffpa_sc_best_bid_score }
                     set_variable = { name = ffpa_sc_bid_choice value = 2 }
@@ -290,7 +290,7 @@ else = { set_variable = { name = ffpa_sc_regular_vote value = 0 } }
                     limit = { global_var:ffpa_sc_bid_candidate_3 = { has_modifier = ffpa_sc_v2_bid_campaign_modifier } }
                     change_variable = { name = ffpa_sc_bid_score add = 15 }
                 }
-                change_variable = { name = ffpa_sc_bid_score add = { value = global_var:ffpa_sc_bid_candidate_3.prestige divide = 20 min = 20 } }
+                change_variable = { name = ffpa_sc_bid_score add = { value = global_var:ffpa_sc_bid_candidate_3.prestige divide = 20 max = 20 } }
                 if = {
                     limit = { var:ffpa_sc_bid_score > var:ffpa_sc_best_bid_score }
                     set_variable = { name = ffpa_sc_bid_choice value = 3 }

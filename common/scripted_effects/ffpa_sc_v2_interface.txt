@@ -134,7 +134,7 @@ ffpa_sc_v2_register_situation = {
 }
 
 ffpa_sc_v2_update_crisis_bar = {
-    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score value = { value = global_var:ffpa_sc_crisis_$CRISIS$_score min = 100 max = 0 } }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score value = { value = global_var:ffpa_sc_crisis_$CRISIS$_score max = 100 min = 0 } }
     global_var:ffpa_sc_crisis_$CRISIS$_ref ?= {
         if = {
             limit = { exists = global_var:ffpa_sc_crisis_$CRISIS$_left.ruler }
