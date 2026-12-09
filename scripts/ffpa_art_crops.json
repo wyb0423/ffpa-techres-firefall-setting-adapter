@@ -20,6 +20,15 @@
     "ffsc_building_hq_health",
     "ffsc_building_hq_maritime"
   ],
+  "badge_icons": [
+    "ffsc_icon_active_task",
+    "ffsc_icon_compact_assembly",
+    "ffsc_icon_compact_seal",
+    "ffsc_icon_education_exchange",
+    "ffsc_icon_public_works_compact",
+    "ffsc_icon_technical_aid",
+    "ffsc_icon_trade_corridor_compact"
+  ],
   "outputs": [
     {"source": "scenes/ffsc_scene_compact_assembly.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds", "window": "event_window", "crop": [45, 0, 2040, 1440], "events": ["ffpa_sc.102", "ffpa_sc.103", "ffpa_sc.104", "ffpa_sc.105", "ffpa_sc.106", "ffpa_sc.107", "ffpa_sc.108", "ffpa_sc.109", "ffpa_sc.110", "ffpa_sc.111"]},
     {"source": "scenes/ffsc_scene_compact_founding.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds", "window": "event_window_superevent_modern", "crop": [0, 0, 2304, 1440], "events": ["ffpa_sc.101", "ffpa_sc.116"]},

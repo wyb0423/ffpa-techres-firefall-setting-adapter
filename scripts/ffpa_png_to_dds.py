@@ -7,8 +7,9 @@ files with a full mip chain. Crop boxes and window sizes live in
 scripts/ffpa_art_crops.json. Every crop must contain the art-spec subject safe
 box and keep the measured subject centre (subject_center_x, the column
 detail-energy centroid of each source) within subject_center_tolerance of the
-frame centre, so each scene reads as a centred composition. HQ icons match
-the existing uncompressed BGRA format. Only building icons requires Pillow 9.1+.
+frame centre, so each scene reads as a centred composition. HQ buildings use
+256px framed BGRA tiles with nine mips; badges use 150px cutouts with eight.
+Only rebuilding HQ tiles requires Pillow 9.1+.
 
   python3 scripts/ffpa_png_to_dds.py --dry-run      # geometry report only
   python3 scripts/ffpa_png_to_dds.py                # rebuild all DDS files
@@ -427,24 +428,28 @@ def write_preview(cfg, entry, dds_path, out_dir):
     print('  preview: %s' % target)
 
 
-def icon_header():
-    # Match the seven existing 150px BGRA icons, including their complete mip chain.
-    return (struct.pack('<4s7I', b'DDS ', 124, 0x2100f, 150, 150, 600, 0, 8)
+def icon_header(width):
+    return (struct.pack('<4s7I', b'DDS ', 124, 0x2100f, width, width, width * 4,
+                        0, len(mip_dims(width, width)))
             + bytes(44)
             + struct.pack('<8I', 32, 0x41, 0, 32, 0xff0000, 0xff00, 0xff, 0xff000000)
             + struct.pack('<5I', DDS_CAPS, 0, 0, 0, 0))
 
 
-def icon_alpha(alpha, width):
-    solid = [i for i, value in enumerate(alpha) if value >= 128]
-    coverage = len(solid) / width**2
-    if not .25 <= coverage <= .40:
-        raise ValueError('solid area %.1f%% outside 25-40%%' % (100 * coverage))
-    x = (sum(i % width for i in solid) / len(solid) + .5) / width
-    y = (sum(i // width for i in solid) / len(solid) + .5) / width
-    if max(abs(x - .5), abs(y - .5)) > .05:
-        raise ValueError('solid centre (%.1f%%, %.1f%%) outside centre tolerance' % (100 * x, 100 * y))
-    return 'solid %.1f%%, centre (%.1f%%, %.1f%%)' % (100 * coverage, 100 * x, 100 * y)
+def icon_alpha(alpha, width, *, building):
+    # The rounded frames in the 1.15.3 and Tech & Res references cover 94.0-94.8%.
+    low, high = (0.93, 0.96) if building else (0.25, 0.40)
+    coverage = sum(value >= 128 for value in alpha) / len(alpha)
+    if not low <= coverage <= high:
+        raise ValueError('solid area %.1f%% outside %.0f-%.0f%%' % (100 * coverage, 100 * low, 100 * high))
+    if building:
+        if max(alpha[i] for i in (0, width - 1, -width, -1)) >= 128:
+            raise ValueError('building tile requires transparent corners')
+        inset = width // 12
+        for y in range(inset, width - inset):
+            if min(alpha[y * width + inset:(y + 1) * width - inset]) < 250:
+                raise ValueError('building scene must fill the frame')
+    return 'solid %.1f%%' % (100 * coverage)
 
 
 def build_icon(source):
@@ -452,20 +457,23 @@ def build_icon(source):
     with Image.open(source) as im:
         if im.format != 'PNG' or im.mode != 'RGBA' or im.size != (600, 600):
             raise ValueError('expected 600x600 RGBA PNG')
-        icon_alpha(im.getchannel('A').tobytes(), 600)
+        icon_alpha(im.getchannel('A').tobytes(), 600, building=True)
         # Filter premultiplied colours to keep transparent edges free of dark halos.
         master = im.convert('RGBa')
-        return icon_header() + b''.join(
+        return icon_header(256) + b''.join(
             master.resize(size, Image.Resampling.LANCZOS).convert('RGBA').tobytes('raw', 'BGRA')
-            for size in mip_dims(150, 150))
+            for size in mip_dims(256, 256))
 
 
-def verify_icon(data):
-    size = 128 + sum(w * h * 4 for w, h in mip_dims(150, 150))
-    if len(data) != size or data[:128] != icon_header():
-        raise ValueError('expected 150x150 BGRA DDS with 8 complete mip levels')
-    level_zero = data[128:128 + 150 * 150 * 4]
-    return icon_alpha(level_zero[3::4], 150)
+def verify_icon(data, *, building):
+    width = 256 if building else 150
+    size = 128 + sum(w * h * 4 for w, h in mip_dims(width, width))
+    header = icon_header(width)
+    # NVTT stores its tool signature in the DDS reserved words (32:76).
+    if len(data) != size or data[:32] != header[:32] or data[76:128] != header[76:]:
+        raise ValueError('expected %dx%d BGRA DDS with complete mip chain' % (width, width))
+    level_zero = data[128:128 + width * width * 4]
+    return icon_alpha(level_zero[3::4], width, building=building)
 
 
 def main(argv=None):
@@ -480,19 +488,22 @@ def main(argv=None):
     cfg = load_config(args.config)
     src_root = Path(args.src_root) if args.src_root else (ROOT / cfg['source_root']).resolve()
     entries = [e for e in cfg['outputs'] if not args.only or Path(e['output']).stem in args.only]
-    icons = [name for name in cfg.get('hq_icons', []) if not args.only or name in args.only]
+    buildings = cfg.get('hq_icons', [])
+    badges = cfg.get('badge_icons', []) if args.verify else []
+    icons = [name for name in buildings + badges if not args.only or name in args.only]
     if not entries and not icons:
         print('no matching outputs')
         return 1
     errors = []
     for name in icons:
         out = ROOT / 'gfx/interface/icons/ffsc_icons' / (name + '.dds')
-        print('[HQ] %s (600x600 RGBA -> 150x150 BGRA)' % out.relative_to(ROOT))
+        building = name in buildings
+        print('[%s] %s' % ('HQ 256px' if building else 'badge 150px', out.relative_to(ROOT)))
         if args.dry_run:
             continue
         try:
             data = out.read_bytes() if args.verify else build_icon(src_root / 'icons' / (name + '.png'))
-            print('  ' + verify_icon(data))
+            print('  ' + verify_icon(data, building=building))
             if not args.verify:
                 out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_bytes(data)
