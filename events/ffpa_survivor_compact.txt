@@ -203,7 +203,14 @@ ffpa_sc.103 = {
 	option = {
 		name = ffpa_sc.103.c
 		default_option = yes
-		add_modifier = { name = ffpa_sc_v2_ev_charter_home_front months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			strata = middle
+		}
+		add_radicals = {
+			value = small_radicals
+			strata = lower
+		}
 		ai_chance = { base = 35 }
 	}
 }
@@ -224,14 +231,28 @@ ffpa_sc.104 = {
 	# Capital-led adjustment
 	option = {
 		name = ffpa_sc.104.a
-		add_modifier = { name = ffpa_sc_v2_ev_market_capital months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			pop_type = capitalists
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = laborers
+		}
 		ai_chance = { base = 35 }
 	}
 
 	# State coordination
 	option = {
 		name = ffpa_sc.104.b
-		add_modifier = { name = ffpa_sc_v2_ev_market_planning months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			pop_type = bureaucrats
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = capitalists
+		}
 		ai_chance = { base = 30 }
 	}
 
@@ -239,7 +260,14 @@ ffpa_sc.104 = {
 	option = {
 		name = ffpa_sc.104.c
 		default_option = yes
-		add_modifier = { name = ffpa_sc_v2_ev_market_compromise months = 36 }
+		add_loyalists = {
+			value = small_radicals
+			pop_type = shopkeepers
+		}
+		add_loyalists = {
+			value = small_radicals
+			pop_type = clerks
+		}
 		ai_chance = { base = 35 }
 	}
 }
@@ -261,14 +289,28 @@ ffpa_sc.105 = {
 	option = {
 		name = ffpa_sc.105.a
 		default_option = yes
-		add_modifier = { name = ffpa_sc_v2_ev_welfare_labor months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			strata = lower
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = capitalists
+		}
 		ai_chance = { base = 50 }
 	}
 
 	# Side with industry
 	option = {
 		name = ffpa_sc.105.b
-		add_modifier = { name = ffpa_sc_v2_ev_welfare_industry months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			pop_type = capitalists
+		}
+		add_radicals = {
+			value = small_radicals
+			strata = lower
+		}
 		ai_chance = { base = 50 }
 	}
 }
@@ -319,14 +361,28 @@ ffpa_sc.107 = {
 	option = {
 		name = ffpa_sc.107.a
 		default_option = yes
-		add_modifier = { name = ffpa_sc_v2_ev_migration_heritage months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			pop_type = clergymen
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = capitalists
+		}
 		ai_chance = { base = 50 }
 	}
 
 	# Open immigration route
 	option = {
 		name = ffpa_sc.107.b
-		add_modifier = { name = ffpa_sc_v2_ev_migration_open months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			pop_type = capitalists
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = clergymen
+		}
 		ai_chance = { base = 50 }
 	}
 }
@@ -559,14 +615,28 @@ ffpa_sc.113 = {
 	option = {
 		name = ffpa_sc.113.a
 		default_option = yes
-		add_modifier = { name = ffpa_sc_v2_ev_hegemony_defense months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			pop_type = officers
+		}
+		add_radicals = {
+			value = small_radicals
+			strata = lower
+		}
 		ai_chance = { base = 50 }
 	}
 
 	# Repair diplomatic ties
 	option = {
 		name = ffpa_sc.113.b
-		add_modifier = { name = ffpa_sc_v2_ev_hegemony_diplomacy months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			pop_type = academics
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = officers
+		}
 		ai_chance = { base = 50 }
 	}
 }
@@ -652,14 +722,28 @@ ffpa_sc.115 = {
 	option = {
 		name = ffpa_sc.115.a
 		default_option = yes
-		add_modifier = { name = ffpa_sc_v2_ev_migration_integration months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			pop_type = academics
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = clergymen
+		}
 		ai_chance = { base = 50 }
 	}
 
 	# Tighten the borders
 	option = {
 		name = ffpa_sc.115.b
-		add_modifier = { name = ffpa_sc_v2_ev_migration_borders months = 36 }
+		add_loyalists = {
+			value = medium_radicals
+			pop_type = clergymen
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = capitalists
+		}
 		ai_chance = { base = 50 }
 	}
 }
