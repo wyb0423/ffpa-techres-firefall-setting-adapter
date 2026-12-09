@@ -1,172 +1,701 @@
 namespace = ffpa_sc
 
+# =============================================================================
+# Survivor Compact 2.0 - decision events (Wave 1B)
+# - Legacy ffpa_sc.1-.6 are silently retired: hidden, never-firing stubs so that
+#   events still pending in old saves resolve quietly. Their IDs are never reused.
+# - 2.0 events are ffpa_sc.101-.116 (E01-E16), fired by 1A at the real state change.
+# - Exactly four superevents: .101 .112 .114 .116 (milestone DDS + FMOD audio hook).
+# - Options only call frozen 1A interfaces (contracts sections 2 and 5). Round,
+#   motion, HQ, crisis and target context is read by those interfaces from the
+#   saved scope:ffpa_sc_event_* scopes. No bare variables are read or written here.
+# - Option keys: .a .b .c .d_option .e .f_option (d/f carry _option so they never
+#   collide with the .d description / .f flavor keys).
+# - Default options never depend on an expired context: they guard their single
+#   interface call with an internal if, so the event always has a valid exit.
+# =============================================================================
+
+# --- Retired 1.x events (silent) ---------------------------------------------
+
 ffpa_sc.1 = {
- gui_window = event_window_superevent_modern
- type = country_event
- placement = root
- title = ffpa_sc.1.t
- desc = ffpa_sc.1.d
- flavor = ffpa_sc.1.f
- event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds" }
- icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
- on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
- duration = 3
- trigger = {
-  ffpa_sc_eligible = yes
-  NOT = { ffpa_sc_member = yes }
-  has_global_variable = ffpa_sc_founded
- }
- option = {
-  name = ffpa_sc_accept
-  # The description already states the result; do not preview the global tally chain.
-  hidden_effect = { ffpa_sc_join = yes }
-  ai_chance = {
-   base = 10
-   modifier = {
-    trigger = { OR = { influence < 0 scaled_debt > 0.25 } }
-    add = -10
-   }
-  }
- }
- option = {
-  name = ffpa_sc_decline
-  default_option = yes
-  ai_chance = { base = 3 }
- }
+	type = country_event
+	hidden = yes
+	trigger = { always = no }
 }
 
 ffpa_sc.2 = {
- gui_window = event_window_superevent_modern
- type = country_event
- placement = root
- title = ffpa_sc.2.t
- desc = ffpa_sc.2.d
- flavor = ffpa_sc.2.f
- event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_milestone.dds" }
- icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
- on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
- duration = 3
- option = {
-  name = ffpa_sc_ack
-  default_option = yes
-  ai_chance = { base = 1 }
- }
+	type = country_event
+	hidden = yes
+	trigger = { always = no }
 }
 
 ffpa_sc.3 = {
- type = country_event
- placement = root
- title = ffpa_sc.3.t
- desc = ffpa_sc.3.d
- flavor = ffpa_sc.3.f
- event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
- icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
- on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
- duration = 3
- option = {
-  name = ffpa_sc_aid_education_register
-  trigger = {
-   hidden_trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 4 global_var:ffpa_sc_last_result = 1 }
-   custom_tooltip = { text = ffpa_sc_tt_can_register_aid ffpa_sc_aid_education_can_register = yes }
-  }
-  show_as_unavailable = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 4 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_education_can_register = no }
-  hidden_effect = { ffpa_sc_aid_education_register = yes }
- }
- option = {
-  name = ffpa_sc_aid_talent_register
-  trigger = {
-   hidden_trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 5 global_var:ffpa_sc_last_result = 1 }
-   custom_tooltip = { text = ffpa_sc_tt_can_register_aid ffpa_sc_aid_talent_can_register = yes }
-  }
-  show_as_unavailable = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 5 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_talent_can_register = no }
-  hidden_effect = { ffpa_sc_aid_talent_register = yes }
- }
- option = {
-  name = ffpa_sc_aid_production_register
-  trigger = {
-   hidden_trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 6 global_var:ffpa_sc_last_result = 1 }
-   custom_tooltip = { text = ffpa_sc_tt_can_register_aid ffpa_sc_aid_production_can_register = yes }
-  }
-  show_as_unavailable = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 6 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_production_can_register = no }
-  hidden_effect = { ffpa_sc_aid_production_register = yes }
- }
- option = {
-  name = ffpa_sc_aid_society_register
-  trigger = {
-   hidden_trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 7 global_var:ffpa_sc_last_result = 1 }
-   custom_tooltip = { text = ffpa_sc_tt_can_register_aid ffpa_sc_aid_society_can_register = yes }
-  }
-  show_as_unavailable = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 7 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_society_can_register = no }
-  hidden_effect = { ffpa_sc_aid_society_register = yes }
- }
- option = {
-  name = ffpa_sc_aid_military_register
-  trigger = {
-   hidden_trigger = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 8 global_var:ffpa_sc_last_result = 1 }
-   custom_tooltip = { text = ffpa_sc_tt_can_register_aid ffpa_sc_aid_military_can_register = yes }
-  }
-  show_as_unavailable = { has_global_variable = ffpa_sc_last_vote has_global_variable = ffpa_sc_last_result global_var:ffpa_sc_last_vote = 8 global_var:ffpa_sc_last_result = 1 ffpa_sc_aid_military_can_register = no }
-  hidden_effect = { ffpa_sc_aid_military_register = yes }
- }
- option = {
-  name = ffpa_sc_ack
-  default_option = yes
-  ai_chance = { base = 1 }
- }
+	type = country_event
+	hidden = yes
+	trigger = { always = no }
 }
 
 ffpa_sc.4 = {
- type = country_event
- placement = root
- title = ffpa_sc.4.t
- desc = ffpa_sc.4.d
- flavor = ffpa_sc.4.f
- event_image = { video = "unspecific_signed_contract" }
- icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_active_task.dds"
- on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
- duration = 3
- option = {
-  name = ffpa_sc_ack
-  default_option = yes
-  ai_chance = { base = 1 }
- }
+	type = country_event
+	hidden = yes
+	trigger = { always = no }
 }
 
 ffpa_sc.5 = {
- type = country_event
- placement = root
- title = ffpa_sc.5.t
- desc = ffpa_sc.5.d
- flavor = ffpa_sc.5.f
- event_image = { video = "unspecific_signed_contract" }
- icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
- on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
- duration = 3
- option = {
-  name = ffpa_sc_ack
-  default_option = yes
-  ai_chance = { base = 1 }
- }
+	type = country_event
+	hidden = yes
+	trigger = { always = no }
 }
 
 ffpa_sc.6 = {
- type = country_event placement = root
- title = ffpa_sc.6.t desc = ffpa_sc.6.d flavor = ffpa_sc.6.f
- event_image = { video = "unspecific_signed_contract" }
- icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_active_task.dds"
- duration = 1
- option = { name = ffpa_sc_aid_keep default_option = yes
-  ffpa_sc_aid_keep_commitment = yes ai_chance = { base = 1 }
- }
- option = { name = ffpa_sc_aid_change_direction
-  ffpa_sc_aid_change_direction = yes ai_chance = { base = 0 }
- }
- option = { name = ffpa_sc_aid_reduce_current
-  if = { limit = { ffpa_sc_aid_can_review = yes } ffpa_sc_aid_reduce_current = yes }
-  ai_chance = { base = 0 }
- }
- option = { name = ffpa_sc_aid_cancel
-  if = { limit = { ffpa_sc_aid_can_review = yes } ffpa_sc_aid_withdraw_current = yes }
-  ai_chance = { base = 0 }
- }
+	type = country_event
+	hidden = yes
+	trigger = { always = no }
+}
+
+# --- E01 Founding invitation to an eligible non-member (SUPEREVENT) ---------
+
+ffpa_sc.101 = {
+	type = country_event
+	placement = root
+	gui_window = event_window_superevent_modern
+	title = ffpa_sc.101.t
+	desc = ffpa_sc.101.d
+	flavor = ffpa_sc.101.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+	duration = 3
+
+	trigger = {
+		ffpa_sc_operational = yes
+		ffpa_sc_member = no
+	}
+
+	# Join the Compact
+	option = {
+		name = ffpa_sc.101.a
+		trigger = { ffpa_sc_v2_can_join = yes }
+		ffpa_sc_v2_join = yes
+		ai_chance = {
+			base = 60
+			modifier = { trigger = { ffpa_sc_v2_major = yes } add = 15 }
+		}
+	}
+
+	# Declare autonomous hegemony
+	option = {
+		name = ffpa_sc.101.b
+		trigger = { ffpa_sc_v2_can_hegemony = yes }
+		ffpa_sc_v2_declare_hegemony = yes
+		ai_chance = {
+			base = 0
+			modifier = { trigger = { ffpa_sc_v2_major = yes } add = 10 }
+		}
+	}
+
+	# Observe for now (native decisions stay available)
+	option = {
+		name = ffpa_sc.101.c
+		default_option = yes
+		ai_chance = { base = 25 }
+	}
+}
+
+# --- E02 Regular session opens: current voters -------------------------------
+# AI weights are zero on every ballot option: AI ballots are cast by the 1A
+# rational AI, so the AI always defers here and is never double-counted.
+
+ffpa_sc.102 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.102.t
+	desc = ffpa_sc.102.d
+	flavor = ffpa_sc.102.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = { ffpa_sc_member = yes }
+
+	# Vote yes on the binary motion
+	option = {
+		name = ffpa_sc.102.a
+		trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 1 } }
+		ffpa_sc_v2_vote = { TRACK = regular CHOICE = 1 }
+		ai_chance = { base = 0 }
+	}
+
+	# Vote no on the binary motion
+	option = {
+		name = ffpa_sc.102.b
+		trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = -1 } }
+		ffpa_sc_v2_vote = { TRACK = regular CHOICE = -1 }
+		ai_chance = { base = 0 }
+	}
+
+	# HQ bid: back shortlisted slot 1
+	option = {
+		name = ffpa_sc.102.c
+		trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 1 } }
+		ffpa_sc_v2_vote_bid = { CANDIDATE = 1 }
+		ai_chance = { base = 0 }
+	}
+
+	# HQ bid: back shortlisted slot 2
+	option = {
+		name = ffpa_sc.102.d_option
+		trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 2 } }
+		ffpa_sc_v2_vote_bid = { CANDIDATE = 2 }
+		ai_chance = { base = 0 }
+	}
+
+	# HQ bid: back shortlisted slot 3
+	option = {
+		name = ffpa_sc.102.e
+		trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 3 } }
+		ffpa_sc_v2_vote_bid = { CANDIDATE = 3 }
+		ai_chance = { base = 0 }
+	}
+
+	# Hold the ballot for now (vote later via the native button)
+	option = {
+		name = ffpa_sc.102.f_option
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+# --- E03 Charter result: directly benefited / harmed members -----------------
+
+ffpa_sc.103 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.103.t
+	desc = ffpa_sc.103.d
+	flavor = ffpa_sc.103.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = { ffpa_sc_member = yes }
+
+	# Build legislative momentum toward the charter
+	option = {
+		name = ffpa_sc.103.a
+		trigger = { ffpa_sc_v2_can_reform = yes }
+		ffpa_sc_v2_reform = yes
+		ai_chance = { base = 40 }
+	}
+
+	# Leave the Compact
+	option = {
+		name = ffpa_sc.103.b
+		trigger = { ffpa_sc_v2_can_leave = yes }
+		ffpa_sc_v2_leave = yes
+		ai_chance = { base = 5 }
+	}
+
+	# Absorb the result at home
+	option = {
+		name = ffpa_sc.103.c
+		default_option = yes
+		add_modifier = { name = ffpa_sc_v2_ev_charter_home_front months = 36 }
+		ai_chance = { base = 35 }
+	}
+}
+
+# --- E04 Market axis shift (axis 1): domestic route ---------------------------
+
+ffpa_sc.104 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.104.t
+	desc = ffpa_sc.104.d
+	flavor = ffpa_sc.104.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	# Capital-led adjustment
+	option = {
+		name = ffpa_sc.104.a
+		add_modifier = { name = ffpa_sc_v2_ev_market_capital months = 36 }
+		ai_chance = { base = 35 }
+	}
+
+	# State coordination
+	option = {
+		name = ffpa_sc.104.b
+		add_modifier = { name = ffpa_sc_v2_ev_market_planning months = 36 }
+		ai_chance = { base = 30 }
+	}
+
+	# Negotiated compromise
+	option = {
+		name = ffpa_sc.104.c
+		default_option = yes
+		add_modifier = { name = ffpa_sc_v2_ev_market_compromise months = 36 }
+		ai_chance = { base = 35 }
+	}
+}
+
+# --- E05 Welfare axis shift (axis 2): labor or industry -----------------------
+
+ffpa_sc.105 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.105.t
+	desc = ffpa_sc.105.d
+	flavor = ffpa_sc.105.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	# Side with organized labor
+	option = {
+		name = ffpa_sc.105.a
+		default_option = yes
+		add_modifier = { name = ffpa_sc_v2_ev_welfare_labor months = 36 }
+		ai_chance = { base = 50 }
+	}
+
+	# Side with industry
+	option = {
+		name = ffpa_sc.105.b
+		add_modifier = { name = ffpa_sc_v2_ev_welfare_industry months = 36 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# --- E06 Opposed country enacting a fitting law (throttled once) --------------
+
+ffpa_sc.106 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.106.t
+	desc = ffpa_sc.106.d
+	flavor = ffpa_sc.106.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	# Accept the Compact observer mission for the law under debate
+	option = {
+		name = ffpa_sc.106.a
+		trigger = { ffpa_sc_v2_is_reforming = yes }
+		ffpa_sc_v2_reform_observer = yes
+		ai_chance = { base = 50 }
+	}
+
+	# Politely decline
+	option = {
+		name = ffpa_sc.106.b
+		default_option = yes
+		ai_chance = { base = 50 }
+	}
+}
+
+# --- E07 Migration axis shift (axis 3): cultural / immigration route ----------
+
+ffpa_sc.107 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.107.t
+	desc = ffpa_sc.107.d
+	flavor = ffpa_sc.107.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	# Protect cultural heritage
+	option = {
+		name = ffpa_sc.107.a
+		default_option = yes
+		add_modifier = { name = ffpa_sc_v2_ev_migration_heritage months = 36 }
+		ai_chance = { base = 50 }
+	}
+
+	# Open immigration route
+	option = {
+		name = ffpa_sc.107.b
+		add_modifier = { name = ffpa_sc_v2_ev_migration_open months = 36 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# --- E08 HQ bid midpoint: shortlisted candidate -------------------------------
+
+ffpa_sc.108 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.108.t
+	desc = ffpa_sc.108.d
+	flavor = ffpa_sc.108.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	# Raise the stakes
+	option = {
+		name = ffpa_sc.108.a
+		trigger = { ffpa_sc_v2_can_bid_commit = { MODE = 1 } }
+		ffpa_sc_v2_bid_commit = { MODE = 1 }
+		ai_chance = { base = 30 }
+	}
+
+	# Offer a treaty package
+	option = {
+		name = ffpa_sc.108.b
+		trigger = { ffpa_sc_v2_can_bid_commit = { MODE = 2 } }
+		ffpa_sc_v2_bid_commit = { MODE = 2 }
+		ai_chance = { base = 30 }
+	}
+
+	# Stay conservative
+	option = {
+		name = ffpa_sc.108.c
+		default_option = yes
+		if = {
+			limit = { ffpa_sc_v2_can_bid_commit = { MODE = 0 } }
+			ffpa_sc_v2_bid_commit = { MODE = 0 }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# --- E09 HQ created: winning host -------------------------------------------
+
+ffpa_sc.109 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.109.t
+	desc = ffpa_sc.109.d
+	flavor = ffpa_sc.109.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	# Cooperative stewardship
+	option = {
+		name = ffpa_sc.109.a
+		default_option = yes
+		if = {
+			limit = { ffpa_sc_v2_can_hq_choice = { MODE = 1 } }
+			ffpa_sc_v2_hq_choice = { MODE = 1 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	# Host-led direction
+	option = {
+		name = ffpa_sc.109.b
+		trigger = { ffpa_sc_v2_can_hq_choice = { MODE = 2 } }
+		ffpa_sc_v2_hq_choice = { MODE = 2 }
+		ai_chance = {
+			base = 25
+			modifier = { trigger = { ffpa_sc_v2_major = yes } add = 15 }
+		}
+	}
+}
+
+# --- E10 HQ qualification warning / disqualification: host ------------------
+# Hard disqualification teardown is never delayed by this event (1A owns it).
+
+ffpa_sc.110 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.110.t
+	desc = ffpa_sc.110.d
+	flavor = ffpa_sc.110.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_active_task.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	# Fund a remedy plan
+	option = {
+		name = ffpa_sc.110.a
+		trigger = { ffpa_sc_v2_can_hq_choice = { MODE = 3 } }
+		ffpa_sc_v2_hq_choice = { MODE = 3 }
+		ai_chance = { base = 50 }
+	}
+
+	# Hand the headquarters over
+	option = {
+		name = ffpa_sc.110.b
+		default_option = yes
+		if = {
+			limit = { ffpa_sc_v2_can_hq_choice = { MODE = 4 } }
+			ffpa_sc_v2_hq_choice = { MODE = 4 }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# --- E11 Joint sanctions passed: target country only -------------------------
+
+ffpa_sc.111 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.111.t
+	desc = ffpa_sc.111.d
+	flavor = ffpa_sc.111.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	# Make concessions (does not lift the passed sanction by itself)
+	option = {
+		name = ffpa_sc.111.a
+		default_option = yes
+		if = {
+			limit = { ffpa_sc_v2_can_sanction_response = { MODE = 1 } }
+			ffpa_sc_v2_sanction_response = { MODE = 1 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	# Defy the Compact
+	option = {
+		name = ffpa_sc.111.b
+		trigger = { ffpa_sc_v2_can_sanction_response = { MODE = 2 } }
+		ffpa_sc_v2_sanction_response = { MODE = 2 }
+		ai_chance = {
+			base = 25
+			modifier = { trigger = { ffpa_sc_v2_major = yes } add = 20 }
+		}
+	}
+}
+
+# --- E12 Crisis 1 (hegemony) outbreak: members and main parties (SUPEREVENT) -
+# AI sides are chosen by the 1A rational AI, so the AI defers here.
+
+ffpa_sc.112 = {
+	type = country_event
+	placement = root
+	gui_window = event_window_superevent_modern
+	title = ffpa_sc.112.t
+	desc = ffpa_sc.112.d
+	flavor = ffpa_sc.112.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_milestone.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	duration = 3
+
+	# Back side 1
+	option = {
+		name = ffpa_sc.112.a
+		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 1 } }
+		ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 1 }
+		ai_chance = { base = 0 }
+	}
+
+	# Back side 2
+	option = {
+		name = ffpa_sc.112.b
+		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 2 } }
+		ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 2 }
+		ai_chance = { base = 0 }
+	}
+
+	# Back side 1 and commit resources
+	option = {
+		name = ffpa_sc.112.c
+		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 1 } }
+		ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 1 }
+		if = {
+			limit = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 1 } }
+			ffpa_sc_v2_contribute = { CRISIS = hegemony SIDE = 1 }
+		}
+		ai_chance = { base = 0 }
+	}
+
+	# Back side 2 and commit resources
+	option = {
+		name = ffpa_sc.112.d_option
+		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 2 } }
+		ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 2 }
+		if = {
+			limit = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 2 } }
+			ffpa_sc_v2_contribute = { CRISIS = hegemony SIDE = 2 }
+		}
+		ai_chance = { base = 0 }
+	}
+
+	# Weigh the situation (sides stay open via the native buttons)
+	option = {
+		name = ffpa_sc.112.e
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+# --- E13 Crisis 1 settled: affected countries, domestic aftershock ------------
+
+ffpa_sc.113 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.113.t
+	desc = ffpa_sc.113.d
+	flavor = ffpa_sc.113.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_active_task.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	# Harden national defense
+	option = {
+		name = ffpa_sc.113.a
+		default_option = yes
+		add_modifier = { name = ffpa_sc_v2_ev_hegemony_defense months = 36 }
+		ai_chance = { base = 50 }
+	}
+
+	# Repair diplomatic ties
+	option = {
+		name = ffpa_sc.113.b
+		add_modifier = { name = ffpa_sc_v2_ev_hegemony_diplomacy months = 36 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# --- E14 Crisis 2 (migration) outbreak: members (SUPEREVENT) -----------------
+# AI sides are chosen by the 1A rational AI, so the AI defers here.
+
+ffpa_sc.114 = {
+	type = country_event
+	placement = root
+	gui_window = event_window_superevent_modern
+	title = ffpa_sc.114.t
+	desc = ffpa_sc.114.d
+	flavor = ffpa_sc.114.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_milestone.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	duration = 3
+
+	# Back side 1
+	option = {
+		name = ffpa_sc.114.a
+		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 1 } }
+		ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 1 }
+		ai_chance = { base = 0 }
+	}
+
+	# Back side 2
+	option = {
+		name = ffpa_sc.114.b
+		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 2 } }
+		ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 2 }
+		ai_chance = { base = 0 }
+	}
+
+	# Back side 1 and commit resources
+	option = {
+		name = ffpa_sc.114.c
+		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 1 } }
+		ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 1 }
+		if = {
+			limit = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 1 } }
+			ffpa_sc_v2_contribute = { CRISIS = migration SIDE = 1 }
+		}
+		ai_chance = { base = 0 }
+	}
+
+	# Back side 2 and commit resources
+	option = {
+		name = ffpa_sc.114.d_option
+		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 2 } }
+		ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 2 }
+		if = {
+			limit = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 2 } }
+			ffpa_sc_v2_contribute = { CRISIS = migration SIDE = 2 }
+		}
+		ai_chance = { base = 0 }
+	}
+
+	# Weigh the situation (sides stay open via the native buttons)
+	option = {
+		name = ffpa_sc.114.e
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+# --- E15 Crisis 2 settled: affected countries, population/culture aftershock --
+
+ffpa_sc.115 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.115.t
+	desc = ffpa_sc.115.d
+	flavor = ffpa_sc.115.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	# Integrate and resettle
+	option = {
+		name = ffpa_sc.115.a
+		default_option = yes
+		add_modifier = { name = ffpa_sc_v2_ev_migration_integration months = 36 }
+		ai_chance = { base = 50 }
+	}
+
+	# Tighten the borders
+	option = {
+		name = ffpa_sc.115.b
+		add_modifier = { name = ffpa_sc_v2_ev_migration_borders months = 36 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# --- E16 60 months below 15 credibility: authorised ruling (SUPEREVENT) ------
+# Timeout defaults to dissolution.
+
+ffpa_sc.116 = {
+	type = country_event
+	placement = root
+	gui_window = event_window_superevent_modern
+	title = ffpa_sc.116.t
+	desc = ffpa_sc.116.d
+	flavor = ffpa_sc.116.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+	duration = 3
+
+	# Pay to rescue the Compact
+	option = {
+		name = ffpa_sc.116.a
+		trigger = { ffpa_sc_v2_can_rescue = yes }
+		ffpa_sc_v2_rescue = yes
+		ai_chance = { base = 70 }
+	}
+
+	# Let the Compact dissolve
+	option = {
+		name = ffpa_sc.116.b
+		default_option = yes
+		if = {
+			limit = { ffpa_sc_v2_can_dissolve = yes }
+			ffpa_sc_v2_dissolve = yes
+		}
+		ai_chance = { base = 30 }
+	}
 }
