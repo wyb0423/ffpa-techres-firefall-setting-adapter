@@ -773,6 +773,7 @@ ffpa_sc_v2_refresh_country = {
         }
         set_variable = { name = ffpa_sc_v2_national_ref value = je:ffpa_sc_national }
     }
+    var:ffpa_sc_v2_national_ref ?= { set_bar_progress = { name = ffpa_sc_v2_credibility_bar value = ffpa_sc_v2_credibility_value } }
 }
 
 ffpa_sc_v2_refresh_public = {

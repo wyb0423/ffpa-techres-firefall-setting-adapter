@@ -289,22 +289,6 @@ ffpa_sc_v2_ui_mod_charter_security_right_aligned_mid = {
 	}
 }
 
-ffpa_sc_v2_ui_mod_charter_security_right_opposed_full = {
-	scope = country
-	is_valid = {
-		has_modifier = ffpa_sc_v2_charter_security_right_opposed_full_modifier
-		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_security_right_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_right_aligned_mid_modifier } }
-	}
-}
-
-ffpa_sc_v2_ui_mod_charter_security_right_opposed_mid = {
-	scope = country
-	is_valid = {
-		has_modifier = ffpa_sc_v2_charter_security_right_opposed_mid_modifier
-		NOT = { OR = { has_modifier = ffpa_sc_v2_charter_security_left_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_full_modifier has_modifier = ffpa_sc_v2_charter_security_left_opposed_mid_modifier has_modifier = ffpa_sc_v2_charter_security_right_aligned_full_modifier has_modifier = ffpa_sc_v2_charter_security_right_aligned_mid_modifier has_modifier = ffpa_sc_v2_charter_security_right_opposed_full_modifier } }
-	}
-}
-
 # Legislative tailwind: manual reform wins over the E06 observer option.
 ffpa_sc_v2_ui_mod_reform = {
 	scope = country
@@ -396,31 +380,31 @@ ffpa_sc_v2_ui_mod_hegemony = {
 ffpa_sc_v2_ui_mod_hq_recon_bank_commitment = {
 	scope = country
 	is_valid = {
-		has_modifier = ffpa_sc_v2_hq_recon_bank_commitment_modifier
+		ffpa_sc_v2_pays_hq_commitment = { HQ = recon_bank }
 	}
 }
 
 ffpa_sc_v2_ui_mod_hq_academy_commitment = {
 	scope = country
 	is_valid = {
-		has_modifier = ffpa_sc_v2_hq_academy_commitment_modifier
-		NOT = { OR = { has_modifier = ffpa_sc_v2_hq_recon_bank_commitment_modifier } }
+		ffpa_sc_v2_pays_hq_commitment = { HQ = academy }
+		NOT = { OR = { ffpa_sc_v2_pays_hq_commitment = { HQ = recon_bank } } }
 	}
 }
 
 ffpa_sc_v2_ui_mod_hq_health_commitment = {
 	scope = country
 	is_valid = {
-		has_modifier = ffpa_sc_v2_hq_health_commitment_modifier
-		NOT = { OR = { has_modifier = ffpa_sc_v2_hq_recon_bank_commitment_modifier has_modifier = ffpa_sc_v2_hq_academy_commitment_modifier } }
+		ffpa_sc_v2_pays_hq_commitment = { HQ = health }
+		NOT = { OR = { ffpa_sc_v2_pays_hq_commitment = { HQ = recon_bank } ffpa_sc_v2_pays_hq_commitment = { HQ = academy } } }
 	}
 }
 
 ffpa_sc_v2_ui_mod_hq_maritime_commitment = {
 	scope = country
 	is_valid = {
-		has_modifier = ffpa_sc_v2_hq_maritime_commitment_modifier
-		NOT = { OR = { has_modifier = ffpa_sc_v2_hq_recon_bank_commitment_modifier has_modifier = ffpa_sc_v2_hq_academy_commitment_modifier has_modifier = ffpa_sc_v2_hq_health_commitment_modifier } }
+		ffpa_sc_v2_pays_hq_commitment = { HQ = maritime }
+		NOT = { OR = { ffpa_sc_v2_pays_hq_commitment = { HQ = recon_bank } ffpa_sc_v2_pays_hq_commitment = { HQ = academy } ffpa_sc_v2_pays_hq_commitment = { HQ = health } } }
 	}
 }
 
@@ -472,51 +456,9 @@ ffpa_sc_v2_ui_mod_loan_repay_1 = {
 	}
 }
 
-ffpa_sc_v2_ui_mod_loan_dividend_6 = {
-	scope = country
-	is_valid = {
-		has_modifier = ffpa_sc_v2_loan_dividend_6_modifier
-	}
-}
-
-ffpa_sc_v2_ui_mod_loan_dividend_5 = {
-	scope = country
-	is_valid = {
-		has_modifier = ffpa_sc_v2_loan_dividend_5_modifier
-		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_dividend_6_modifier } }
-	}
-}
-
-ffpa_sc_v2_ui_mod_loan_dividend_4 = {
-	scope = country
-	is_valid = {
-		has_modifier = ffpa_sc_v2_loan_dividend_4_modifier
-		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_dividend_6_modifier has_modifier = ffpa_sc_v2_loan_dividend_5_modifier } }
-	}
-}
-
-ffpa_sc_v2_ui_mod_loan_dividend_3 = {
-	scope = country
-	is_valid = {
-		has_modifier = ffpa_sc_v2_loan_dividend_3_modifier
-		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_dividend_6_modifier has_modifier = ffpa_sc_v2_loan_dividend_5_modifier has_modifier = ffpa_sc_v2_loan_dividend_4_modifier } }
-	}
-}
-
-ffpa_sc_v2_ui_mod_loan_dividend_2 = {
-	scope = country
-	is_valid = {
-		has_modifier = ffpa_sc_v2_loan_dividend_2_modifier
-		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_dividend_6_modifier has_modifier = ffpa_sc_v2_loan_dividend_5_modifier has_modifier = ffpa_sc_v2_loan_dividend_4_modifier has_modifier = ffpa_sc_v2_loan_dividend_3_modifier } }
-	}
-}
-
-ffpa_sc_v2_ui_mod_loan_dividend_1 = {
-	scope = country
-	is_valid = {
-		has_modifier = ffpa_sc_v2_loan_dividend_1_modifier
-		NOT = { OR = { has_modifier = ffpa_sc_v2_loan_dividend_6_modifier has_modifier = ffpa_sc_v2_loan_dividend_5_modifier has_modifier = ffpa_sc_v2_loan_dividend_4_modifier has_modifier = ffpa_sc_v2_loan_dividend_3_modifier has_modifier = ffpa_sc_v2_loan_dividend_2_modifier } }
-	}
+ffpa_sc_v2_ui_mod_loan_dividend = {
+    scope = country
+    is_valid = { ffpa_sc_v2_receives_dividends = yes }
 }
 
 # Institutional services: independent icons.
@@ -655,8 +597,6 @@ ffpa_sc_v2_ui_header_visible = {
 			has_modifier = ffpa_sc_v2_charter_security_left_opposed_mid_modifier
 			has_modifier = ffpa_sc_v2_charter_security_right_aligned_full_modifier
 			has_modifier = ffpa_sc_v2_charter_security_right_aligned_mid_modifier
-			has_modifier = ffpa_sc_v2_charter_security_right_opposed_full_modifier
-			has_modifier = ffpa_sc_v2_charter_security_right_opposed_mid_modifier
 			has_modifier = ffpa_sc_v2_reform_modifier
 			has_modifier = ffpa_sc_v2_observer_modifier
 			has_modifier = ffpa_sc_v2_sanction_full_enforced_modifier
@@ -668,22 +608,17 @@ ffpa_sc_v2_ui_header_visible = {
 			has_modifier = ffpa_sc_v2_containment_mid_enforced_modifier
 			has_modifier = ffpa_sc_v2_containment_mid_normal_modifier
 			has_modifier = ffpa_sc_v2_hegemony_modifier
-			has_modifier = ffpa_sc_v2_hq_recon_bank_commitment_modifier
-			has_modifier = ffpa_sc_v2_hq_academy_commitment_modifier
-			has_modifier = ffpa_sc_v2_hq_health_commitment_modifier
-			has_modifier = ffpa_sc_v2_hq_maritime_commitment_modifier
+			ffpa_sc_v2_pays_hq_commitment = { HQ = recon_bank }
+			ffpa_sc_v2_pays_hq_commitment = { HQ = academy }
+			ffpa_sc_v2_pays_hq_commitment = { HQ = health }
+			ffpa_sc_v2_pays_hq_commitment = { HQ = maritime }
 			has_modifier = ffpa_sc_v2_loan_repay_6_modifier
 			has_modifier = ffpa_sc_v2_loan_repay_5_modifier
 			has_modifier = ffpa_sc_v2_loan_repay_4_modifier
 			has_modifier = ffpa_sc_v2_loan_repay_3_modifier
 			has_modifier = ffpa_sc_v2_loan_repay_2_modifier
 			has_modifier = ffpa_sc_v2_loan_repay_1_modifier
-			has_modifier = ffpa_sc_v2_loan_dividend_6_modifier
-			has_modifier = ffpa_sc_v2_loan_dividend_5_modifier
-			has_modifier = ffpa_sc_v2_loan_dividend_4_modifier
-			has_modifier = ffpa_sc_v2_loan_dividend_3_modifier
-			has_modifier = ffpa_sc_v2_loan_dividend_2_modifier
-			has_modifier = ffpa_sc_v2_loan_dividend_1_modifier
+			ffpa_sc_v2_receives_dividends = yes
 			has_modifier = ffpa_sc_v2_certify_production_modifier
 			has_modifier = ffpa_sc_v2_certify_society_modifier
 			has_modifier = ffpa_sc_v2_certify_military_modifier
@@ -710,11 +645,13 @@ ffpa_sc_v2_ui_crisis_credibility_visible = {
 	}
 }
 
-# Consecutive months below 15 credibility (0-60).
+# The crisis starts below 35. Only months below 15 fill the countdown.
 ffpa_sc_v2_ui_crisis_collapse_visible = {
 	scope = country
 	is_valid = {
-		has_global_variable = ffpa_sc_founded has_global_variable = ffpa_sc_collapse_months global_var:ffpa_sc_collapse_months > 0
+		has_global_variable = ffpa_sc_founded
+		has_global_variable = ffpa_sc_collapse_months
+		global_var:ffpa_sc_credibility_tier = 0
 	}
 }
 
@@ -731,9 +668,7 @@ ffpa_sc_v2_ui_crisis_visible = {
 	is_valid = {
 		OR = {
 			AND = { has_global_variable = ffpa_sc_founded has_global_variable = ffpa_sc_credibility_tier global_var:ffpa_sc_credibility_tier = 0 }
-			AND = { has_global_variable = ffpa_sc_founded has_global_variable = ffpa_sc_collapse_months global_var:ffpa_sc_collapse_months > 0 }
 			has_variable = ffpa_sc_hq_warning
 		}
 	}
 }
-

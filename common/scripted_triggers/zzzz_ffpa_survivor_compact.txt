@@ -10,7 +10,12 @@ ffpa_sc_member = {
     ffpa_sc_eligible = yes
     has_global_variable = ffpa_sc_founded
 }
-ztr_is_un_member = { ffpa_sc_member = yes }
+ztr_is_un_member = {
+    custom_tooltip = {
+        text = ffpa_sc_tt_v2_member
+        hidden_trigger = { ffpa_sc_member = yes }
+    }
+}
 ffpa_sc_operational = {
     has_global_variable = ffpa_sc_founded
     global_var:ffpa_sc_member_count >= 2

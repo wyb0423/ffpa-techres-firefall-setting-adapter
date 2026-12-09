@@ -105,6 +105,7 @@ ffpa_sc_v2_refresh_cmf = {
             com_add_interorg_journal_entry = { type = ffpa_sc_cmf_organization }
         }
         global_var:ffpa_sc_v2_public_ref ?= {
+            set_bar_progress = { name = ffpa_sc_v2_credibility_bar value = ffpa_sc_v2_credibility_value }
             if = {
                 limit = { exists = global_var:ffpa_sc_chair_country }
                 set_variable = { name = com_interorg_leader_var value = global_var:ffpa_sc_chair_country }

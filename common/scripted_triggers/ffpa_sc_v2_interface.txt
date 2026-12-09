@@ -19,3 +19,27 @@ ffpa_sc_v2_can_select_target_2 = {
         NOT = { this = prev }
     }
 }
+
+# A bank can receive only even-sized dividend shares, with no single-share modifier.
+ffpa_sc_v2_receives_dividends = {
+    has_variable = ffpa_sc_lender
+    OR = {
+        var:ffpa_sc_loan_count_1 > 0
+        var:ffpa_sc_loan_count_2 > 0
+        var:ffpa_sc_loan_count_3 > 0
+        var:ffpa_sc_loan_count_4 > 0
+        var:ffpa_sc_loan_count_5 > 0
+        var:ffpa_sc_loan_count_6 > 0
+    }
+}
+
+ffpa_sc_v2_pays_hq_commitment = {
+    OR = {
+        has_modifier = ffpa_sc_v2_hq_$HQ$_commitment_1_modifier
+        has_modifier = ffpa_sc_v2_hq_$HQ$_commitment_2_modifier
+        has_modifier = ffpa_sc_v2_hq_$HQ$_commitment_3_modifier
+        has_modifier = ffpa_sc_v2_hq_$HQ$_commitment_4_modifier
+        has_modifier = ffpa_sc_v2_hq_$HQ$_commitment_5_modifier
+        has_modifier = ffpa_sc_v2_hq_$HQ$_commitment_6_modifier
+    }
+}

@@ -65,18 +65,29 @@ ffpa_sc.101 = {
 	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds" }
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+	on_opened_soundeffect = "event:/MUSIC/Stingers/events/political"
 	duration = 3
 
 	trigger = {
-		ffpa_sc_operational = yes
-		ffpa_sc_member = no
+		custom_tooltip = {
+			text = ffpa_sc_tt_v2_invitee
+			hidden_trigger = {
+				has_global_variable = ffpa_sc_founded
+				ffpa_sc_v2_qualified = yes
+				ffpa_sc_member = no
+			}
+		}
 	}
 
 	# Join the Compact
 	option = {
 		name = ffpa_sc.101.a
-		trigger = { ffpa_sc_v2_can_join = yes }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_join
+				hidden_trigger = { ffpa_sc_v2_can_join = yes }
+			}
+		}
 		ffpa_sc_v2_join = yes
 		ai_chance = {
 			base = 60
@@ -87,7 +98,12 @@ ffpa_sc.101 = {
 	# Declare autonomous hegemony
 	option = {
 		name = ffpa_sc.101.b
-		trigger = { ffpa_sc_v2_can_hegemony = yes }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_declare_hegemony
+				hidden_trigger = { ffpa_sc_v2_can_hegemony = yes }
+			}
+		}
 		ffpa_sc_v2_declare_hegemony = yes
 		ai_chance = {
 			base = 0
@@ -118,12 +134,22 @@ ffpa_sc.102 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
-	trigger = { ffpa_sc_member = yes }
+	trigger = {
+		custom_tooltip = {
+			text = ffpa_sc_tt_v2_member
+			hidden_trigger = { ffpa_sc_member = yes }
+		}
+	}
 
 	# Vote yes on the binary motion
 	option = {
 		name = ffpa_sc.102.a
-		trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 1 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_vote
+				hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 1 } }
+			}
+		}
 		ffpa_sc_v2_vote = { TRACK = regular CHOICE = 1 }
 		ai_chance = { base = 0 }
 	}
@@ -131,7 +157,12 @@ ffpa_sc.102 = {
 	# Vote no on the binary motion
 	option = {
 		name = ffpa_sc.102.b
-		trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = -1 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_vote
+				hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = -1 } }
+			}
+		}
 		ffpa_sc_v2_vote = { TRACK = regular CHOICE = -1 }
 		ai_chance = { base = 0 }
 	}
@@ -139,7 +170,12 @@ ffpa_sc.102 = {
 	# HQ bid: back shortlisted slot 1
 	option = {
 		name = ffpa_sc.102.c
-		trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 1 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_vote_bid
+				hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 1 } }
+			}
+		}
 		ffpa_sc_v2_vote_bid = { CANDIDATE = 1 }
 		ai_chance = { base = 0 }
 	}
@@ -147,7 +183,12 @@ ffpa_sc.102 = {
 	# HQ bid: back shortlisted slot 2
 	option = {
 		name = ffpa_sc.102.d_option
-		trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 2 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_vote_bid
+				hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 2 } }
+			}
+		}
 		ffpa_sc_v2_vote_bid = { CANDIDATE = 2 }
 		ai_chance = { base = 0 }
 	}
@@ -155,7 +196,12 @@ ffpa_sc.102 = {
 	# HQ bid: back shortlisted slot 3
 	option = {
 		name = ffpa_sc.102.e
-		trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 3 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_vote_bid
+				hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 3 } }
+			}
+		}
 		ffpa_sc_v2_vote_bid = { CANDIDATE = 3 }
 		ai_chance = { base = 0 }
 	}
@@ -181,12 +227,22 @@ ffpa_sc.103 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
-	trigger = { ffpa_sc_member = yes }
+	trigger = {
+		custom_tooltip = {
+			text = ffpa_sc_tt_v2_member
+			hidden_trigger = { ffpa_sc_member = yes }
+		}
+	}
 
 	# Build legislative momentum toward the charter
 	option = {
 		name = ffpa_sc.103.a
-		trigger = { ffpa_sc_v2_can_reform = yes }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_reform
+				hidden_trigger = { ffpa_sc_v2_can_reform = yes }
+			}
+		}
 		ffpa_sc_v2_reform = yes
 		ai_chance = { base = 40 }
 	}
@@ -194,7 +250,12 @@ ffpa_sc.103 = {
 	# Leave the Compact
 	option = {
 		name = ffpa_sc.103.b
-		trigger = { ffpa_sc_v2_can_leave = yes }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_leave
+				hidden_trigger = { ffpa_sc_v2_can_leave = yes }
+			}
+		}
 		ffpa_sc_v2_leave = yes
 		ai_chance = { base = 5 }
 	}
@@ -331,7 +392,12 @@ ffpa_sc.106 = {
 	# Accept the Compact observer mission for the law under debate
 	option = {
 		name = ffpa_sc.106.a
-		trigger = { ffpa_sc_v2_is_reforming = yes }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_observer
+				hidden_trigger = { ffpa_sc_v2_is_reforming = yes }
+			}
+		}
 		ffpa_sc_v2_reform_observer = yes
 		ai_chance = { base = 50 }
 	}
@@ -403,7 +469,12 @@ ffpa_sc.108 = {
 	# Raise the stakes
 	option = {
 		name = ffpa_sc.108.a
-		trigger = { ffpa_sc_v2_can_bid_commit = { MODE = 1 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_bid_commit
+				hidden_trigger = { ffpa_sc_v2_can_bid_commit = { MODE = 1 } }
+			}
+		}
 		ffpa_sc_v2_bid_commit = { MODE = 1 }
 		ai_chance = { base = 30 }
 	}
@@ -411,7 +482,12 @@ ffpa_sc.108 = {
 	# Offer a treaty package
 	option = {
 		name = ffpa_sc.108.b
-		trigger = { ffpa_sc_v2_can_bid_commit = { MODE = 2 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_bid_commit
+				hidden_trigger = { ffpa_sc_v2_can_bid_commit = { MODE = 2 } }
+			}
+		}
 		ffpa_sc_v2_bid_commit = { MODE = 2 }
 		ai_chance = { base = 30 }
 	}
@@ -421,7 +497,12 @@ ffpa_sc.108 = {
 		name = ffpa_sc.108.c
 		default_option = yes
 		if = {
-			limit = { ffpa_sc_v2_can_bid_commit = { MODE = 0 } }
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_bid_commit
+					hidden_trigger = { ffpa_sc_v2_can_bid_commit = { MODE = 0 } }
+				}
+			}
 			ffpa_sc_v2_bid_commit = { MODE = 0 }
 		}
 		ai_chance = { base = 40 }
@@ -446,7 +527,12 @@ ffpa_sc.109 = {
 		name = ffpa_sc.109.a
 		default_option = yes
 		if = {
-			limit = { ffpa_sc_v2_can_hq_choice = { MODE = 1 } }
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_hq_choice
+					hidden_trigger = { ffpa_sc_v2_can_hq_choice = { MODE = 1 } }
+				}
+			}
 			ffpa_sc_v2_hq_choice = { MODE = 1 }
 		}
 		ai_chance = { base = 60 }
@@ -455,7 +541,12 @@ ffpa_sc.109 = {
 	# Host-led direction
 	option = {
 		name = ffpa_sc.109.b
-		trigger = { ffpa_sc_v2_can_hq_choice = { MODE = 2 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_hq_choice
+				hidden_trigger = { ffpa_sc_v2_can_hq_choice = { MODE = 2 } }
+			}
+		}
 		ffpa_sc_v2_hq_choice = { MODE = 2 }
 		ai_chance = {
 			base = 25
@@ -481,7 +572,12 @@ ffpa_sc.110 = {
 	# Fund a remedy plan
 	option = {
 		name = ffpa_sc.110.a
-		trigger = { ffpa_sc_v2_can_hq_choice = { MODE = 3 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_hq_choice
+				hidden_trigger = { ffpa_sc_v2_can_hq_choice = { MODE = 3 } }
+			}
+		}
 		ffpa_sc_v2_hq_choice = { MODE = 3 }
 		ai_chance = { base = 50 }
 	}
@@ -491,7 +587,12 @@ ffpa_sc.110 = {
 		name = ffpa_sc.110.b
 		default_option = yes
 		if = {
-			limit = { ffpa_sc_v2_can_hq_choice = { MODE = 4 } }
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_hq_choice
+					hidden_trigger = { ffpa_sc_v2_can_hq_choice = { MODE = 4 } }
+				}
+			}
 			ffpa_sc_v2_hq_choice = { MODE = 4 }
 		}
 		ai_chance = { base = 50 }
@@ -516,7 +617,12 @@ ffpa_sc.111 = {
 		name = ffpa_sc.111.a
 		default_option = yes
 		if = {
-			limit = { ffpa_sc_v2_can_sanction_response = { MODE = 1 } }
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_sanction_response
+					hidden_trigger = { ffpa_sc_v2_can_sanction_response = { MODE = 1 } }
+				}
+			}
 			ffpa_sc_v2_sanction_response = { MODE = 1 }
 		}
 		ai_chance = { base = 60 }
@@ -525,7 +631,12 @@ ffpa_sc.111 = {
 	# Defy the Compact
 	option = {
 		name = ffpa_sc.111.b
-		trigger = { ffpa_sc_v2_can_sanction_response = { MODE = 2 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_sanction_response
+				hidden_trigger = { ffpa_sc_v2_can_sanction_response = { MODE = 2 } }
+			}
+		}
 		ffpa_sc_v2_sanction_response = { MODE = 2 }
 		ai_chance = {
 			base = 25
@@ -547,13 +658,18 @@ ffpa_sc.112 = {
 	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_milestone.dds" }
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	on_opened_soundeffect = "event:/MUSIC/Stingers/events/dramatic"
 	duration = 3
 
 	# Back side 1
 	option = {
 		name = ffpa_sc.112.a
-		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 1 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_choose_side
+				hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 1 } }
+			}
+		}
 		ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 1 }
 		ai_chance = { base = 0 }
 	}
@@ -561,7 +677,12 @@ ffpa_sc.112 = {
 	# Back side 2
 	option = {
 		name = ffpa_sc.112.b
-		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 2 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_choose_side
+				hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 2 } }
+			}
+		}
 		ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 2 }
 		ai_chance = { base = 0 }
 	}
@@ -569,10 +690,20 @@ ffpa_sc.112 = {
 	# Back side 1 and commit resources
 	option = {
 		name = ffpa_sc.112.c
-		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 1 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_choose_side
+				hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 1 } }
+			}
+		}
 		ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 1 }
 		if = {
-			limit = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 1 } }
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_contribute
+					hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 1 } }
+				}
+			}
 			ffpa_sc_v2_contribute = { CRISIS = hegemony SIDE = 1 }
 		}
 		ai_chance = { base = 0 }
@@ -581,10 +712,20 @@ ffpa_sc.112 = {
 	# Back side 2 and commit resources
 	option = {
 		name = ffpa_sc.112.d_option
-		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 2 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_choose_side
+				hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = hegemony SIDE = 2 } }
+			}
+		}
 		ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 2 }
 		if = {
-			limit = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 2 } }
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_contribute
+					hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 2 } }
+				}
+			}
 			ffpa_sc_v2_contribute = { CRISIS = hegemony SIDE = 2 }
 		}
 		ai_chance = { base = 0 }
@@ -654,13 +795,18 @@ ffpa_sc.114 = {
 	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_milestone.dds" }
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	on_opened_soundeffect = "event:/MUSIC/Stingers/events/civil"
 	duration = 3
 
 	# Back side 1
 	option = {
 		name = ffpa_sc.114.a
-		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 1 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_choose_side
+				hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 1 } }
+			}
+		}
 		ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 1 }
 		ai_chance = { base = 0 }
 	}
@@ -668,7 +814,12 @@ ffpa_sc.114 = {
 	# Back side 2
 	option = {
 		name = ffpa_sc.114.b
-		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 2 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_choose_side
+				hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 2 } }
+			}
+		}
 		ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 2 }
 		ai_chance = { base = 0 }
 	}
@@ -676,10 +827,20 @@ ffpa_sc.114 = {
 	# Back side 1 and commit resources
 	option = {
 		name = ffpa_sc.114.c
-		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 1 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_choose_side
+				hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 1 } }
+			}
+		}
 		ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 1 }
 		if = {
-			limit = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 1 } }
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_contribute
+					hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 1 } }
+				}
+			}
 			ffpa_sc_v2_contribute = { CRISIS = migration SIDE = 1 }
 		}
 		ai_chance = { base = 0 }
@@ -688,10 +849,20 @@ ffpa_sc.114 = {
 	# Back side 2 and commit resources
 	option = {
 		name = ffpa_sc.114.d_option
-		trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 2 } }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_choose_side
+				hidden_trigger = { ffpa_sc_v2_can_choose_side = { CRISIS = migration SIDE = 2 } }
+			}
+		}
 		ffpa_sc_v2_choose_side = { CRISIS = migration SIDE = 2 }
 		if = {
-			limit = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 2 } }
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_contribute
+					hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 2 } }
+				}
+			}
 			ffpa_sc_v2_contribute = { CRISIS = migration SIDE = 2 }
 		}
 		ai_chance = { base = 0 }
@@ -761,13 +932,18 @@ ffpa_sc.116 = {
 	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds" }
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+	on_opened_soundeffect = "event:/MUSIC/Stingers/events/sadness"
 	duration = 3
 
 	# Pay to rescue the Compact
 	option = {
 		name = ffpa_sc.116.a
-		trigger = { ffpa_sc_v2_can_rescue = yes }
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_rescue
+				hidden_trigger = { ffpa_sc_v2_can_rescue = yes }
+			}
+		}
 		ffpa_sc_v2_rescue = yes
 		ai_chance = { base = 70 }
 	}
@@ -777,7 +953,12 @@ ffpa_sc.116 = {
 		name = ffpa_sc.116.b
 		default_option = yes
 		if = {
-			limit = { ffpa_sc_v2_can_dissolve = yes }
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_dissolve
+					hidden_trigger = { ffpa_sc_v2_can_dissolve = yes }
+				}
+			}
 			ffpa_sc_v2_dissolve = yes
 		}
 		ai_chance = { base = 30 }

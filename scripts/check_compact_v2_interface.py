@@ -1,0 +1,161 @@
+"""Check the Compact's playable entry points against the installed game and dependencies."""
+import argparse
+import json
+import re
+from pathlib import Path
+
+from check_compact import State, load
+from compact_script import child, parse, walk
+from compact_v2_loc_manifest import ROOT, parse_gui
+
+
+def definitions(folder):
+    return {key.split(":")[-1]: entry for key, entry in load(f"common/{folder}").items()}
+
+
+def check_crisis_visibility(sguis):
+    state = State()
+    state.g["ffpa_sc_founded"] = 1
+    strip = child(sguis["ffpa_sc_v2_ui_crisis_visible"], "is_valid").value
+    timer = child(sguis["ffpa_sc_v2_ui_crisis_collapse_visible"], "is_valid").value
+    for tier, months, warning, expected in (
+        (2, 0, False, (False, False)), (1, 0, True, (True, False)),
+        (0, 0, False, (True, True)), (0, 59, False, (True, True)),
+        (1, 0, False, (False, False)),
+    ):
+        state.g.update(ffpa_sc_credibility_tier=tier, ffpa_sc_collapse_months=months)
+        state.v = {"ffpa_sc_hq_warning": 1} if warning else {}
+        assert (state.test(strip), state.test(timer)) == expected, (tier, months, warning)
+
+
+def check_conditions(nodes, triggers, protected=False, tooltip=False, chain=()):
+    for node in nodes:
+        value = node.value if isinstance(node.value, str) else ""
+        if re.search(r"\b(?:has_(?:global_)?variable\b|(?:global_)?var:)", node.key + " " + value):
+            assert protected and tooltip, ("exposed condition", chain, node.key, value)
+        if isinstance(node.value, list):
+            check_conditions(node.value, triggers, protected or node.key == "hidden_trigger",
+                             tooltip or node.key == "custom_tooltip", chain)
+        if node.key in triggers and node.key not in chain and not (protected and tooltip):
+            check_conditions(triggers[node.key].value, triggers, protected, tooltip, (*chain, node.key))
+
+
+def check(roots):
+    game, cmf = roots[:2]
+    gui_files = {p.relative_to(ROOT).as_posix(): p.read_text() for p in (ROOT / "gui").glob("*.gui")}
+    gui = "\n".join(gui_files.values())
+    refs = {
+        method: set(re.findall(rf"{method}\('([^']+)'\)", gui))
+        for method in ("GetCustom", "GetScriptedGui", "GetTimedModifier", "ScriptValue")
+    }
+    definitions_sgui = definitions("scripted_guis")
+    check_crisis_visibility(definitions_sgui)
+    assert refs["GetCustom"] == definitions("customizable_localization").keys()
+    assert refs["GetScriptedGui"] == definitions_sgui.keys()
+    assert refs["GetTimedModifier"] <= definitions("static_modifiers").keys()
+    values = definitions("script_values")
+    assert refs["ScriptValue"] <= values.keys()
+    for name, method in re.findall(r"GetScriptedGui\('([^']+)'\)\.(IsValid|IsShown)", gui):
+        child(definitions_sgui[name], {"IsShown": "is_shown", "IsValid": "is_valid"}[method])
+
+    journals = definitions("journal_entries")
+    buttons = definitions("scripted_buttons")
+    bars = definitions("scripted_progress_bars")
+    national, public = journals["ffpa_sc_national"], journals["ffpa_sc_cmf_organization"]
+    credibility, collapse = "ffpa_sc_v2_credibility_bar", "ffpa_sc_v2_collapse_bar"
+    assert {credibility, collapse} <= bars.keys()
+    for journal in (public, national):
+        assert [e.value for e in journal.value if e.key == "scripted_progress_bar"] == [credibility]
+        initial = child(journal, "immediate")
+        assert any(e.key == "set_bar_progress" and child(e, "name").value == credibility for e in walk(initial.value))
+    widgets = {}
+    containers = (cmf / "gui/com_gui_journal_entry.gui").read_text(encoding="utf-8-sig")
+    for key, journal in journals.items():
+        if not key.startswith("ffpa_sc_"):
+            continue
+        for prop in journal.value:
+            if prop.key == "scripted_button":
+                assert prop.value in buttons, (key, prop.value)
+            if prop.key != "widget":
+                continue
+            path, name, slot = (child(prop, field).value.strip('"') for field in ("gui", "name", "container"))
+            instances = [child(e, "name").value.strip('"') for e in parse_gui(gui_files[path])
+                         if any(c.key == "name" for c in e.value)]
+            assert instances.count(name) == 1, (key, path, name)
+            assert f'name = "{slot}"' in containers and slot != "com_custom_widget_container_scripted_progress_bars"
+            widgets[key, name] = slot
+    assert widgets[national.key, "ffpa_sc_v2_national_header_widget"] == "custom_widget_container_je_icon"
+    assert widgets[national.key, "ffpa_sc_v2_national_crisis_widget"] == "custom_widget_container_4"
+    for crisis in ("hegemony", "migration"):
+        assert widgets[f"ffpa_sc_cmf_crisis_{crisis}", f"ffpa_sc_v2_situation_{crisis}_widget"] == "custom_widget_container_je_icon"
+    crisis_gui = gui_files["gui/ffpa_compact_cmf.gui"].split("type ffpa_sc_v2_national_crisis_widget =", 1)[1]
+    assert f'name = "{collapse}"' in crisis_gui and "ffpa_sc_v2_ui_crisis_collapse_visible" in crisis_gui
+    assert "ffpa_sc_v2_ui_crisis_visible" in crisis_gui and "ffpa_sc_collapse_months" in crisis_gui
+
+    triggers = definitions("scripted_triggers")
+    effects_by_name = definitions("scripted_effects")
+    modifiers = definitions("static_modifiers")
+    fields = {"visible", "is_shown", "possible", "should_be_involved", "should_show_when_not_involved",
+              "is_shown_when_inactive", "trigger", "show_as_unavailable"}
+    checked = 0
+    event_text = (ROOT / "events/ffpa_survivor_compact.txt").read_text()
+    events = {e.key: e for e in parse(event_text) if e.key.startswith("ffpa_sc.")}
+    for obj in (*definitions_sgui.values(), *definitions("customizable_localization").values(), *events.values()):
+        for node in walk(obj.value):
+            if node.key.startswith("ffpa_sc_"):
+                assert node.key in triggers or node.key in values or (obj.key in events and node.key in effects_by_name), (obj.key, node.key)
+            if node.key == "has_modifier" and node.value.startswith("ffpa_sc_"):
+                assert node.value in modifiers, (obj.key, node.value)
+    for definitions_in_folder in (journals, buttons, definitions("decisions"), definitions("treaty_articles"), events):
+        for key, obj in definitions_in_folder.items():
+            if not key.startswith(("ffpa_sc_", "ffpa_sc.")):
+                continue
+            for node in walk(obj.value):
+                if node.key in fields and isinstance(node.value, list):
+                    check_conditions(node.value, triggers, chain=(key,))
+                    checked += 1
+    check_conditions(triggers["ztr_is_un_member"].value, triggers)
+    speaking = {key for key, obj in events.items() if not any(e.key == "hidden" and e.value == "yes" for e in obj.value)}
+    effects = "\n".join(p.read_text() for p in (ROOT / "common/scripted_effects").glob("ffpa_sc_v2_*.txt"))
+    assert speaking == set(re.findall(r"\btrigger_event\s*=\s*(ffpa_sc\.\d+)", effects)) == {f"ffpa_sc.{i}" for i in range(101, 117)}
+    opened = {key: e.value.strip('"') for key, obj in events.items() for e in obj.value if e.key == "on_opened_soundeffect"}
+    tracks = {"101": "political", "112": "dramatic", "114": "civil", "116": "sadness"}
+    assert opened == {"ffpa_sc." + key: "event:/MUSIC/Stingers/events/" + track for key, track in tracks.items()}
+    guids = {line.rsplit(maxsplit=1)[-1] for line in (game / "sound/GUIDs.txt").read_text().splitlines() if line.strip()}
+    assert set(re.findall(r'"(event:/[^"]+)"', event_text)) <= guids
+    art = json.loads((ROOT / "scripts/ffpa_art_crops.json").read_text())
+    covered = set()
+    for art_file in art["outputs"]:
+        for key in art_file["events"]:
+            evt = events[key]
+            assert key not in covered and child(child(evt, "event_image"), "texture").value.strip('"') == art_file["output"]
+            window = next((n.value for n in evt.value if n.key == "gui_window"), "event_window")
+            assert window == art_file["window"]
+            covered.add(key)
+    assert covered == speaking
+    paths = set()
+    for path in [*(ROOT / "common").rglob("*.txt"), ROOT / "events/ffpa_survivor_compact.txt", *(ROOT / "gui").glob("*.gui")]:
+        source = path.read_text(encoding="utf-8-sig")
+        if "ffpa_sc" in source or "ffsc_" in source:
+            paths.update(re.findall(r'\b(g(?:fx|ui)/[^\s"{}]+\.(?:dds|gui))\b', source))
+    for path in paths:
+        for root in (ROOT, *roots):
+            if not (root / path).is_file():
+                continue
+            directory = root
+            for part in Path(path).parts:
+                assert part in {item.name for item in directory.iterdir()}, path
+                directory = directory / part
+            break
+        else:
+            raise AssertionError(path)
+    print(f"{len(widgets)} widgets, {len(refs['GetScriptedGui'])} scripted GUIs, {len(refs['GetCustom'])} custom locs, "
+          f"{checked} condition blocks, {len(speaking)} events, {len(opened)} FMOD hooks, {len(paths)} asset paths OK")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    for layer in ("game", "cmf", "techres", "firefall", "compat"):
+        cli.add_argument(f"--{layer}-root", required=True, type=Path)
+    args = cli.parse_args()
+    check([args.game_root, args.cmf_root, args.techres_root, args.firefall_root, args.compat_root])

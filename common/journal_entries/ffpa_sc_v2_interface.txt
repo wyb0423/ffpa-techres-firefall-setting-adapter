@@ -1,10 +1,20 @@
 ffpa_sc_cmf_crisis_hegemony = {
+    widget = {
+        gui = "gui/ffpa_compact_cmf_situations.gui"
+        name = "ffpa_sc_v2_situation_hegemony_widget"
+        container = "custom_widget_container_je_icon"
+    }
     group = je_group_global_international_situations
     icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
     weight = 110
     transferable = no
     can_deactivate = yes
-    should_be_involved = { ffpa_sc_v2_crisis_participant_hegemony = yes }
+    should_be_involved = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_crisis_participant
+            hidden_trigger = { ffpa_sc_v2_crisis_participant_hegemony = yes }
+        }
+    }
     should_show_when_not_involved = { always = yes }
     immediate = {
         set_global_variable = { name = ffpa_sc_crisis_hegemony_ref value = scope:journal_entry }
@@ -38,9 +48,14 @@ ffpa_sc_cmf_crisis_hegemony = {
         flags = { hidden invalid_outcome }
         conclusion_desc = je_standard_failure_conclusion_desc
         trigger = {
-            OR = {
-                NOT = { has_global_variable = ffpa_sc_crisis_hegemony_active }
-                NOT = { scope:journal_entry ?= global_var:ffpa_sc_crisis_hegemony_ref }
+            custom_tooltip = {
+                text = ffpa_sc_tt_v2_journal_ended
+                hidden_trigger = {
+                    OR = {
+                        NOT = { has_global_variable = ffpa_sc_crisis_hegemony_active }
+                        NOT = { scope:journal_entry ?= global_var:ffpa_sc_crisis_hegemony_ref }
+                    }
+                }
             }
         }
     }
@@ -52,12 +67,22 @@ ffpa_sc_cmf_crisis_hegemony = {
 }
 
 ffpa_sc_cmf_crisis_migration = {
+    widget = {
+        gui = "gui/ffpa_compact_cmf_situations.gui"
+        name = "ffpa_sc_v2_situation_migration_widget"
+        container = "custom_widget_container_je_icon"
+    }
     group = je_group_global_international_situations
     icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
     weight = 110
     transferable = no
     can_deactivate = yes
-    should_be_involved = { ffpa_sc_v2_crisis_participant_migration = yes }
+    should_be_involved = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_crisis_participant
+            hidden_trigger = { ffpa_sc_v2_crisis_participant_migration = yes }
+        }
+    }
     should_show_when_not_involved = { always = yes }
     immediate = {
         set_global_variable = { name = ffpa_sc_crisis_migration_ref value = scope:journal_entry }
@@ -91,9 +116,14 @@ ffpa_sc_cmf_crisis_migration = {
         flags = { hidden invalid_outcome }
         conclusion_desc = je_standard_failure_conclusion_desc
         trigger = {
-            OR = {
-                NOT = { has_global_variable = ffpa_sc_crisis_migration_active }
-                NOT = { scope:journal_entry ?= global_var:ffpa_sc_crisis_migration_ref }
+            custom_tooltip = {
+                text = ffpa_sc_tt_v2_journal_ended
+                hidden_trigger = {
+                    OR = {
+                        NOT = { has_global_variable = ffpa_sc_crisis_migration_active }
+                        NOT = { scope:journal_entry ?= global_var:ffpa_sc_crisis_migration_ref }
+                    }
+                }
             }
         }
     }

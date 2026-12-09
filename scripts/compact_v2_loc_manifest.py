@@ -1,0 +1,155 @@
+"""Inventory Compact localization from script fields, GUI text and engine naming conventions."""
+import argparse
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+from compact_script import parse, walk
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LANGUAGES = ("english", "simp_chinese")
+OWN = re.compile(r"(?:ffpa_sc[._]|(?:je_group|building|bg|pmg|pm)_ffpa_)")
+LEGACY_JE = {"ffpa_sc_overview", "ffpa_sc_task_journal"}
+TEXT_FIELDS = {
+    "text", "raw_text", "tooltip", "custom_tooltip", "desc", "title", "flavor",
+    "localization_key", "next_phase_name", "next_phase_icon", "factors",
+    "reason", "status_desc", "conclusion_desc", "header", "effect_header",
+}
+OBJECT_SUFFIXES = {
+    "static_modifiers": ("", "_desc"),
+    "decisions": ("", "_desc"),
+    "treaty_articles": ("", "_desc", "_article_short_desc", "_effects_desc"),
+    "buildings": ("", "_desc"),
+    "building_groups": ("", "_desc"),
+    "production_method_groups": ("", "_desc"),
+    "production_methods": ("", "_desc"),
+    "journal_entries": ("", "_reason", "_status"),
+    "journal_entry_groups": ("",),
+}
+
+
+def parse_gui(source):
+    # GUI type and template declarations have names between the keyword and the block.
+    source = re.sub(r'\b(?:types|blockoverride|block)\s+("[^"]+"|\w+)\s*\{', r'\1 = {', source)
+    source = re.sub(r'\btype\s+(\w+)\s*=\s*\w+\s*\{', r'\1 = {', source)
+    return parse(source)
+
+
+def locale(language):
+    path = ROOT / "localization" / language / f"ffpa_survivor_compact_l_{language}.yml"
+    data = path.read_bytes()
+    assert data.startswith(b"\xef\xbb\xbf"), path
+    rows = re.findall(r'^\s*([^\s:#]+):\d*\s+"(.*)"\s*(?:#.*)?$', data.decode("utf-8-sig"), re.M)
+    assert len(dict(rows)) == len(rows), f"Duplicate keys in {path}"
+    return dict(rows)
+
+
+def inventory():
+    locales = {lang: locale(lang) for lang in LANGUAGES}
+    existing = set().union(*(set(rows) for rows in locales.values()))
+    sources = defaultdict(set)
+    categories = {}
+    legacy, optional = set(), set()
+
+    def require(key, category, location):
+        sources[key].add(location)
+        categories.setdefault(key, category)
+
+    for area, extension in (("common", "*.txt"), ("events", "*.txt"), ("gui", "*.gui")):
+        for path in sorted((ROOT / area).rglob(extension)):
+            relative = path.relative_to(ROOT)
+            category = relative.parts[1] if area == "common" else area
+            source = path.read_text(encoding="utf-8-sig")
+            entries = parse_gui(source) if area == "gui" else parse(source)
+            for obj in entries:
+                if not isinstance(obj.value, list):
+                    continue
+                key = obj.key.split(":")[-1]
+                location = f"{relative}#{key}"
+                if key in LEGACY_JE or (category == "static_modifiers" and path.name == "zzzz_ffpa_survivor_compact.txt"):
+                    legacy.update(key + suffix for suffix in ("", "_reason", "_goal", "_status", "_desc")
+                                  if key + suffix in existing)
+                    continue
+                if OWN.match(key):
+                    for suffix in OBJECT_SUFFIXES.get(category, ()):
+                        require(key + suffix, category, location)
+                        categories[key + suffix] = category
+                    if category == "buildings":
+                        optional.add(key + "_lens_option")
+                labels = [e for e in walk(obj.value) if e.key in TEXT_FIELDS]
+                if category in ("scripted_buttons", "scripted_progress_bars"):
+                    labels.extend(e for e in obj.value if e.key == "name")
+                if category == "events":
+                    for option in (e for e in obj.value if e.key == "option"):
+                        labels.extend(e for e in option.value if e.key == "name")
+                for field in labels:
+                    if not isinstance(field.value, str):
+                        continue
+                    value = field.value.strip('"')
+                    if not OWN.match(value):
+                        continue
+                    group = "condition_tooltips" if value.startswith("ffpa_sc_tt_") else category
+                    require(value, group, location)
+
+    # Wave 2B may share text between PMs or several denominations of the same modifier.
+    queue = list(categories)
+    while queue:
+        key = queue.pop()
+        for lang, rows in locales.items():
+            for alias in re.findall(r"\$([\w.]+)(?:\|[^$]*)?\$", rows.get(key, "")):
+                if alias not in existing and not OWN.match(alias):
+                    continue
+                if alias not in categories:
+                    queue.append(alias)
+                require(alias, "localization_aliases", f"localization/{lang}#{key}")
+                legacy.discard(alias)
+    required = set(categories)
+    missing = {lang: sorted(required - rows.keys()) for lang, rows in locales.items()}
+    missing_union = set().union(*missing.values())
+    by_category = {
+        group: sorted(k for k in missing_union if categories[k] == group)
+        for group in sorted(set(categories.values()))
+    }
+    obsolete = existing - required - legacy - optional
+    # Keep the localizations of retired objects distinct from text containing retired bindings.
+    live_symbols = {
+        func: {node.key for path in (ROOT / "common" / folder).glob("*.txt")
+               for node in parse(path.read_text(encoding="utf-8-sig"))}
+        for func, folder in (("GetCustom", "customizable_localization"), ("ScriptValue", "script_values"))
+    }
+    stale = {}
+    for lang, rows in locales.items():
+        stale[lang] = {
+            key: sorted({name for func, name in re.findall(r"(GetCustom|ScriptValue)\('([^']+)'\)", rows[key])
+                         if OWN.match(name) and name not in live_symbols[func]})
+            for key in sorted((required | legacy) & rows.keys())
+        }
+        stale[lang] = {key: names for key, names in stale[lang].items() if names}
+    assert not required & legacy and not required & optional
+    assert len(missing_union) == sum(map(len, by_category.values()))
+    return {
+        "required_total": len(required), "missing_total": len(missing_union),
+        "missing_counts": {group: len(keys) for group, keys in by_category.items()},
+        "missing_by_category": by_category, "missing_by_language": missing,
+        "existing_required": sorted(required & existing),
+        "keep_for_legacy": sorted(legacy), "obsolete": sorted(obsolete),
+        "optional": sorted(optional), "existing_text_with_retired_bindings": stale,
+        "required_sources": {key: sorted(sources[key]) for key in sorted(required)},
+        "notes": [
+            "Counts are distinct keys across both languages. Sources use file#object.",
+            "Treaty article names use the bare object ID. Building, group, PMG, PM and modifier descriptions are included in the approved translation scope.",
+            "JE names, reason and status are native defaults. The national collapse timer is rendered only in the crisis widget.",
+            "Keep legacy keys for save migration. Rewrite the indicated old text before retiring its script bindings.",
+        ],
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    manifest = inventory()
+    args.output.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{manifest['required_total']} required, {manifest['missing_total']} missing", manifest["missing_counts"])

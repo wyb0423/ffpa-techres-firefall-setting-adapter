@@ -44,6 +44,7 @@ flowcontainer = {
  ffpa_sc_v2_sit_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_crisis_months_left" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_crisis_hegemony_months').GetValue|0]" } }
  ffpa_sc_v2_sit_full = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_hegemony_outcome_text')]" }
  ffpa_sc_v2_sit_full = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_hegemony_side_text')]" }
+ com_journal_scripted_buttons = {}
 }
 flowcontainer = {
  name = "ffpa_sc_v2_situation_migration_widget"
@@ -89,6 +90,7 @@ flowcontainer = {
  ffpa_sc_v2_sit_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_crisis_months_left" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_crisis_migration_months').GetValue|0]" } }
  ffpa_sc_v2_sit_full = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_migration_outcome_text')]" }
  ffpa_sc_v2_sit_full = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_migration_side_text')]" }
+ com_journal_scripted_buttons = {}
 }
 types ffpa_sc_v2_situation_types {
  type ffpa_sc_v2_sit_full = textbox {
@@ -121,8 +123,9 @@ types ffpa_sc_v2_situation_types {
    flowcontainer = {
     spacing = 6
     block "side_context" {}
+    character_portrait_small = { datacontext = "[Country.GetRuler]" visible = "[Character.IsValid]" }
     widget = { size = { 60 30 } small_flag = {} }
-    textbox = { text = "[Country.GetName]" min_width = 170 max_width = 170 multiline = yes autoresize = yes align = left|nobaseline parentanchor = vcenter }
+    textbox = { text = "[Country.GetName]" min_width = 100 max_width = 100 multiline = yes autoresize = yes align = left|nobaseline parentanchor = vcenter }
    }
   }
   ffpa_sc_v2_sit_text = { text = "ffpa_sc_v2_crisis_side_vacant" block "side_empty" { visible = no } }

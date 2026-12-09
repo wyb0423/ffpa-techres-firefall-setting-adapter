@@ -5,10 +5,15 @@ ffpa_sc_pledge_support = {
     usage_limit = once_per_side
     icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_support.dds"
     visible = {
-        ffpa_sc_v2_pledge_window_regular_support = yes
-        ffpa_sc_member = yes
-        has_variable = ffpa_sc_regular_eligible
-        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_pledge
+            hidden_trigger = {
+                ffpa_sc_v2_pledge_window_regular_support = yes
+                ffpa_sc_member = yes
+                has_variable = ffpa_sc_regular_eligible
+                var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+            }
+        }
     }
     possible = {
         custom_tooltip = {
@@ -18,21 +23,26 @@ ffpa_sc_pledge_support = {
     }
     requirement_to_maintain = {
         trigger = {
-            ffpa_sc_v2_pledge_window_regular_support = yes
-            scope:source_country = {
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_regular_eligible
-                var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
-            }
-            scope:target_country = {
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_regular_eligible
-                var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
-            }
-            trigger_if = {
-                limit = { exists = scope:is_treaty_active }
-                scope:source_country = {
-                    is_target_in_variable_list = { name = ffpa_sc_regular_buyers_support target = scope:target_country }
+            custom_tooltip = {
+                text = ffpa_sc_tt_v2_pledge_maintenance
+                hidden_trigger = {
+                    ffpa_sc_v2_pledge_window_regular_support = yes
+                    scope:source_country = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_regular_eligible
+                        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+                    }
+                    scope:target_country = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_regular_eligible
+                        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+                    }
+                    trigger_if = {
+                        limit = { exists = scope:is_treaty_active }
+                        scope:source_country = {
+                            is_target_in_variable_list = { name = ffpa_sc_regular_buyers_support target = scope:target_country }
+                        }
+                    }
                 }
             }
         }
@@ -79,10 +89,15 @@ ffpa_sc_pledge_against = {
     usage_limit = once_per_side
     icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_against.dds"
     visible = {
-        ffpa_sc_v2_pledge_window_regular_against = yes
-        ffpa_sc_member = yes
-        has_variable = ffpa_sc_regular_eligible
-        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_pledge
+            hidden_trigger = {
+                ffpa_sc_v2_pledge_window_regular_against = yes
+                ffpa_sc_member = yes
+                has_variable = ffpa_sc_regular_eligible
+                var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+            }
+        }
     }
     possible = {
         custom_tooltip = {
@@ -92,21 +107,26 @@ ffpa_sc_pledge_against = {
     }
     requirement_to_maintain = {
         trigger = {
-            ffpa_sc_v2_pledge_window_regular_against = yes
-            scope:source_country = {
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_regular_eligible
-                var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
-            }
-            scope:target_country = {
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_regular_eligible
-                var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
-            }
-            trigger_if = {
-                limit = { exists = scope:is_treaty_active }
-                scope:source_country = {
-                    is_target_in_variable_list = { name = ffpa_sc_regular_buyers_against target = scope:target_country }
+            custom_tooltip = {
+                text = ffpa_sc_tt_v2_pledge_maintenance
+                hidden_trigger = {
+                    ffpa_sc_v2_pledge_window_regular_against = yes
+                    scope:source_country = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_regular_eligible
+                        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+                    }
+                    scope:target_country = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_regular_eligible
+                        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+                    }
+                    trigger_if = {
+                        limit = { exists = scope:is_treaty_active }
+                        scope:source_country = {
+                            is_target_in_variable_list = { name = ffpa_sc_regular_buyers_against target = scope:target_country }
+                        }
+                    }
                 }
             }
         }
@@ -153,10 +173,15 @@ ffpa_sc_pledge_bid = {
     usage_limit = once_per_side
     icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_support.dds"
     visible = {
-        ffpa_sc_v2_pledge_window_regular_bid = yes
-        ffpa_sc_member = yes
-        has_variable = ffpa_sc_regular_eligible
-        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_pledge
+            hidden_trigger = {
+                ffpa_sc_v2_pledge_window_regular_bid = yes
+                ffpa_sc_member = yes
+                has_variable = ffpa_sc_regular_eligible
+                var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+            }
+        }
     }
     possible = {
         custom_tooltip = {
@@ -166,23 +191,28 @@ ffpa_sc_pledge_bid = {
     }
     requirement_to_maintain = {
         trigger = {
-            ffpa_sc_v2_pledge_window_regular_bid = yes
-            scope:source_country = {
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_regular_eligible
-                var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
-            }
-            scope:target_country = {
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_regular_eligible
-                var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
-                ffpa_sc_v2_bid_eligible_now = yes
-                var:ffpa_sc_hq_bid_rank > 0
-            }
-            trigger_if = {
-                limit = { exists = scope:is_treaty_active }
-                scope:source_country = {
-                    is_target_in_variable_list = { name = ffpa_sc_regular_buyers_bid target = scope:target_country }
+            custom_tooltip = {
+                text = ffpa_sc_tt_v2_pledge_maintenance
+                hidden_trigger = {
+                    ffpa_sc_v2_pledge_window_regular_bid = yes
+                    scope:source_country = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_regular_eligible
+                        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+                    }
+                    scope:target_country = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_regular_eligible
+                        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
+                        ffpa_sc_v2_bid_eligible_now = yes
+                        var:ffpa_sc_hq_bid_rank > 0
+                    }
+                    trigger_if = {
+                        limit = { exists = scope:is_treaty_active }
+                        scope:source_country = {
+                            is_target_in_variable_list = { name = ffpa_sc_regular_buyers_bid target = scope:target_country }
+                        }
+                    }
                 }
             }
         }
@@ -229,10 +259,15 @@ ffpa_sc_pledge_emergency_support = {
     usage_limit = once_per_side
     icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_support.dds"
     visible = {
-        ffpa_sc_v2_pledge_window_emergency_support = yes
-        ffpa_sc_member = yes
-        has_variable = ffpa_sc_emergency_eligible
-        var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_pledge
+            hidden_trigger = {
+                ffpa_sc_v2_pledge_window_emergency_support = yes
+                ffpa_sc_member = yes
+                has_variable = ffpa_sc_emergency_eligible
+                var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+            }
+        }
     }
     possible = {
         custom_tooltip = {
@@ -242,21 +277,26 @@ ffpa_sc_pledge_emergency_support = {
     }
     requirement_to_maintain = {
         trigger = {
-            ffpa_sc_v2_pledge_window_emergency_support = yes
-            scope:source_country = {
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_emergency_eligible
-                var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
-            }
-            scope:target_country = {
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_emergency_eligible
-                var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
-            }
-            trigger_if = {
-                limit = { exists = scope:is_treaty_active }
-                scope:source_country = {
-                    is_target_in_variable_list = { name = ffpa_sc_emergency_buyers_support target = scope:target_country }
+            custom_tooltip = {
+                text = ffpa_sc_tt_v2_pledge_maintenance
+                hidden_trigger = {
+                    ffpa_sc_v2_pledge_window_emergency_support = yes
+                    scope:source_country = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_emergency_eligible
+                        var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+                    }
+                    scope:target_country = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_emergency_eligible
+                        var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+                    }
+                    trigger_if = {
+                        limit = { exists = scope:is_treaty_active }
+                        scope:source_country = {
+                            is_target_in_variable_list = { name = ffpa_sc_emergency_buyers_support target = scope:target_country }
+                        }
+                    }
                 }
             }
         }
@@ -303,10 +343,15 @@ ffpa_sc_pledge_emergency_against = {
     usage_limit = once_per_side
     icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_against.dds"
     visible = {
-        ffpa_sc_v2_pledge_window_emergency_against = yes
-        ffpa_sc_member = yes
-        has_variable = ffpa_sc_emergency_eligible
-        var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_pledge
+            hidden_trigger = {
+                ffpa_sc_v2_pledge_window_emergency_against = yes
+                ffpa_sc_member = yes
+                has_variable = ffpa_sc_emergency_eligible
+                var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+            }
+        }
     }
     possible = {
         custom_tooltip = {
@@ -316,21 +361,26 @@ ffpa_sc_pledge_emergency_against = {
     }
     requirement_to_maintain = {
         trigger = {
-            ffpa_sc_v2_pledge_window_emergency_against = yes
-            scope:source_country = {
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_emergency_eligible
-                var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
-            }
-            scope:target_country = {
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_emergency_eligible
-                var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
-            }
-            trigger_if = {
-                limit = { exists = scope:is_treaty_active }
-                scope:source_country = {
-                    is_target_in_variable_list = { name = ffpa_sc_emergency_buyers_against target = scope:target_country }
+            custom_tooltip = {
+                text = ffpa_sc_tt_v2_pledge_maintenance
+                hidden_trigger = {
+                    ffpa_sc_v2_pledge_window_emergency_against = yes
+                    scope:source_country = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_emergency_eligible
+                        var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+                    }
+                    scope:target_country = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_emergency_eligible
+                        var:ffpa_sc_emergency_round = global_var:ffpa_sc_emergency_round
+                    }
+                    trigger_if = {
+                        limit = { exists = scope:is_treaty_active }
+                        scope:source_country = {
+                            is_target_in_variable_list = { name = ffpa_sc_emergency_buyers_against target = scope:target_country }
+                        }
+                    }
                 }
             }
         }
