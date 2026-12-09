@@ -1,9 +1,9 @@
 # Full top-level replacements based on Tech & Res 1.6' as shipped by
-# 2050: The Fire Falls 0.1.1. Only the modifier blocks intentionally differ.
+# 2050: The Fire Falls 0.1.1. International organizations and neoimperialism also move earlier.
 # Load this adapter after both upstream mods.
 
-international_organizations = {
-	era = era_5
+REPLACE:international_organizations = {
+	era = era_4
 	texture = "gfx/interface/icons/invention_icons/onu.dds"
 	category = society
 	modifier = {
@@ -13,12 +13,20 @@ international_organizations = {
 		country_allow_int_org_participation_bool = yes
 	}
 	unlocking_technologies = {
-		feminism
-		international_exchange_standards
+		multilateral_alliances
+		organized_sports
 	}
 
 	ai_weight = {
 		value = 1
+		if = {
+			limit = {
+				ffpa_sc_eligible = yes
+				ffpa_sc_v2_major = yes
+				NOT = { has_global_variable = ffpa_sc_founded }
+			}
+			add = 3
+		}
 	}
 }
 
@@ -41,8 +49,8 @@ decolonization = {
 	}
 }
 
-neoimperialism = {
-	era = era_6
+REPLACE:neoimperialism = {
+	era = era_5
 	texture = "gfx/interface/icons/invention_icons/neoimperialism.dds"
 	category = society
 	modifier = {
@@ -52,7 +60,8 @@ neoimperialism = {
 		country_allow_superpower_mechanics_bool = yes
 	}
 	unlocking_technologies = {
-		socialdemocracy
+		mass_surveillance
+		international_organizations
 	}
 
 	ai_weight = {

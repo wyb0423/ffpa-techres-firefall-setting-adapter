@@ -840,14 +840,10 @@ ffpa_sc_v2_monthly = {
             limit = { NOT = { has_global_variable = ffpa_sc_founded } }
             ffpa_sc_v2_count_founders = yes
             if = {
-                limit = {
-                    global_var:ffpa_sc_eligible_tech_count >= 22
-                    global_var:ffpa_sc_eligible_major_count >= 3
-                    global_var:ffpa_sc_rebuild_cooldown <= 0
-                }
+                limit = { ffpa_sc_v2_founding_ready = yes }
                 change_global_variable = { name = ffpa_sc_founding_ready_months add = 1 }
                 if = {
-                    limit = { global_var:ffpa_sc_founding_ready_months >= 12 }
+                    limit = { global_var:ffpa_sc_founding_ready_months >= 6 }
                     ordered_country = {
                         limit = {
                             is_ai = yes

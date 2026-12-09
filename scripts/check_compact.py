@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from functools import lru_cache
+from graphlib import TopologicalSorter
 import hashlib
 import json
 from pathlib import Path
@@ -13,11 +14,12 @@ from compact_v2_loc_manifest import LANGUAGES, locale, parse_gui
 LAYERS = ("game", "cmf", "techres", "firefall", "compat")
 DEPENDENCIES = ("com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
                 "tech.res", "alter_time_2050_fire_falls", "com.wyb.2050-firefall-v115-compat")
-# Protected Wave 0 content, including all population effects and original prerequisites.
+# Approved overrides, including the two society techs moved for Compact founding.
 TECH = {"population": "45df827af5effe0c77c843ce3e619b940468de11b942cea632df940516056d2a",
-        "society": "178fe79f4b663e16887af625502dc39bcb95aad148ce2d4a2ee527160d0638ca"}
+        "society": "f60a4e141352ccc0bc1d93d8ec8c74a7252880ef11cbcaa8d6dc0f30d5ffde63"}
 CALLS = ("scripted_effects", "scripted_triggers", "script_values")
 FIELDS = {
+    "add_technology_researched": "technology/technologies",
     "has_technology_researched": "technology/technologies", "is_building_type": "buildings",
     "building_type": "buildings", "has_building": "buildings", "remove_building": "buildings",
     "building": "buildings", "building_group": "building_groups", "parent_group": "building_groups",
@@ -44,6 +46,30 @@ def upstream_names(text):
             yield token[1].split(":")[-1]
 
 
+def technology_tree(paths):
+    technologies = {}
+    for path in paths:
+        for obj in parse(path.read_text(encoding="utf-8-sig")):
+            if not isinstance(obj.value, list):
+                continue
+            operation, _, name = obj.key.rpartition(":")
+            fields = {field.key: field.value for field in obj.value
+                      if field.key in ("era", "unlocking_technologies")}
+            if operation == "INJECT":
+                technologies[name].update(fields)
+            else:
+                assert operation in ("", "REPLACE", "REPLACE_OR_CREATE"), (path, obj.key)
+                technologies[name] = fields
+    return {name: (int(fields["era"].removeprefix("era_")),
+                   tuple(parent.key for parent in fields.get("unlocking_technologies", ())))
+            for name, fields in technologies.items()}
+
+
+def later_prerequisites(tree):
+    return {(name, parent) for name, (era, parents) in tree.items()
+            for parent in parents if parent in tree and tree[parent][0] > era}
+
+
 def check(roots):
     metadata = json.loads((ROOT / ".metadata/metadata.json").read_text())
     assert metadata["id"] == "com.wyb.ffpa-techres-firefall-setting-adapter"
@@ -58,9 +84,9 @@ def check(roots):
     layers = [*roots, ROOT]
 
     @lru_cache(None)
-    def files_in(folder):
+    def files_in(folder, include_adapter=True):
         effective = {}
-        for layer in layers:
+        for layer in layers if include_adapter else roots:
             for prefix in replacements.get(layer, ()):
                 base = Path(prefix)
                 effective = {rel: path for rel, path in effective.items() if not rel.is_relative_to(base)}
@@ -72,16 +98,33 @@ def check(roots):
     def database(folder):
         return {key for p in files_in(folder).values() for key in upstream_names(p.read_text(encoding="utf-8-sig"))}
 
-    profiles = files_in("scripted_effects")[Path("common/scripted_effects/tff_country_techs.txt")]
-    initial = {e.key for e in parse(profiles.read_text(encoding="utf-8-sig"))
-               if any(n.key == "add_technology_researched" and n.value == "international_organizations" for n in walk(e.value))}
-    starters = set()
+    profiles_file = files_in("scripted_effects", False)[Path("common/scripted_effects/tff_country_techs.txt")]
+    profiles = {profile.key: profile.value for profile in parse(profiles_file.read_text(encoding="utf-8-sig"))}
+    advanced = "tff_tech_advanced"
+    withheld = ("add_technology_researched", "=", "neoimperialism")
+    original = [(entry.key, entry.op, entry.value) for entry in profiles[advanced]]
+    effects = definitions("scripted_effects")
+    replacement = effects[advanced]
+    assert original.count(withheld) == 1
+    assert replacement.key == "REPLACE:" + advanced
+    assert [(entry.key, entry.op, entry.value) for entry in replacement.value] == [
+        grant for grant in original if grant != withheld], "advanced starting profile changed other grants or their order"
+    profiles[advanced] = replacement.value
+    assert not any((node.key, node.op, node.value) == withheld for entries in profiles.values() for node in walk(entries))
+    initial = {name for name, entries in profiles.items() if any(
+        node.key == "add_technology_researched" and node.value == "international_organizations" for node in walk(entries))}
+    starters, advanced_starters = set(), set()
     for p in files_in("history/countries").values():
         source = p.read_text(encoding="utf-8-sig")
-        if any(profile in source for profile in initial):
+        if advanced in source or "neoimperialism" in source or any(profile in source for profile in initial):
             for n in walk(parse(source)):
-                if n.key.startswith("c:") and isinstance(n.value, list) and any(x.key in initial and x.value == "yes" for x in n.value):
-                    starters.add(n.key)
+                assert (n.key, n.op, n.value) != withheld, (p, "direct opening neoimperialism grant")
+                if n.key.startswith("c:") and isinstance(n.value, list):
+                    assigned = {entry.key for entry in n.value if entry.key in profiles and entry.value == "yes"}
+                    if assigned & initial:
+                        starters.add(n.key)
+                    if advanced in assigned:
+                        advanced_starters.add(n.key)
     assert len(starters) == 12, sorted(starters)
 
     checked = defaultdict(set)
@@ -124,6 +167,21 @@ def check(roots):
         file = ROOT / f"common/technology/technologies/zzzz_ffpa_techres_firefall_{suffix}.txt"
         assert hashlib.sha256(file.read_bytes()).hexdigest() == digest, file
     assert len(definitions("technology/technologies")) == 14
+
+    def technology_paths(include_adapter):
+        paths = sorted(files_in("technology/technologies", include_adapter).values())
+        return (path for layer in layers for path in paths if path.is_relative_to(layer))
+
+    upstream = technology_tree(technology_paths(False))
+    tree = technology_tree(technology_paths(True))
+    assert tree["international_organizations"] == (4, ("multilateral_alliances", "organized_sports"))
+    assert tree["neoimperialism"] == (5, ("mass_surveillance", "international_organizations"))
+    graph = {name: parents for name, (_, parents) in tree.items()}
+    missing = {(name, parent) for name, parents in graph.items() for parent in parents if parent not in graph}
+    assert not missing, sorted(missing)
+    assert len(tuple(TopologicalSorter(graph).static_order())) == len(graph)
+    inversions = later_prerequisites(tree) - later_prerequisites(upstream)
+    assert not inversions, ("new later-era prerequisites", sorted(inversions))
 
     def inspect(owner, nodes, parent=""):
         for n in nodes:
@@ -184,7 +242,9 @@ def check(roots):
     for getter, key in re.findall(r"(GetGlobalVariable|Var)\('([^']+)'\)", "\n".join(bindings)):
         if key.startswith("ffpa_sc_"):
             assert key in writes[getter], ("retired display variable", getter, key)
-    print(f"PASS {len(files)} script/GUI files, 14 protected technologies, {len(starters)} opening tech holders, 4 dependencies, "
+    print(f"PASS {len(files)} script/GUI files, 14 approved technology overrides, {len(tree)} technology nodes, "
+          f"{len(starters)} opening Compact tech holders, {len(advanced_starters)} advanced starts without neoimperialism, "
+          "4 dependencies, "
           f"{len(seen)} script instantiations; " + ", ".join(f"{k}={len(v)}" for k, v in sorted(checked.items())))
 
 

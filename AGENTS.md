@@ -10,16 +10,16 @@ CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Communit
 
 - 本 Mod 必须在上述四个依赖之后加载，不使用 `replace_path`。
 - 首版只拥有 `transnational_activism`、`global_stock_market`、`globalization`、`social_media`、`app_economy` 五个顶层科技覆盖。
-- 已有 0.2.0 按已批准的 B1 方案 1 增加 `international_organizations`、`decolonization`、`neoimperialism` 三项科技覆盖。科技对象仍只修改文本与被动数值，保留三个布尔 modifier；后续联合国机制通过独立脚本在本项目内改造，不把科技布尔当作机制总开关。
-- 覆盖必须保留上游的科技 ID、时代、贴图、类别、前置科技和 AI 权重；上游更新后先比较 Firefall 最终定义，再修改本仓库。
+- 已有 0.2.0 按已批准的 B1 方案 1 增加 `international_organizations`、`decolonization`、`neoimperialism` 三项科技覆盖。保留三个布尔 modifier，联合国机制通过独立脚本控制。
+- 覆盖保留科技 ID、贴图和类别。除已批准的两项迁移外，保留上游时代、前置与 AI 权重。本轮将 `international_organizations` 移至时代 4，前置为 `multilateral_alliances` 和 `organized_sports`，协定成立前合格强国研究权重为 4。`neoimperialism` 移至时代 5，前置为 `mass_surveillance` 和 `international_organizations`。上游更新后先比较 Firefall 最终定义和依赖链。
 - 英文和简体中文本地化键必须成对维护，YAML 文件保留 UTF-8 BOM。
 - 本地化文风对齐 `2050-firefall-myflavor/docs/agent-style-guide.md` 的分层规范（不引入其脚本或自定义样式依赖，全仓仅用原版深色富文本标签）：日志主文与事件 `.d/.f` 保留贴合历史现场的庄重书面修辞与政治博弈张力（不削成干瘪简报，也不在公文/报告体裁中硬塞散文抒情）；建筑、生产方式、决议、修正与按钮 `_desc` 用 `#lore` 平铺直叙机构职能与政策利害；事件选项写成克制果断的政务/外交决断（禁用破折号喊口号与生硬成语）。禁用“大火/烈火/天火/核浩劫”、“铁序/铁血新秩序”、“衙署/俱生怨怼”等中二或错位古词，以及“举世唯一/殿堂/高地/全面飙升”等广告式拔高词；断代背景平实使用“核战/核战争/大崩溃/战前时代”。
 - 2026-09-09 已批准增加青霉素、社会民主主义、疫苗接种运动、遗传病筛检、新女权主义、基因工程六项人口适配。五项出生率各 +5%，六项合计净增劳动力比例 10 个百分点、死亡率额外 -4%；保留其他原有效果。数值见 `docs/superpowers/specs/2026-09-09-population-recovery-design.md`。
-- 协定 2.0 以 22 个已研究国际组织的独立合格国家且其中至少 3 个主要列强或列强为成立门槛。全局月脉冲独占时钟。常规届期 36+6 月，紧急轨 3 月，各轨独立清理。每国的外交权重包含附庸折算。
+- 协定 2.0 以 12 个已研究国际组织的独立合格国家且其中至少 3 个主要列强或列强为成立门槛。连续达标 6 个月后由最高威望的合格 AI 发起。全局月脉冲独占时钟。常规届期 36+6 月，紧急轨 3 月，各轨独立清理。每国的外交权重包含附庸折算。
 - 条约只影响当轮。同轨对立买家使卖方强制中立，权重计入总分母。保留 `ztr_is_un_member` 委托 `ffpa_sc_member` 的契约，以及既有核条约与退出锁定期。
 - 市场、福利、迁徙、安全四轴按公信力三档缩放。实际审议解除任一现存冲突的法律即豁免该轴摩擦。解体需连续 60 月低于 15，重建冷却 120 月。
 - 四种总部各三套专属 PM，一国至多一座。硬失格时在记录的原州拆楼。重建银行三种 PM 均无建造效率加成。六档贷款锁定签约时的档位和收款国，按在贷笔数使用静态分红份额。两场国际局势独立结算。
-- 拓展机制时先追踪脚本和 UI 调用链。沿用旧档清理与原生国家行为，限定定点覆盖。禁止整份恢复 Firefall 已删除的上游 on_action、复制开局科技档案、原版生产方式或其他 FFPA Mod 的定居与统一战争逻辑。历史门禁仅放行已批准的 `common/production_methods/ffpa_sc_v2_headquarters.txt`。
+- 拓展机制时先追踪脚本和 UI 调用链。沿用旧档清理与原生国家行为，限定定点覆盖。开局科技只允许替换 `tff_tech_advanced`，并且只删除 `neoimperialism` 的授予，保留其他授予顺序。禁止整份恢复 Firefall 已删除的上游 on_action、复制原版生产方式或其他 FFPA Mod 的定居与统一战争逻辑。历史门禁仅放行已批准的 `common/production_methods/ffpa_sc_v2_headquarters.txt`。
 - 界面可见条件通过语义 tooltip 与 hidden_trigger 包装；公共页只允许本地标签切换及导航。16 个抉择事件中，超事件限 .101、.112、.114、.116。当前接口以 [2.0 契约](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-contracts.md) 为准，任务分工见[分波计划](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-plan.md)。
 
 ## 历史剧情屏蔽

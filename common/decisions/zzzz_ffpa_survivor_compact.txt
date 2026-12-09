@@ -6,10 +6,7 @@ ffpa_sc_v2_found_decision = {
         }
     }
     possible = {
-        custom_tooltip = {
-            text = ffpa_sc_tt_v2_found
-            hidden_trigger = { ffpa_sc_v2_can_found = yes }
-        }
+        ffpa_sc_v2_can_found = yes
     }
     when_taken = { ffpa_sc_v2_found = yes }
     ai_chance = { value = 0 }
