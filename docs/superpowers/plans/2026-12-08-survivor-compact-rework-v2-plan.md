@@ -145,7 +145,7 @@ flowchart LR
 
 - **Wave 2B（Gemini）**：
   - **目的**：完成 2.0 全部双语本地化落地，彻底清除旧版 0.3.0 废弃键与“科员账本味”，把文本质量拉齐至 `my-flavor` 标杆。
-  - **修改点**：重写 `localization/simp_chinese/ffpa_survivor_compact_l_simp_chinese.yml` 与 `localization/english/ffpa_survivor_compact_l_english.yml`（全量覆盖 4 宪章、4 总部、12 PM、4 全员行动、条约条款、制裁/自主霸权、2 局势、16 事件、CMF 三标签与 `custom_tooltip`）；严守黑名单（禁用“大火/烈火/天火”“复归”及科员审批句式），日志主文 `220–320` 字纯叙事，按钮 `_desc` 精简为 1–2 句 `#lore` 政治意图 + 必要不可见规则尾注（冷却与关键参数用 `#V` 高亮）。
+  - **修改点**：重写 `localization/simp_chinese/ffpa_survivor_compact_l_simp_chinese.yml` 与 `localization/english/ffpa_survivor_compact_l_english.yml`（全量覆盖 4 宪章、4 总部、12 PM、4 全员行动、条约条款、制裁/自主霸权、2 局势、16 事件、CMF 三标签与 `custom_tooltip`）；严守黑名单（禁用“大火/烈火/天火/核浩劫”、“复归/铁序”、错位古词与生硬半文言、广告式拔高词、破折号喊话选项及科员审批句式），日志主文约 `200–320` 字纯叙事（弹性区间，言尽即止），建筑/PM/决议/修正 `_desc` 用 `#lore` 平铺直叙，按钮 `_desc` 精简为 1–2 句 `#lore` 政策意图 + 必要不可见规则尾注（冷却与关键参数用 `#V` 高亮）。
   - **验收条件**：中英键集合 100% 对齐、动态 token 与原版概念链接 100% 一致、全部格式标签正确闭合、保留 UTF-8 BOM 与单行 `\n\n` 转义，黑名单扫描 0 命中。
 
 ---

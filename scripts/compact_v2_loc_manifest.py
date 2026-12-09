@@ -67,7 +67,7 @@ def check_text():
                 depth += -1 if tag == "#!" else 1
                 assert depth >= 0, (lang, key)
             assert depth == 0, (lang, key)
-        assert not re.search(r"大火|烈火|天火|复归|经研究决定|请予审批|特此批复|呈请审批", zh[key]), key
+        assert not re.search(r"大火|烈火|天火|核浩劫|复归|铁序|铁血新秩序|衙署|俱生怨怼|珠联璧合|道不同不相为谋|出资注血|航运殿堂|科研高地|经研究决定|请予审批|特此批复|呈请审批", zh[key]), key
 
 
 def inventory():

@@ -45,8 +45,8 @@ Mod ID：`com.wyb.ffpa-techres-firefall-setting-adapter`
 
 显示说明：
 
-- English: `The fire erased many borders without erasing the need for cooperation. Radio relays, caravan couriers, and recovering data links let unions, scholars, and local associations exchange warnings, coordinate relief, and restrain new powers across the scattered settlements.`
-- 简体中文：`大火抹去了许多国界，却没有消除跨地域合作的需要。无线电中继、商队信使与逐步恢复的数据链路，使工会、学者和地方团体能够在分散的聚落之间交换警报、协调救援，并共同约束重新崛起的强权。`
+- English: `The mid-century nuclear war erased many borders without erasing the need for cooperation. Radio relays, caravan couriers, and recovering data links let unions, scholars, and local associations exchange warnings, coordinate relief, and restrain new powers across the scattered settlements.`
+- 简体中文：`二十一世纪中叶的核战争抹平了许多旧国界，却没有消除跨地域合作的需要。无线电中继、商队信使与逐步恢复的数据链路，使工会、学者和地方团体能够在分散的聚落之间交换警报、协调救援，并共同约束重新崛起的强权。`
 
 新效果：
 
