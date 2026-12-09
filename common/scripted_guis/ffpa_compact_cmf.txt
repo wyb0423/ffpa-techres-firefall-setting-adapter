@@ -1,57 +1,334 @@
-# Read-only country filters. Each GUI row supplies Country.MakeScope, never GetPlayer.
-ffpa_sc_cmf_support_filter = {
- scope = country
- is_shown = { ffpa_sc_can_vote = yes ffpa_sc_eligible = yes var:ffpa_sc_choice = 1 }
+# Use IsShown with a country root. Reference slots belong to the global cache.
+ffpa_sc_v2_council_1_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_council_1 }
 }
-ffpa_sc_cmf_against_filter = {
- scope = country
- is_shown = { ffpa_sc_can_vote = yes ffpa_sc_eligible = yes var:ffpa_sc_choice = -1 }
+
+ffpa_sc_v2_council_2_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_council_2 }
 }
-ffpa_sc_cmf_neutral_filter = {
- scope = country
- is_shown = { ffpa_sc_can_vote = yes ffpa_sc_eligible = yes NOT = { var:ffpa_sc_choice = 1 } NOT = { var:ffpa_sc_choice = -1 } }
+
+ffpa_sc_v2_council_3_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_council_3 }
 }
-ffpa_sc_cmf_ineligible_filter = {
- scope = country
- is_shown = { NOT = { ffpa_sc_can_vote = yes ffpa_sc_eligible = yes } }
+
+ffpa_sc_v2_council_4_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_council_4 }
 }
-ffpa_sc_cmf_education_provider_filter = {
- scope = country
- is_shown = { has_global_variable = ffpa_sc_aid_education_phase ffpa_sc_member = yes has_variable = ffpa_sc_aid_education_provider }
+
+ffpa_sc_v2_council_5_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_council_5 }
 }
-ffpa_sc_cmf_education_recipient_filter = {
- scope = country
- is_shown = { has_global_variable = ffpa_sc_aid_education_phase ffpa_sc_member = yes var:ffpa_sc_aid_kind = 4 }
+
+ffpa_sc_v2_weight_rank_1_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_weight_rank_1 }
 }
-ffpa_sc_cmf_talent_provider_filter = {
- scope = country
- is_shown = { has_global_variable = ffpa_sc_aid_talent_phase ffpa_sc_member = yes has_variable = ffpa_sc_aid_talent_provider }
+
+ffpa_sc_v2_weight_rank_2_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_weight_rank_2 }
 }
-ffpa_sc_cmf_talent_recipient_filter = {
- scope = country
- is_shown = { has_global_variable = ffpa_sc_aid_talent_phase ffpa_sc_member = yes var:ffpa_sc_aid_kind = 5 }
+
+ffpa_sc_v2_weight_rank_3_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_weight_rank_3 }
 }
-ffpa_sc_cmf_production_provider_filter = {
- scope = country
- is_shown = { has_global_variable = ffpa_sc_aid_production_phase ffpa_sc_member = yes has_variable = ffpa_sc_aid_production_provider }
+
+ffpa_sc_v2_weight_rank_4_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_weight_rank_4 }
 }
-ffpa_sc_cmf_production_recipient_filter = {
- scope = country
- is_shown = { has_global_variable = ffpa_sc_aid_production_phase ffpa_sc_member = yes var:ffpa_sc_aid_kind = 6 }
+
+ffpa_sc_v2_weight_rank_5_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_weight_rank_5 }
 }
-ffpa_sc_cmf_society_provider_filter = {
- scope = country
- is_shown = { has_global_variable = ffpa_sc_aid_society_phase ffpa_sc_member = yes has_variable = ffpa_sc_aid_society_provider }
+
+ffpa_sc_v2_weight_rank_6_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_weight_rank_6 }
 }
-ffpa_sc_cmf_society_recipient_filter = {
- scope = country
- is_shown = { has_global_variable = ffpa_sc_aid_society_phase ffpa_sc_member = yes var:ffpa_sc_aid_kind = 7 }
+
+ffpa_sc_v2_weight_rank_7_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_weight_rank_7 }
 }
-ffpa_sc_cmf_military_provider_filter = {
- scope = country
- is_shown = { has_global_variable = ffpa_sc_aid_military_phase ffpa_sc_member = yes has_variable = ffpa_sc_aid_military_provider }
+
+ffpa_sc_v2_weight_rank_8_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_weight_rank_8 }
 }
-ffpa_sc_cmf_military_recipient_filter = {
- scope = country
- is_shown = { has_global_variable = ffpa_sc_aid_military_phase ffpa_sc_member = yes var:ffpa_sc_aid_kind = 8 }
+
+ffpa_sc_v2_weight_rank_9_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_weight_rank_9 }
+}
+
+ffpa_sc_v2_weight_rank_10_present = {
+    scope = country
+    is_shown = { exists = global_var:ffpa_sc_weight_rank_10 }
+}
+
+ffpa_sc_v2_regular_open = {
+    scope = country
+    is_shown = { has_global_variable = ffpa_sc_ballot_open }
+}
+
+ffpa_sc_v2_emergency_open = {
+    scope = country
+    is_shown = { has_global_variable = ffpa_sc_emergency_ballot_open }
+}
+
+ffpa_sc_v2_bid_open = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_ballot_open
+        has_global_variable = ffpa_sc_regular_motion
+        global_var:ffpa_sc_regular_motion >= 9
+        global_var:ffpa_sc_regular_motion <= 12
+    }
+}
+
+ffpa_sc_v2_bid_candidate_1_present = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_ballot_open
+        has_global_variable = ffpa_sc_regular_motion
+        global_var:ffpa_sc_regular_motion >= 9
+        global_var:ffpa_sc_regular_motion <= 12
+        exists = global_var:ffpa_sc_bid_candidate_1
+    }
+}
+
+ffpa_sc_v2_bid_candidate_2_present = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_ballot_open
+        has_global_variable = ffpa_sc_regular_motion
+        global_var:ffpa_sc_regular_motion >= 9
+        global_var:ffpa_sc_regular_motion <= 12
+        exists = global_var:ffpa_sc_bid_candidate_2
+    }
+}
+
+ffpa_sc_v2_bid_candidate_3_present = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_ballot_open
+        has_global_variable = ffpa_sc_regular_motion
+        global_var:ffpa_sc_regular_motion >= 9
+        global_var:ffpa_sc_regular_motion <= 12
+        exists = global_var:ffpa_sc_bid_candidate_3
+    }
+}
+
+ffpa_sc_v2_hq_recon_bank_hosted = {
+    scope = country
+    is_shown = {
+        exists = global_var:ffpa_sc_hq_recon_bank_host
+        exists = global_var:ffpa_sc_hq_recon_bank_state
+    }
+}
+
+ffpa_sc_v2_hq_academy_hosted = {
+    scope = country
+    is_shown = {
+        exists = global_var:ffpa_sc_hq_academy_host
+        exists = global_var:ffpa_sc_hq_academy_state
+    }
+}
+
+ffpa_sc_v2_hq_health_hosted = {
+    scope = country
+    is_shown = {
+        exists = global_var:ffpa_sc_hq_health_host
+        exists = global_var:ffpa_sc_hq_health_state
+    }
+}
+
+ffpa_sc_v2_hq_maritime_hosted = {
+    scope = country
+    is_shown = {
+        exists = global_var:ffpa_sc_hq_maritime_host
+        exists = global_var:ffpa_sc_hq_maritime_state
+    }
+}
+
+ffpa_sc_v2_charter_market_aligned = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_market_status
+        var:ffpa_sc_charter_market_status = 1
+    }
+}
+
+ffpa_sc_v2_charter_market_opposed = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_market_status
+        var:ffpa_sc_charter_market_status = -1
+    }
+}
+
+ffpa_sc_v2_charter_market_exempt = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_market_status
+        var:ffpa_sc_charter_market_status = 2
+    }
+}
+
+ffpa_sc_v2_charter_welfare_aligned = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_welfare_status
+        var:ffpa_sc_charter_welfare_status = 1
+    }
+}
+
+ffpa_sc_v2_charter_welfare_opposed = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_welfare_status
+        var:ffpa_sc_charter_welfare_status = -1
+    }
+}
+
+ffpa_sc_v2_charter_welfare_exempt = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_welfare_status
+        var:ffpa_sc_charter_welfare_status = 2
+    }
+}
+
+ffpa_sc_v2_charter_migration_aligned = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_migration_status
+        var:ffpa_sc_charter_migration_status = 1
+    }
+}
+
+ffpa_sc_v2_charter_migration_opposed = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_migration_status
+        var:ffpa_sc_charter_migration_status = -1
+    }
+}
+
+ffpa_sc_v2_charter_migration_exempt = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_migration_status
+        var:ffpa_sc_charter_migration_status = 2
+    }
+}
+
+ffpa_sc_v2_charter_security_aligned = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_security_status
+        var:ffpa_sc_charter_security_status = 1
+    }
+}
+
+ffpa_sc_v2_charter_security_opposed = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_security_status
+        var:ffpa_sc_charter_security_status = -1
+    }
+}
+
+ffpa_sc_v2_charter_security_exempt = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_charter_security_status
+        var:ffpa_sc_charter_security_status = 2
+    }
+}
+
+ffpa_sc_v2_crisis_hegemony_active = {
+    scope = country
+    is_shown = { has_global_variable = ffpa_sc_crisis_hegemony_active }
+}
+
+ffpa_sc_v2_crisis_hegemony_left_present = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_crisis_hegemony_active
+        exists = global_var:ffpa_sc_crisis_hegemony_left
+    }
+}
+
+ffpa_sc_v2_crisis_hegemony_on_left = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_crisis_hegemony_active
+        has_variable = ffpa_sc_crisis_hegemony_side
+        var:ffpa_sc_crisis_hegemony_side = 1
+    }
+}
+
+ffpa_sc_v2_crisis_hegemony_right_present = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_crisis_hegemony_active
+        exists = global_var:ffpa_sc_crisis_hegemony_right
+    }
+}
+
+ffpa_sc_v2_crisis_hegemony_on_right = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_crisis_hegemony_active
+        has_variable = ffpa_sc_crisis_hegemony_side
+        var:ffpa_sc_crisis_hegemony_side = 2
+    }
+}
+
+ffpa_sc_v2_crisis_migration_active = {
+    scope = country
+    is_shown = { has_global_variable = ffpa_sc_crisis_migration_active }
+}
+
+ffpa_sc_v2_crisis_migration_left_present = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_crisis_migration_active
+        exists = global_var:ffpa_sc_crisis_migration_left
+    }
+}
+
+ffpa_sc_v2_crisis_migration_on_left = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_crisis_migration_active
+        has_variable = ffpa_sc_crisis_migration_side
+        var:ffpa_sc_crisis_migration_side = 1
+    }
+}
+
+ffpa_sc_v2_crisis_migration_right_present = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_crisis_migration_active
+        exists = global_var:ffpa_sc_crisis_migration_right
+    }
+}
+
+ffpa_sc_v2_crisis_migration_on_right = {
+    scope = country
+    is_shown = {
+        has_global_variable = ffpa_sc_crisis_migration_active
+        has_variable = ffpa_sc_crisis_migration_side
+        var:ffpa_sc_crisis_migration_side = 2
+    }
 }
