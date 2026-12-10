@@ -1,7 +1,7 @@
 # Population recovery: full technology replacements from Firefall 0.1.1 / Tech & Res 1.6'.
 # Only population modifiers differ; retain every other upstream field and effect.
 
-penicillin = {
+REPLACE:penicillin = {
 	era = era_5
 	texture = "gfx/interface/icons/invention_icons/penicillin.dds"
 	category = society
@@ -20,7 +20,7 @@ penicillin = {
 	}
 }
 
-socialdemocracy = {
+REPLACE:socialdemocracy = {
 	era = era_6
 	texture = "gfx/interface/icons/invention_icons/socialdemocracy.dds"
 	category = society
@@ -44,7 +44,7 @@ socialdemocracy = {
 	}
 }
 
-vaccination_campaigns = {
+REPLACE:vaccination_campaigns = {
     # Organized public health campaigns for vaccinations
     era = era_6
     texture = "gfx/interface/icons/invention_icons/vaccination_campaigns.dds"
@@ -67,7 +67,7 @@ vaccination_campaigns = {
     }
 }
 
-genetic_disease_screening = {
+REPLACE:genetic_disease_screening = {
     # Early screening for hereditary diseases
     era = era_7
     texture = "gfx/interface/icons/invention_icons/genetic_disease_screening.dds"
@@ -88,7 +88,7 @@ genetic_disease_screening = {
     }
 }
 
-neo_feminism = {
+REPLACE:neo_feminism = {
 	era = era_7
 	texture = "gfx/interface/icons/invention_icons/neo_feminism.dds"
 	category = society
@@ -107,7 +107,7 @@ neo_feminism = {
 	}
 }
 
-genetic_engineering = {
+REPLACE:genetic_engineering = {
     # Pioneering genetic modification techniques
     era = era_7
     texture = "gfx/interface/icons/invention_icons/genetic_engineering.dds"

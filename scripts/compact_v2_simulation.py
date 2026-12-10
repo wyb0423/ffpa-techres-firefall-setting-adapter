@@ -58,6 +58,9 @@ class World:
                     elif n.key == "max": result = min(result, operand)
                     else: raise ValueError(("unsupported arithmetic", n.key))
             return result
+        if value.startswith('"relations(scope:') and value.endswith(')"'):
+            target = self.scopes[value[len('"relations(scope:'):-2]]
+            return self.facts[country]["relations"][target]
         if value == "this": return country
         if value == "game_date": return self.date
         if value.startswith("global_var:"): return self.g.get(value[11:], 0)
@@ -85,6 +88,13 @@ class World:
         if k == "NOR": return not any(self.condition(x, c) for x in v)
         if k == "trigger_if":
             return not self.test(child(n, "limit").value, c) or self.test([x for x in v if x.key != "limit"], c)
+        if k == "save_temporary_scope_as":
+            self.scopes[v] = c
+            return True
+        if k in ("any_scope_treaty", "any_scope_article"):
+            return any(self.test(v, obj) for obj in self.facts[c].get(k, ()))
+        if k == "has_type": return self.facts[c]["has_type"] == v
+        if k == "binds": return self.number(v, c) in self.facts[c]["parties"]
         if k == "always": return v == "yes"
         if k == "exists": return self.exists(v, c)
         if k == "has_variable": return v in self.vars[c]

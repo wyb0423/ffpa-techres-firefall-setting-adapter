@@ -15,8 +15,8 @@ LAYERS = ("game", "cmf", "techres", "firefall", "compat")
 DEPENDENCIES = ("com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
                 "tech.res", "alter_time_2050_fire_falls", "com.wyb.2050-firefall-v115-compat")
 # Approved overrides, including the two society techs moved for Compact founding.
-TECH = {"population": "45df827af5effe0c77c843ce3e619b940468de11b942cea632df940516056d2a",
-        "society": "f60a4e141352ccc0bc1d93d8ec8c74a7252880ef11cbcaa8d6dc0f30d5ffde63"}
+TECH = {"population": "0e66d0add87d6f4f9260ac3ad9ad06c08b1a173b28d469f6a5d1091630e5ec76",
+        "society": "820af4b10d8b6c3c96f038793417e4c6106e83a7501afefe9f48d090cbe20059"}
 CALLS = ("scripted_effects", "scripted_triggers", "script_values")
 FIELDS = {
     "add_technology_researched": "technology/technologies",
@@ -166,6 +166,7 @@ def check(roots):
     for suffix, digest in TECH.items():
         file = ROOT / f"common/technology/technologies/zzzz_ffpa_techres_firefall_{suffix}.txt"
         assert hashlib.sha256(file.read_bytes()).hexdigest() == digest, file
+        assert all(obj.key.startswith("REPLACE:") for obj in parse(file.read_text(encoding="utf-8-sig"))), file
     assert len(definitions("technology/technologies")) == 14
 
     def technology_paths(include_adapter):

@@ -139,13 +139,14 @@ ffpa_sc_v2_verify_regular_articles = {
         every_in_list = {
             variable = ffpa_sc_regular_buyers_support
             limit = {
+                save_temporary_scope_as = ffpa_sc_pledge_buyer
                 NOT = {
                     any_scope_treaty = {
                         binds = scope:ffpa_sc_seller
                         any_scope_article = {
                             has_type = ffpa_sc_pledge_support
                             source_country = scope:ffpa_sc_seller
-                            target_country = prev.prev
+                            target_country = scope:ffpa_sc_pledge_buyer
                         }
                     }
                 }
@@ -161,13 +162,14 @@ ffpa_sc_v2_verify_regular_articles = {
         every_in_list = {
             variable = ffpa_sc_regular_buyers_against
             limit = {
+                save_temporary_scope_as = ffpa_sc_pledge_buyer
                 NOT = {
                     any_scope_treaty = {
                         binds = scope:ffpa_sc_seller
                         any_scope_article = {
                             has_type = ffpa_sc_pledge_against
                             source_country = scope:ffpa_sc_seller
-                            target_country = prev.prev
+                            target_country = scope:ffpa_sc_pledge_buyer
                         }
                     }
                 }
@@ -183,13 +185,14 @@ ffpa_sc_v2_verify_regular_articles = {
         every_in_list = {
             variable = ffpa_sc_regular_buyers_bid
             limit = {
+                save_temporary_scope_as = ffpa_sc_pledge_buyer
                 NOT = {
                     any_scope_treaty = {
                         binds = scope:ffpa_sc_seller
                         any_scope_article = {
                             has_type = ffpa_sc_pledge_bid
                             source_country = scope:ffpa_sc_seller
-                            target_country = prev.prev
+                            target_country = scope:ffpa_sc_pledge_buyer
                         }
                     }
                 }
@@ -218,13 +221,14 @@ ffpa_sc_v2_verify_emergency_articles = {
         every_in_list = {
             variable = ffpa_sc_emergency_buyers_support
             limit = {
+                save_temporary_scope_as = ffpa_sc_pledge_buyer
                 NOT = {
                     any_scope_treaty = {
                         binds = scope:ffpa_sc_seller
                         any_scope_article = {
                             has_type = ffpa_sc_pledge_emergency_support
                             source_country = scope:ffpa_sc_seller
-                            target_country = prev.prev
+                            target_country = scope:ffpa_sc_pledge_buyer
                         }
                     }
                 }
@@ -240,13 +244,14 @@ ffpa_sc_v2_verify_emergency_articles = {
         every_in_list = {
             variable = ffpa_sc_emergency_buyers_against
             limit = {
+                save_temporary_scope_as = ffpa_sc_pledge_buyer
                 NOT = {
                     any_scope_treaty = {
                         binds = scope:ffpa_sc_seller
                         any_scope_article = {
                             has_type = ffpa_sc_pledge_emergency_against
                             source_country = scope:ffpa_sc_seller
-                            target_country = prev.prev
+                            target_country = scope:ffpa_sc_pledge_buyer
                         }
                     }
                 }

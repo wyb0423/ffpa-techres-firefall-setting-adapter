@@ -30,7 +30,7 @@ REPLACE:international_organizations = {
 	}
 }
 
-decolonization = {
+REPLACE:decolonization = {
 	era = era_6
 	texture = "gfx/interface/icons/invention_icons/decolonization.dds"
 	category = society
@@ -69,7 +69,7 @@ REPLACE:neoimperialism = {
 	}
 }
 
-transnational_activism = {
+REPLACE:transnational_activism = {
 	era = era_8
 	texture = "gfx/interface/icons/invention_icons/transnational_activism.dds"
 	category = society
@@ -88,7 +88,7 @@ transnational_activism = {
 	}
 }
 
-global_stock_market = {
+REPLACE:global_stock_market = {
 	era = era_8
 	texture = "gfx/interface/icons/invention_icons/global_stock_market.dds"
 	category = society
@@ -109,7 +109,7 @@ global_stock_market = {
 	}
 }
 
-globalization = {
+REPLACE:globalization = {
 	era = era_8
 	texture = "gfx/interface/icons/invention_icons/globalization.dds"
 	category = society
@@ -131,7 +131,7 @@ globalization = {
 	}
 }
 
-app_economy = {
+REPLACE:app_economy = {
 	era = era_10
 	texture = "gfx/interface/icons/invention_icons/app_economy.dds"
 	category = society
@@ -149,7 +149,7 @@ app_economy = {
 	ai_weight = { value = 1 }
 }
 
-social_media = {
+REPLACE:social_media = {
 	era = era_9
 	texture = "gfx/interface/icons/invention_icons/social_media.dds"
 	category = society

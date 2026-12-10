@@ -483,22 +483,22 @@ ffpa_sc_v2_regular_tick = {
             else_if = {
                 limit = { global_var:ffpa_sc_regular_motion = 9 }
                 set_global_variable = { name = ffpa_sc_regular_hq value = 1 }
-                ffpa_sc_v2_nominate = { HQ = 1 K = recon_bank }
+                ffpa_sc_v2_nominate = { HQ = 1 }
             }
             else_if = {
                 limit = { global_var:ffpa_sc_regular_motion = 10 }
                 set_global_variable = { name = ffpa_sc_regular_hq value = 2 }
-                ffpa_sc_v2_nominate = { HQ = 2 K = academy }
+                ffpa_sc_v2_nominate = { HQ = 2 }
             }
             else_if = {
                 limit = { global_var:ffpa_sc_regular_motion = 11 }
                 set_global_variable = { name = ffpa_sc_regular_hq value = 3 }
-                ffpa_sc_v2_nominate = { HQ = 3 K = health }
+                ffpa_sc_v2_nominate = { HQ = 3 }
             }
             else_if = {
                 limit = { global_var:ffpa_sc_regular_motion = 12 }
                 set_global_variable = { name = ffpa_sc_regular_hq value = 4 }
-                ffpa_sc_v2_nominate = { HQ = 4 K = maritime }
+                ffpa_sc_v2_nominate = { HQ = 4 }
             }
             every_country = {
                 limit = { ffpa_sc_member = yes }

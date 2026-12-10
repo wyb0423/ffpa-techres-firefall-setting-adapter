@@ -288,9 +288,12 @@ def check_history(layers, flavor):
         for name in ('ffpa_eastern_mediterranean_on_actions.txt', 'ffpa_north_american_on_actions.txt'):
             rel = Path('common/on_actions') / name
             assert 'on_country_formed' in script(flavor / rel) and not (ROOT / rel).exists()
-        greek = Path('common/journal_entries/zzzz_ffpa_greek_nationalism_override.txt')
-        assert not (ROOT / greek).exists() and 'REPLACE:je_greek_nationalism' not in script(ROOT / JOURNALS)
-        assert 'greece.1' in tokens(read(flavor / greek))
+        greek = Path('common/journal_entries/00_greek_nationalism.txt')
+        assert final_journals[greek] == ROOT / greek
+        for provider in (flavor, ROOT):
+            journal = script(provider / greek)['je_greek_nationalism']
+            for gate in ('possible', 'is_shown_when_inactive'):
+                assert contents(child(journal, gate).value) == [('always', '=', 'no')]
         assert not (ROOT / 'events/ffpa_formation_overrides.txt').exists()
         assert 'formation.3' in script(flavor / 'events/ffpa_formation_overrides.txt')
         cleanup = script(ROOT / JOURNALS)['REPLACE:je_ottoman_empire_collapse']

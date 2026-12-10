@@ -141,14 +141,72 @@ def ballots():
     assert w.vars["seller"]["ffpa_sc_bid_forced_neutral"]
 
 
+def treaty_buyers():
+    # The two buyers share a treaty, but only one is the target of this seller's article.
+    w = World()
+    w.countries = ["seller", "current", "expired"]
+    w.scopes["ffpa_sc_seller"] = "seller"
+    w.facts["treaty"]["parties"] = set(w.countries)
+    for buyer in ("current", "expired"):
+        w.facts[buyer]["any_scope_treaty"] = ["treaty"]
+    for track in ("regular", "emergency"):
+        verify = body("scripted_effects", V2 + "verify_" + track + "_articles")
+        loops = [n for n in walk(verify) if n.key == "every_in_list" and
+                 child(n, "variable").value.startswith(f"ffpa_sc_{track}_buyers_")]
+        assert len(loops) == (3 if track == "regular" else 2)
+        for loop in loops:
+            kind = child(loop, "variable").value.split("_")[-1]
+            article = "ffpa_sc_pledge_" + ("emergency_" if track == "emergency" else "") + kind
+            w.facts["treaty"]["any_scope_article"] = ["active", "reverse"]
+            for obj, source, target in [("active", "seller", "current"), ("reverse", "expired", "seller")]:
+                w.facts[obj].update(has_type=article, source_country=source, target_country=target)
+            predicate = child(loop, "limit").value
+            assert [b for b in ("current", "expired") if w.test(predicate, b)] == ["expired"]
+            assert [b for b in ("expired", "current") if w.test(predicate, b)] == ["expired"]
+            article_body = definitions("treaty_articles")[article].value
+            score, = (n.value for n in walk(article_body) if n.key == "inherent_accept_score"
+                      and any(x.key == '"relations(scope:other_country)"' for x in walk(n.value)))
+            w.scopes["other_country"] = "current"
+            w.facts["seller"]["is_in_same_power_bloc"] = False
+            for relation, expected in [(49, -20), (50, 10)]:
+                w.facts["seller"].update({"relations": {"current": relation}, "relations_threshold:amicable": 50})
+                assert w.number(score, "seller") == expected
+
+
+def ai_relations():
+    w = World()
+    w.countries = ["voter", "partner"]
+    w.scopes["ffpa_sc_voter"] = "voter"
+    w.vars["partner"].update(ffpa_sc_regular_eligible=1, ffpa_sc_emergency_eligible=1)
+    w.facts["partner"]["relations_threshold:amicable"] = 50
+    w.g["ffpa_sc_emergency_target"] = "partner"
+    for slot in range(1, 4):
+        w.g[f"ffpa_sc_bid_candidate_{slot}"] = "partner"
+    for effect, actor, expected in [("align_regular", "partner", 2), ("align_emergency", "partner", 2),
+                                    ("ai_vote_regular", "voter", 3), ("ai_vote_emergency", "voter", 1)]:
+        script = body("scripted_effects", V2 + effect)
+        assert any(n.key == "save_scope_as" and n.value == "ffpa_sc_voter" for n in walk(script))
+        limits = [n.value for n in walk(script) if n.key == "limit"
+                  and any(x.key == '"relations(scope:ffpa_sc_voter)"' for x in walk(n.value))]
+        assert len(limits) == expected
+        for relation in (49, 50):
+            w.facts["partner"]["relations"] = {"voter": relation}
+            assert all(w.test(limit, actor) == (relation >= 50) for limit in limits)
+
+
 def headquarters():
     w = World()
     w.countries = ["host"]
+    calls = [n for n in walk(body("scripted_effects", V2 + "regular_tick")) if n.key == V2 + "nominate"]
+    assert [[(arg.key, arg.value) for arg in call.value] for call in calls] == [
+        [("HQ", str(i))] for i in range(1, 5)]
     for i, kind in enumerate(HQ, 1):
         w.facts["host"].update(capital="old_state", ffpa_sc_member=True, gdp=10000, in_default=False, laws=set())
         w.facts["host"][V2 + f"qualification_{i}"] = True
         stub(w, "read_pm_" + kind)
         assert test(w, "can_bid", "host", HQ=str(i))
+        w.execute([calls[i - 1]], None)
+        assert w.g["ffpa_sc_bid_candidate_count"] == 1 and w.g["ffpa_sc_bid_candidate_1"] == "host"
         run(w, "build_hq", "host", HQ=str(i), K=kind)
         assert w.g[f"ffpa_sc_hq_{kind}_term_months"] == 96
         assert w.buildings["old_state"] == {"building_ffpa_hq_" + kind}
@@ -402,6 +460,6 @@ def compatibility():
 
 
 if __name__ == "__main__":
-    for scenario in (founding, council, ballots, headquarters, finance, charter, collapse, situations, compatibility):
+    for scenario in (founding, council, ballots, treaty_buyers, ai_relations, headquarters, finance, charter, collapse, situations, compatibility):
         scenario()
         print("PASS", scenario.__name__)

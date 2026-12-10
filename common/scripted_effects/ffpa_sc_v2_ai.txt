@@ -15,7 +15,7 @@ ffpa_sc_v2_align_regular = {
                 limit = {
                     this != scope:ffpa_sc_voter
                     has_variable = ffpa_sc_regular_eligible
-                    relations:scope:ffpa_sc_voter >= relations_threshold:amicable
+                    "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable
                 }
                 scope:ffpa_sc_voter = {
                     change_variable = { name = ffpa_sc_allied_lean add = { value = prev.var:ffpa_sc_regular_alignment multiply = 20 } }
@@ -27,7 +27,7 @@ ffpa_sc_v2_align_regular = {
                 limit = {
                     this != scope:ffpa_sc_voter
                     has_variable = ffpa_sc_regular_eligible
-                    relations:scope:ffpa_sc_voter >= relations_threshold:amicable
+                    "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable
                 }
                 scope:ffpa_sc_voter = {
                     change_variable = { name = ffpa_sc_allied_lean add = { value = prev.var:ffpa_sc_regular_alignment multiply = 20 } }
@@ -72,7 +72,7 @@ ffpa_sc_v2_align_emergency = {
                 limit = {
                     this != scope:ffpa_sc_voter
                     has_variable = ffpa_sc_emergency_eligible
-                    relations:scope:ffpa_sc_voter >= relations_threshold:amicable
+                    "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable
                 }
                 scope:ffpa_sc_voter = {
                     change_variable = { name = ffpa_sc_allied_lean add = { value = prev.var:ffpa_sc_emergency_alignment multiply = 20 } }
@@ -84,7 +84,7 @@ ffpa_sc_v2_align_emergency = {
                 limit = {
                     this != scope:ffpa_sc_voter
                     has_variable = ffpa_sc_emergency_eligible
-                    relations:scope:ffpa_sc_voter >= relations_threshold:amicable
+                    "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable
                 }
                 scope:ffpa_sc_voter = {
                     change_variable = { name = ffpa_sc_allied_lean add = { value = prev.var:ffpa_sc_emergency_alignment multiply = 20 } }
@@ -119,6 +119,7 @@ ffpa_sc_v2_ai_vote_emergency = {
             is_ai = yes
             has_variable = ffpa_sc_emergency_eligible
         }
+        save_scope_as = ffpa_sc_voter
         set_variable = { name = ffpa_sc_ai_lean value = 10 }
         if = {
             limit = { global_var:ffpa_sc_emergency_target ?= { infamy >= 50 } }
@@ -134,7 +135,10 @@ ffpa_sc_v2_ai_vote_emergency = {
             change_variable = { name = ffpa_sc_ai_lean add = -90 }
         }
         if = {
-            limit = { relations:global_var:ffpa_sc_emergency_target >= relations_threshold:amicable }
+            limit = {
+                exists = global_var:ffpa_sc_emergency_target
+                global_var:ffpa_sc_emergency_target = { "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable }
+            }
             change_variable = { name = ffpa_sc_ai_lean add = -40 }
         }
         if = {
@@ -172,6 +176,7 @@ ffpa_sc_v2_ai_vote_regular = {
             is_ai = yes
             has_variable = ffpa_sc_regular_eligible
         }
+        save_scope_as = ffpa_sc_voter
         if = {
             limit = { global_var:ffpa_sc_regular_motion <= 8 }
             if = {
@@ -231,7 +236,9 @@ else = { set_variable = { name = ffpa_sc_regular_vote value = 0 } }
                     change_variable = { name = ffpa_sc_bid_score add = 50 }
                 }
                 if = {
-                    limit = { relations:global_var:ffpa_sc_bid_candidate_1 >= relations_threshold:amicable }
+                    limit = {
+                        global_var:ffpa_sc_bid_candidate_1 = { "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable }
+                    }
                     change_variable = { name = ffpa_sc_bid_score add = 25 }
                 }
                 if = {
@@ -257,7 +264,9 @@ else = { set_variable = { name = ffpa_sc_regular_vote value = 0 } }
                     change_variable = { name = ffpa_sc_bid_score add = 50 }
                 }
                 if = {
-                    limit = { relations:global_var:ffpa_sc_bid_candidate_2 >= relations_threshold:amicable }
+                    limit = {
+                        global_var:ffpa_sc_bid_candidate_2 = { "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable }
+                    }
                     change_variable = { name = ffpa_sc_bid_score add = 25 }
                 }
                 if = {
@@ -283,7 +292,9 @@ else = { set_variable = { name = ffpa_sc_regular_vote value = 0 } }
                     change_variable = { name = ffpa_sc_bid_score add = 50 }
                 }
                 if = {
-                    limit = { relations:global_var:ffpa_sc_bid_candidate_3 >= relations_threshold:amicable }
+                    limit = {
+                        global_var:ffpa_sc_bid_candidate_3 = { "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable }
+                    }
                     change_variable = { name = ffpa_sc_bid_score add = 25 }
                 }
                 if = {

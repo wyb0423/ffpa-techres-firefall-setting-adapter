@@ -71,7 +71,7 @@ ffpa_sc_pledge_support = {
         inherent_accept_score = {
             value = -20
             if = {
-                limit = { relations:scope:other_country >= relations_threshold:amicable }
+                limit = { "relations(scope:other_country)" >= relations_threshold:amicable }
                 add = 30
             }
             if = {
@@ -155,7 +155,7 @@ ffpa_sc_pledge_against = {
         inherent_accept_score = {
             value = -20
             if = {
-                limit = { relations:scope:other_country >= relations_threshold:amicable }
+                limit = { "relations(scope:other_country)" >= relations_threshold:amicable }
                 add = 30
             }
             if = {
@@ -241,7 +241,7 @@ ffpa_sc_pledge_bid = {
         inherent_accept_score = {
             value = -20
             if = {
-                limit = { relations:scope:other_country >= relations_threshold:amicable }
+                limit = { "relations(scope:other_country)" >= relations_threshold:amicable }
                 add = 30
             }
             if = {
@@ -325,7 +325,7 @@ ffpa_sc_pledge_emergency_support = {
         inherent_accept_score = {
             value = -20
             if = {
-                limit = { relations:scope:other_country >= relations_threshold:amicable }
+                limit = { "relations(scope:other_country)" >= relations_threshold:amicable }
                 add = 30
             }
             if = {
@@ -409,7 +409,7 @@ ffpa_sc_pledge_emergency_against = {
         inherent_accept_score = {
             value = -20
             if = {
-                limit = { relations:scope:other_country >= relations_threshold:amicable }
+                limit = { "relations(scope:other_country)" >= relations_threshold:amicable }
                 add = 30
             }
             if = {
