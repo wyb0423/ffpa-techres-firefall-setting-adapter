@@ -165,6 +165,11 @@ def check_political_movements(layers, mixed):
 def check_history(layers, flavor):
     upstream = sources(layers, 'events')
     local = sources([ROOT], 'events')
+    hooks = {
+        '1848.txt': ('remove_paternalistic', 'remove_ideology = ideology_paternalistic', 1),
+        'dei_breakup.txt': ('add_laissez_faire', 'add_ideology = ideology_laissez_faire', 1),
+        'red_scare_events.txt': ('has_paternalistic', 'has_ideology = ideology:ideology_paternalistic', 2),
+    }
     changed = {'oscar_wilde_events.1', 'psychology_events.5', 'caste_conflict.1', 'caste_conflict.5',
                'positivism.1', 'paraguay.12', 'nihilism.1', 'nihilism.4', 'nihilism.10', 'factory_councils.2'}
     retired = set()
@@ -182,7 +187,20 @@ def check_history(layers, flavor):
         before = event_blocks(before)
         after = script(patch)
         assert before.keys() == after.keys() - {'namespace'}, rel
-        actual = event_blocks(read(patch))
+        actual_text = read(patch)
+        if rel.name in hooks:
+            key, command, count = hooks[rel.name]
+            folder = 'common/scripted_triggers' if key.startswith('has_') else 'common/scripted_effects'
+            base = sources(layers, folder)[Path(folder) / 'firefall_compat_event_ideologies.txt']
+            hook = 'firefall_event_' + key
+            assert event_blocks(read(base))[hook] == tokens('{ ' + command + ' }')
+            assert actual_text.count(hook + ' = yes') == count
+            if flavor:
+                port = flavor / folder / 'zzzz_ffpa_global_ig_compat.txt'
+                command = 'ffpa_global_ig_' + key + ' = yes'
+                assert event_blocks(read(port))['REPLACE:' + hook] == tokens('{ ' + command + ' }')
+            actual_text = actual_text.replace(hook + ' = yes', command)
+        actual = event_blocks(actual_text)
         for key, e in after.items():
             if key == 'namespace' or key in changed:
                 continue
@@ -281,7 +299,12 @@ def check_history(layers, flavor):
                 expected_shadows.add(shadow)
             else:
                 assert not shadow.exists(), p
-        assert expected_shadows and expected_shadows == set((ROOT / 'events').glob('zzzz_ffpa_global_ig_compat_*.txt'))
+        # Retain empty shadows for older releases. Current ports reuse native paths.
+        if expected_shadows:
+            assert expected_shadows == set((ROOT / 'events').glob('zzzz_ffpa_global_ig_compat_*.txt'))
+        for name in hooks:
+            rel = Path('events') / name
+            assert upstream[rel] == flavor / rel and rel in local
         final_journals = sources(layers + [ROOT], 'common/journal_entries')
         for name in ('ffpa_byzantine_restoration_campaigns', 'ffpa_turkish_reconstruction_programs',
                      'ffpa_north_american_economy', 'ffpa_north_american_governance'):

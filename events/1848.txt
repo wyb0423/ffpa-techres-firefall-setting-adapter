@@ -139,7 +139,7 @@
 		name = 1848.2.a
 		default_option = yes
 		ig:ig_landowners ?= {
-			remove_ideology = ideology_paternalistic
+			firefall_event_remove_paternalistic = yes
 			remove_ideology = ideology_magnatial
 			remove_ideology = ideology_carlist_ig
 			remove_ideology = ideology_moderantist

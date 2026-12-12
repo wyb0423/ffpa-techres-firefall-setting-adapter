@@ -207,7 +207,7 @@ alk_breakup.1 = {
 		}
 		ig:ig_industrialists ?= {
 			remove_ideology = ideology_colonialist
-			add_ideology = ideology_laissez_faire
+			firefall_event_add_laissez_faire = yes
 		}
 		s:STATE_ALASKA = {
 			add_homeland = cu:russian
