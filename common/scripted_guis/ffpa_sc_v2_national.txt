@@ -556,6 +556,38 @@ ffpa_sc_v2_ui_mod_legacy_native_revival = {
 	}
 }
 
+ffpa_sc_v2_ui_cd_bank = {
+	scope = country
+	is_valid = {
+		has_variable = ffpa_sc_bank_action_cooldown
+		var:ffpa_sc_bank_action_cooldown > 0
+	}
+}
+
+ffpa_sc_v2_ui_cd_academy = {
+	scope = country
+	is_valid = {
+		has_variable = ffpa_sc_academy_action_cooldown
+		var:ffpa_sc_academy_action_cooldown > 0
+	}
+}
+
+ffpa_sc_v2_ui_cd_health = {
+	scope = country
+	is_valid = {
+		has_variable = ffpa_sc_health_action_cooldown
+		var:ffpa_sc_health_action_cooldown > 0
+	}
+}
+
+ffpa_sc_v2_ui_cd_maritime = {
+	scope = country
+	is_valid = {
+		has_variable = ffpa_sc_maritime_action_cooldown
+		var:ffpa_sc_maritime_action_cooldown > 0
+	}
+}
+
 # Banner strip: any icon above. With none, the gradient strip hides.
 ffpa_sc_v2_ui_header_visible = {
 	scope = country
@@ -619,6 +651,10 @@ ffpa_sc_v2_ui_header_visible = {
 			has_modifier = ffpa_sc_v2_loan_repay_2_modifier
 			has_modifier = ffpa_sc_v2_loan_repay_1_modifier
 			ffpa_sc_v2_receives_dividends = yes
+			AND = { has_variable = ffpa_sc_bank_action_cooldown var:ffpa_sc_bank_action_cooldown > 0 }
+			AND = { has_variable = ffpa_sc_academy_action_cooldown var:ffpa_sc_academy_action_cooldown > 0 }
+			AND = { has_variable = ffpa_sc_health_action_cooldown var:ffpa_sc_health_action_cooldown > 0 }
+			AND = { has_variable = ffpa_sc_maritime_action_cooldown var:ffpa_sc_maritime_action_cooldown > 0 }
 			has_modifier = ffpa_sc_v2_certify_production_modifier
 			has_modifier = ffpa_sc_v2_certify_society_modifier
 			has_modifier = ffpa_sc_v2_certify_military_modifier
