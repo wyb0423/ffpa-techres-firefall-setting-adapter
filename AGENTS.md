@@ -22,6 +22,13 @@ CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Communit
 - 拓展机制时先追踪脚本和 UI 调用链。沿用旧档清理与原生国家行为，限定定点覆盖。开局科技只允许替换 `tff_tech_advanced`，并且只删除 `neoimperialism` 的授予，保留其他授予顺序。禁止整份恢复 Firefall 已删除的上游 on_action、复制原版生产方式或其他 FFPA Mod 的定居与统一战争逻辑。历史门禁仅放行已批准的 `common/production_methods/ffpa_sc_v2_headquarters.txt`。
 - 界面可见条件通过语义 tooltip 与 hidden_trigger 包装；公共页只允许本地标签切换及导航。16 个抉择事件中，超事件限 .101、.112、.114、.116。当前接口以 [2.0 契约](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-contracts.md) 为准，任务分工见[分波计划](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-plan.md)。
 
+## 日志实例、制裁与兼容入口
+
+- `ffpa_sc_national` 的可见和激活条件共用 `ffpa_sc_member`。由引擎激活已有实例。`ffpa_sc_v2_refresh_country` 只在成员既无活动实例又无未激活实例时补挂。缓存引用不能当作实例存在性的证据。仅对活动日志写入公信力进度。覆盖退出、再加入、旧档和连续两次刷新。
+- 读取制裁月份复用 [制裁触发器](common/scripted_triggers/ffpa_sc_v2_sanctions.txt)。`ffpa_sc_v2_sanctioned = yes` 表示计时器存在且大于零，`= no` 对应未制裁或非正值。原本要求严格为零的门槛用 `ffpa_sc_v2_sanction_clear = yes`，允许缺失或零，排除负值。不能用界面查询初始化计时器。
+- 检查触发器、外交行动、AI、宪章、总部及服务的每个读取点。`hidden_trigger` 不会保护未定义变量。按 [状态机回归](scripts/check_compact_v2_model.py) 测缺失、负值、零、1、2 和 96 月，缺失读取应能使测试失败。只在正值时扣减，1 到 0 时清除严重制裁并重算一次。
+- 保持 `REPLACE:ztr_is_un_member` 委托本包成员判断。覆盖同一政治运动时保留 CMF 的其余字段，单独核对创建与解散。历史屏蔽以事件 ID 和有效路径为单位，避免整份删掉活跃分支或依赖可选风味包提供必要效果。
+
 ## 历史剧情屏蔽
 
 世界观适配还负责原版与 Tech & Res 的史实重演。保留 Firefall 成立表、通用事件和已改写的 Flavor 剧情。更新 1.15 上游时按 README 分别对基础与可选组合运行 `scripts/check_history.py`，对照共享成立回调、混合事件文件、旧档静默结算和可选包同路径覆盖。新增可成立国家时同时复核通用成立事件的排除表。
