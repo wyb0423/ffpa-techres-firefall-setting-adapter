@@ -16,8 +16,13 @@ ffpa_sc_national = {
         name = "ffpa_sc_v2_national_crisis_widget"
         container = "custom_widget_container_4"
     }
-    is_shown_when_inactive = { always = no }
-    possible = { always = no }
+    # An inactive registration already exists for each country in older saves.
+    is_shown_when_inactive = {
+        custom_tooltip = { text = ffpa_sc_tt_v2_member hidden_trigger = { ffpa_sc_member = yes } }
+    }
+    possible = {
+        custom_tooltip = { text = ffpa_sc_tt_v2_member hidden_trigger = { ffpa_sc_member = yes } }
+    }
     immediate = {
         set_variable = { name = ffpa_sc_v2_national_ref value = scope:journal_entry }
         scope:journal_entry = { set_bar_progress = { name = ffpa_sc_v2_credibility_bar value = ffpa_sc_v2_credibility_value } }

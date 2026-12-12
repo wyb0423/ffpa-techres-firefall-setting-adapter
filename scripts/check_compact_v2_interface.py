@@ -45,6 +45,25 @@ def check_conditions(nodes, triggers, protected=False, tooltip=False, chain=()):
                 check_conditions(values[key].value, triggers, protected, tooltip, (*chain, key))
 
 
+def check_national_registration(national):
+    refresh = definitions("scripted_effects")["ffpa_sc_v2_refresh_country"]
+    add, sync = [n for n in refresh.value if n.key == "if"]
+    assert child(child(add, "add_journal_entry"), "type").value == national.key
+    assert child(national, "can_deactivate").value == "yes"
+    for node in walk(refresh.value):
+        if node.key in ("has_journal_entry", "has_inactive_journal_entry"):
+            assert node.value == national.key
+    model = World()
+    for member in (True, False):
+        for state in ("missing", "inactive", "active"):
+            model.facts["player"].update(ffpa_sc_member=member, has_journal_entry=state == "active",
+                                         has_inactive_journal_entry=state == "inactive")
+            for key in ("is_shown_when_inactive", "possible"):
+                assert model.test(child(national, key).value, "player") == member
+            assert model.test(child(add, "limit").value, "player") == (member and state == "missing")
+            assert model.test(child(sync, "limit").value, "player") == (member and state == "active")
+
+
 def check(roots):
     game, cmf = roots[:2]
     gui_files = {p.relative_to(ROOT).as_posix(): p.read_text() for p in (ROOT / "gui").glob("*.gui")}
@@ -67,6 +86,7 @@ def check(roots):
     buttons = definitions("scripted_buttons")
     bars = definitions("scripted_progress_bars")
     national, public = journals["ffpa_sc_national"], journals["ffpa_sc_cmf_organization"]
+    check_national_registration(national)
     credibility, collapse = "ffpa_sc_v2_credibility_bar", "ffpa_sc_v2_collapse_bar"
     assert {credibility, collapse} <= bars.keys()
     for journal in (public, national):

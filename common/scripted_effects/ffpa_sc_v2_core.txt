@@ -758,22 +758,23 @@ ffpa_sc_v2_refresh_country = {
     ffpa_sc_v2_init_country = yes
     ffpa_sc_v2_apply_charters = yes
     ffpa_sc_v2_apply_sanction = yes
+    # Only recover missing entries. The engine activates a registered one for members.
     if = {
         limit = {
             ffpa_sc_member = yes
             NOT = { has_journal_entry = ffpa_sc_national }
+            NOT = { has_inactive_journal_entry = ffpa_sc_national }
         }
         add_journal_entry = { type = ffpa_sc_national }
     }
     if = {
-        limit = {
-            ffpa_sc_member = yes
-            has_journal_entry = ffpa_sc_national
-            NOT = { has_variable = ffpa_sc_v2_national_ref }
+        limit = { ffpa_sc_member = yes has_journal_entry = ffpa_sc_national }
+        if = {
+            limit = { NOT = { has_variable = ffpa_sc_v2_national_ref } }
+            set_variable = { name = ffpa_sc_v2_national_ref value = je:ffpa_sc_national }
         }
-        set_variable = { name = ffpa_sc_v2_national_ref value = je:ffpa_sc_national }
+        var:ffpa_sc_v2_national_ref ?= { set_bar_progress = { name = ffpa_sc_v2_credibility_bar value = ffpa_sc_v2_credibility_value } }
     }
-    var:ffpa_sc_v2_national_ref ?= { set_bar_progress = { name = ffpa_sc_v2_credibility_bar value = ffpa_sc_v2_credibility_value } }
 }
 
 ffpa_sc_v2_refresh_public = {
