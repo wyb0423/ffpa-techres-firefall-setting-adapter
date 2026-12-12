@@ -4,7 +4,13 @@
 
 本仓库负责 Tech & Res 与 `2050: The Fire Falls` 的科技世界观适配，以及 Tech & Res 引入的联合国机制改造。用户已明确要求两者放在同一项目，不拆分独立机制 Mod。目标版本为 Victoria 3 `1.15.*`，硬依赖 ID 为 `tech.res`、`alter_time_2050_fire_falls` 和 `com.wyb.2050-firefall-v115-compat`。基础兼容包在 Firefall 之后、本适配包之前加载。
 
-CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework`。加载顺序为 CMF、Tech & Res、Firefall、基础兼容包、本包。公共组织页三个标签只读，本国操作集中在一条日志，两场独立国际局势允许在各自页面选边与投入。GUI 与 CMF 组件读取机制状态。
+CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework`。加载顺序为 CMF、Tech & Res、Firefall、基础兼容包、本包。GUI 与 CMF 组件读取机制状态。协定分三个视图。
+
+- 公共议会页的三个标签均为只读，采用深色卡片布局，仅允许本地切换标签和导航。
+- 在常驻国家日志 `ffpa_sc_national` 申请四大机构服务、联署议程或援引宪章履约推力。
+- 临时表决日志 `ffpa_sc_ballot` 集中处理常规议案、总部竞标与紧急动议的全部投票，表决结束后关闭。
+
+两条本国日志均用 `should_be_pinned_by_default_uninvolved_or_context = yes` 默认固定。两场独立国际局势在各自页面选边与投入，用 `should_be_pinned_by_default_involved = yes` 为参与国默认固定。V3 1.15 不使用裸键 `should_be_pinned_by_default`。
 
 ## 修改规则
 
@@ -18,9 +24,13 @@ CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Communit
 - 协定 2.0 以 12 个已研究国际组织的独立合格国家且其中至少 3 个主要列强或列强为成立门槛。连续达标 6 个月后由最高威望的合格 AI 发起。全局月脉冲独占时钟。常规届期 36+6 月，紧急轨 3 月，各轨独立清理。每国的外交权重包含附庸折算。
 - 条约只影响当轮。同轨对立买家使卖方强制中立，权重计入总分母。保留 `ztr_is_un_member` 委托 `ffpa_sc_member` 的契约，以及既有核条约与退出锁定期。
 - 市场、福利、迁徙、安全四轴按公信力三档缩放。实际审议解除任一现存冲突的法律即豁免该轴摩擦。解体需连续 60 月低于 15，重建冷却 120 月。
+- 「协定宪章履约推力」`ffpa_sc_v2_reform_modifier` 仅绑定正在审议且能解除市场、福利或迁徙宪章冲突的具体法案。制裁期及安全轴禁用。激活时触发保守派反噬并进入 12 个月冷却期。允许手动撤回，换法或任一资格失效时立即自动撤回。
+- 主动退会后 60 个月内不得重返，信用损失持续 48 个月。与理事国关系降低 25，与其他主要列强及列强成员关系降低 15。总部东道国在 96 个月保护期内主动退会或卸任，均触发 24 个月的违约惩罚，理事会可在 60 个月内追责。自主霸权须保留恶名衰减放缓和进出口优势下降的代价。
 - 四种总部各三套专属 PM，一国至多一座。硬失格时在记录的原州拆楼。重建银行三种 PM 均无建造效率加成。六档贷款锁定签约时的档位和收款国，按在贷笔数使用静态分红份额。两场国际局势独立结算。
 - 拓展机制时先追踪脚本和 UI 调用链。沿用旧档清理与原生国家行为，限定定点覆盖。开局科技只允许替换 `tff_tech_advanced`，并且只删除 `neoimperialism` 的授予，保留其他授予顺序。禁止整份恢复 Firefall 已删除的上游 on_action、复制原版生产方式或其他 FFPA Mod 的定居与统一战争逻辑。历史门禁仅放行已批准的 `common/production_methods/ffpa_sc_v2_headquarters.txt`。
-- 界面可见条件通过语义 tooltip 与 hidden_trigger 包装；公共页只允许本地标签切换及导航。16 个抉择事件中，超事件限 .101、.112、.114、.116。当前接口以 [2.0 契约](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-contracts.md) 为准，任务分工见[分波计划](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-plan.md)。
+- 界面可见条件通过语义 tooltip 与 `hidden_trigger` 包装。`scripted_progress_bar` 的 `desc` 及其引用必须单行，禁用 `\n`，多行规则用 `#tooltip:` 引用独立键。沿用原生深色卡片（`dark_area`、`entry_bg_simple`、`default_header_bg`、`divider_clean`），避免无背景的纯文本和缺图标的空暗框。
+- `ffpa_sc_v2_refresh_cmf` 等 CMF 视觉同步须放入 `hidden_effect`，防止 `JournalEntry` 宏泄入 `country_event` 选项悬浮窗并截断提示。排名和理事会排序时，在 `hidden_effect` 内先用 `has_global_variable` 检查，再读取 `ffpa_sc_rank_cursor` 等游标。
+- 16 个抉择事件中，超事件限 .101、.112、.114、.116。当前接口以 [2.0 契约](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-contracts.md) 为准，任务分工见[分波计划](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-plan.md)。
 
 ## 日志实例、制裁与兼容入口
 
@@ -35,6 +45,6 @@ CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Communit
 
 ## 最低验证
 
-从仓库根目录运行 README「离线验证」中的全部命令。联合门禁对照五个只读根目录，检查元数据、解析、ID、资产、本地化与界面；状态机检查运行实际脚本分支。修改公信力、时钟、贷款、宪章、条约或局势时，补充对应的边界回归。保留历史与 DDS 检查，通过 `git diff --check` 后提交本次文件。
+从仓库根目录运行 README「离线验证」中的全部命令，另须运行 `python3 scripts/check_compact_v2_guardrails.py`，检查双语键与 BOM、进度条单行说明、排名游标保护、CMF 同步及事件选项键。联合门禁对照五个只读根目录，检查元数据、解析、ID、资产、本地化与界面。状态机检查运行实际脚本分支。修改公信力、时钟、贷款、宪章、条约或局势时，补充对应的边界回归。保留历史与 DDS 检查，通过 `git diff --check` 后提交本次文件。
 
 游戏内验收覆盖新局、旧档、玩家和 AI、财政周结算、条约生命周期、总部与 PM、局势、双语 GUI 及音频。以[验收清单](docs/2026-12-09-survivor-compact-v2-validation.md)记录存档时间、加载组合、操作及日志。本轮开发机禁止启动游戏。
