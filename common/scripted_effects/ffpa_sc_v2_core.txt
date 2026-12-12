@@ -344,7 +344,6 @@ ffpa_sc_v2_init_country = {
         set_variable = { name = ffpa_sc_sanction_months value = 0 }
         set_variable = { name = ffpa_sc_emergency_cooldown value = 0 }
         set_variable = { name = ffpa_sc_hegemony_months value = 0 }
-        set_variable = { name = ffpa_sc_reform_months value = 0 }
         set_variable = { name = ffpa_sc_reform_cooldown value = 0 }
         set_variable = { name = ffpa_sc_hq_kind value = 0 }
         set_variable = { name = ffpa_sc_hq_bid_rank value = 0 }
@@ -370,6 +369,22 @@ ffpa_sc_v2_init_country = {
         set_variable = { name = ffpa_sc_crisis_migration_contribution value = 0 }
         set_variable = { name = ffpa_sc_crisis_migration_action_cooldown value = 0 }
         set_variable = ffpa_sc_v2_initialized
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_reform_months }
+        remove_variable = ffpa_sc_reform_months
+        if = {
+            limit = { NOT = { has_variable = ffpa_sc_compliance_drive_active } }
+            ffpa_sc_v2_withdraw_drive = yes
+            if = {
+                limit = { has_variable = ffpa_sc_reform_cooldown }
+                set_variable = { name = ffpa_sc_reform_cooldown value = { value = var:ffpa_sc_reform_cooldown subtract = 36 min = 0 max = 12 } }
+            }
+        }
+    }
+    if = {
+        limit = { NOT = { has_variable = ffpa_sc_reform_cooldown } }
+        set_variable = { name = ffpa_sc_reform_cooldown value = 0 }
     }
 }
 
@@ -552,16 +567,34 @@ ffpa_sc_v2_join = {
 ffpa_sc_v2_leave = {
     if = {
         limit = { ffpa_sc_v2_can_leave = yes }
-        if = {
-            limit = { has_variable = ffpa_sc_council_member }
-            change_global_variable = { name = ffpa_sc_credibility add = -15 }
+        custom_tooltip = ffpa_sc_tt_v2_withdrawal_cost
+        ffpa_sc_v2_check_early_exit = yes
+        hidden_effect = {
+            set_variable = { name = ffpa_sc_leave_cooldown_months value = 60 }
+            add_modifier = { name = ffpa_sc_v2_withdrawal_fallout_modifier months = 48 }
+            save_scope_as = ffpa_sc_departing_member
+            every_country = {
+                limit = { ffpa_sc_member = yes NOT = { this = scope:ffpa_sc_departing_member } }
+                if = {
+                    limit = { has_variable = ffpa_sc_council_member }
+                    change_relations = { country = scope:ffpa_sc_departing_member value = -25 }
+                }
+                else_if = {
+                    limit = { ffpa_sc_v2_major = yes }
+                    change_relations = { country = scope:ffpa_sc_departing_member value = -15 }
+                }
+            }
+            if = {
+                limit = { has_variable = ffpa_sc_council_member }
+                change_global_variable = { name = ffpa_sc_credibility add = -15 }
+            }
+            else_if = {
+                limit = { ffpa_sc_v2_major = yes }
+                change_global_variable = { name = ffpa_sc_credibility add = -8 }
+            }
+            ffpa_sc_v2_remove_member = yes
+            ffpa_sc_v2_membership_changed = yes
         }
-        else_if = {
-            limit = { ffpa_sc_v2_major = yes }
-            change_global_variable = { name = ffpa_sc_credibility add = -8 }
-        }
-        ffpa_sc_v2_remove_member = yes
-        ffpa_sc_v2_membership_changed = yes
     }
 }
 
@@ -635,75 +668,89 @@ ffpa_sc_v2_rebuild_ranks = {
     remove_global_variable = ffpa_sc_weight_rank_8
     remove_global_variable = ffpa_sc_weight_rank_9
     remove_global_variable = ffpa_sc_weight_rank_10
-    set_global_variable = { name = ffpa_sc_rank_cursor value = 0 }
-    ordered_country = {
-        limit = { ffpa_sc_member = yes }
-        order_by = prestige
-        change_global_variable = { name = ffpa_sc_rank_cursor add = 1 }
-        set_variable = { name = ffpa_sc_prestige_rank value = global_var:ffpa_sc_rank_cursor }
+    hidden_effect = {
+        set_global_variable = { name = ffpa_sc_rank_cursor value = 0 }
+        ordered_country = {
+            limit = { ffpa_sc_member = yes }
+            order_by = prestige
+            if = {
+                limit = { has_global_variable = ffpa_sc_rank_cursor }
+                change_global_variable = { name = ffpa_sc_rank_cursor add = 1 }
+                set_variable = { name = ffpa_sc_prestige_rank value = global_var:ffpa_sc_rank_cursor }
+            }
+        }
+        set_global_variable = { name = ffpa_sc_rank_cursor value = 0 }
+        ordered_country = {
+            limit = { ffpa_sc_member = yes }
+            order_by = techs_researched
+            if = {
+                limit = { has_global_variable = ffpa_sc_rank_cursor }
+                change_global_variable = { name = ffpa_sc_rank_cursor add = 1 }
+                set_variable = { name = ffpa_sc_tech_rank value = global_var:ffpa_sc_rank_cursor }
+            }
+        }
+        set_global_variable = { name = ffpa_sc_rank_cursor value = 0 }
+        ordered_country = {
+            limit = { ffpa_sc_member = yes }
+            order_by = gdp
+            if = {
+                limit = { has_global_variable = ffpa_sc_rank_cursor }
+                change_global_variable = { name = ffpa_sc_rank_cursor add = 1 }
+                set_variable = { name = ffpa_sc_gdp_rank value = global_var:ffpa_sc_rank_cursor }
+            }
+        }
+        set_global_variable = { name = ffpa_sc_rank_cursor value = 0 }
+        ordered_country = {
+            limit = { ffpa_sc_member = yes }
+            order_by = ffpa_sc_v2_rank_order
+            if = {
+                limit = { has_global_variable = ffpa_sc_rank_cursor }
+                change_global_variable = { name = ffpa_sc_rank_cursor add = 1 }
+                set_variable = { name = ffpa_sc_weight_rank value = global_var:ffpa_sc_rank_cursor }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 1 }
+                    set_global_variable = { name = ffpa_sc_weight_rank_1 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 2 }
+                    set_global_variable = { name = ffpa_sc_weight_rank_2 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 3 }
+                    set_global_variable = { name = ffpa_sc_weight_rank_3 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 4 }
+                    set_global_variable = { name = ffpa_sc_weight_rank_4 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 5 }
+                    set_global_variable = { name = ffpa_sc_weight_rank_5 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 6 }
+                    set_global_variable = { name = ffpa_sc_weight_rank_6 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 7 }
+                    set_global_variable = { name = ffpa_sc_weight_rank_7 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 8 }
+                    set_global_variable = { name = ffpa_sc_weight_rank_8 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 9 }
+                    set_global_variable = { name = ffpa_sc_weight_rank_9 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 10 }
+                    set_global_variable = { name = ffpa_sc_weight_rank_10 value = this }
+                }
+            }
+        }
+        remove_global_variable = ffpa_sc_rank_cursor
     }
-    set_global_variable = { name = ffpa_sc_rank_cursor value = 0 }
-    ordered_country = {
-        limit = { ffpa_sc_member = yes }
-        order_by = techs_researched
-        change_global_variable = { name = ffpa_sc_rank_cursor add = 1 }
-        set_variable = { name = ffpa_sc_tech_rank value = global_var:ffpa_sc_rank_cursor }
-    }
-    set_global_variable = { name = ffpa_sc_rank_cursor value = 0 }
-    ordered_country = {
-        limit = { ffpa_sc_member = yes }
-        order_by = gdp
-        change_global_variable = { name = ffpa_sc_rank_cursor add = 1 }
-        set_variable = { name = ffpa_sc_gdp_rank value = global_var:ffpa_sc_rank_cursor }
-    }
-    set_global_variable = { name = ffpa_sc_rank_cursor value = 0 }
-    ordered_country = {
-        limit = { ffpa_sc_member = yes }
-        order_by = ffpa_sc_v2_rank_order
-        change_global_variable = { name = ffpa_sc_rank_cursor add = 1 }
-        set_variable = { name = ffpa_sc_weight_rank value = global_var:ffpa_sc_rank_cursor }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 1 }
-            set_global_variable = { name = ffpa_sc_weight_rank_1 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 2 }
-            set_global_variable = { name = ffpa_sc_weight_rank_2 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 3 }
-            set_global_variable = { name = ffpa_sc_weight_rank_3 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 4 }
-            set_global_variable = { name = ffpa_sc_weight_rank_4 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 5 }
-            set_global_variable = { name = ffpa_sc_weight_rank_5 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 6 }
-            set_global_variable = { name = ffpa_sc_weight_rank_6 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 7 }
-            set_global_variable = { name = ffpa_sc_weight_rank_7 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 8 }
-            set_global_variable = { name = ffpa_sc_weight_rank_8 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 9 }
-            set_global_variable = { name = ffpa_sc_weight_rank_9 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 10 }
-            set_global_variable = { name = ffpa_sc_weight_rank_10 value = this }
-        }
-    }
-    remove_global_variable = ffpa_sc_rank_cursor
 }
 
 ffpa_sc_v2_seat_council = {
@@ -718,46 +765,70 @@ ffpa_sc_v2_seat_council = {
         remove_variable = ffpa_sc_council_member
         set_variable = { name = ffpa_sc_council_rank value = 0 }
     }
-    set_global_variable = { name = ffpa_sc_rank_cursor value = 0 }
-    ordered_country = {
-        limit = {
-            ffpa_sc_member = yes
-            ffpa_sc_v2_sanctioned = no
+    hidden_effect = {
+        set_global_variable = { name = ffpa_sc_rank_cursor value = 0 }
+        ordered_country = {
+            limit = {
+                ffpa_sc_member = yes
+                ffpa_sc_v2_sanctioned = no
+            }
+            order_by = ffpa_sc_v2_rank_order
+            max = 5
+            if = {
+                limit = { has_global_variable = ffpa_sc_rank_cursor }
+                change_global_variable = { name = ffpa_sc_rank_cursor add = 1 }
+                set_variable = ffpa_sc_council_member
+                set_variable = { name = ffpa_sc_council_rank value = global_var:ffpa_sc_rank_cursor }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 1 }
+                    set_global_variable = { name = ffpa_sc_council_1 value = this }
+                    set_global_variable = { name = ffpa_sc_chair_country value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 2 }
+                    set_global_variable = { name = ffpa_sc_council_2 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 3 }
+                    set_global_variable = { name = ffpa_sc_council_3 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 4 }
+                    set_global_variable = { name = ffpa_sc_council_4 value = this }
+                }
+                if = {
+                    limit = { global_var:ffpa_sc_rank_cursor = 5 }
+                    set_global_variable = { name = ffpa_sc_council_5 value = this }
+                }
+            }
         }
-        order_by = ffpa_sc_v2_rank_order
-        max = 5
-        change_global_variable = { name = ffpa_sc_rank_cursor add = 1 }
-        set_variable = ffpa_sc_council_member
-        set_variable = { name = ffpa_sc_council_rank value = global_var:ffpa_sc_rank_cursor }
+        remove_global_variable = ffpa_sc_rank_cursor
+    }
+}
+
+ffpa_sc_v2_refresh_ballot = {
+    if = {
+        limit = { ffpa_sc_v2_has_ballot = yes }
         if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 1 }
-            set_global_variable = { name = ffpa_sc_council_1 value = this }
-            set_global_variable = { name = ffpa_sc_chair_country value = this }
+            limit = {
+                NOT = { has_journal_entry = ffpa_sc_ballot }
+                NOT = { has_inactive_journal_entry = ffpa_sc_ballot }
+            }
+            add_journal_entry = { type = ffpa_sc_ballot }
         }
         if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 2 }
-            set_global_variable = { name = ffpa_sc_council_2 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 3 }
-            set_global_variable = { name = ffpa_sc_council_3 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 4 }
-            set_global_variable = { name = ffpa_sc_council_4 value = this }
-        }
-        if = {
-            limit = { global_var:ffpa_sc_rank_cursor = 5 }
-            set_global_variable = { name = ffpa_sc_council_5 value = this }
+            limit = { has_journal_entry = ffpa_sc_ballot }
+            set_variable = { name = ffpa_sc_v2_ballot_ref value = je:ffpa_sc_ballot }
         }
     }
-    remove_global_variable = ffpa_sc_rank_cursor
+    else = { remove_variable = ffpa_sc_v2_ballot_ref }
 }
 
 ffpa_sc_v2_refresh_country = {
     ffpa_sc_v2_init_country = yes
     ffpa_sc_v2_apply_charters = yes
     ffpa_sc_v2_apply_sanction = yes
+    ffpa_sc_v2_refresh_ballot = yes
     # Only recover missing entries. The engine activates a registered one for members.
     if = {
         limit = {
@@ -769,10 +840,7 @@ ffpa_sc_v2_refresh_country = {
     }
     if = {
         limit = { ffpa_sc_member = yes has_journal_entry = ffpa_sc_national }
-        if = {
-            limit = { NOT = { has_variable = ffpa_sc_v2_national_ref } }
-            set_variable = { name = ffpa_sc_v2_national_ref value = je:ffpa_sc_national }
-        }
+        set_variable = { name = ffpa_sc_v2_national_ref value = je:ffpa_sc_national }
         var:ffpa_sc_v2_national_ref ?= { set_bar_progress = { name = ffpa_sc_v2_credibility_bar value = ffpa_sc_v2_credibility_value } }
     }
 }
@@ -804,6 +872,7 @@ ffpa_sc_v2_refresh_public = {
                 has_variable = ffpa_sc_membership
                 ffpa_sc_v2_sanctioned = yes
                 has_variable = ffpa_sc_modifiers_live
+                has_variable = ffpa_sc_compliance_drive_active
             }
         }
         ffpa_sc_v2_refresh_country = yes
@@ -864,16 +933,16 @@ ffpa_sc_v2_monthly = {
 
 ffpa_sc_v2_country_tick = {
     if = {
+        limit = { has_variable = ffpa_sc_leave_cooldown_months var:ffpa_sc_leave_cooldown_months > 0 }
+        change_variable = { name = ffpa_sc_leave_cooldown_months add = -1 }
+    }
+    if = {
         limit = { var:ffpa_sc_emergency_cooldown > 0 }
         change_variable = { name = ffpa_sc_emergency_cooldown add = -1 }
     }
     if = {
         limit = { var:ffpa_sc_hegemony_months > 0 }
         change_variable = { name = ffpa_sc_hegemony_months add = -1 }
-    }
-    if = {
-        limit = { var:ffpa_sc_reform_months > 0 }
-        change_variable = { name = ffpa_sc_reform_months add = -1 }
     }
     if = {
         limit = { var:ffpa_sc_reform_cooldown > 0 }

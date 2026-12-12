@@ -6,7 +6,8 @@ flowcontainer = {
  spacing = 10
  ignoreinvisible = yes
  ffpa_sc_v2_to_national = {}
- ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_global_status_text')]" }
+ ffpa_sc_v2_to_ballot = {}
+ ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_global_status_text')]" tooltip = "ffpa_sc_v2_credibility_bar_tt" }
  ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_country_status_text')]" }
  flowcontainer = {
   spacing = 4
@@ -68,36 +69,7 @@ flowcontainer = {
    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_last_regular_motion_text')]" }
    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_result_text')]" }
   }
-  flowcontainer = {
-   direction = vertical
-   spacing = 4
-   ignoreinvisible = yes
-   visible = "[GetScriptedGui('ffpa_sc_v2_regular_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_motion_text')]" }
-   flowcontainer = {
-    direction = vertical
-    spacing = 2
-    ignoreinvisible = yes
-    visible = "[Not(GetScriptedGui('ffpa_sc_v2_bid_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
-    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_support" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_support_weight').GetValue|0]" } }
-    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_against" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_against_weight').GetValue|0]" } }
-    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_neutral" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_neutral_weight').GetValue|0]" } }
-    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_total" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue|0]" } }
-   }
-   flowcontainer = {
-    direction = vertical
-    spacing = 4
-    ignoreinvisible = yes
-    visible = "[GetScriptedGui('ffpa_sc_v2_bid_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-    ffpa_sc_v2_title = { text = "ffpa_sc_v2_bid_title" }
-    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_1').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_1_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_1').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_1" } blockoverride "slot_extra" { text = "[GetGlobalVariable('ffpa_sc_bid_weight_1').GetValue|0]" } }
-    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_2').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_2_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_2').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_2" } blockoverride "slot_extra" { text = "[GetGlobalVariable('ffpa_sc_bid_weight_2').GetValue|0]" } }
-    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_3').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_3_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_3').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_3" } blockoverride "slot_extra" { text = "[GetGlobalVariable('ffpa_sc_bid_weight_3').GetValue|0]" } }
-    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_bid_vote_text')]" }
-   }
-   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_forced_neutral_count" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_forced_neutral_count').GetValue|0]" } }
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_vote_text')]" }
-  }
+  ffpa_sc_v2_regular_tally = {}
   ffpa_sc_v2_divider = {}
   ffpa_sc_v2_title = { text = "ffpa_sc_v2_emergency_title" }
   flowcontainer = {
@@ -108,22 +80,7 @@ flowcontainer = {
    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_last_emergency_kind_text')]" }
    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_emergency_result_text')]" }
   }
-  flowcontainer = {
-   direction = vertical
-   spacing = 4
-   ignoreinvisible = yes
-   visible = "[GetScriptedGui('ffpa_sc_v2_emergency_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_emergency_kind_text')]" }
-   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_months_left" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_months_left').GetValue|0]" } }
-   ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[GetGlobalVariable('ffpa_sc_emergency_target').IsSet]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_emergency_target').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_emergency_target" } blockoverride "slot_extra" { visible = no } }
-   ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[GetGlobalVariable('ffpa_sc_emergency_proposer').IsSet]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_emergency_proposer').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_emergency_proposer" } blockoverride "slot_extra" { visible = no } }
-   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_support" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_support_weight').GetValue|0]" } }
-   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_against" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_against_weight').GetValue|0]" } }
-   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_neutral" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_neutral_weight').GetValue|0]" } }
-   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_total" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_total_weight').GetValue|0]" } }
-   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_forced_neutral_count" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_forced_neutral_count').GetValue|0]" } }
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_emergency_vote_text')]" }
-  }
+  ffpa_sc_v2_emergency_tally = {}
  }
  # Tab 2: four charter axes and the player's fit / opposition / exemption diagnosis
  flowcontainer = {
@@ -227,7 +184,143 @@ flowcontainer = {
   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_loan_quote_text')]" }
  }
 }
+flowcontainer = {
+ name = "ffpa_sc_v2_ballot_widget"
+ direction = vertical
+ spacing = 6
+ ignoreinvisible = yes
+ ffpa_sc_v2_text = { visible = "[GetScriptedGui('ffpa_sc_v2_regular_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_regular_deadline" }
+ ffpa_sc_v2_regular_tally = {}
+ ffpa_sc_v2_title = { visible = "[GetScriptedGui('ffpa_sc_v2_emergency_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_emergency_title" }
+ ffpa_sc_v2_emergency_tally = {}
+}
+
+flowcontainer = {
+ name = "ffpa_sc_v2_service_widget"
+ direction = vertical
+ spacing = 5
+ ignoreinvisible = yes
+ ffpa_sc_v2_to_ballot = {}
+ ffpa_sc_v2_title = { text = "ffpa_sc_v2_service_heading" tooltip = "ffpa_sc_v2_credibility_bar_tt" }
+ ffpa_sc_v2_text = { text = "ffpa_sc_v2_loan_preview" tooltip = "ffpa_sc_v2_borrow_button_desc" }
+ ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_loan_tier_text')]" }
+ ffpa_sc_v2_text = { text = "ffpa_sc_v2_service_cooldowns" }
+}
+
 types ffpa_sc_v2_detail_types {
+ type ffpa_sc_v2_share = progressbar {
+  size = { 504 10 }
+  min = 0
+  block "weight" {}
+  noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
+  progresstexture = "gfx/interface/progressbar/progressbar_default.dds"
+ }
+ type ffpa_sc_v2_regular_tally = flowcontainer {
+   direction = vertical
+   spacing = 4
+   ignoreinvisible = yes
+   visible = "[GetScriptedGui('ffpa_sc_v2_regular_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_motion_text')]" }
+   flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetScriptedGui('ffpa_sc_v2_bid_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_support" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_support_weight').GetValue|0]" } }
+    ffpa_sc_v2_share = {
+     blockoverride "weight" {
+      max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue))]"
+      value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_regular_support_weight').GetValue)]"
+     }
+    }
+    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_against" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_against_weight').GetValue|0]" } }
+    ffpa_sc_v2_share = {
+     blockoverride "weight" {
+      max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue))]"
+      value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_regular_against_weight').GetValue)]"
+     }
+    }
+    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_neutral" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_neutral_weight').GetValue|0]" } }
+    ffpa_sc_v2_share = {
+     blockoverride "weight" {
+      max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue))]"
+      value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_regular_neutral_weight').GetValue)]"
+     }
+    }
+    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_total" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue|0]" } }
+   }
+   flowcontainer = {
+    direction = vertical
+    spacing = 4
+    ignoreinvisible = yes
+    visible = "[GetScriptedGui('ffpa_sc_v2_bid_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    ffpa_sc_v2_title = { text = "ffpa_sc_v2_bid_title" }
+    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_1').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_1_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_1').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_1" } blockoverride "slot_extra" { text = "[GetGlobalVariable('ffpa_sc_bid_weight_1').GetValue|0]" } }
+    ffpa_sc_v2_share = {
+     visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_1').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_1_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+     blockoverride "weight" {
+      max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue))]"
+      value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_bid_weight_1').GetValue)]"
+     }
+    }
+    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_2').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_2_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_2').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_2" } blockoverride "slot_extra" { text = "[GetGlobalVariable('ffpa_sc_bid_weight_2').GetValue|0]" } }
+    ffpa_sc_v2_share = {
+     visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_2').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_2_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+     blockoverride "weight" {
+      max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue))]"
+      value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_bid_weight_2').GetValue)]"
+     }
+    }
+    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_3').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_3_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_3').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_3" } blockoverride "slot_extra" { text = "[GetGlobalVariable('ffpa_sc_bid_weight_3').GetValue|0]" } }
+    ffpa_sc_v2_share = {
+     visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_3').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_3_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+     blockoverride "weight" {
+      max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue))]"
+      value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_bid_weight_3').GetValue)]"
+     }
+    }
+    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_bid_vote_text')]" }
+    ffpa_sc_v2_text = { visible = "[GetScriptedGui('ffpa_sc_v2_bid_promised').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_bid_promised" }
+   }
+   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_forced_neutral_count" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_forced_neutral_count').GetValue|0]" } }
+   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_vote_text')]" }
+   ffpa_sc_v2_text = { visible = "[GetPlayer.MakeScope.Var('ffpa_sc_regular_purchases').IsSet]" text = "ffpa_sc_v2_regular_purchases" }
+  }
+ type ffpa_sc_v2_emergency_tally = flowcontainer {
+   direction = vertical
+   spacing = 4
+   ignoreinvisible = yes
+   visible = "[GetScriptedGui('ffpa_sc_v2_emergency_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_emergency_kind_text')]" }
+   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_months_left" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_months_left').GetValue|0]" } }
+   ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[GetGlobalVariable('ffpa_sc_emergency_target').IsSet]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_emergency_target').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_emergency_target" } blockoverride "slot_extra" { visible = no } }
+   ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[GetGlobalVariable('ffpa_sc_emergency_proposer').IsSet]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_emergency_proposer').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_emergency_proposer" } blockoverride "slot_extra" { visible = no } }
+   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_support" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_support_weight').GetValue|0]" } }
+   ffpa_sc_v2_share = {
+    blockoverride "weight" {
+     max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_emergency_total_weight').GetValue))]"
+     value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_emergency_support_weight').GetValue)]"
+    }
+   }
+   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_against" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_against_weight').GetValue|0]" } }
+   ffpa_sc_v2_share = {
+    blockoverride "weight" {
+     max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_emergency_total_weight').GetValue))]"
+     value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_emergency_against_weight').GetValue)]"
+    }
+   }
+   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_neutral" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_neutral_weight').GetValue|0]" } }
+   ffpa_sc_v2_share = {
+    blockoverride "weight" {
+     max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_emergency_total_weight').GetValue))]"
+     value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_emergency_neutral_weight').GetValue)]"
+    }
+   }
+   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_total" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_total_weight').GetValue|0]" } }
+   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_forced_neutral_count" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_forced_neutral_count').GetValue|0]" } }
+   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_emergency_vote_text')]" }
+   ffpa_sc_v2_text = { visible = "[GetPlayer.MakeScope.Var('ffpa_sc_emergency_purchases').IsSet]" text = "ffpa_sc_v2_emergency_purchases" }
+  }
  type ffpa_sc_v2_text = textbox {
   min_width = 504
   max_width = 504
@@ -333,6 +426,20 @@ types ffpa_sc_v2_detail_types {
     spacing = 6
     ffpa_sc_v2_label = { text = "ffpa_sc_v2_hq_term_left" }
     ffpa_sc_v2_label = { block "hq_term" { text = "" } }
+   }
+  }
+ }
+ type ffpa_sc_v2_to_ballot = flowcontainer {
+  ignoreinvisible = yes
+  visible = "[And(GetPlayer.MakeScope.Var('ffpa_sc_v2_ballot_ref').IsSet, GetScriptedGui('ffpa_sc_v2_ballot_visible').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+  flowcontainer = {
+   datacontext = "[GetPlayer.MakeScope.Var('ffpa_sc_v2_ballot_ref').GetJournalEntry]"
+   button = {
+    size = { 504 34 }
+    using = default_button
+    enabled = "[And(JournalEntry.IsValid, JournalEntry.IsActive)]"
+    onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+    textbox = { text = "ffpa_sc_v2_open_ballot" parentanchor = center autoresize = yes align = hcenter|nobaseline }
    }
   }
  }

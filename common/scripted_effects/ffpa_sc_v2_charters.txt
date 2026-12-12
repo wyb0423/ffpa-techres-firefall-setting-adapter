@@ -236,24 +236,16 @@ ffpa_sc_v2_apply_charters = {
     ffpa_sc_v2_charter_variant = { AXIS = security DIRECTION = 1 STATUS = 1 ID = charter_security_right_aligned }
     if = {
         limit = {
-            ffpa_sc_member = yes
-            global_var:ffpa_sc_credibility_tier > 0
-            OR = {
-                ffpa_sc_v2_is_reforming = yes
-                var:ffpa_sc_reform_months > 0
-            }
+            has_variable = ffpa_sc_compliance_drive_active
+            ffpa_sc_v2_drive_eligible = yes
+            currently_enacting_law ?= var:ffpa_sc_compliance_drive_active
         }
         if = {
             limit = { NOT = { has_modifier = ffpa_sc_v2_reform_modifier } }
             add_modifier = { name = ffpa_sc_v2_reform_modifier }
         }
     }
-    else = {
-        if = {
-            limit = { has_modifier = ffpa_sc_v2_reform_modifier }
-            remove_modifier = ffpa_sc_v2_reform_modifier
-        }
-    }
+    else = { ffpa_sc_v2_withdraw_drive = yes }
     if = {
         limit = { ffpa_sc_member = yes }
         set_variable = ffpa_sc_modifiers_live
@@ -261,12 +253,24 @@ ffpa_sc_v2_apply_charters = {
     else = { remove_variable = ffpa_sc_modifiers_live }
 }
 
+ffpa_sc_v2_withdraw_drive = {
+    remove_variable = ffpa_sc_compliance_drive_active
+    if = {
+        limit = { has_modifier = ffpa_sc_v2_reform_modifier }
+        remove_modifier = ffpa_sc_v2_reform_modifier
+    }
+}
+
 ffpa_sc_v2_reform = {
     if = {
-        limit = { ffpa_sc_v2_can_reform = yes }
-        set_variable = { name = ffpa_sc_reform_months value = 36 }
-        set_variable = { name = ffpa_sc_reform_cooldown value = 48 }
-        ffpa_sc_v2_apply_charters = yes
+        limit = { ffpa_sc_v2_can_activate_compliance_drive = yes }
+        custom_tooltip = ffpa_sc_tt_v2_drive_effect
+        hidden_effect = {
+            set_variable = { name = ffpa_sc_compliance_drive_active value = currently_enacting_law }
+            set_variable = { name = ffpa_sc_reform_cooldown value = 12 }
+            add_radicals = { value = small_radicals strata = upper }
+            ffpa_sc_v2_apply_charters = yes
+        }
     }
 }
 

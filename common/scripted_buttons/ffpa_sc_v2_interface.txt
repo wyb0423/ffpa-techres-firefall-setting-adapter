@@ -561,8 +561,8 @@ ffpa_sc_v2_reform_button = {
     desc = ffpa_sc_v2_reform_button_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_reform
-            hidden_trigger = { ffpa_sc_v2_can_reform = yes }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes NOT = { has_variable = ffpa_sc_compliance_drive_active } }
         }
     }
     possible = {
@@ -572,6 +572,25 @@ ffpa_sc_v2_reform_button = {
         }
     }
     effect = { ffpa_sc_v2_reform = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_withdraw_drive_button = {
+    name = ffpa_sc_v2_withdraw_drive_button
+    desc = ffpa_sc_v2_withdraw_drive_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_drive_active
+            hidden_trigger = { has_variable = ffpa_sc_compliance_drive_active }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_drive_active
+            hidden_trigger = { has_variable = ffpa_sc_compliance_drive_active }
+        }
+    }
+    effect = { ffpa_sc_v2_withdraw_drive = yes }
     ai_chance = { value = 0 }
 }
 
@@ -599,8 +618,8 @@ ffpa_sc_v2_borrow_button = {
     desc = ffpa_sc_v2_borrow_button_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_borrow
-            hidden_trigger = { ffpa_sc_v2_can_borrow = yes }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
         }
     }
     possible = {
@@ -618,8 +637,8 @@ ffpa_sc_v2_recover_button = {
     desc = ffpa_sc_v2_recover_button_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_recover
-            hidden_trigger = { ffpa_sc_v2_can_recover = yes }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
         }
     }
     possible = {
@@ -637,8 +656,8 @@ ffpa_sc_v2_escort_button = {
     desc = ffpa_sc_v2_escort_button_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_escort
-            hidden_trigger = { ffpa_sc_v2_can_escort = yes }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
         }
     }
     possible = {
@@ -656,11 +675,8 @@ ffpa_sc_v2_certify_button = {
     desc = ffpa_sc_v2_certify_button_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_certify
-            hidden_trigger = {
-                ffpa_sc_v2_can_certify = { CATEGORY = 1 }
-                NOT = { has_variable = ffpa_sc_certify_menu }
-            }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes NOT = { has_variable = ffpa_sc_certify_menu } }
         }
     }
     possible = {

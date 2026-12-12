@@ -10,6 +10,7 @@ import re
 
 from compact_script import ROOT, bind, child, definitions, parse, walk
 from compact_v2_loc_manifest import LANGUAGES, locale, parse_gui
+from check_compact_v2_guardrails import check as check_guardrails
 
 LAYERS = ("game", "cmf", "techres", "firefall", "compat")
 DEPENDENCIES = ("com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
@@ -71,6 +72,7 @@ def later_prerequisites(tree):
 
 
 def check(roots):
+    check_guardrails(roots)
     metadata = json.loads((ROOT / ".metadata/metadata.json").read_text())
     assert metadata["id"] == "com.wyb.ffpa-techres-firefall-setting-adapter"
     assert metadata["supported_game_version"] == "1.15.*" and "replace_path" not in str(metadata)

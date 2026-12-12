@@ -118,6 +118,31 @@ ffpa_sc_v2_bid_eligible_now = {
     }
 }
 
+ffpa_sc_v2_protected_host = {
+    OR = {
+        AND = {
+            global_var:ffpa_sc_hq_recon_bank_host ?= this
+            has_global_variable = ffpa_sc_hq_recon_bank_term_months
+            global_var:ffpa_sc_hq_recon_bank_term_months > 0
+        }
+        AND = {
+            global_var:ffpa_sc_hq_academy_host ?= this
+            has_global_variable = ffpa_sc_hq_academy_term_months
+            global_var:ffpa_sc_hq_academy_term_months > 0
+        }
+        AND = {
+            global_var:ffpa_sc_hq_health_host ?= this
+            has_global_variable = ffpa_sc_hq_health_term_months
+            global_var:ffpa_sc_hq_health_term_months > 0
+        }
+        AND = {
+            global_var:ffpa_sc_hq_maritime_host ?= this
+            has_global_variable = ffpa_sc_hq_maritime_term_months
+            global_var:ffpa_sc_hq_maritime_term_months > 0
+        }
+    }
+}
+
 ffpa_sc_v2_can_relinquish_hq = { var:ffpa_sc_hq_kind > 0 }
 
 ffpa_sc_v2_can_bid_commit = {

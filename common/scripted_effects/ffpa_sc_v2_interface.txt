@@ -85,41 +85,43 @@ ffpa_sc_v2_select_target_2 = {
 }
 
 ffpa_sc_v2_refresh_cmf = {
-    if = {
-        limit = { has_global_variable = ffpa_sc_founded }
+    hidden_effect = {
         if = {
-            limit = {
-                NOT = { is_target_in_global_variable_list = { name = custom_button_list_flag target = flag:com_international_organizations_sgui } }
-            }
-            add_to_global_variable_list = { name = custom_button_list_flag target = flag:com_international_organizations_sgui }
-        }
-        if = {
-            limit = {
-                NOT = { is_target_in_global_variable_list = { name = com_international_organization_journal_groups target = flag:je_group_ffpa_sc_cmf } }
-            }
-            com_add_journal_group_to_interorg_list_and_hide_from_journal = { name = je_group_ffpa_sc_cmf }
-        }
-        if = { limit = { NOT = { has_global_variable = com_international_organization_panel_active } } com_activate_interorg_sidebar = yes }
-        if = {
-            limit = { NOT = { exists = global_var:ffpa_sc_v2_public_ref } }
-            add_contextless_journal_entry = ffpa_sc_cmf_organization
-        }
-        global_var:ffpa_sc_v2_public_ref ?= {
-            set_bar_progress = { name = ffpa_sc_v2_credibility_bar value = ffpa_sc_v2_credibility_value }
+            limit = { has_global_variable = ffpa_sc_founded }
             if = {
-                limit = { exists = global_var:ffpa_sc_chair_country }
-                set_variable = { name = com_interorg_leader_var value = global_var:ffpa_sc_chair_country }
-                com_set_international_organization_headquaters_effect = { state_region = global_var:ffpa_sc_chair_country.capital.state_region }
-            }
-            else = {
-                remove_variable = com_interorg_leader_var
-                remove_variable = com_interorg_headquarters_var
+                limit = {
+                    NOT = { is_target_in_global_variable_list = { name = custom_button_list_flag target = flag:com_international_organizations_sgui } }
+                }
+                add_to_global_variable_list = { name = custom_button_list_flag target = flag:com_international_organizations_sgui }
             }
             if = {
-                limit = { exists = global_var:ffpa_sc_chair_country.ruler }
-                set_variable = { name = com_interorg_chair_var value = global_var:ffpa_sc_chair_country.ruler }
+                limit = {
+                    NOT = { is_target_in_global_variable_list = { name = com_international_organization_journal_groups target = flag:je_group_ffpa_sc_cmf } }
+                }
+                com_add_journal_group_to_interorg_list_and_hide_from_journal = { name = je_group_ffpa_sc_cmf }
             }
-            else = { remove_variable = com_interorg_chair_var }
+            if = { limit = { NOT = { has_global_variable = com_international_organization_panel_active } } com_activate_interorg_sidebar = yes }
+            if = {
+                limit = { NOT = { exists = global_var:ffpa_sc_v2_public_ref } }
+                add_contextless_journal_entry = ffpa_sc_cmf_organization
+            }
+            global_var:ffpa_sc_v2_public_ref ?= {
+                set_bar_progress = { name = ffpa_sc_v2_credibility_bar value = ffpa_sc_v2_credibility_value }
+                if = {
+                    limit = { exists = global_var:ffpa_sc_chair_country }
+                    set_variable = { name = com_interorg_leader_var value = global_var:ffpa_sc_chair_country }
+                    com_set_international_organization_headquaters_effect = { state_region = global_var:ffpa_sc_chair_country.capital.state_region }
+                }
+                else = {
+                    remove_variable = com_interorg_leader_var
+                    remove_variable = com_interorg_headquarters_var
+                }
+                if = {
+                    limit = { exists = global_var:ffpa_sc_chair_country.ruler }
+                    set_variable = { name = com_interorg_chair_var value = global_var:ffpa_sc_chair_country.ruler }
+                }
+                else = { remove_variable = com_interorg_chair_var }
+            }
         }
     }
 }

@@ -504,6 +504,7 @@ ffpa_sc_v2_regular_tick = {
                 limit = { ffpa_sc_member = yes }
                 set_variable = ffpa_sc_regular_eligible
                 set_variable = { name = ffpa_sc_regular_round value = global_var:ffpa_sc_regular_round }
+                ffpa_sc_v2_refresh_ballot = yes
             }
             ffpa_sc_v2_ai_vote_regular = yes
             every_country = {

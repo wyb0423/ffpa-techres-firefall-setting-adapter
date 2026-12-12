@@ -240,7 +240,7 @@ ffpa_sc.103 = {
 		trigger = {
 			custom_tooltip = {
 				text = ffpa_sc_tt_v2_reform
-				hidden_trigger = { ffpa_sc_v2_can_reform = yes }
+				hidden_trigger = { ffpa_sc_v2_can_activate_compliance_drive = yes }
 			}
 		}
 		ffpa_sc_v2_reform = yes
@@ -256,6 +256,7 @@ ffpa_sc.103 = {
 				hidden_trigger = { ffpa_sc_v2_can_leave = yes }
 			}
 		}
+		custom_tooltip = ffpa_sc_tt_v2_leave_effect
 		ffpa_sc_v2_leave = yes
 		ai_chance = { base = 5 }
 	}

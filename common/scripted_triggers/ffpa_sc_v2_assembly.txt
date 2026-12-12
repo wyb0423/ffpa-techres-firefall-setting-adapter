@@ -52,6 +52,14 @@ ffpa_sc_v2_can_withdraw_endorsement = {
     var:ffpa_sc_endorsement > 0
 }
 
+ffpa_sc_v2_has_ballot = {
+    ffpa_sc_member = yes
+    OR = {
+        ffpa_sc_v2_open_regular = yes
+        ffpa_sc_v2_open_emergency = yes
+    }
+}
+
 ffpa_sc_v2_open_regular = { has_global_variable = ffpa_sc_ballot_open }
 
 ffpa_sc_v2_binary_regular = {

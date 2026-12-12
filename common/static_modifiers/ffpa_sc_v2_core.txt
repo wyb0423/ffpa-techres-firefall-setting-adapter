@@ -3,6 +3,14 @@ ffpa_sc_v2_subject_trade_full_modifier = {
     state_trade_capacity_mult = 0.1
 }
 
+ffpa_sc_v2_withdrawal_fallout_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_prestige_mult = -0.1
+    state_import_advantage_mult = -0.1
+    state_export_advantage_mult = -0.1
+    country_infamy_decay_mult = -0.1
+}
+
 ffpa_sc_v2_subject_sanction_full_normal_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
     state_trade_capacity_mult = -0.25

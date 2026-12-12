@@ -761,10 +761,15 @@ ffpa_sc_v2_ai_quarter = {
         }
         ffpa_sc_v2_ai_services = yes
         if = {
-            limit = { ffpa_sc_v2_can_reform = yes }
-            ffpa_sc_v2_reform = yes
+            limit = {
+                enacting_any_law = no
+                ffpa_sc_v2_sanction_clear = yes
+                global_var:ffpa_sc_credibility_tier > 0
+                ffpa_sc_v2_frictions > 0
+            }
             ffpa_sc_v2_ai_legislate = yes
         }
+        ffpa_sc_v2_reform = yes
         if = {
             limit = {
                 ffpa_sc_v2_major = yes

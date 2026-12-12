@@ -59,7 +59,10 @@ ffpa_sc_v2_leave_decision = {
             hidden_trigger = { ffpa_sc_v2_can_leave = yes }
         }
     }
-    when_taken = { ffpa_sc_v2_leave = yes }
+    when_taken = {
+        custom_tooltip = ffpa_sc_tt_v2_leave_effect
+        ffpa_sc_v2_leave = yes
+    }
     ai_chance = { value = 0 }
 }
 

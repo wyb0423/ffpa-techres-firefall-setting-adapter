@@ -74,6 +74,20 @@ ffpa_sc_v2_weight_rank_10_present = {
     is_shown = { exists = global_var:ffpa_sc_weight_rank_10 }
 }
 
+ffpa_sc_v2_ballot_visible = {
+    scope = country
+    is_shown = { ffpa_sc_v2_has_ballot = yes has_journal_entry = ffpa_sc_ballot }
+}
+
+ffpa_sc_v2_bid_promised = {
+    scope = country
+    is_shown = {
+        has_variable = ffpa_sc_regular_eligible
+        has_variable = ffpa_sc_promised_candidates
+        var:ffpa_sc_promised_candidates > 0
+    }
+}
+
 ffpa_sc_v2_regular_open = {
     scope = country
     is_shown = { has_global_variable = ffpa_sc_ballot_open }

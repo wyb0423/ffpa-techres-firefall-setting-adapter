@@ -37,8 +37,8 @@ def parse_gui(source):
     return parse(source)
 
 
-def locale(language):
-    path = ROOT / "localization" / language / f"ffpa_survivor_compact_l_{language}.yml"
+def locale(language, path=None):
+    path = path or ROOT / "localization" / language / f"ffpa_survivor_compact_l_{language}.yml"
     data = path.read_bytes()
     assert data.startswith(b"\xef\xbb\xbf"), path
     header, *lines = data.decode("utf-8-sig").splitlines()

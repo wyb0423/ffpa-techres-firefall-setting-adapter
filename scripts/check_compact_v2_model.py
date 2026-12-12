@@ -90,6 +90,9 @@ def ballots():
         run(w, "session_tick")
         assert w.g["ffpa_sc_regular_month"] == month % 42
         assert ("ffpa_sc_ballot_open" in w.g) == (month % 42 >= 36)
+        if month % 42 == 36 or month == 83:
+            assert all(w.vars[country].get("ffpa_sc_v2_ballot_ref") == "ffpa_sc_ballot"
+                       for country in w.countries)
         if month in (39, 40, 41, 42):
             assert w.g["ffpa_sc_emergency_months_left"] == 42 - month
         if month in (83, 84, 85, 86):
@@ -139,6 +142,39 @@ def ballots():
     run(w, "refresh_regular_bid", "seller")
     assert w.vars["seller"]["ffpa_sc_bid_effective_choice"] == 0
     assert w.vars["seller"]["ffpa_sc_bid_forced_neutral"]
+
+
+def ballot_journal():
+    journal = definitions("journal_entries")["ffpa_sc_ballot"]
+    outcome = child(journal, "outcome")
+    for motion in (1, 9):
+        world = World()
+        world.g.update(ffpa_sc_regular_motion=motion, ffpa_sc_ballot_open=1)
+        player = world.facts["player"]
+        player.update(ffpa_sc_member=True, inactive={journal.key})
+        world.vars["player"]["ffpa_sc_v2_ballot_ref"] = "stale"
+        run(world, "refresh_ballot", "player")
+        assert not player.get("journals")
+        player["inactive"].clear()
+        for member, regular, emergency in ((True, True, False), (True, True, True), (True, False, True),
+                                          (False, False, True), (True, False, True), (True, False, False)):
+            player["ffpa_sc_member"] = member
+            for key, opened in (("ffpa_sc_ballot_open", regular), ("ffpa_sc_emergency_ballot_open", emergency)):
+                if opened:
+                    world.g[key] = 1
+                else:
+                    world.g.pop(key, None)
+            expected = member and (regular or emergency)
+            for field in ("is_shown_when_inactive", "possible"):
+                assert world.test(child(journal, field).value, "player") == expected
+            assert world.test(child(outcome, "trigger").value, "player") != expected
+            for repeat in range(2):
+                run(world, "refresh_ballot", "player")
+                assert (world.vars["player"].get("ffpa_sc_v2_ballot_ref") == journal.key) == expected
+            if not expected:
+                world.execute(child(outcome, "effect").value, "player")
+                player["journals"].remove(journal.key)
+                assert "ffpa_sc_v2_ballot_ref" not in world.vars["player"]
 
 
 def treaty_buyers():
@@ -334,14 +370,18 @@ def charter():
             for index, suffix in ((1, "mid"), (2, "full")):
                 assert (V2 + base + "_" + suffix + "_modifier" in w.mods[c]) == (index == tier)
     w.g["ffpa_sc_credibility_tier"] = 2
-    w.facts[c].update(enacting_any_law=True, **{"currently_enacting_law.type": "law_type:law_free_trade"})
+    w.facts[c].update(enacting_any_law=True, currently_enacting_law="bill",
+                      **{"currently_enacting_law.type": "law_type:law_free_trade"})
     run(w, "apply_charters", c)
     assert w.vars[c]["ffpa_sc_charter_market_status"] == 2
     assert V2 + "charter_market_left_opposed_full_modifier" not in w.mods[c]
-    assert V2 + "reform_modifier" in w.mods[c] and not w.vars[c].get("ffpa_sc_reform_cooldown")
+    assert V2 + "reform_modifier" not in w.mods[c]
+    run(w, "reform", c)
+    assert V2 + "reform_modifier" in w.mods[c] and w.vars[c]["ffpa_sc_reform_cooldown"] == 12
     rates = {n.key: float(n.value) for n in mods[V2 + "reform_modifier"].value if n.key != "icon"}
-    assert rates == {"country_law_enactment_success_add": .15, "country_law_enactment_speed_mult": .15,
-                     "country_law_enactment_stall_mult": -.20}
+    assert rates == {"country_law_enactment_success_add": .12, "country_law_enactment_speed_mult": .15,
+                     "country_law_enactment_stall_mult": -.15, "country_authority_mult": -.10,
+                     "country_legitimacy_base_add": -3, "state_radicals_from_political_movements_mult": .20}
     w.facts[c]["currently_enacting_law.type"] = "law_type:law_slavery_banned"
     run(w, "apply_charters", c)
     assert w.vars[c]["ffpa_sc_charter_market_status"] == -1 and V2 + "reform_modifier" not in w.mods[c]
@@ -358,6 +398,152 @@ def charter():
         w.facts[c]["laws"] = {"law_type:law_" + name for name in current}
         w.facts[c]["currently_enacting_law.type"] = "law_type:law_" + proposal
         assert test(w, axis + "_reforming", c) == expected, (axis, current, proposal)
+        domain, direction = axis.split("_")
+        w.g["ffpa_sc_charter_market"] = 0
+        key = "ffpa_sc_charter_" + domain
+        w.g[key] = -1 if direction == "left" else 1
+        w.vars[c]["ffpa_sc_reform_cooldown"] = 0
+        assert test(w, "can_reform", c) == (expected and domain != "security")
+        w.g[key] = 0
+
+
+def compliance_drive():
+    active = "ffpa_sc_compliance_drive_active"
+    modifier = V2 + "reform_modifier"
+    hooks = {hook.key: hook for hook in parse((ROOT / "common/on_actions/ffpa_survivor_compact.txt").read_text())}
+    for reason in ("manual", "ended", "changed", "unrelated", "sanction", "exit", "tier", "charter"):
+        world = World()
+        world.g.update(ffpa_sc_founded=1, ffpa_sc_credibility_tier=1, ffpa_sc_charter_market=-1)
+        country = "member"
+        facts = world.facts[country]
+        facts.update(ffpa_sc_eligible=True, is_ai=True, enacting_any_law=True, currently_enacting_law="bill",
+                     laws={"law_type:law_isolationism"}, **{"currently_enacting_law.type": "law_type:law_free_trade"})
+        state = world.vars[country]
+        state.update(ffpa_sc_membership=1, ffpa_sc_v2_initialized=1, ffpa_sc_reform_months=32,
+                     ffpa_sc_reform_cooldown=44)
+        world.mods[country][modifier] = 36
+        for repeat in range(2):
+            run(world, "init_country", country)
+            assert modifier not in world.mods[country] and state["ffpa_sc_reform_cooldown"] == 8
+        for month in range(8):
+            assert not test(world, "can_reform", country)
+            run(world, "country_tick", country)
+        for months in (-1, 0, 1, 2, 96):
+            state["ffpa_sc_sanction_months"] = months
+            assert test(world, "can_reform", country) == (months == 0)
+        del state["ffpa_sc_sanction_months"]
+        assert test(world, "can_reform", country)
+        for repeat in range(2):
+            run(world, "reform", country)
+        assert state[active] == "bill" and modifier in world.mods[country]
+        assert world.events == [("add_radicals", country, "small_radicals", "upper")]
+        if reason == "manual":
+            run(world, "withdraw_drive", country)
+            run(world, "reform", country)
+        elif reason in ("ended", "changed", "unrelated"):
+            hook = "law_ending" if reason == "ended" else "law_begun"
+            if reason == "changed":
+                facts["currently_enacting_law"] = "replacement"
+            if reason == "unrelated":
+                facts["currently_enacting_law.type"] = "law_type:law_poor_laws"
+            world.execute(child(hooks[V2 + hook], "effect").value, country)
+        elif reason == "sanction":
+            state["ffpa_sc_sanction_months"] = 60
+            run(world, "apply_sanction", country)
+        elif reason == "exit":
+            run(world, "remove_member", country)
+        else:
+            if reason == "tier":
+                world.g["ffpa_sc_credibility"] = 34
+                run(world, "tier")
+            else:
+                world.g["ffpa_sc_charter_market"] = 0
+            run(world, "apply_charters", country)
+        assert active not in state and modifier not in world.mods[country], reason
+        assert state["ffpa_sc_reform_cooldown"] == 12
+        if reason == "manual":
+            for month in range(12):
+                assert not test(world, "can_reform", country)
+                run(world, "country_tick", country)
+            assert test(world, "can_reform", country)
+
+
+def withdrawal():
+    for seat, kind in enumerate(HQ, 1):
+        for action in ("leave", "relinquish_hq", "hq_choice"):
+            for term in (0, 1, 96):
+                world = World()
+                world.countries = ["host", "council", "major", "minor", "outsider"]
+                world.g.update(ffpa_sc_founded=1, ffpa_sc_credibility=70, ffpa_sc_epoch=2)
+                world.scopes.update(ffpa_sc_event_hq=seat, ffpa_sc_event_epoch=2)
+                for country in world.countries:
+                    world.facts[country].update(ffpa_sc_eligible=True, is_at_war=False, in_default=False, infamy=0,
+                                                ffpa_sc_v2_qualified=True, ffpa_sc_v2_major=country in ("council", "major"))
+                    if country != "outsider":
+                        world.vars[country]["ffpa_sc_membership"] = 1
+                world.vars["council"]["ffpa_sc_council_member"] = 1
+                state = world.vars["host"]
+                state.update(ffpa_sc_hq_kind=seat, ffpa_sc_hq_warning=1)
+                prefix = "ffpa_sc_hq_" + kind
+                world.g[prefix + "_host"] = "host"
+                world.g[prefix + "_state"] = "original"
+                world.g[prefix + "_term_months"] = term
+                world.buildings["original"].add("building_ffpa_hq_" + kind)
+                stub(world, "rebuild_ranks", "fill_vacancies", "refresh_public")
+                if action == "hq_choice":
+                    run(world, action, "host", MODE="4")
+                else:
+                    run(world, action, "host")
+                assert not world.buildings["original"] and prefix + "_host" not in world.g
+                assert ("ffpa_sc_hq_breach" in state) == (term > 0)
+                assert world.mods["host"].get(V2 + "hq_breach_modifier", 0) == (24 if term else 0)
+                if action != "leave":
+                    assert "ffpa_sc_leave_cooldown_months" not in state and "ffpa_sc_membership" in state
+                    assert V2 + "withdrawal_fallout_modifier" not in world.mods["host"]
+                    continue
+                assert test(world, "emergency_target_1", "host") == (term > 0)
+                assert world.mods["host"][V2 + "withdrawal_fallout_modifier"] == 48
+                assert [world.facts[name].get("relations", {}).get("host", 0)
+                        for name in world.countries] == [0, -25, -15, 0, 0]
+                for month in range(60):
+                    assert state["ffpa_sc_leave_cooldown_months"] == 60 - month
+                    assert not test(world, "can_join", "host")
+                    run(world, "country_tick", "host")
+                assert test(world, "can_join", "host")
+                del state["ffpa_sc_leave_cooldown_months"]
+                assert test(world, "can_join", "host")
+
+
+def hegemony():
+    modifiers = definitions("static_modifiers")
+    for mode, decay in (("withdrawal_fallout", "-0.1"), ("hegemony", "-0.15")):
+        modifier = modifiers[V2 + mode + "_modifier"]
+        assert child(modifier, "country_infamy_decay_mult").value == decay
+        for trade in ("import", "export"):
+            assert child(modifier, f"state_{trade}_advantage_mult").value == "-0.1"
+    embargo = definitions("diplomatic_actions")["embargo"]
+    score = next(node for node in walk(embargo.value) if node.key == "propose_score")
+    bonus = next(node for node in score.value if node.key == "if"
+                 and any(item.value == "ffpa_sc_hegemony_active" for item in walk(node.value)))
+    assert int(child(bonus, "add").value) > 0
+    for member in (False, True):
+        world = World()
+        world.countries = ["claimant", "council"]
+        world.g.update(ffpa_sc_founded=1, ffpa_sc_member_count=3)
+        world.scopes["target_country"] = "claimant"
+        world.facts["claimant"].update(ffpa_sc_eligible=True, ffpa_sc_v2_major=True)
+        world.facts["council"]["ffpa_sc_member"] = True
+        world.vars["council"]["ffpa_sc_council_member"] = 1
+        if member:
+            world.vars["claimant"].update(ffpa_sc_membership=1, ffpa_sc_sanction_months=60)
+        stub(world, "membership_changed", "refresh_country")
+        assert not world.test(child(bonus, "limit").value, "council")
+        run(world, "declare_hegemony", "claimant")
+        assert world.facts["council"]["relations"]["claimant"] == -25
+        assert world.test(child(bonus, "limit").value, "council")
+        assert ("ffpa_sc_leave_cooldown_months" in world.vars["claimant"]) == member
+        world.facts["council"]["ffpa_sc_member"] = False
+        assert not world.test(child(bonus, "limit").value, "council")
 
 
 def sanctions():
@@ -540,6 +726,8 @@ def compatibility():
 
 
 if __name__ == "__main__":
-    for scenario in (founding, sanctions, council, ballots, treaty_buyers, ai_relations, headquarters, bank_capacity, finance, charter, collapse, situations, compatibility):
+    for scenario in (founding, sanctions, council, ballots, ballot_journal, treaty_buyers, ai_relations,
+                     headquarters, bank_capacity, finance, charter, compliance_drive, withdrawal, hegemony,
+                     collapse, situations, compatibility):
         scenario()
         print("PASS", scenario.__name__)

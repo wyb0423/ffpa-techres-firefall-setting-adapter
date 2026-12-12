@@ -62,6 +62,7 @@ class World:
             target = self.scopes[value[len('"relations(scope:'):-2]]
             return self.facts[country]["relations"][target]
         if value == "this": return country
+        if value.startswith("je:"): return value[3:]
         if value == "game_date": return self.date
         if value.startswith("global_var:"): return self.g.get(value[11:], 0)
         if value.startswith("var:"): return self.vars[country].get(value[4:], 0)
@@ -100,6 +101,8 @@ class World:
         if k == "has_variable": return v in self.vars[c]
         if k == "has_global_variable": return v in self.g
         if k == "has_modifier": return v in self.mods[c]
+        if k in ("has_journal_entry", "has_inactive_journal_entry") and k not in self.facts[c]:
+            return v in self.facts[c].get("journals" if k == "has_journal_entry" else "inactive", ())
         if k == "has_building": return v in self.buildings[c]
         if k == "has_law_or_variant": return v in self.facts[c]["laws"]
         if k == "is_target_in_variable_list":
@@ -153,6 +156,18 @@ class World:
                 assert not fields.keys() - {"name", "months", "years"}, fields
                 self.mods[c][fields.get("name", v if not fields else None)] = int(fields.get("months", 0)) + 12 * int(fields.get("years", 0))
             elif k == "remove_modifier": self.mods[c].pop(v, None)
+            elif k == "hidden_effect": self.execute(v, c)
+            elif k == "custom_tooltip": continue
+            elif k == "add_journal_entry":
+                journal = fields["type"]
+                active = self.facts[c].setdefault("journals", set())
+                assert journal not in active and journal not in self.facts[c].get("inactive", ())
+                active.add(journal)
+            elif k == "change_relations":
+                other = self.number(fields["country"], c)
+                relations = self.facts[c].setdefault("relations", {})
+                relations[other] = relations.get(other, 0) + self.number(fields["value"], c)
+            elif k == "add_radicals": self.events.append((k, c, fields["value"], fields["strata"]))
             elif k == "add_treasury": self.vars[c]["cash"] = self.vars[c].get("cash", 0) + self.number(v, c)
             elif k == "save_scope_as": self.scopes[v] = c
             elif k == "save_scope_value_as": self.scopes[fields["name"]] = self.number(fields["value"], c)

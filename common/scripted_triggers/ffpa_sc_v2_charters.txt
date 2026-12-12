@@ -285,7 +285,37 @@ ffpa_sc_v2_is_reforming = {
     }
 }
 
-ffpa_sc_v2_can_reform = {
+ffpa_sc_v2_reforming_axis = {
+    OR = {
+        AND = {
+            global_var:ffpa_sc_charter_$AXIS$ = -1
+            ffpa_sc_v2_$AXIS$_left_opposed = yes
+            ffpa_sc_v2_$AXIS$_left_reforming = yes
+        }
+        AND = {
+            global_var:ffpa_sc_charter_$AXIS$ = 1
+            ffpa_sc_v2_$AXIS$_right_opposed = yes
+            ffpa_sc_v2_$AXIS$_right_reforming = yes
+        }
+    }
+}
+
+ffpa_sc_v2_is_reforming_law_axis = {
+    OR = {
+        ffpa_sc_v2_reforming_axis = { AXIS = market }
+        ffpa_sc_v2_reforming_axis = { AXIS = welfare }
+        ffpa_sc_v2_reforming_axis = { AXIS = migration }
+    }
+}
+
+ffpa_sc_v2_drive_eligible = {
+    ffpa_sc_member = yes
+    ffpa_sc_v2_sanction_clear = yes
+    global_var:ffpa_sc_credibility_tier > 0
+    ffpa_sc_v2_is_reforming_law_axis = yes
+}
+
+ffpa_sc_v2_can_activate_compliance_drive = {
     trigger_if = {
         limit = { exists = scope:ffpa_sc_event_epoch }
         scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
@@ -297,13 +327,12 @@ ffpa_sc_v2_can_reform = {
         }
         scope:ffpa_sc_event_round = global_var:ffpa_sc_regular_round
     }
-    ffpa_sc_member = yes
-    global_var:ffpa_sc_credibility_tier > 0
-    var:ffpa_sc_reform_cooldown <= 0
+    ffpa_sc_v2_drive_eligible = yes
+    NOT = { has_variable = ffpa_sc_compliance_drive_active }
     OR = {
-        var:ffpa_sc_charter_market_status = -1
-        var:ffpa_sc_charter_welfare_status = -1
-        var:ffpa_sc_charter_migration_status = -1
-        var:ffpa_sc_charter_security_status = -1
+        NOT = { has_variable = ffpa_sc_reform_cooldown }
+        var:ffpa_sc_reform_cooldown ?= 0
     }
 }
+
+ffpa_sc_v2_can_reform = { ffpa_sc_v2_can_activate_compliance_drive = yes }

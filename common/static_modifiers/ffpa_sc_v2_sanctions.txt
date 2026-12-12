@@ -77,4 +77,7 @@ ffpa_sc_v2_hegemony_modifier = {
     state_incorporation_speed_mult = 0.2
     country_prestige_from_army_power_projection_mult = 0.2
     country_diplomatic_play_maneuvers_add = 20
+    country_infamy_decay_mult = -0.15
+    state_import_advantage_mult = -0.1
+    state_export_advantage_mult = -0.1
 }

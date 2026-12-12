@@ -46,6 +46,10 @@ ffpa_sc_v2_can_join = {
     NOT = { has_variable = ffpa_sc_membership }
     NOT = { has_variable = ffpa_sc_hegemony_active }
     var:ffpa_sc_hegemony_months <= 0
+    OR = {
+        NOT = { has_variable = ffpa_sc_leave_cooldown_months }
+        var:ffpa_sc_leave_cooldown_months ?= 0
+    }
 }
 
 ffpa_sc_v2_can_leave = {

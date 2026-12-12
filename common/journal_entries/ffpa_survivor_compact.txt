@@ -2,6 +2,7 @@ ffpa_sc_national = {
     icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
     group = je_group_foreign_affairs
     weight = 100
+    should_be_pinned_by_default_uninvolved_or_context = yes
     can_deactivate = yes
     transferable = no
     progressbar = no
@@ -37,6 +38,18 @@ ffpa_sc_national = {
             }
         }
     }
+    widget = {
+        gui = "gui/ffpa_compact_cmf_details.gui"
+        name = "ffpa_sc_v2_service_widget"
+        container = "custom_widget_container_2"
+    }
+    scripted_button = ffpa_sc_v2_borrow_button
+    scripted_button = ffpa_sc_v2_recover_button
+    scripted_button = ffpa_sc_v2_escort_button
+    scripted_button = ffpa_sc_v2_certify_button
+    scripted_button = ffpa_sc_v2_certify_button_1
+    scripted_button = ffpa_sc_v2_certify_button_2
+    scripted_button = ffpa_sc_v2_certify_button_3
     scripted_button = ffpa_sc_v2_endorse_button
     scripted_button = ffpa_sc_v2_endorse_button_close
     scripted_button = ffpa_sc_v2_endorse_button_1
@@ -52,6 +65,42 @@ ffpa_sc_national = {
     scripted_button = ffpa_sc_v2_endorse_button_11
     scripted_button = ffpa_sc_v2_endorse_button_12
     scripted_button = ffpa_sc_v2_withdraw_endorsement_button
+    scripted_button = ffpa_sc_v2_reform_button
+    scripted_button = ffpa_sc_v2_withdraw_drive_button
+    scripted_button = ffpa_sc_v2_relinquish_hq_button
+    scripted_button = ffpa_sc_v2_start_emergency_button_select_1
+    scripted_button = ffpa_sc_v2_start_emergency_button_1
+    scripted_button = ffpa_sc_v2_start_emergency_button_select_2
+    scripted_button = ffpa_sc_v2_start_emergency_button_2
+}
+
+ffpa_sc_ballot = {
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    group = je_group_foreign_affairs
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
+    transferable = no
+    progressbar = no
+    is_shown_when_inactive = {
+        custom_tooltip = { text = ffpa_sc_tt_v2_ballot_open hidden_trigger = { ffpa_sc_v2_has_ballot = yes } }
+    }
+    possible = {
+        custom_tooltip = { text = ffpa_sc_tt_v2_ballot_open hidden_trigger = { ffpa_sc_v2_has_ballot = yes } }
+    }
+    immediate = { set_variable = { name = ffpa_sc_v2_ballot_ref value = scope:journal_entry } }
+    outcome = {
+        flags = { hidden invalid_outcome }
+        conclusion_desc = je_standard_failure_conclusion_desc
+        trigger = {
+            custom_tooltip = { text = ffpa_sc_tt_v2_journal_ended hidden_trigger = { ffpa_sc_v2_has_ballot = no } }
+        }
+        effect = { remove_variable = ffpa_sc_v2_ballot_ref }
+    }
+    widget = {
+        gui = "gui/ffpa_compact_cmf_details.gui"
+        name = "ffpa_sc_v2_ballot_widget"
+        container = "custom_widget_container_2"
+    }
     scripted_button = ffpa_sc_v2_vote_regular_button_against
     scripted_button = ffpa_sc_v2_vote_regular_button_neutral
     scripted_button = ffpa_sc_v2_vote_regular_button_support
@@ -62,29 +111,6 @@ ffpa_sc_national = {
     scripted_button = ffpa_sc_v2_vote_bid_button_1
     scripted_button = ffpa_sc_v2_vote_bid_button_2
     scripted_button = ffpa_sc_v2_vote_bid_button_3
-    scripted_button = ffpa_sc_v2_reform_button
-    scripted_button = ffpa_sc_v2_relinquish_hq_button
-    scripted_button = ffpa_sc_v2_borrow_button
-    scripted_button = ffpa_sc_v2_recover_button
-    scripted_button = ffpa_sc_v2_escort_button
-    scripted_button = ffpa_sc_v2_certify_button
-    scripted_button = ffpa_sc_v2_certify_button_1
-    scripted_button = ffpa_sc_v2_certify_button_2
-    scripted_button = ffpa_sc_v2_certify_button_3
-    scripted_button = ffpa_sc_v2_start_emergency_button_select_1
-    scripted_button = ffpa_sc_v2_start_emergency_button_1
-    scripted_button = ffpa_sc_v2_start_emergency_button_select_2
-    scripted_button = ffpa_sc_v2_start_emergency_button_2
-    scripted_button = ffpa_sc_v2_choose_side_button_hegemony_0
-    scripted_button = ffpa_sc_v2_choose_side_button_hegemony_1
-    scripted_button = ffpa_sc_v2_contribute_button_hegemony_1
-    scripted_button = ffpa_sc_v2_choose_side_button_hegemony_2
-    scripted_button = ffpa_sc_v2_contribute_button_hegemony_2
-    scripted_button = ffpa_sc_v2_choose_side_button_migration_0
-    scripted_button = ffpa_sc_v2_choose_side_button_migration_1
-    scripted_button = ffpa_sc_v2_contribute_button_migration_1
-    scripted_button = ffpa_sc_v2_choose_side_button_migration_2
-    scripted_button = ffpa_sc_v2_contribute_button_migration_2
 }
 
 ffpa_sc_overview = {

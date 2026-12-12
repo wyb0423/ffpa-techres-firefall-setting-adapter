@@ -39,6 +39,7 @@ ffpa_sc_v2_emergency_target_1 = {
     OR = {
         ffpa_sc_member = yes
         ffpa_sc_v2_major = yes
+        has_variable = ffpa_sc_hq_breach
     }
     ffpa_sc_v2_sanctioned = no
     ffpa_sc_v2_liable = yes

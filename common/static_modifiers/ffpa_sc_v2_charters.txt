@@ -18,16 +18,16 @@ ffpa_sc_v2_charter_market_left_aligned_mid_modifier = {
 
 ffpa_sc_v2_charter_market_left_opposed_full_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
-    state_import_advantage_mult = -0.15
-    state_export_advantage_mult = -0.15
-    interest_group_ig_industrialists_approval_add = -3
+    state_import_advantage_mult = -0.098
+    state_export_advantage_mult = -0.098
+    interest_group_ig_industrialists_approval_add = -1.95
 }
 
 ffpa_sc_v2_charter_market_left_opposed_mid_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
-    state_import_advantage_mult = -0.105
-    state_export_advantage_mult = -0.105
-    interest_group_ig_industrialists_approval_add = -2.1
+    state_import_advantage_mult = -0.0686
+    state_export_advantage_mult = -0.0686
+    interest_group_ig_industrialists_approval_add = -1.365
 }
 
 ffpa_sc_v2_charter_market_right_aligned_full_modifier = {
@@ -48,16 +48,16 @@ ffpa_sc_v2_charter_market_right_aligned_mid_modifier = {
 
 ffpa_sc_v2_charter_market_right_opposed_full_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
-    state_capitalists_investment_pool_efficiency_mult = -0.15
-    interest_group_ig_industrialists_approval_add = -2
-    interest_group_ig_trade_unions_approval_add = -2
+    state_capitalists_investment_pool_efficiency_mult = -0.098
+    interest_group_ig_industrialists_approval_add = -1.3
+    interest_group_ig_trade_unions_approval_add = -1.3
 }
 
 ffpa_sc_v2_charter_market_right_opposed_mid_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
-    state_capitalists_investment_pool_efficiency_mult = -0.105
-    interest_group_ig_industrialists_approval_add = -1.4
-    interest_group_ig_trade_unions_approval_add = -1.4
+    state_capitalists_investment_pool_efficiency_mult = -0.0686
+    interest_group_ig_industrialists_approval_add = -0.91
+    interest_group_ig_trade_unions_approval_add = -0.91
 }
 
 ffpa_sc_v2_charter_welfare_left_aligned_full_modifier = {
@@ -80,16 +80,16 @@ ffpa_sc_v2_charter_welfare_left_aligned_mid_modifier = {
 
 ffpa_sc_v2_charter_welfare_left_opposed_full_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
-    state_radicals_from_political_movements_mult = 0.2
-    country_diplomatic_reputation_add = -1
-    state_trade_capacity_mult = -0.1
+    state_radicals_from_political_movements_mult = 0.13
+    country_diplomatic_reputation_add = -0.65
+    state_trade_capacity_mult = -0.065
 }
 
 ffpa_sc_v2_charter_welfare_left_opposed_mid_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
-    state_radicals_from_political_movements_mult = 0.14
-    country_diplomatic_reputation_add = -0.7
-    state_trade_capacity_mult = -0.07
+    state_radicals_from_political_movements_mult = 0.091
+    country_diplomatic_reputation_add = -0.455
+    state_trade_capacity_mult = -0.0455
 }
 
 ffpa_sc_v2_charter_welfare_right_aligned_full_modifier = {
@@ -112,16 +112,16 @@ ffpa_sc_v2_charter_welfare_right_aligned_mid_modifier = {
 
 ffpa_sc_v2_charter_welfare_right_opposed_full_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
-    country_bureaucracy_mult = -0.08
-    building_group_bg_manufacturing_throughput_add = -0.05
-    interest_group_ig_industrialists_approval_add = -3
+    country_bureaucracy_mult = -0.052
+    building_group_bg_manufacturing_throughput_add = -0.033
+    interest_group_ig_industrialists_approval_add = -1.95
 }
 
 ffpa_sc_v2_charter_welfare_right_opposed_mid_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
-    country_bureaucracy_mult = -0.056
-    building_group_bg_manufacturing_throughput_add = -0.035
-    interest_group_ig_industrialists_approval_add = -2.1
+    country_bureaucracy_mult = -0.0364
+    building_group_bg_manufacturing_throughput_add = -0.0231
+    interest_group_ig_industrialists_approval_add = -1.365
 }
 
 ffpa_sc_v2_charter_migration_left_aligned_full_modifier = {
@@ -144,16 +144,16 @@ ffpa_sc_v2_charter_migration_left_aligned_mid_modifier = {
 
 ffpa_sc_v2_charter_migration_left_opposed_full_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
-    state_pop_qualifications_mult = -0.15
-    country_tech_spread_mult = -0.1
-    interest_group_ig_intelligentsia_approval_add = -3
+    state_pop_qualifications_mult = -0.098
+    country_tech_spread_mult = -0.065
+    interest_group_ig_intelligentsia_approval_add = -1.95
 }
 
 ffpa_sc_v2_charter_migration_left_opposed_mid_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
-    state_pop_qualifications_mult = -0.105
-    country_tech_spread_mult = -0.07
-    interest_group_ig_intelligentsia_approval_add = -2.1
+    state_pop_qualifications_mult = -0.0686
+    country_tech_spread_mult = -0.0455
+    interest_group_ig_intelligentsia_approval_add = -1.365
 }
 
 ffpa_sc_v2_charter_migration_right_aligned_full_modifier = {
@@ -176,14 +176,14 @@ ffpa_sc_v2_charter_migration_right_aligned_mid_modifier = {
 
 ffpa_sc_v2_charter_migration_right_opposed_full_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
-    state_migration_quota_mult = -0.25
-    interest_group_ig_petty_bourgeoisie_approval_add = -3
+    state_migration_quota_mult = -0.163
+    interest_group_ig_petty_bourgeoisie_approval_add = -1.95
 }
 
 ffpa_sc_v2_charter_migration_right_opposed_mid_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
-    state_migration_quota_mult = -0.175
-    interest_group_ig_petty_bourgeoisie_approval_add = -2.1
+    state_migration_quota_mult = -0.1141
+    interest_group_ig_petty_bourgeoisie_approval_add = -1.365
 }
 
 ffpa_sc_v2_charter_security_left_aligned_full_modifier = {
@@ -202,16 +202,16 @@ ffpa_sc_v2_charter_security_left_aligned_mid_modifier = {
 
 ffpa_sc_v2_charter_security_left_opposed_full_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
-    country_infamy_decay_mult = -0.25
-    state_import_advantage_mult = -0.15
-    state_export_advantage_mult = -0.15
+    country_infamy_decay_mult = -0.163
+    state_import_advantage_mult = -0.098
+    state_export_advantage_mult = -0.098
 }
 
 ffpa_sc_v2_charter_security_left_opposed_mid_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
-    country_infamy_decay_mult = -0.175
-    state_import_advantage_mult = -0.105
-    state_export_advantage_mult = -0.105
+    country_infamy_decay_mult = -0.1141
+    state_import_advantage_mult = -0.0686
+    state_export_advantage_mult = -0.0686
 }
 
 ffpa_sc_v2_charter_security_right_aligned_full_modifier = {
@@ -248,9 +248,12 @@ ffpa_sc_v2_member_mid_modifier = {
 
 ffpa_sc_v2_reform_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
-    country_law_enactment_success_add = 0.15
+    country_law_enactment_success_add = 0.12
     country_law_enactment_speed_mult = 0.15
-    country_law_enactment_stall_mult = -0.2
+    country_law_enactment_stall_mult = -0.15
+    country_authority_mult = -0.1
+    country_legitimacy_base_add = -3
+    state_radicals_from_political_movements_mult = 0.2
 }
 
 ffpa_sc_v2_observer_modifier = {

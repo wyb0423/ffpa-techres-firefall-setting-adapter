@@ -111,8 +111,18 @@ def check(roots):
             widgets[key, name] = slot
     assert widgets[national.key, "ffpa_sc_v2_national_header_widget"] == "custom_widget_container_je_icon"
     assert widgets[national.key, "ffpa_sc_v2_national_crisis_widget"] == "custom_widget_container_4"
+    assert (national.key, "ffpa_sc_v2_service_widget") in widgets
+    assert ("ffpa_sc_ballot", "ffpa_sc_v2_ballot_widget") in widgets
+    for track in ("regular", "emergency"):
+        assert f"GetCustom('ffpa_sc_v2_{track}_vote_text')" in gui
+        for vote in ("support", "against", "neutral", "total"):
+            assert f"GetGlobalVariable('ffpa_sc_{track}_{vote}_weight')" in gui
+    for slot in (1, 2, 3):
+        assert f"GetGlobalVariable('ffpa_sc_bid_weight_{slot}')" in gui
     for crisis in ("hegemony", "migration"):
         assert widgets[f"ffpa_sc_cmf_crisis_{crisis}", f"ffpa_sc_v2_situation_{crisis}_widget"] == "custom_widget_container_je_icon"
+        for field in ("left", "right", "months", "score"):
+            assert f"GetGlobalVariable('ffpa_sc_crisis_{crisis}_{field}')" in gui_files["gui/ffpa_compact_cmf_situations.gui"]
     crisis_gui = gui_files["gui/ffpa_compact_cmf.gui"].split("type ffpa_sc_v2_national_crisis_widget =", 1)[1]
     assert f'name = "{collapse}"' in crisis_gui and "ffpa_sc_v2_ui_crisis_collapse_visible" in crisis_gui
     assert "ffpa_sc_v2_ui_crisis_visible" in crisis_gui and "ffpa_sc_collapse_months" in crisis_gui

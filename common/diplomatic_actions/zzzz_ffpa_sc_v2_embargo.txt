@@ -228,6 +228,10 @@ REPLACE:embargo = {
 				limit = { ffpa_sc_member = yes global_var:ffpa_sc_credibility_tier > 0 scope:target_country = { ffpa_sc_v2_sanctioned = yes } }
 				add = 100
 			}
+			if = {
+				limit = { ffpa_sc_member = yes scope:target_country = { has_variable = ffpa_sc_hegemony_active } }
+				add = 40
+			}
 
 			if = {
 				limit = {
@@ -265,6 +269,7 @@ REPLACE:embargo = {
 			}
 			OR = {
 				AND = { ffpa_sc_member = yes global_var:ffpa_sc_credibility_tier > 0 scope:target_country = { ffpa_sc_v2_sanctioned = yes } }
+				AND = { ffpa_sc_member = yes scope:target_country = { has_variable = ffpa_sc_hegemony_active } }
 				scope:target_country.relations:root <= relations_threshold:hostile
 				scope:target_country.infamy >= infamy_threshold:pariah
 				scope:target_country = {
@@ -289,6 +294,7 @@ REPLACE:embargo = {
 					attitude = conciliatory
 				}
 				NOR = {
+					AND = { ffpa_sc_member = yes scope:target_country = { has_variable = ffpa_sc_hegemony_active } }
 					scope:target_country.relations:root <= relations_threshold:hostile
 					scope:target_country.infamy >= infamy_threshold:pariah
 					scope:target_country = {

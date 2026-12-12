@@ -218,7 +218,7 @@ types ffpa_sc_v2_national {
 			ffpa_sc_v2_crisis_bar = {
 				visible = "[GetScriptedGui('ffpa_sc_v2_ui_crisis_collapse_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
 				name = "ffpa_sc_v2_collapse_bar"
-				tooltip = "ffpa_sc_v2_collapse_bar_desc"
+				tooltip = "ffpa_sc_v2_collapse_bar_tt"
 				blockoverride "values" {
 					min = 0
 					max = 60

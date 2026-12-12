@@ -1,7 +1,15 @@
 # Only the global monthly pulse advances timers.
 on_game_started = { on_actions = { ffpa_sc_v2_startup } }
 
-ffpa_sc_v2_startup = { effect = { ffpa_sc_v2_initialize = yes } }
+ffpa_sc_v2_startup = {
+    effect = {
+        ffpa_sc_v2_initialize = yes
+        if = {
+            limit = { has_global_variable = ffpa_sc_founded }
+            ffpa_sc_v2_refresh_public = yes
+        }
+    }
+}
 
 on_monthly_pulse = { on_actions = { ffpa_sc_v2_pulse } }
 
@@ -19,6 +27,7 @@ on_law_enactment_ended = { on_actions = { ffpa_sc_v2_law_ending } }
 ffpa_sc_v2_law_ending = {
     trigger = { ffpa_sc_member = yes }
     effect = {
+        ffpa_sc_v2_withdraw_drive = yes
         set_variable = ffpa_sc_law_ending
         ffpa_sc_v2_apply_charters = yes
         remove_variable = ffpa_sc_law_ending

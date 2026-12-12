@@ -980,6 +980,14 @@ ffpa_sc_v2_regular_vote_text = {
         localization_key = ffpa_sc_v2_vote_forced_neutral
     }
     text = {
+        trigger = { has_variable = ffpa_sc_regular_pledge_support }
+        localization_key = ffpa_sc_v2_pledged_support
+    }
+    text = {
+        trigger = { has_variable = ffpa_sc_regular_pledge_against }
+        localization_key = ffpa_sc_v2_pledged_against
+    }
+    text = {
         trigger = {
             has_variable = ffpa_sc_regular_effective_vote
             var:ffpa_sc_regular_effective_vote = 1
@@ -1025,6 +1033,14 @@ ffpa_sc_v2_emergency_vote_text = {
     text = {
         trigger = { has_variable = ffpa_sc_emergency_forced_neutral }
         localization_key = ffpa_sc_v2_vote_forced_neutral
+    }
+    text = {
+        trigger = { has_variable = ffpa_sc_emergency_pledge_support }
+        localization_key = ffpa_sc_v2_pledged_support
+    }
+    text = {
+        trigger = { has_variable = ffpa_sc_emergency_pledge_against }
+        localization_key = ffpa_sc_v2_pledged_against
     }
     text = {
         trigger = {

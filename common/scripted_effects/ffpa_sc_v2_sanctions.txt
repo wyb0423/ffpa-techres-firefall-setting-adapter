@@ -13,6 +13,7 @@ ffpa_sc_v2_start_emergency = {
             limit = { ffpa_sc_member = yes }
             set_variable = ffpa_sc_emergency_eligible
             set_variable = { name = ffpa_sc_emergency_round value = global_var:ffpa_sc_emergency_round }
+            ffpa_sc_v2_refresh_ballot = yes
         }
         ffpa_sc_v2_ai_vote_emergency = yes
         set_variable = { name = ffpa_sc_emergency_vote value = 1 }
@@ -99,6 +100,10 @@ ffpa_sc_v2_emergency_tick = {
 }
 
 ffpa_sc_v2_apply_sanction = {
+    if = {
+        limit = { has_variable = ffpa_sc_compliance_drive_active ffpa_sc_v2_sanction_clear = no }
+        ffpa_sc_v2_withdraw_drive = yes
+    }
     if = {
         limit = {
             ffpa_sc_v2_sanctioned = yes
@@ -266,10 +271,13 @@ ffpa_sc_v2_declare_hegemony = {
             limit = { NOT = { has_modifier = ffpa_sc_v2_hegemony_modifier } }
             add_modifier = { name = ffpa_sc_v2_hegemony_modifier }
         }
-        save_scope_as = ffpa_sc_revisionist
-        every_country = {
-            limit = { has_variable = ffpa_sc_council_member }
-            change_relations = { country = scope:ffpa_sc_revisionist value = -25 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_withdrawal_fallout_modifier } }
+            save_scope_as = ffpa_sc_revisionist
+            every_country = {
+                limit = { has_variable = ffpa_sc_council_member }
+                change_relations = { country = scope:ffpa_sc_revisionist value = -25 }
+            }
         }
     }
 }

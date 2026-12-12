@@ -1,6 +1,24 @@
+ffpa_sc_v2_record_hq_breach = {
+    set_variable = { name = ffpa_sc_hq_breach months = 60 }
+    if = {
+        limit = { has_modifier = ffpa_sc_v2_hq_breach_modifier }
+        remove_modifier = ffpa_sc_v2_hq_breach_modifier
+    }
+    add_modifier = { name = ffpa_sc_v2_hq_breach_modifier months = 24 }
+}
+
+ffpa_sc_v2_check_early_exit = {
+    if = {
+        limit = { ffpa_sc_v2_protected_host = yes }
+        custom_tooltip = ffpa_sc_tt_v2_early_exit
+        hidden_effect = { ffpa_sc_v2_record_hq_breach = yes }
+    }
+}
+
 ffpa_sc_v2_relinquish_hq = {
     if = {
         limit = { ffpa_sc_v2_can_relinquish_hq = yes }
+        ffpa_sc_v2_check_early_exit = yes
         if = {
             limit = { var:ffpa_sc_hq_kind = 1 }
             ffpa_sc_v2_vacate = { K = recon_bank }
@@ -149,8 +167,7 @@ ffpa_sc_v2_inspect_hqs = {
                             }
                         }
                     }
-                    set_variable = { name = ffpa_sc_hq_breach months = 60 }
-                    add_modifier = { name = ffpa_sc_v2_hq_breach_modifier months = 24 }
+                    ffpa_sc_v2_record_hq_breach = yes
                 }
                 save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
                 save_scope_value_as = { name = ffpa_sc_event_hq value = 1 }
@@ -204,8 +221,7 @@ ffpa_sc_v2_inspect_hqs = {
                             }
                         }
                     }
-                    set_variable = { name = ffpa_sc_hq_breach months = 60 }
-                    add_modifier = { name = ffpa_sc_v2_hq_breach_modifier months = 24 }
+                    ffpa_sc_v2_record_hq_breach = yes
                 }
                 save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
                 save_scope_value_as = { name = ffpa_sc_event_hq value = 2 }
@@ -258,8 +274,7 @@ ffpa_sc_v2_inspect_hqs = {
                             }
                         }
                     }
-                    set_variable = { name = ffpa_sc_hq_breach months = 60 }
-                    add_modifier = { name = ffpa_sc_v2_hq_breach_modifier months = 24 }
+                    ffpa_sc_v2_record_hq_breach = yes
                 }
                 save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
                 save_scope_value_as = { name = ffpa_sc_event_hq value = 3 }
@@ -312,8 +327,7 @@ ffpa_sc_v2_inspect_hqs = {
                             }
                         }
                     }
-                    set_variable = { name = ffpa_sc_hq_breach months = 60 }
-                    add_modifier = { name = ffpa_sc_v2_hq_breach_modifier months = 24 }
+                    ffpa_sc_v2_record_hq_breach = yes
                 }
                 save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
                 save_scope_value_as = { name = ffpa_sc_event_hq value = 4 }
