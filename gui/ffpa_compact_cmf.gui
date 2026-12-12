@@ -85,6 +85,8 @@ types ffpa_sc_v2_national {
 		minimumsize = { 504 0 }
 		spacing = 6
 		ignoreinvisible = yes
+		margin = { 0 6 }
+		background = { using = dark_area }
 		icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
 		textbox = {
 			text = "ffpa_sc_v2_crisis_heading"

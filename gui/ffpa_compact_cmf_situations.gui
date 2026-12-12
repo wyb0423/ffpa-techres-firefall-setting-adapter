@@ -1,16 +1,42 @@
 # Survivor Compact 2.0 CMF international situations (contracts 1.5 and 6), read-only.
 # Banner art is bound directly as an icon texture; nothing is passed to ig_trait-based setters.
+# V3 dark-card layout: framed banner, intro card, two camp cards, centre-marked bar, status capsules.
 flowcontainer = {
  name = "ffpa_sc_v2_situation_hegemony_widget"
  direction = vertical
  spacing = 8
  ignoreinvisible = yes
  visible = "[And(GetGlobalVariable('ffpa_sc_crisis_hegemony_active').IsSet, GetScriptedGui('ffpa_sc_v2_crisis_hegemony_active').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
- icon = { size = { 504 196 } texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
- ffpa_sc_v2_sit_full = { fontsize = 18 text = "ffpa_sc_v2_crisis_hegemony_title" }
- ffpa_sc_v2_sit_full = { text = "ffpa_sc_v2_crisis_hegemony_desc" }
+ # Framed banner with a title band
+ widget = {
+  size = { 504 196 }
+  background = { using = entry_bg_simple }
+  icon = { parentanchor = center size = { 496 188 } texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+  widget = {
+   parentanchor = bottom|hcenter
+   size = { 496 40 }
+   background = { using = default_header_bg }
+   textbox = {
+    parentanchor = center
+    min_width = 470
+    max_width = 470
+    multiline = yes
+    autoresize = yes
+    fontsize = 18
+    align = hcenter|nobaseline
+    text = "ffpa_sc_v2_crisis_hegemony_title"
+   }
+  }
+ }
+ # Intro card
  flowcontainer = {
-  spacing = 24
+  margin = { 10 8 }
+  background = { using = dark_area }
+  ffpa_sc_v2_sit_card_text = { text = "ffpa_sc_v2_crisis_hegemony_desc" }
+ }
+ # Two camp cards
+ flowcontainer = {
+  spacing = 12
   ffpa_sc_v2_sit_side = {
    blockoverride "side_heading" { text = "ffpa_sc_v2_crisis_left_heading" }
    blockoverride "side_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_crisis_hegemony_left').IsSet, GetScriptedGui('ffpa_sc_v2_crisis_hegemony_left_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" }
@@ -32,18 +58,29 @@ flowcontainer = {
    blockoverride "side_player" { visible = "[GetScriptedGui('ffpa_sc_v2_crisis_hegemony_on_right').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
   }
  }
- progressbar = {
-  size = { 504 16 }
-  min = 0
-  max = 100
-  value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_crisis_hegemony_score').GetValue)]"
-  noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
-  progresstexture = "gfx/interface/progressbar/progressbar_default.dds"
-  tooltip = "ffpa_sc_v2_crisis_score_tooltip"
+ # Contest bar with a 50% centre marker
+ widget = {
+  size = { 504 24 }
+  progressbar = {
+   parentanchor = vcenter
+   size = { 504 16 }
+   min = 0
+   max = 100
+   value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_crisis_hegemony_score').GetValue)]"
+   noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
+   progresstexture = "gfx/interface/progressbar/progressbar_default.dds"
+   tooltip = "ffpa_sc_v2_crisis_score_tooltip"
+  }
+  icon = { parentanchor = center size = { 4 24 } texture = "gfx/interface/progressbar/progressbar_center_divider.dds" }
  }
- ffpa_sc_v2_sit_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_crisis_months_left" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_crisis_hegemony_months').GetValue|0]" } }
- ffpa_sc_v2_sit_full = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_hegemony_outcome_text')]" }
- ffpa_sc_v2_sit_full = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_hegemony_side_text')]" }
+ icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+ # Three status capsules
+ flowcontainer = {
+  spacing = 6
+  ffpa_sc_v2_sit_cap = { blockoverride "cap_content" { ffpa_sc_v2_sit_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_crisis_months_left" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_crisis_hegemony_months').GetValue|0]" } } } }
+  ffpa_sc_v2_sit_cap = { blockoverride "cap_content" { ffpa_sc_v2_sit_cap_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_hegemony_outcome_text')]" } } }
+  ffpa_sc_v2_sit_cap = { blockoverride "cap_content" { ffpa_sc_v2_sit_cap_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_hegemony_side_text')]" } } }
+ }
  com_journal_scripted_buttons = {}
 }
 flowcontainer = {
@@ -52,11 +89,36 @@ flowcontainer = {
  spacing = 8
  ignoreinvisible = yes
  visible = "[And(GetGlobalVariable('ffpa_sc_crisis_migration_active').IsSet, GetScriptedGui('ffpa_sc_v2_crisis_migration_active').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
- icon = { size = { 504 196 } texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
- ffpa_sc_v2_sit_full = { fontsize = 18 text = "ffpa_sc_v2_crisis_migration_title" }
- ffpa_sc_v2_sit_full = { text = "ffpa_sc_v2_crisis_migration_desc" }
+ # Framed banner with a title band
+ widget = {
+  size = { 504 196 }
+  background = { using = entry_bg_simple }
+  icon = { parentanchor = center size = { 496 188 } texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+  widget = {
+   parentanchor = bottom|hcenter
+   size = { 496 40 }
+   background = { using = default_header_bg }
+   textbox = {
+    parentanchor = center
+    min_width = 470
+    max_width = 470
+    multiline = yes
+    autoresize = yes
+    fontsize = 18
+    align = hcenter|nobaseline
+    text = "ffpa_sc_v2_crisis_migration_title"
+   }
+  }
+ }
+ # Intro card
  flowcontainer = {
-  spacing = 24
+  margin = { 10 8 }
+  background = { using = dark_area }
+  ffpa_sc_v2_sit_card_text = { text = "ffpa_sc_v2_crisis_migration_desc" }
+ }
+ # Two camp cards
+ flowcontainer = {
+  spacing = 12
   ffpa_sc_v2_sit_side = {
    blockoverride "side_heading" { text = "ffpa_sc_v2_crisis_left_heading" }
    blockoverride "side_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_crisis_migration_left').IsSet, GetScriptedGui('ffpa_sc_v2_crisis_migration_left_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" }
@@ -78,31 +140,49 @@ flowcontainer = {
    blockoverride "side_player" { visible = "[GetScriptedGui('ffpa_sc_v2_crisis_migration_on_right').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
   }
  }
- progressbar = {
-  size = { 504 16 }
-  min = 0
-  max = 100
-  value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_crisis_migration_score').GetValue)]"
-  noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
-  progresstexture = "gfx/interface/progressbar/progressbar_default.dds"
-  tooltip = "ffpa_sc_v2_crisis_score_tooltip"
+ # Contest bar with a 50% centre marker
+ widget = {
+  size = { 504 24 }
+  progressbar = {
+   parentanchor = vcenter
+   size = { 504 16 }
+   min = 0
+   max = 100
+   value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_crisis_migration_score').GetValue)]"
+   noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
+   progresstexture = "gfx/interface/progressbar/progressbar_default.dds"
+   tooltip = "ffpa_sc_v2_crisis_score_tooltip"
+  }
+  icon = { parentanchor = center size = { 4 24 } texture = "gfx/interface/progressbar/progressbar_center_divider.dds" }
  }
- ffpa_sc_v2_sit_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_crisis_months_left" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_crisis_migration_months').GetValue|0]" } }
- ffpa_sc_v2_sit_full = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_migration_outcome_text')]" }
- ffpa_sc_v2_sit_full = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_migration_side_text')]" }
+ icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+ # Three status capsules
+ flowcontainer = {
+  spacing = 6
+  ffpa_sc_v2_sit_cap = { blockoverride "cap_content" { ffpa_sc_v2_sit_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_crisis_months_left" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_crisis_migration_months').GetValue|0]" } } } }
+  ffpa_sc_v2_sit_cap = { blockoverride "cap_content" { ffpa_sc_v2_sit_cap_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_migration_outcome_text')]" } } }
+  ffpa_sc_v2_sit_cap = { blockoverride "cap_content" { ffpa_sc_v2_sit_cap_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_crisis_migration_side_text')]" } } }
+ }
  com_journal_scripted_buttons = {}
 }
 types ffpa_sc_v2_situation_types {
- type ffpa_sc_v2_sit_full = textbox {
-  min_width = 504
-  max_width = 504
+ type ffpa_sc_v2_sit_card_text = textbox {
+  min_width = 484
+  max_width = 484
   multiline = yes
   autoresize = yes
   align = left|nobaseline
  }
  type ffpa_sc_v2_sit_text = textbox {
-  min_width = 240
-  max_width = 240
+  min_width = 224
+  max_width = 224
+  multiline = yes
+  autoresize = yes
+  align = left|nobaseline
+ }
+ type ffpa_sc_v2_sit_cap_text = textbox {
+  min_width = 146
+  max_width = 146
   multiline = yes
   autoresize = yes
   align = left|nobaseline
@@ -110,13 +190,25 @@ types ffpa_sc_v2_situation_types {
  type ffpa_sc_v2_sit_kv = flowcontainer {
   spacing = 6
   textbox = { autoresize = yes align = left|nobaseline block "kv_label" { text = "" } }
-  textbox = { autoresize = yes align = left|nobaseline block "kv_value" { text = "" } }
+  textbox = { autoresize = yes align = left|nobaseline fontsize = 18 block "kv_value" { text = "" } }
+ }
+ type ffpa_sc_v2_sit_cap = flowcontainer {
+  direction = vertical
+  ignoreinvisible = yes
+  margin = { 8 6 }
+  minimumsize = { 164 56 }
+  background = { using = entry_bg_simple }
+  block "cap_content" {}
  }
  type ffpa_sc_v2_sit_side = flowcontainer {
   direction = vertical
   spacing = 4
   ignoreinvisible = yes
+  margin = { 10 8 }
+  minimumsize = { 246 168 }
+  background = { using = entry_bg_simple }
   ffpa_sc_v2_sit_text = { fontsize = 16 block "side_heading" { text = "" } }
+  icon = { size = { 224 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
   flowcontainer = {
    ignoreinvisible = yes
    block "side_visible" { visible = no }
@@ -125,15 +217,15 @@ types ffpa_sc_v2_situation_types {
     block "side_context" {}
     character_portrait_small = { datacontext = "[Country.GetRuler]" visible = "[Character.IsValid]" }
     widget = { size = { 60 30 } small_flag = {} }
-    textbox = { text = "[Country.GetName]" min_width = 100 max_width = 100 multiline = yes autoresize = yes align = left|nobaseline parentanchor = vcenter }
+    textbox = { text = "[Country.GetName]" min_width = 80 max_width = 80 multiline = yes autoresize = yes align = left|nobaseline parentanchor = vcenter }
    }
   }
   ffpa_sc_v2_sit_text = { text = "ffpa_sc_v2_crisis_side_vacant" block "side_empty" { visible = no } }
   ffpa_sc_v2_sit_text = { block "side_title" { text = "" } }
   flowcontainer = {
    spacing = 6
-   textbox = { text = "ffpa_sc_v2_crisis_score" autoresize = yes align = left|nobaseline }
-   textbox = { autoresize = yes align = left|nobaseline block "side_score" { text = "" } }
+   textbox = { text = "ffpa_sc_v2_crisis_score" autoresize = yes align = left|nobaseline parentanchor = vcenter }
+   textbox = { autoresize = yes align = left|nobaseline fontsize = 24 block "side_score" { text = "" } }
   }
   ffpa_sc_v2_sit_text = { block "side_outcome" { text = "" } }
   ffpa_sc_v2_sit_text = { text = "ffpa_sc_v2_crisis_you_are_here" block "side_player" { visible = no } }
