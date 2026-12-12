@@ -165,7 +165,7 @@ def check(roots):
                 objects.append((folder, key, obj))
     for suffix, digest in TECH.items():
         file = ROOT / f"common/technology/technologies/zzzz_ffpa_techres_firefall_{suffix}.txt"
-        assert hashlib.sha256(file.read_bytes()).hexdigest() == digest, file
+        assert hashlib.sha256(file.read_bytes().replace(b'\r\n', b'\n')).hexdigest() == digest, file
         assert all(obj.key.startswith("REPLACE:") for obj in parse(file.read_text(encoding="utf-8-sig"))), file
     assert len(definitions("technology/technologies")) == 14
 

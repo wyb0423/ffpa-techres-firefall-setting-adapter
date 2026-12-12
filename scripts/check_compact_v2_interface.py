@@ -124,9 +124,13 @@ def check(roots):
                     for branch in (n for n in walk(option.value) if n.key == "limit"):
                         check_conditions(branch.value, triggers, chain=(key, "option"))
                         checked += 1
+    for key in ("ztr_is_un_member", "ztr_decolonization_age_active"):
+        assert triggers[key].key == "REPLACE:" + key
     check_conditions(triggers["ztr_is_un_member"].value, triggers)
     speaking = {key for key, obj in events.items() if not any(e.key == "hidden" and e.value == "yes" for e in obj.value)}
     effects = "\n".join(p.read_text() for p in (ROOT / "common/scripted_effects").glob("ffpa_sc_v2_*.txt"))
+    assert effects.count("add_contextless_journal_entry = ffpa_sc_cmf_organization") == 1
+    assert "com_add_interorg_journal_entry" not in effects
     assert speaking == set(re.findall(r"\btrigger_event\s*=\s*(ffpa_sc\.\d+)", effects)) == {f"ffpa_sc.{i}" for i in range(101, 117)}
     opened = {key: e.value.strip('"') for key, obj in events.items() for e in obj.value if e.key == "on_opened_soundeffect"}
     tracks = {"101": "political", "112": "dramatic", "114": "civil", "116": "sadness"}
