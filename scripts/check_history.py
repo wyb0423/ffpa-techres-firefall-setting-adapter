@@ -108,16 +108,20 @@ def check_formation(layers, firefall):
 def check_political_movements(layers, mixed):
     folder = 'common/political_movements'
     patches = script(ROOT / folder / 'zzzzzz_ffpa_history.txt')
-    assert set(patches) == {'INJECT:movement_communist'}
-    movement = patches['INJECT:movement_communist']
-    assert [n.key for n in movement.value] == ['creation_trigger', 'disband_trigger']
-    # Check each visible definition, including CMF's replacement. All other fields are inherited.
+    assert set(patches) == {'REPLACE:movement_communist'}
+    movement = patches['REPLACE:movement_communist']
+    # These singleton triggers cannot be appended by INJECT. Keep the rest of CMF intact.
     upstream = []
     for path in sources(layers, folder).values():
         text = read(path)
         if re.search(r'(?m)^\s*(?:(?:REPLACE|INJECT):)?movement_communist\s*=', text):
             upstream.extend(n for n in parse(text) if n.key.split(':')[-1] == 'movement_communist')
-    assert upstream
+    cmf, = [obj for obj in upstream if obj.key == movement.key]
+    def unaffected(obj):
+        return contents([n for n in obj.value if n.key not in ('creation_trigger', 'disband_trigger')])
+    assert unaffected(movement) == unaffected(cmf)
+    assert all(sum(n.key == key for n in movement.value) == 1
+               for key in ('creation_trigger', 'disband_trigger'))
     history_gate = 'global_var:reform_or_revolution_conclusion'
     for definition in upstream:
         creation = child(definition, 'creation_trigger')
