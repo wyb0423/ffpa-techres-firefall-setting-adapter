@@ -161,6 +161,7 @@ ffpa_sc_v2_inspect_hqs = {
         else = {
             ffpa_sc_v2_read_pm_recon_bank = yes
             global_var:ffpa_sc_hq_recon_bank_host = {
+                ffpa_sc_v2_prepare_bank = yes
                 if = {
                     limit = { ffpa_sc_v2_qualification_1 = no }
                     if = {
@@ -449,6 +450,10 @@ ffpa_sc_v2_build_hq = {
     set_global_variable = { name = ffpa_sc_hq_$K$_host value = this }
     set_global_variable = { name = ffpa_sc_hq_$K$_term_months value = 96 }
     set_variable = { name = ffpa_sc_hq_kind value = $HQ$ }
+    if = {
+        limit = { var:ffpa_sc_hq_kind = 1 }
+        ffpa_sc_v2_prepare_bank = yes
+    }
     set_variable = { name = ffpa_sc_hq_awarded_round value = global_var:ffpa_sc_regular_round }
     set_variable = { name = ffpa_sc_hq_construction_months value = 24 }
     remove_variable = ffpa_sc_hq_opening_handled

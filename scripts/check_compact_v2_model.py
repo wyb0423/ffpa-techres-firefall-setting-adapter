@@ -209,6 +209,8 @@ def headquarters():
         assert w.g["ffpa_sc_bid_candidate_count"] == 1 and w.g["ffpa_sc_bid_candidate_1"] == "host"
         run(w, "build_hq", "host", HQ=str(i), K=kind)
         assert w.g[f"ffpa_sc_hq_{kind}_term_months"] == 96
+        counts = [w.vars["host"].get(f"ffpa_sc_loan_count_{t}") for t in range(1, 7)]
+        assert counts == [0] * 6  # The same country later hosts each of the other HQs.
         assert w.buildings["old_state"] == {"building_ffpa_hq_" + kind}
         assert not test(w, "can_bid", "host", HQ=str(i % 4 + 1))
         w.facts["host"]["capital"] = "new_state"
@@ -221,6 +223,50 @@ def headquarters():
     assert len(bank) == 3 and sum(len(child(g, "production_methods").value) for g in groups.values()) == 12
     for pm in bank:
         assert not any("construction" in n.key for n in walk(definitions("production_methods")[pm.key].value))
+
+
+def bank_capacity():
+    class CheckedBank(dict):
+        def get(self, key, default=None):
+            assert not key.startswith("ffpa_sc_loan_count_") or key in self, key
+            return super().get(key, default)
+
+    for tier, gdp in enumerate((1, 2000000, 10000000, 40000000, 120000000, 400000000), 1):
+        w = World()
+        w.countries = ["bank", "borrower", "next"]
+        w.facts["borrower"].update(gdp=gdp, ffpa_sc_v2_service=True, in_default=False, scaled_debt=0)
+        w.vars["borrower"]["ffpa_sc_loan_months"] = 0
+        assert not test(w, "can_borrow", "borrower")
+        host = "ffpa_sc_hq_recon_bank_host"
+        w.g[host] = "bank"
+        w.vars["bank"] = bank = CheckedBank()
+        key = f"ffpa_sc_loan_count_{tier}"
+        # The button and AI can both evaluate before the first inspection.
+        for _ in range(2):
+            assert test(w, "can_borrow", "borrower") and not bank
+        run(w, "prepare_bank", "bank")
+        assert bank == {f"ffpa_sc_loan_count_{t}": 0 for t in range(1, 7)}
+        for n in (0, 2046, 2047, 2048):
+            bank[key] = n
+            run(w, "prepare_bank", "bank")
+            assert test(w, "can_borrow", "borrower") == (n < 2047)
+            assert bank[key] == n
+        run(w, "borrow", "borrower")
+        assert "cash" not in w.vars["borrower"]
+        bank[key] = 0
+        run(w, "borrow", "borrower")
+        assert bank[key] == 1
+        del bank[key]
+        run(w, "prepare_bank", "bank")
+        assert key not in bank and not test(w, "has_loan_capacity", "bank", TIER=str(tier))
+        assert not test(w, "receives_dividends", "bank")
+        w.g[host] = "next"
+        run(w, "prepare_bank", "next")
+        for _ in range(2):
+            run(w, "reconcile_loans")
+            assert bank[key] == 1 and w.vars["next"][key] == 0
+            assert test(w, "receives_dividends", "bank")
+            assert w.vars["borrower"]["ffpa_sc_loan_bank"] == "bank"
 
 
 def finance():
@@ -494,6 +540,6 @@ def compatibility():
 
 
 if __name__ == "__main__":
-    for scenario in (founding, sanctions, council, ballots, treaty_buyers, ai_relations, headquarters, finance, charter, collapse, situations, compatibility):
+    for scenario in (founding, sanctions, council, ballots, treaty_buyers, ai_relations, headquarters, bank_capacity, finance, charter, collapse, situations, compatibility):
         scenario()
         print("PASS", scenario.__name__)

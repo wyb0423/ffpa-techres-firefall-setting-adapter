@@ -24,12 +24,12 @@ ffpa_sc_v2_can_select_target_2 = {
 ffpa_sc_v2_receives_dividends = {
     has_variable = ffpa_sc_lender
     OR = {
-        var:ffpa_sc_loan_count_1 > 0
-        var:ffpa_sc_loan_count_2 > 0
-        var:ffpa_sc_loan_count_3 > 0
-        var:ffpa_sc_loan_count_4 > 0
-        var:ffpa_sc_loan_count_5 > 0
-        var:ffpa_sc_loan_count_6 > 0
+        AND = { has_variable = ffpa_sc_loan_count_1 var:ffpa_sc_loan_count_1 > 0 }
+        AND = { has_variable = ffpa_sc_loan_count_2 var:ffpa_sc_loan_count_2 > 0 }
+        AND = { has_variable = ffpa_sc_loan_count_3 var:ffpa_sc_loan_count_3 > 0 }
+        AND = { has_variable = ffpa_sc_loan_count_4 var:ffpa_sc_loan_count_4 > 0 }
+        AND = { has_variable = ffpa_sc_loan_count_5 var:ffpa_sc_loan_count_5 > 0 }
+        AND = { has_variable = ffpa_sc_loan_count_6 var:ffpa_sc_loan_count_6 > 0 }
     }
 }
 

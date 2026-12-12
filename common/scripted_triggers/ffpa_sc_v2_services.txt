@@ -6,7 +6,23 @@ ffpa_sc_v2_service = {
     global_var:ffpa_sc_hq_$K$_host ?= { ffpa_sc_v2_retain_$K$ = yes }
 }
 
+# A new host may be queried before its first inspection. A lender with
+# incomplete counters must wait for reconciliation with signed contracts.
+ffpa_sc_v2_has_loan_capacity = {
+    OR = {
+        AND = {
+            NOT = { has_variable = ffpa_sc_lender }
+            NOT = { has_variable = ffpa_sc_loan_count_$TIER$ }
+        }
+        AND = {
+            has_variable = ffpa_sc_loan_count_$TIER$
+            var:ffpa_sc_loan_count_$TIER$ < 2047
+        }
+    }
+}
+
 ffpa_sc_v2_can_borrow = {
+    exists = global_var:ffpa_sc_hq_recon_bank_host
     ffpa_sc_v2_service = { K = recon_bank CD = bank }
     NOT = { this = global_var:ffpa_sc_hq_recon_bank_host }
     var:ffpa_sc_loan_months <= 0
@@ -16,27 +32,27 @@ ffpa_sc_v2_can_borrow = {
     OR = {
         AND = {
             ffpa_sc_v2_gdp_tier = 1
-            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_1 >= 2047 } }
+            global_var:ffpa_sc_hq_recon_bank_host ?= { ffpa_sc_v2_has_loan_capacity = { TIER = 1 } }
         }
         AND = {
             ffpa_sc_v2_gdp_tier = 2
-            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_2 >= 2047 } }
+            global_var:ffpa_sc_hq_recon_bank_host ?= { ffpa_sc_v2_has_loan_capacity = { TIER = 2 } }
         }
         AND = {
             ffpa_sc_v2_gdp_tier = 3
-            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_3 >= 2047 } }
+            global_var:ffpa_sc_hq_recon_bank_host ?= { ffpa_sc_v2_has_loan_capacity = { TIER = 3 } }
         }
         AND = {
             ffpa_sc_v2_gdp_tier = 4
-            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_4 >= 2047 } }
+            global_var:ffpa_sc_hq_recon_bank_host ?= { ffpa_sc_v2_has_loan_capacity = { TIER = 4 } }
         }
         AND = {
             ffpa_sc_v2_gdp_tier = 5
-            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_5 >= 2047 } }
+            global_var:ffpa_sc_hq_recon_bank_host ?= { ffpa_sc_v2_has_loan_capacity = { TIER = 5 } }
         }
         AND = {
             ffpa_sc_v2_gdp_tier = 6
-            global_var:ffpa_sc_hq_recon_bank_host = { NOT = { var:ffpa_sc_loan_count_6 >= 2047 } }
+            global_var:ffpa_sc_hq_recon_bank_host ?= { ffpa_sc_v2_has_loan_capacity = { TIER = 6 } }
         }
     }
 }
