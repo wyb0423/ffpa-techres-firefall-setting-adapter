@@ -722,7 +722,7 @@ ffpa_sc_v2_seat_council = {
     ordered_country = {
         limit = {
             ffpa_sc_member = yes
-            var:ffpa_sc_sanction_months <= 0
+            ffpa_sc_v2_sanctioned = no
         }
         order_by = ffpa_sc_v2_rank_order
         max = 5
@@ -802,7 +802,7 @@ ffpa_sc_v2_refresh_public = {
         limit = {
             OR = {
                 has_variable = ffpa_sc_membership
-                var:ffpa_sc_sanction_months > 0
+                ffpa_sc_v2_sanctioned = yes
                 has_variable = ffpa_sc_modifiers_live
             }
         }
@@ -908,10 +908,10 @@ ffpa_sc_v2_country_tick = {
         change_variable = { name = ffpa_sc_crisis_migration_action_cooldown add = -1 }
     }
     if = {
-        limit = { var:ffpa_sc_sanction_months > 0 }
+        limit = { ffpa_sc_v2_sanctioned = yes }
         change_variable = { name = ffpa_sc_sanction_months add = -1 }
         if = {
-            limit = { var:ffpa_sc_sanction_months = 0 }
+            limit = { ffpa_sc_v2_sanction_clear = yes }
             remove_variable = ffpa_sc_severe_sanction
             ffpa_sc_v2_apply_sanction = yes
         }
@@ -1023,7 +1023,7 @@ ffpa_sc_v2_annual_credibility = {
         limit = {
             ffpa_sc_member = yes
             infamy >= 50
-            var:ffpa_sc_sanction_months = 0
+            ffpa_sc_v2_sanction_clear = yes
         }
         if = {
             limit = { has_variable = ffpa_sc_council_member }
@@ -1053,7 +1053,7 @@ ffpa_sc_v2_refresh_subject = {
             exists = overlord
             has_global_variable = ffpa_sc_founded
             global_var:ffpa_sc_credibility_tier = 2
-            overlord ?= { ffpa_sc_member = yes var:ffpa_sc_sanction_months = 0 }
+            overlord ?= { ffpa_sc_member = yes ffpa_sc_v2_sanction_clear = yes }
         }
         if = {
             limit = { NOT = { has_modifier = ffpa_sc_v2_subject_trade_full_modifier } }
@@ -1072,7 +1072,7 @@ ffpa_sc_v2_refresh_subject = {
             exists = overlord
             has_global_variable = ffpa_sc_founded
             global_var:ffpa_sc_credibility_tier = 2
-            overlord ?= { var:ffpa_sc_sanction_months > 0 }
+            overlord ?= { ffpa_sc_v2_sanctioned = yes }
             global_var:ffpa_sc_hq_maritime_pm != 3
         }
         if = {
@@ -1092,7 +1092,7 @@ ffpa_sc_v2_refresh_subject = {
             exists = overlord
             has_global_variable = ffpa_sc_founded
             global_var:ffpa_sc_credibility_tier = 2
-            overlord ?= { var:ffpa_sc_sanction_months > 0 }
+            overlord ?= { ffpa_sc_v2_sanctioned = yes }
             global_var:ffpa_sc_hq_maritime_pm = 3
         }
         if = {
@@ -1112,7 +1112,7 @@ ffpa_sc_v2_refresh_subject = {
             exists = overlord
             has_global_variable = ffpa_sc_founded
             global_var:ffpa_sc_credibility_tier = 1
-            overlord ?= { ffpa_sc_member = yes var:ffpa_sc_sanction_months = 0 }
+            overlord ?= { ffpa_sc_member = yes ffpa_sc_v2_sanction_clear = yes }
         }
         if = {
             limit = { NOT = { has_modifier = ffpa_sc_v2_subject_trade_mid_modifier } }
@@ -1131,7 +1131,7 @@ ffpa_sc_v2_refresh_subject = {
             exists = overlord
             has_global_variable = ffpa_sc_founded
             global_var:ffpa_sc_credibility_tier = 1
-            overlord ?= { var:ffpa_sc_sanction_months > 0 }
+            overlord ?= { ffpa_sc_v2_sanctioned = yes }
             global_var:ffpa_sc_hq_maritime_pm != 3
         }
         if = {
@@ -1151,7 +1151,7 @@ ffpa_sc_v2_refresh_subject = {
             exists = overlord
             has_global_variable = ffpa_sc_founded
             global_var:ffpa_sc_credibility_tier = 1
-            overlord ?= { var:ffpa_sc_sanction_months > 0 }
+            overlord ?= { ffpa_sc_v2_sanctioned = yes }
             global_var:ffpa_sc_hq_maritime_pm = 3
         }
         if = {
@@ -1173,7 +1173,7 @@ ffpa_sc_v2_fill_vacancies = {
     every_country = {
         limit = {
             ffpa_sc_member = yes
-            var:ffpa_sc_sanction_months <= 0
+            ffpa_sc_v2_sanctioned = no
         }
         change_global_variable = { name = ffpa_sc_seats_due add = 1 }
     }
@@ -1184,40 +1184,40 @@ ffpa_sc_v2_fill_vacancies = {
                     global_var:ffpa_sc_seats_due >= 1
                     OR = {
     NOT = { exists = global_var:ffpa_sc_council_1 }
-    NOT = { global_var:ffpa_sc_council_1 ?= { ffpa_sc_member = yes has_variable = ffpa_sc_council_member var:ffpa_sc_sanction_months = 0 } }
+    NOT = { global_var:ffpa_sc_council_1 ?= { ffpa_sc_member = yes has_variable = ffpa_sc_council_member ffpa_sc_v2_sanction_clear = yes } }
 }
                 }
                 AND = {
                     global_var:ffpa_sc_seats_due >= 2
                     OR = {
     NOT = { exists = global_var:ffpa_sc_council_2 }
-    NOT = { global_var:ffpa_sc_council_2 ?= { ffpa_sc_member = yes has_variable = ffpa_sc_council_member var:ffpa_sc_sanction_months = 0 } }
+    NOT = { global_var:ffpa_sc_council_2 ?= { ffpa_sc_member = yes has_variable = ffpa_sc_council_member ffpa_sc_v2_sanction_clear = yes } }
 }
                 }
                 AND = {
                     global_var:ffpa_sc_seats_due >= 3
                     OR = {
     NOT = { exists = global_var:ffpa_sc_council_3 }
-    NOT = { global_var:ffpa_sc_council_3 ?= { ffpa_sc_member = yes has_variable = ffpa_sc_council_member var:ffpa_sc_sanction_months = 0 } }
+    NOT = { global_var:ffpa_sc_council_3 ?= { ffpa_sc_member = yes has_variable = ffpa_sc_council_member ffpa_sc_v2_sanction_clear = yes } }
 }
                 }
                 AND = {
                     global_var:ffpa_sc_seats_due >= 4
                     OR = {
     NOT = { exists = global_var:ffpa_sc_council_4 }
-    NOT = { global_var:ffpa_sc_council_4 ?= { ffpa_sc_member = yes has_variable = ffpa_sc_council_member var:ffpa_sc_sanction_months = 0 } }
+    NOT = { global_var:ffpa_sc_council_4 ?= { ffpa_sc_member = yes has_variable = ffpa_sc_council_member ffpa_sc_v2_sanction_clear = yes } }
 }
                 }
                 AND = {
                     global_var:ffpa_sc_seats_due >= 5
                     OR = {
     NOT = { exists = global_var:ffpa_sc_council_5 }
-    NOT = { global_var:ffpa_sc_council_5 ?= { ffpa_sc_member = yes has_variable = ffpa_sc_council_member var:ffpa_sc_sanction_months = 0 } }
+    NOT = { global_var:ffpa_sc_council_5 ?= { ffpa_sc_member = yes has_variable = ffpa_sc_council_member ffpa_sc_v2_sanction_clear = yes } }
 }
                 }
                 any_country = {
                     has_variable = ffpa_sc_council_member
-                    var:ffpa_sc_sanction_months > 0
+                    ffpa_sc_v2_sanctioned = yes
                 }
             }
         }

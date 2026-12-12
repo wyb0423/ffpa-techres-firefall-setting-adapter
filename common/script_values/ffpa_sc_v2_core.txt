@@ -73,7 +73,7 @@ ffpa_sc_v2_weight = {
     }
     if = {
         limit = {
-            var:ffpa_sc_sanction_months > 0
+            ffpa_sc_v2_sanctioned = yes
             global_var:ffpa_sc_credibility_tier > 0
         }
         multiply = 0.5

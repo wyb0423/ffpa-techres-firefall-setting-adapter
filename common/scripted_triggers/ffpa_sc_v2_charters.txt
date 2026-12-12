@@ -235,7 +235,7 @@ ffpa_sc_v2_migration_right_reforming = {
 
 ffpa_sc_v2_security_left_aligned = {
     infamy < 25
-    var:ffpa_sc_sanction_months = 0
+    ffpa_sc_v2_sanction_clear = yes
 }
 
 ffpa_sc_v2_security_left_opposed = { infamy >= 35 }

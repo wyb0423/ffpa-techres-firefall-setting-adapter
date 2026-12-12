@@ -225,7 +225,7 @@ REPLACE:embargo = {
 		propose_score = {
 			value = 10
 			if = {
-				limit = { ffpa_sc_member = yes global_var:ffpa_sc_credibility_tier > 0 scope:target_country = { var:ffpa_sc_sanction_months > 0 } }
+				limit = { ffpa_sc_member = yes global_var:ffpa_sc_credibility_tier > 0 scope:target_country = { ffpa_sc_v2_sanctioned = yes } }
 				add = 100
 			}
 
@@ -264,7 +264,7 @@ REPLACE:embargo = {
 				}
 			}
 			OR = {
-				AND = { ffpa_sc_member = yes global_var:ffpa_sc_credibility_tier > 0 scope:target_country = { var:ffpa_sc_sanction_months > 0 } }
+				AND = { ffpa_sc_member = yes global_var:ffpa_sc_credibility_tier > 0 scope:target_country = { ffpa_sc_v2_sanctioned = yes } }
 				scope:target_country.relations:root <= relations_threshold:hostile
 				scope:target_country.infamy >= infamy_threshold:pariah
 				scope:target_country = {

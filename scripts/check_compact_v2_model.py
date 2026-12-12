@@ -314,6 +314,40 @@ def charter():
         assert test(w, axis + "_reforming", c) == expected, (axis, current, proposal)
 
 
+def sanctions():
+    key = "ffpa_sc_sanction_months"
+
+    class CheckedVariables(dict):
+        def get(self, name, default=None):
+            assert name != key or name in self, "Reading missing sanction months"
+            return super().get(name, default)
+
+    tick = [n for n in body("scripted_effects", V2 + "country_tick")
+            if n.key == "if" and any(t.key == "change_variable" and child(t, "name").value == key
+                                     for t in n.value)]
+    assert len(tick) == 1
+    for months in (None, -1, 0, 1, 2, 96):
+        w = World()
+        w.vars["target"] = state = CheckedVariables()
+        if months is not None:
+            state[key] = months
+        original = state.copy()
+        assert test(w, "emergency_target_2", "target") == (months is not None and months > 0)
+        assert test(w, "sanction_clear", "target") == (months in (None, 0))
+        assert state == original
+        stub(w, "apply_sanction")
+        state["ffpa_sc_severe_sanction"] = 1
+        w.execute(tick, "target")
+        assert (key in state) == (months is not None)
+        if months is not None:
+            assert state[key] == (months - 1 if months > 0 else months)
+        assert ("ffpa_sc_severe_sanction" in state) == (months != 1)
+        assert w.calls.count((V2 + "apply_sanction", "target")) == int(months == 1)
+        if months == 1:
+            w.execute(tick, "target")
+            assert state[key] == 0 and w.calls.count((V2 + "apply_sanction", "target")) == 1
+
+
 def council():
     w = World()
     w.countries = ["overlord", "subject", "peer"]
@@ -460,6 +494,6 @@ def compatibility():
 
 
 if __name__ == "__main__":
-    for scenario in (founding, council, ballots, treaty_buyers, ai_relations, headquarters, finance, charter, collapse, situations, compatibility):
+    for scenario in (founding, sanctions, council, ballots, treaty_buyers, ai_relations, headquarters, finance, charter, collapse, situations, compatibility):
         scenario()
         print("PASS", scenario.__name__)

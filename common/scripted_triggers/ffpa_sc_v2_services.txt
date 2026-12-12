@@ -1,6 +1,6 @@
 ffpa_sc_v2_service = {
     ffpa_sc_member = yes
-    var:ffpa_sc_sanction_months <= 0
+    ffpa_sc_v2_sanctioned = no
     global_var:ffpa_sc_credibility_tier > 0
     var:ffpa_sc_$CD$_action_cooldown <= 0
     global_var:ffpa_sc_hq_$K$_host ?= { ffpa_sc_v2_retain_$K$ = yes }

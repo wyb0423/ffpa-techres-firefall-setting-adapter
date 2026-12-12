@@ -214,7 +214,7 @@ ffpa_sc_v2_apply_charters = {
     if = {
         limit = {
             ffpa_sc_member = yes
-            var:ffpa_sc_sanction_months = 0
+            ffpa_sc_v2_sanction_clear = yes
         }
         ffpa_sc_v2_scale_modifier = { ID = member }
     }

@@ -1,3 +1,17 @@
+# Countries outside the Compact and old saves may have no sanction clock.
+ffpa_sc_v2_sanctioned = {
+    has_variable = ffpa_sc_sanction_months
+    var:ffpa_sc_sanction_months > 0
+}
+
+# Preserve exact-zero gates separately from the non-positive gates.
+ffpa_sc_v2_sanction_clear = {
+    OR = {
+        NOT = { has_variable = ffpa_sc_sanction_months }
+        var:ffpa_sc_sanction_months ?= 0
+    }
+}
+
 ffpa_sc_v2_aggressor = {
     is_at_war = yes
     any_diplomatic_play = {
@@ -26,16 +40,16 @@ ffpa_sc_v2_emergency_target_1 = {
         ffpa_sc_member = yes
         ffpa_sc_v2_major = yes
     }
-    var:ffpa_sc_sanction_months <= 0
+    ffpa_sc_v2_sanctioned = no
     ffpa_sc_v2_liable = yes
 }
 
-ffpa_sc_v2_emergency_target_2 = { var:ffpa_sc_sanction_months > 0 }
+ffpa_sc_v2_emergency_target_2 = { ffpa_sc_v2_sanctioned = yes }
 
 ffpa_sc_v2_can_emergency = {
     ffpa_sc_operational = yes
     has_variable = ffpa_sc_council_member
-    var:ffpa_sc_sanction_months = 0
+    ffpa_sc_v2_sanction_clear = yes
     var:ffpa_sc_emergency_cooldown = 0
     NOT = { has_global_variable = ffpa_sc_emergency_ballot_open }
     NOT = { has_global_variable = ffpa_sc_emergency_settled_this_month }
@@ -55,7 +69,7 @@ ffpa_sc_v2_can_hegemony = {
     NOT = { has_variable = ffpa_sc_hegemony_active }
     OR = {
         ffpa_sc_member = no
-        var:ffpa_sc_sanction_months > 0
+        ffpa_sc_v2_sanctioned = yes
     }
 }
 
@@ -65,7 +79,7 @@ ffpa_sc_v2_can_end_hegemony = {
 }
 
 ffpa_sc_v2_can_sanction_response = {
-    var:ffpa_sc_sanction_months > 0
+    ffpa_sc_v2_sanctioned = yes
     this = scope:ffpa_sc_event_target
     scope:ffpa_sc_event_round = var:ffpa_sc_sanction_round
     NOT = { has_variable = ffpa_sc_sanction_answered }

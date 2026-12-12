@@ -8,7 +8,7 @@ ffpa_sc_v2_qualification_1 = {
 
 ffpa_sc_v2_retain_recon_bank = {
     ffpa_sc_member = yes
-    var:ffpa_sc_sanction_months <= 0
+    ffpa_sc_v2_sanctioned = no
     var:ffpa_sc_hq_kind = 1
     exists = capital
     capital = global_var:ffpa_sc_hq_recon_bank_state
@@ -29,7 +29,7 @@ ffpa_sc_v2_qualification_2 = {
 
 ffpa_sc_v2_retain_academy = {
     ffpa_sc_member = yes
-    var:ffpa_sc_sanction_months <= 0
+    ffpa_sc_v2_sanctioned = no
     var:ffpa_sc_hq_kind = 2
     exists = capital
     capital = global_var:ffpa_sc_hq_academy_state
@@ -58,7 +58,7 @@ ffpa_sc_v2_qualification_3 = {
 
 ffpa_sc_v2_retain_health = {
     ffpa_sc_member = yes
-    var:ffpa_sc_sanction_months <= 0
+    ffpa_sc_v2_sanctioned = no
     var:ffpa_sc_hq_kind = 3
     exists = capital
     capital = global_var:ffpa_sc_hq_health_state
@@ -78,7 +78,7 @@ ffpa_sc_v2_qualification_4 = {
 
 ffpa_sc_v2_retain_maritime = {
     ffpa_sc_member = yes
-    var:ffpa_sc_sanction_months <= 0
+    ffpa_sc_v2_sanctioned = no
     var:ffpa_sc_hq_kind = 4
     exists = capital
     capital = global_var:ffpa_sc_hq_maritime_state
@@ -89,7 +89,7 @@ ffpa_sc_v2_retain_maritime = {
 
 ffpa_sc_v2_can_bid = {
     ffpa_sc_member = yes
-    var:ffpa_sc_sanction_months <= 0
+    ffpa_sc_v2_sanctioned = no
     OR = {
         var:ffpa_sc_hq_kind = 0
         var:ffpa_sc_hq_kind = $HQ$

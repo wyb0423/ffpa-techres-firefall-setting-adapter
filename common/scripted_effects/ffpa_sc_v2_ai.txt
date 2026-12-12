@@ -769,7 +769,7 @@ ffpa_sc_v2_ai_quarter = {
             limit = {
                 ffpa_sc_v2_major = yes
                 OR = {
-                    var:ffpa_sc_sanction_months > 0
+                    ffpa_sc_v2_sanctioned = yes
                     AND = {
                         infamy >= 50
                         global_var:ffpa_sc_credibility < 50
