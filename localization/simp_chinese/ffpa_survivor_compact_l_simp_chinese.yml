@@ -323,7 +323,7 @@
  ffpa_sc_tt_v2_found_eligible:0 "我国为拥有首都的独立国家，且不属于分散政权、革命政权或分裂政权。"
  ffpa_sc_tt_v2_found_rank:0 "我国位列主要强国或列强。"
  ffpa_sc_tt_v2_found_cooldown:0 "重建冷却须归零（剩余 #V [GetGlobalVariable('ffpa_sc_rebuild_cooldown').GetValue|0]#! 个月）。"
- ffpa_sc_tt_v2_found_countries:0 "至少 12 个合格独立国家已研究$international_organizations$（#V [GetGlobalVariable('ffpa_sc_eligible_tech_count').GetValue|0]#!/12）。"
+ ffpa_sc_tt_v2_found_countries:0 "至少 15 个合格独立国家已研究$international_organizations$（#V [GetGlobalVariable('ffpa_sc_eligible_tech_count').GetValue|0]#!/15）。"
  ffpa_sc_tt_v2_found_majors:0 "其中至少 3 个国家位列主要强国或列强（#V [GetGlobalVariable('ffpa_sc_eligible_major_count').GetValue|0]#!/3）。"
  ffpa_sc_tt_v2_founded:0 "幸存者协定已正式成立。"
  ffpa_sc_tt_v2_hq_choice:0 "本国为相关常设总部当前东道国，且该总部抉择窗口尚未处理。"

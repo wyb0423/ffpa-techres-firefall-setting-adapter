@@ -24,21 +24,21 @@ def founding():
     stub(w, "initialize", "init_country", "country_tick", "reconcile_loans", "found")
     decision = definitions("decisions")[V2 + "found_decision"]
     possible = child(decision, "possible").value
-    for i in range(13):
+    for i in range(16):
         c = f"country{i}"
         w.countries.append(c)
-        w.facts[c].update(ffpa_sc_eligible=True, has_technology_researched=i < 11,
+        w.facts[c].update(ffpa_sc_eligible=True, has_technology_researched=i < 14,
                           ffpa_sc_v2_major=i < 3, prestige=i, is_ai=True)
     run(w, "count_founders")
-    assert w.g["ffpa_sc_eligible_tech_count"] == 11 and w.g["ffpa_sc_eligible_major_count"] == 3
+    assert w.g["ffpa_sc_eligible_tech_count"] == 14 and w.g["ffpa_sc_eligible_major_count"] == 3
     assert not w.test(possible, "country0")
-    w.facts["country11"]["has_technology_researched"] = True
+    w.facts["country14"]["has_technology_researched"] = True
     w.facts["country2"]["ffpa_sc_v2_major"] = False
     run(w, "monthly")
-    assert w.g["ffpa_sc_eligible_tech_count"] == 12 and w.g["ffpa_sc_eligible_major_count"] == 2
+    assert w.g["ffpa_sc_eligible_tech_count"] == 15 and w.g["ffpa_sc_eligible_major_count"] == 2
     assert not w.test(possible, "country0") and w.g["ffpa_sc_founding_ready_months"] == 0
     w.facts["country2"]["ffpa_sc_v2_major"] = True
-    w.facts["country12"]["ffpa_sc_v2_major"] = True
+    w.facts["country15"]["ffpa_sc_v2_major"] = True
     w.facts["country1"].update(is_ai=False, prestige=100)
     for month in range(2, 7):
         w.date = month
@@ -46,14 +46,14 @@ def founding():
         run(w, "monthly")
         assert w.g["ffpa_sc_founding_ready_months"] == month - 1
     assert w.test(possible, "country1")
-    assert not w.test(possible, "country11") and not w.test(possible, "country12")
+    assert not w.test(possible, "country14") and not w.test(possible, "country15")
     assert not any(name == V2 + "found" for name, _ in w.calls)
 
-    w.facts["country11"]["ffpa_sc_eligible"] = False
+    w.facts["country14"]["ffpa_sc_eligible"] = False
     w.date = 7
     run(w, "monthly")
     assert not w.test(possible, "country1") and w.g["ffpa_sc_founding_ready_months"] == 0
-    w.facts["country11"]["ffpa_sc_eligible"] = True
+    w.facts["country14"]["ffpa_sc_eligible"] = True
     for month in range(1, 7):
         w.date += 1
         run(w, "monthly")
@@ -66,7 +66,7 @@ def founding():
     run(w, "monthly")
     assert not w.test(possible, "country0") and w.g["ffpa_sc_founding_ready_months"] == 0
     weight = child(definitions("technology/technologies")["international_organizations"], "ai_weight").value
-    assert w.number(weight, "country0") == 4 and w.number(weight, "country11") == 1
+    assert w.number(weight, "country0") == 4 and w.number(weight, "country14") == 1
     w.g["ffpa_sc_founded"] = 1
     assert w.number(weight, "country0") == 1
 

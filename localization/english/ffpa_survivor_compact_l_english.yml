@@ -323,7 +323,7 @@
  ffpa_sc_tt_v2_found_eligible:0 "Our country is independent, has a capital, and is neither decentralized, revolutionary, nor secessionist."
  ffpa_sc_tt_v2_found_rank:0 "Our country ranks as a Major Power or Great Power."
  ffpa_sc_tt_v2_found_cooldown:0 "The rebuild cooldown must expire (#V [GetGlobalVariable('ffpa_sc_rebuild_cooldown').GetValue|0]#! months remaining)."
- ffpa_sc_tt_v2_found_countries:0 "At least 12 eligible independent countries have researched $international_organizations$ (#V [GetGlobalVariable('ffpa_sc_eligible_tech_count').GetValue|0]#!/12)."
+ ffpa_sc_tt_v2_found_countries:0 "At least 15 eligible independent countries have researched $international_organizations$ (#V [GetGlobalVariable('ffpa_sc_eligible_tech_count').GetValue|0]#!/15)."
  ffpa_sc_tt_v2_found_majors:0 "At least 3 of these countries rank as Major Powers or Great Powers (#V [GetGlobalVariable('ffpa_sc_eligible_major_count').GetValue|0]#!/3)."
  ffpa_sc_tt_v2_founded:0 "The Survivors Compact has been founded."
  ffpa_sc_tt_v2_hq_choice:0 "Must be the current host of the relevant headquarters with this decision still pending."
