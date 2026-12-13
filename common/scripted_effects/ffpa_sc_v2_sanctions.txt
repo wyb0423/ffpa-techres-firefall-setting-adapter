@@ -51,14 +51,11 @@ ffpa_sc_v2_emergency_tick = {
                 save_scope_as = ffpa_sc_event_target
                 if = {
                     limit = { global_var:ffpa_sc_emergency_kind = 1 }
-                    set_variable = { name = ffpa_sc_sanction_months value = 60 }
-                    set_variable = { name = ffpa_sc_sanction_round value = global_var:ffpa_sc_emergency_round }
-                    remove_variable = ffpa_sc_sanction_answered
+                    ffpa_sc_v2_begin_sanction = yes
                     change_global_variable = { name = ffpa_sc_credibility add = 15 }
                 }
                 else = {
-                    set_variable = { name = ffpa_sc_sanction_months value = 0 }
-                    remove_variable = ffpa_sc_severe_sanction
+                    ffpa_sc_v2_reset_sanction = yes
                 }
                 ffpa_sc_v2_apply_sanction = yes
             }
@@ -126,6 +123,78 @@ ffpa_sc_v2_cancel_target_motion = {
             global_var:ffpa_sc_emergency_target ?= this
         }
         ffpa_sc_v2_cancel_emergency = yes
+    }
+}
+
+# Shared state cleanup. Callers refresh the country or apply sanctions once after the transition.
+ffpa_sc_v2_reset_sanction = {
+    set_variable = { name = ffpa_sc_sanction_months value = 0 }
+    remove_variable = ffpa_sc_severe_sanction
+    remove_variable = ffpa_sc_sanction_clean_months
+    remove_variable = ffpa_sc_sanction_reason
+    remove_variable = ffpa_sc_sanction_round
+    remove_variable = ffpa_sc_sanction_answered
+}
+
+# Keep one reason at passage for the report. A clean month requires ALL grounds to be absent.
+ffpa_sc_v2_begin_sanction = {
+    ffpa_sc_v2_reset_sanction = yes
+    set_variable = { name = ffpa_sc_sanction_months value = 60 }
+    set_variable = { name = ffpa_sc_sanction_round value = global_var:ffpa_sc_emergency_round }
+    set_variable = { name = ffpa_sc_sanction_clean_months value = 0 }
+    if = {
+        limit = { has_variable = ffpa_sc_hq_breach }
+        set_variable = { name = ffpa_sc_sanction_reason value = 1 }
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_aggressor = yes }
+        set_variable = { name = ffpa_sc_sanction_reason value = 2 }
+    }
+    else_if = {
+        limit = { infamy >= 50 }
+        set_variable = { name = ffpa_sc_sanction_reason value = 3 }
+    }
+    else = { set_variable = { name = ffpa_sc_sanction_reason value = 4 } }
+}
+
+ffpa_sc_v2_tick_sanction = {
+    if = {
+        limit = { ffpa_sc_v2_sanctioned = yes }
+        change_variable = { name = ffpa_sc_sanction_months add = -1 }
+        if = {
+            limit = {
+                NOT = { has_variable = ffpa_sc_severe_sanction }
+                ffpa_sc_member = yes
+                ffpa_sc_v2_sanctioned = yes
+            }
+            if = {
+                limit = { ffpa_sc_v2_liable = yes }
+                set_variable = { name = ffpa_sc_sanction_clean_months value = 0 }
+            }
+            else = {
+                if = {
+                    limit = { NOT = { has_variable = ffpa_sc_sanction_clean_months } }
+                    set_variable = { name = ffpa_sc_sanction_clean_months value = 0 }
+                }
+                change_variable = { name = ffpa_sc_sanction_clean_months add = 1 }
+                if = {
+                    limit = { var:ffpa_sc_sanction_clean_months >= 6 }
+                    set_variable = { name = ffpa_sc_sanction_months value = 0 }
+                }
+            }
+        }
+        if = {
+            limit = {
+                OR = {
+                    ffpa_sc_v2_sanction_clear = yes
+                    ffpa_sc_member = no
+                }
+            }
+            ffpa_sc_v2_cancel_target_motion = yes
+            ffpa_sc_v2_reset_sanction = yes
+            ffpa_sc_v2_apply_sanction = yes
+            set_global_variable = ffpa_sc_roster_dirty
+        }
     }
 }
 

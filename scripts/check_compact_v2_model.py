@@ -543,6 +543,7 @@ def hegemony():
         run(world, "declare_hegemony", "claimant")
         assert world.facts["council"]["relations"]["claimant"] == -25
         assert world.test(child(bonus, "limit").value, "council")
+        assert not test(world, "sanctioned", "claimant")
         assert ("ffpa_sc_leave_cooldown_months" in world.vars["claimant"]) == member
         world.facts["council"]["ffpa_sc_member"] = False
         assert not world.test(child(bonus, "limit").value, "council")
@@ -639,10 +640,7 @@ def sanctions():
             assert name != key or name in self, "Reading missing sanction months"
             return super().get(name, default)
 
-    tick = [n for n in body("scripted_effects", V2 + "country_tick")
-            if n.key == "if" and any(t.key == "change_variable" and child(t, "name").value == key
-                                     for t in n.value)]
-    assert len(tick) == 1
+    assert sum(n.key == V2 + "tick_sanction" for n in body("scripted_effects", V2 + "country_tick")) == 1
     for months in (None, -1, 0, 1, 2, 96):
         w = World()
         w.facts["target"]["ffpa_sc_member"] = True
@@ -655,15 +653,67 @@ def sanctions():
         assert state == original
         stub(w, "apply_sanction")
         state["ffpa_sc_severe_sanction"] = 1
-        w.execute(tick, "target")
+        run(w, "tick_sanction", "target")
         assert (key in state) == (months is not None)
         if months is not None:
             assert state[key] == (months - 1 if months > 0 else months)
         assert ("ffpa_sc_severe_sanction" in state) == (months != 1)
         assert w.calls.count((V2 + "apply_sanction", "target")) == int(months == 1)
         if months == 1:
-            w.execute(tick, "target")
+            run(w, "tick_sanction", "target")
             assert state[key] == 0 and w.calls.count((V2 + "apply_sanction", "target")) == 1
+
+
+def sanction_expiry():
+    w = World()
+    c = "target"
+    w.countries = [c]
+    w.g.update(ffpa_sc_founded=1, ffpa_sc_member_count=3, ffpa_sc_credibility_tier=2,
+               ffpa_sc_emergency_round=3, ffpa_sc_charter_security=-1)
+    state, facts = w.vars[c], w.facts[c]
+    state["ffpa_sc_membership"] = 1
+    facts.update(ffpa_sc_eligible=True, is_at_war=False, infamy=35, ffpa_sc_v2_major=False)
+    run(w, "begin_sanction", c)
+    run(w, "apply_sanction", c)
+    state["ffpa_sc_sanction_answered"] = 1
+    assert state["ffpa_sc_sanction_reason"] == 4
+    for ground in ("infamy", "war", "breach", "none"):
+        facts["infamy"] = 34.99
+        facts["ffpa_sc_v2_aggressor"] = False
+        state.pop("ffpa_sc_hq_breach", None)
+        for m in range(1, 6):
+            run(w, "tick_sanction", c)
+            assert state["ffpa_sc_sanction_clean_months"] == m and w.mods[c]
+        if ground == "infamy":
+            facts["infamy"] = 35
+        elif ground == "war":
+            facts["ffpa_sc_v2_aggressor"] = True
+        elif ground == "breach":
+            state["ffpa_sc_hq_breach"] = 1
+        run(w, "tick_sanction", c)
+        if ground != "none":
+            assert state["ffpa_sc_sanction_clean_months"] == 0
+            assert state["ffpa_sc_sanction_reason"] == 4
+    assert not w.mods[c] and state["ffpa_sc_sanction_months"] == 0 and w.g["ffpa_sc_roster_dirty"]
+    assert not any("sanction" in k and k != "ffpa_sc_sanction_months" for k in state)
+    facts["infamy"] = 55
+    run(w, "begin_sanction", c)
+    assert state["ffpa_sc_sanction_reason"] == 3
+    for _ in range(59):
+        run(w, "tick_sanction", c)
+    assert state["ffpa_sc_sanction_months"] == 1
+    run(w, "tick_sanction", c)
+    assert not test(w, "sanctioned", c)
+    facts["infamy"] = 0
+    state.update(ffpa_sc_sanction_months=96, ffpa_sc_severe_sanction=1)
+    for _ in range(6):
+        run(w, "tick_sanction", c)
+    assert state["ffpa_sc_sanction_months"] == 90 and "ffpa_sc_sanction_clean_months" not in state
+    run(w, "apply_sanction", c)
+    assert V2 + "containment_full_normal_modifier" in w.mods[c]
+    stub(w, "apply_charters", "refresh_ballot")
+    run(w, "remove_member", c)
+    assert not w.mods[c] and state["ffpa_sc_sanction_months"] == 0 and "ffpa_sc_severe_sanction" not in state
 
 
 def council():
@@ -812,7 +862,7 @@ def compatibility():
 
 
 if __name__ == "__main__":
-    for scenario in (founding, emergency_review, sanction_targets, sanctions, council, ballots, ballot_journal, treaty_buyers, ai_relations,
+    for scenario in (founding, emergency_review, sanction_targets, sanctions, sanction_expiry, council, ballots, ballot_journal, treaty_buyers, ai_relations,
                      headquarters, bank_capacity, finance, charter, compliance_drive, withdrawal, hegemony,
                      collapse, situations, compatibility):
         scenario()

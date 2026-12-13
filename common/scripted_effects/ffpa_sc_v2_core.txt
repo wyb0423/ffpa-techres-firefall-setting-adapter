@@ -600,6 +600,7 @@ ffpa_sc_v2_leave = {
 
 ffpa_sc_v2_remove_member = {
     ffpa_sc_v2_cancel_target_motion = yes
+    ffpa_sc_v2_reset_sanction = yes
     remove_variable = ffpa_sc_v2_national_ref
     remove_variable = ffpa_sc_agenda_menu
     remove_variable = ffpa_sc_certify_menu
@@ -977,15 +978,7 @@ ffpa_sc_v2_country_tick = {
         limit = { var:ffpa_sc_crisis_migration_action_cooldown > 0 }
         change_variable = { name = ffpa_sc_crisis_migration_action_cooldown add = -1 }
     }
-    if = {
-        limit = { ffpa_sc_v2_sanctioned = yes }
-        change_variable = { name = ffpa_sc_sanction_months add = -1 }
-        if = {
-            limit = { ffpa_sc_v2_sanction_clear = yes }
-            remove_variable = ffpa_sc_severe_sanction
-            ffpa_sc_v2_apply_sanction = yes
-        }
-    }
+    ffpa_sc_v2_tick_sanction = yes
     ffpa_sc_v2_loan_tick = yes
     if = {
         limit = {
