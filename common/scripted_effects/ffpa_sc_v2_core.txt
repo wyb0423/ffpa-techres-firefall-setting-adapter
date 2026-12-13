@@ -599,6 +599,7 @@ ffpa_sc_v2_leave = {
 }
 
 ffpa_sc_v2_remove_member = {
+    ffpa_sc_v2_cancel_target_motion = yes
     remove_variable = ffpa_sc_v2_national_ref
     remove_variable = ffpa_sc_agenda_menu
     remove_variable = ffpa_sc_certify_menu

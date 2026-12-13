@@ -82,6 +82,7 @@ def ballots():
          "crisis_tick", "refresh_public", "collapse_tick", "recount_agenda", "ai_vote_regular",
          "ai_vote_emergency", "verify_regular_articles", "verify_emergency_articles", "seat_council",
          "membership_changed", "diagnose_market")
+    w.facts["con"].update(infamy=50, ffpa_sc_v2_major=False)
     w.facts["pro"]["ffpa_sc_v2_can_emergency"] = True
     for month in range(1, 127):
         w.date = month
@@ -547,6 +548,58 @@ def hegemony():
         assert not world.test(child(bonus, "limit").value, "council")
 
 
+def emergency_review():
+    for case in ("passed", "lift", "departed", "ineligible", "no_liability", "no_quorum",
+                 "superseded", "expired_lift", "missing", "rejected"):
+        w = World()
+        w.countries = ["pro", "target"]
+        w.g.update(ffpa_sc_founded=1, ffpa_sc_member_count=2, ffpa_sc_credibility=70,
+                   ffpa_sc_credibility_tier=2, ffpa_sc_charter_security=0)
+        for c in w.countries:
+            w.facts[c].update(ffpa_sc_eligible=True, ffpa_sc_v2_major=True, infamy=50,
+                              is_ai=False, is_at_war=False)
+            w.vars[c].update(ffpa_sc_membership=1, ffpa_sc_diplo_weight=10)
+        w.vars["pro"].update(ffpa_sc_council_member=1, ffpa_sc_emergency_cooldown=0)
+        stub(w, "ai_vote_emergency", "membership_changed", "verify_emergency_articles", "refresh_country")
+        target = w.vars["target"]
+        lift = case in ("lift", "expired_lift")
+        if lift:
+            target["ffpa_sc_sanction_months"] = 24
+        run(w, "start_emergency", "pro", KIND="2" if lift else "1", TARGET="target")
+        assert w.g["ffpa_sc_emergency_months_left"] == 3
+        for _ in range(2):
+            run(w, "emergency_tick")
+        w.g.update(ffpa_sc_crisis_hegemony_active=1, ffpa_sc_crisis_hegemony_right="target",
+                   ffpa_sc_crisis_hegemony_score=50)
+        stub(w, "update_crisis_bar")
+        if case == "departed":
+            run(w, "remove_member", "target")
+        if case == "ineligible":
+            w.facts["target"]["ffpa_sc_eligible"] = False
+        if case == "no_liability":
+            w.facts["target"]["infamy"] = 49
+        if case == "no_quorum":
+            w.g["ffpa_sc_member_count"] = 1
+        if case == "superseded":
+            target.update(ffpa_sc_sanction_months=91, ffpa_sc_severe_sanction=1)
+        if case == "expired_lift":
+            target["ffpa_sc_sanction_months"] = 0
+        if case == "missing":
+            del w.g["ffpa_sc_emergency_target"]
+        if case == "rejected":
+            target["ffpa_sc_emergency_vote"] = -1
+        if case != "departed":
+            run(w, "emergency_tick")
+        assert "ffpa_sc_emergency_ballot_open" not in w.g and "ffpa_sc_emergency_target" not in w.g
+        assert all("ffpa_sc_emergency_eligible" not in w.vars[c] for c in w.countries)
+        assert w.g["ffpa_sc_last_emergency_result"] == {"passed": 1, "lift": 1, "rejected": -1}.get(case, 2)
+        assert target.get("ffpa_sc_sanction_months", 0) == {"passed": 60, "superseded": 91}.get(case, 0)
+        assert w.g["ffpa_sc_credibility"] == (85 if case == "passed" else 70)
+        assert w.g["ffpa_sc_crisis_hegemony_score"] == {"passed": 54, "lift": 46, "rejected": 46}.get(case, 50)
+        assert w.events == ([("ffpa_sc.111", "target")] if case == "passed" else [])
+        assert w.facts["pro"].get("relations", {}) == ({"target": -30} if case == "passed" else {})
+
+
 def sanction_targets():
     w = World()
     w.g.update(ffpa_sc_founded=1, ffpa_sc_credibility_tier=2)
@@ -759,7 +812,7 @@ def compatibility():
 
 
 if __name__ == "__main__":
-    for scenario in (founding, sanction_targets, sanctions, council, ballots, ballot_journal, treaty_buyers, ai_relations,
+    for scenario in (founding, emergency_review, sanction_targets, sanctions, council, ballots, ballot_journal, treaty_buyers, ai_relations,
                      headquarters, bank_capacity, finance, charter, compliance_drive, withdrawal, hegemony,
                      collapse, situations, compatibility):
         scenario()

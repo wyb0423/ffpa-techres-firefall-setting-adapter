@@ -27,10 +27,17 @@ ffpa_sc_v2_emergency_tick = {
     if = {
         limit = {
             OR = {
-                global_var:ffpa_sc_emergency_months_left <= 0
                 NOT = { exists = global_var:ffpa_sc_emergency_target }
+                AND = {
+                    global_var:ffpa_sc_emergency_months_left <= 0
+                    ffpa_sc_v2_valid_emergency = no
+                }
             }
         }
+        ffpa_sc_v2_cancel_emergency = yes
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_emergency_months_left <= 0 }
         ffpa_sc_v2_tally = { TRACK = emergency }
         set_global_variable = { name = ffpa_sc_last_emergency_kind value = global_var:ffpa_sc_emergency_kind }
         set_global_variable = { name = ffpa_sc_last_emergency_result value = -1 }
@@ -85,17 +92,40 @@ ffpa_sc_v2_emergency_tick = {
             }
             ffpa_sc_v2_update_crisis_bar = { CRISIS = hegemony }
         }
-        remove_global_variable = ffpa_sc_emergency_ballot_open
-        set_global_variable = ffpa_sc_emergency_settled_this_month
-        remove_global_variable = ffpa_sc_emergency_target
-        remove_global_variable = ffpa_sc_emergency_proposer
-        set_global_variable = { name = ffpa_sc_emergency_kind value = 0 }
-        set_global_variable = { name = ffpa_sc_emergency_months_left value = 0 }
-        every_country = {
-            limit = { has_variable = ffpa_sc_emergency_eligible }
-            ffpa_sc_v2_clear_voter = { TRACK = emergency }
-        }
+        ffpa_sc_v2_close_emergency = yes
         ffpa_sc_v2_membership_changed = yes
+    }
+}
+
+ffpa_sc_v2_close_emergency = {
+    remove_global_variable = ffpa_sc_emergency_ballot_open
+    set_global_variable = ffpa_sc_emergency_settled_this_month
+    remove_global_variable = ffpa_sc_emergency_target
+    remove_global_variable = ffpa_sc_emergency_proposer
+    set_global_variable = { name = ffpa_sc_emergency_kind value = 0 }
+    set_global_variable = { name = ffpa_sc_emergency_months_left value = 0 }
+    every_country = {
+        limit = { has_variable = ffpa_sc_emergency_eligible }
+        ffpa_sc_v2_clear_voter = { TRACK = emergency }
+    }
+    remove_global_variable = ffpa_sc_emergency_start_stamp
+    ffpa_sc_v2_reset_tally = { TRACK = emergency }
+}
+
+# Cancellation is neither a rejection nor a victory for either crisis camp.
+ffpa_sc_v2_cancel_emergency = {
+    set_global_variable = { name = ffpa_sc_last_emergency_kind value = global_var:ffpa_sc_emergency_kind }
+    set_global_variable = { name = ffpa_sc_last_emergency_result value = 2 }
+    ffpa_sc_v2_close_emergency = yes
+}
+
+ffpa_sc_v2_cancel_target_motion = {
+    if = {
+        limit = {
+            ffpa_sc_v2_open_emergency = yes
+            global_var:ffpa_sc_emergency_target ?= this
+        }
+        ffpa_sc_v2_cancel_emergency = yes
     }
 }
 

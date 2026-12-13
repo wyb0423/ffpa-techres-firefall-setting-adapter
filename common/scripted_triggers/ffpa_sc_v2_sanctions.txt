@@ -61,6 +61,23 @@ ffpa_sc_v2_can_emergency = {
     $TARGET$ = { ffpa_sc_v2_emergency_target_$KIND$ = yes }
 }
 
+# Recheck the motion, not the sponsor's opening cooldown or council seat.
+ffpa_sc_v2_valid_emergency = {
+    ffpa_sc_v2_open_emergency = yes
+    ffpa_sc_operational = yes
+    exists = global_var:ffpa_sc_emergency_target
+    OR = {
+        AND = {
+            global_var:ffpa_sc_emergency_kind = 1
+            global_var:ffpa_sc_emergency_target ?= { ffpa_sc_v2_emergency_target_1 = yes }
+        }
+        AND = {
+            global_var:ffpa_sc_emergency_kind = 2
+            global_var:ffpa_sc_emergency_target ?= { ffpa_sc_v2_emergency_target_2 = yes }
+        }
+    }
+}
+
 ffpa_sc_v2_can_hegemony = {
     trigger_if = {
         limit = { exists = scope:ffpa_sc_event_epoch }

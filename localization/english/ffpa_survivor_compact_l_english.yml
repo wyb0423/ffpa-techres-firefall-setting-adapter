@@ -471,6 +471,7 @@
  ffpa_sc_v2_motion_12:0 "HQ Bidding: International Maritime & Trade Chamber HQ"
  ffpa_sc_v2_result_none:0 "Last Settlement: #lore None Recorded#!"
  ffpa_sc_v2_result_passed:0 "Last Settlement: #P Motion Passed#!"
+ ffpa_sc_v2_result_cancelled:0 "Last motion cancelled because its requirements were no longer met"
  ffpa_sc_v2_result_failed:0 "Last Settlement: #N Motion Rejected#!"
  ffpa_sc_v2_result_hq_awarded:0 "Last Settlement: #P Headquarters Awarded#!"
  ffpa_sc_v2_result_hq_unawarded:0 "Last Settlement: #yellow Headquarters Bid Unresolved#!"

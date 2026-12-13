@@ -572,6 +572,13 @@ ffpa_sc_v2_emergency_result_text = {
     text = {
         trigger = {
             has_global_variable = ffpa_sc_last_emergency_result
+            global_var:ffpa_sc_last_emergency_result = 2
+        }
+        localization_key = ffpa_sc_v2_result_cancelled
+    }
+    text = {
+        trigger = {
+            has_global_variable = ffpa_sc_last_emergency_result
             global_var:ffpa_sc_last_emergency_result = 1
         }
         localization_key = ffpa_sc_v2_result_passed

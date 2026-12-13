@@ -471,6 +471,7 @@
  ffpa_sc_v2_motion_12:0 "常设总部竞标：国际海事与商贸院总部"
  ffpa_sc_v2_result_none:0 "上轮结算：#lore 尚无记录#!"
  ffpa_sc_v2_result_passed:0 "上轮结算：#P 议案获得通过#!"
+ ffpa_sc_v2_result_cancelled:0 "上轮动议因条件失效而撤销"
  ffpa_sc_v2_result_failed:0 "上轮结算：#N 议案遭到否决#!"
  ffpa_sc_v2_result_hq_awarded:0 "上轮结算：#P 常设总部已成功授标#!"
  ffpa_sc_v2_result_hq_unawarded:0 "上轮结算：#yellow 常设总部流标空缺#!"
