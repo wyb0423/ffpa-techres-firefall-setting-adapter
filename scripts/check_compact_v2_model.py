@@ -664,6 +664,31 @@ def sanctions():
             assert state[key] == 0 and w.calls.count((V2 + "apply_sanction", "target")) == 1
 
 
+def sanction_wars():
+    w = World()
+    w.g.update(ffpa_sc_founded=1, ffpa_sc_charter_security=0, ffpa_sc_emergency_round=3)
+    w.countries = ["actor", "defender"]
+    w.facts["actor"].update(ffpa_sc_member=True, is_at_war=True, any_diplomatic_play=["play"])
+    for infamy, initiator, war, member, expected in (
+        (24.99, "actor", True, True, False),
+        (25, "actor", True, True, True),
+        (25, "defender", True, True, False),
+        (25, "actor", False, True, False),
+        (25, "actor", True, False, False),
+    ):
+        w.facts["actor"]["infamy"] = infamy
+        w.facts["defender"]["ffpa_sc_member"] = member
+        w.facts["play"].update(prev="actor", initiator=initiator, is_war=war, target="defender")
+        assert test(w, "emergency_target_1", "actor") == expected
+        if expected:
+            run(w, "begin_sanction", "actor")
+            assert w.vars["actor"]["ffpa_sc_sanction_reason"] == 2
+            run(w, "reset_sanction", "actor")
+    w.vars["actor"]["ffpa_sc_hq_breach"] = 1
+    run(w, "begin_sanction", "actor")
+    assert w.vars["actor"]["ffpa_sc_sanction_reason"] == 1
+
+
 def sanction_expiry():
     w = World()
     c = "target"
@@ -912,7 +937,8 @@ def compatibility():
 
 
 if __name__ == "__main__":
-    for scenario in (founding, emergency_review, sanction_targets, sanctions, sanction_expiry, council, ballots, ballot_journal, treaty_buyers, ai_relations,
+    for scenario in (founding, emergency_review, sanction_targets, sanctions, sanction_wars, sanction_expiry,
+                     council, ballots, ballot_journal, treaty_buyers, ai_relations,
                      headquarters, bank_capacity, finance, charter, compliance_drive, withdrawal, hegemony,
                      collapse, situations, sanction_migration, compatibility):
         scenario()

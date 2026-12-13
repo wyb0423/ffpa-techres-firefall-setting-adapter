@@ -92,7 +92,7 @@ class World:
         if k == "save_temporary_scope_as":
             self.scopes[v] = c
             return True
-        if k in ("any_scope_treaty", "any_scope_article"):
+        if k in ("any_scope_treaty", "any_scope_article", "any_diplomatic_play"):
             return any(self.test(v, obj) for obj in self.facts[c].get(k, ()))
         if k == "has_type": return self.facts[c]["has_type"] == v
         if k == "binds": return self.number(v, c) in self.facts[c]["parties"]
@@ -118,7 +118,7 @@ class World:
         if k in definitions("scripted_triggers"):
             return self.test(body("scripted_triggers", k, arguments(v)), c) == (v != "no")
         if n.op == "?=" and not self.exists(k, c): return False
-        if isinstance(v, list) and (k in self.countries or k == "capital" or k.startswith(("var:", "global_var:", "scope:"))) and not any(x.key == "value" for x in v):
+        if isinstance(v, list) and (k in self.countries or k in ("capital", "target") or k.startswith(("var:", "global_var:", "scope:"))) and not any(x.key == "value" for x in v):
             return self.test(v, self.number(k, c))
         return COMPARE[n.op](self.number(k, c), self.number(v, c))
 

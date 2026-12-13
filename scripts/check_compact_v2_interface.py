@@ -24,6 +24,39 @@ def check_crisis_visibility(sguis):
         assert (state.test(strip, "player"), state.test(timer, "player")) == expected, (tier, months, warning)
 
 
+def check_sanction_report(sguis):
+    w = World()
+    c = "player"
+    visible = child(sguis["ffpa_sc_v2_show_sanction_report"], "is_shown").value
+    loc = definitions("customizable_localization")
+
+    def label(field):
+        branches = loc[f"ffpa_sc_v2_sanction_{field}_text"].value
+        return next(child(n, "localization_key").value for n in branches
+                    if n.key == "text" and w.test(child(n, "trigger").value, c))
+
+    for member, months, severe, reason, clean, expected in (
+        (False, 30, False, None, None, None), (True, None, False, None, None, None),
+        (True, 0, False, 2, 0, None), (True, 96, True, None, None, ("crisis", "crisis")),
+        (True, 18, False, None, None, ("legacy", "legacy")),
+        (True, 18, False, None, 0, ("legacy", "regular")),
+        *((True, 55, False, i, 5, (str(i), "regular")) for i in range(1, 5)),
+    ):
+        w.facts[c]["ffpa_sc_member"] = member
+        state = w.vars[c] = {}
+        for name, value in (("months", months), ("reason", reason), ("clean_months", clean)):
+            if value is not None:
+                state["ffpa_sc_sanction_" + name] = value
+        if severe:
+            state["ffpa_sc_severe_sanction"] = 1
+        before = state.copy()
+        assert w.test(visible, c) == bool(expected)
+        for i, field in enumerate(("reason", "term")):
+            key = f"{field}_{expected[i]}" if expected else "inactive"
+            assert label(field) == "ffpa_sc_v2_sanction_" + key
+        assert state == before
+
+
 def check_conditions(nodes, triggers, protected=False, tooltip=False, chain=()):
     values = definitions("script_values")
     for node in nodes:
@@ -74,6 +107,7 @@ def check(roots):
     }
     definitions_sgui = definitions("scripted_guis")
     check_crisis_visibility(definitions_sgui)
+    check_sanction_report(definitions_sgui)
     assert refs["GetCustom"] == definitions("customizable_localization").keys()
     assert refs["GetScriptedGui"] == definitions_sgui.keys()
     assert refs["GetTimedModifier"] <= definitions("static_modifiers").keys()

@@ -14,11 +14,13 @@ flowcontainer = {
  flowcontainer = {
   direction = vertical
   spacing = 4
+  ignoreinvisible = yes
   margin = { 10 8 }
   background = { using = entry_bg_simple }
   ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_global_status_text')]" tooltip = "ffpa_sc_v2_credibility_bar_tt" }
   icon = { size = { 484 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
   ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_country_status_text')]" }
+  ffpa_sc_v2_sanction_report = {}
  }
  flowcontainer = {
   spacing = 4
@@ -82,7 +84,7 @@ flowcontainer = {
   }
   ffpa_sc_v2_regular_tally = {}
   ffpa_sc_v2_divider = {}
-  ffpa_sc_v2_title = { text = "ffpa_sc_v2_emergency_title" }
+  ffpa_sc_v2_title = { text = "ffpa_sc_v2_emergency_title" tooltip = "ffpa_sc_v2_sanction_rules_tt" }
   flowcontainer = {
    direction = vertical
    spacing = 4
@@ -211,7 +213,7 @@ flowcontainer = {
  background = { using = dark_area }
  ffpa_sc_v2_text = { visible = "[GetScriptedGui('ffpa_sc_v2_regular_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_regular_deadline" }
  ffpa_sc_v2_regular_tally = {}
- ffpa_sc_v2_title = { visible = "[GetScriptedGui('ffpa_sc_v2_emergency_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_emergency_title" }
+ ffpa_sc_v2_title = { visible = "[GetScriptedGui('ffpa_sc_v2_emergency_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_emergency_title" tooltip = "ffpa_sc_v2_sanction_rules_tt" }
  ffpa_sc_v2_emergency_tally = {}
 }
 
@@ -223,6 +225,7 @@ flowcontainer = {
  margin = { 8 8 }
  background = { using = dark_area }
  ffpa_sc_v2_to_ballot = {}
+ ffpa_sc_v2_sanction_report = {}
  ffpa_sc_v2_title = { text = "ffpa_sc_v2_service_heading" tooltip = "ffpa_sc_v2_credibility_bar_tt" }
  ffpa_sc_v2_text = { text = "ffpa_sc_v2_loan_preview" tooltip = "ffpa_sc_v2_borrow_button_desc" }
  ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_loan_tier_text')]" }
@@ -376,6 +379,13 @@ types ffpa_sc_v2_detail_types {
   multiline = yes
   autoresize = yes
   align = left|nobaseline
+ }
+ type ffpa_sc_v2_sanction_report = flowcontainer {
+  direction = vertical
+  spacing = 3
+  visible = "[GetScriptedGui('ffpa_sc_v2_show_sanction_report').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_sanction_reason_text')]" tooltip = "ffpa_sc_v2_sanction_rules_tt" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_sanction_term_text')]" tooltip = "ffpa_sc_v2_sanction_rules_tt" }
  }
  type ffpa_sc_v2_label = textbox {
   autoresize = yes

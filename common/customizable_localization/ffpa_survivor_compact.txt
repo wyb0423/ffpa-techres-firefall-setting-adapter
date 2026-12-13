@@ -56,6 +56,60 @@ ffpa_sc_v2_global_status_text = {
     }
 }
 
+ffpa_sc_v2_sanction_reason_text = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_member_sanctioned = no }
+        localization_key = ffpa_sc_v2_sanction_inactive
+    }
+    text = {
+        trigger = { has_variable = ffpa_sc_severe_sanction }
+        localization_key = ffpa_sc_v2_sanction_reason_crisis
+    }
+    text = {
+        trigger = { var:ffpa_sc_sanction_reason ?= 1 }
+        localization_key = ffpa_sc_v2_sanction_reason_1
+    }
+    text = {
+        trigger = { var:ffpa_sc_sanction_reason ?= 2 }
+        localization_key = ffpa_sc_v2_sanction_reason_2
+    }
+    text = {
+        trigger = { var:ffpa_sc_sanction_reason ?= 3 }
+        localization_key = ffpa_sc_v2_sanction_reason_3
+    }
+    text = {
+        trigger = { var:ffpa_sc_sanction_reason ?= 4 }
+        localization_key = ffpa_sc_v2_sanction_reason_4
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_sanction_reason_legacy
+    }
+}
+
+ffpa_sc_v2_sanction_term_text = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_member_sanctioned = no }
+        localization_key = ffpa_sc_v2_sanction_inactive
+    }
+    text = {
+        trigger = { has_variable = ffpa_sc_severe_sanction }
+        localization_key = ffpa_sc_v2_sanction_term_crisis
+    }
+    text = {
+        trigger = { has_variable = ffpa_sc_sanction_clean_months }
+        localization_key = ffpa_sc_v2_sanction_term_regular
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_sanction_term_legacy
+    }
+}
+
 ffpa_sc_v2_country_status_text = {
     type = country
     random_valid = no

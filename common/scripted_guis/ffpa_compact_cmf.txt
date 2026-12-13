@@ -1,4 +1,9 @@
 # Use IsShown with a country root. Reference slots belong to the global cache.
+ffpa_sc_v2_show_sanction_report = {
+    scope = country
+    is_shown = { ffpa_sc_v2_member_sanctioned = yes }
+}
+
 ffpa_sc_v2_council_1_present = {
     scope = country
     is_shown = { exists = global_var:ffpa_sc_council_1 }
