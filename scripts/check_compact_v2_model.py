@@ -498,10 +498,11 @@ def withdrawal():
                 assert ("ffpa_sc_hq_breach" in state) == (term > 0)
                 assert world.mods["host"].get(V2 + "hq_breach_modifier", 0) == (24 if term else 0)
                 if action != "leave":
+                    assert test(world, "emergency_target_1", "host") == (term > 0)
                     assert "ffpa_sc_leave_cooldown_months" not in state and "ffpa_sc_membership" in state
                     assert V2 + "withdrawal_fallout_modifier" not in world.mods["host"]
                     continue
-                assert test(world, "emergency_target_1", "host") == (term > 0)
+                assert not test(world, "emergency_target_1", "host")
                 assert world.mods["host"][V2 + "withdrawal_fallout_modifier"] == 48
                 assert [world.facts[name].get("relations", {}).get("host", 0)
                         for name in world.countries] == [0, -25, -15, 0, 0]
@@ -546,6 +547,37 @@ def hegemony():
         assert not world.test(child(bonus, "limit").value, "council")
 
 
+def sanction_targets():
+    w = World()
+    w.g.update(ffpa_sc_founded=1, ffpa_sc_credibility_tier=2)
+    c = "target"
+    w.facts[c].update(ffpa_sc_eligible=True, ffpa_sc_v2_major=True, is_at_war=False)
+    for member in (False, True):
+        if member:
+            w.vars[c]["ffpa_sc_membership"] = 1
+        for axis, minimum in ((0, 50), (1, 50), (-1, 35)):
+            w.g["ffpa_sc_charter_security"] = axis
+            for infamy in (minimum - 0.01, minimum, 100):
+                w.facts[c]["infamy"] = infamy
+                assert test(w, "emergency_target_1", c) == (member and infamy >= minimum)
+        w.facts[c]["infamy"] = 0
+        w.vars[c]["ffpa_sc_hq_breach"] = 1
+        assert test(w, "emergency_target_1", c) == member
+        w.vars[c].pop("ffpa_sc_hq_breach")
+        w.vars[c]["ffpa_sc_sanction_months"] = 60
+        assert test(w, "emergency_target_2", c) == member
+        run(w, "apply_sanction", c)
+        assert bool(w.mods[c]) == member
+        w.vars[c].pop("ffpa_sc_sanction_months")
+        w.g.update(ffpa_sc_crisis_hegemony_right=c, ffpa_sc_crisis_hegemony_score=50)
+        stub(w, "membership_changed", "close_crisis", "withdraw_drive")
+        run(w, "finish_hegemony")
+        assert w.vars[c].get("ffpa_sc_sanction_months", 0) == (96 if member else 0)
+        assert ("ffpa_sc_severe_sanction" in w.vars[c]) == member
+    assert not any(n.key == "add_modifier" and "subject_sanction" in child(n, "name").value
+                   for n in walk(body("scripted_effects", V2 + "refresh_subject")))
+
+
 def sanctions():
     key = "ffpa_sc_sanction_months"
 
@@ -560,6 +592,7 @@ def sanctions():
     assert len(tick) == 1
     for months in (None, -1, 0, 1, 2, 96):
         w = World()
+        w.facts["target"]["ffpa_sc_member"] = True
         w.vars["target"] = state = CheckedVariables()
         if months is not None:
             state[key] = months
@@ -726,7 +759,7 @@ def compatibility():
 
 
 if __name__ == "__main__":
-    for scenario in (founding, sanctions, council, ballots, ballot_journal, treaty_buyers, ai_relations,
+    for scenario in (founding, sanction_targets, sanctions, council, ballots, ballot_journal, treaty_buyers, ai_relations,
                      headquarters, bank_capacity, finance, charter, compliance_drive, withdrawal, hegemony,
                      collapse, situations, compatibility):
         scenario()

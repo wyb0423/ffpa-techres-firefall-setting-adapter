@@ -66,8 +66,7 @@ ffpa_sc_v2_country_status_text = {
     text = {
         trigger = {
             has_variable = ffpa_sc_hegemony_active
-            has_variable = ffpa_sc_sanction_months
-            var:ffpa_sc_sanction_months > 0
+            ffpa_sc_v2_member_sanctioned = yes
         }
         localization_key = ffpa_sc_v2_country_hegemony_sanctioned
     }
@@ -77,8 +76,7 @@ ffpa_sc_v2_country_status_text = {
     }
     text = {
         trigger = {
-            has_variable = ffpa_sc_sanction_months
-            var:ffpa_sc_sanction_months > 0
+            ffpa_sc_v2_member_sanctioned = yes
         }
         localization_key = ffpa_sc_v2_country_sanctioned
     }

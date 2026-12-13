@@ -106,8 +106,7 @@ ffpa_sc_v2_apply_sanction = {
     }
     if = {
         limit = {
-            ffpa_sc_v2_sanctioned = yes
-            has_global_variable = ffpa_sc_founded
+            ffpa_sc_v2_member_sanctioned = yes
             global_var:ffpa_sc_credibility_tier = 2
             global_var:ffpa_sc_hq_maritime_pm != 3
             NOT = { has_variable = ffpa_sc_severe_sanction }
@@ -125,8 +124,7 @@ ffpa_sc_v2_apply_sanction = {
     }
     if = {
         limit = {
-            ffpa_sc_v2_sanctioned = yes
-            has_global_variable = ffpa_sc_founded
+            ffpa_sc_v2_member_sanctioned = yes
             global_var:ffpa_sc_credibility_tier = 2
             global_var:ffpa_sc_hq_maritime_pm = 3
             NOT = { has_variable = ffpa_sc_severe_sanction }
@@ -144,8 +142,7 @@ ffpa_sc_v2_apply_sanction = {
     }
     if = {
         limit = {
-            ffpa_sc_v2_sanctioned = yes
-            has_global_variable = ffpa_sc_founded
+            ffpa_sc_v2_member_sanctioned = yes
             global_var:ffpa_sc_credibility_tier = 1
             global_var:ffpa_sc_hq_maritime_pm != 3
             NOT = { has_variable = ffpa_sc_severe_sanction }
@@ -163,8 +160,7 @@ ffpa_sc_v2_apply_sanction = {
     }
     if = {
         limit = {
-            ffpa_sc_v2_sanctioned = yes
-            has_global_variable = ffpa_sc_founded
+            ffpa_sc_v2_member_sanctioned = yes
             global_var:ffpa_sc_credibility_tier = 1
             global_var:ffpa_sc_hq_maritime_pm = 3
             NOT = { has_variable = ffpa_sc_severe_sanction }
@@ -182,8 +178,7 @@ ffpa_sc_v2_apply_sanction = {
     }
     if = {
         limit = {
-            ffpa_sc_v2_sanctioned = yes
-            has_global_variable = ffpa_sc_founded
+            ffpa_sc_v2_member_sanctioned = yes
             global_var:ffpa_sc_credibility_tier = 2
             global_var:ffpa_sc_hq_maritime_pm != 3
             has_variable = ffpa_sc_severe_sanction
@@ -201,8 +196,7 @@ ffpa_sc_v2_apply_sanction = {
     }
     if = {
         limit = {
-            ffpa_sc_v2_sanctioned = yes
-            has_global_variable = ffpa_sc_founded
+            ffpa_sc_v2_member_sanctioned = yes
             global_var:ffpa_sc_credibility_tier = 2
             global_var:ffpa_sc_hq_maritime_pm = 3
             has_variable = ffpa_sc_severe_sanction
@@ -220,8 +214,7 @@ ffpa_sc_v2_apply_sanction = {
     }
     if = {
         limit = {
-            ffpa_sc_v2_sanctioned = yes
-            has_global_variable = ffpa_sc_founded
+            ffpa_sc_v2_member_sanctioned = yes
             global_var:ffpa_sc_credibility_tier = 1
             global_var:ffpa_sc_hq_maritime_pm != 3
             has_variable = ffpa_sc_severe_sanction
@@ -239,8 +232,7 @@ ffpa_sc_v2_apply_sanction = {
     }
     if = {
         limit = {
-            ffpa_sc_v2_sanctioned = yes
-            has_global_variable = ffpa_sc_founded
+            ffpa_sc_v2_member_sanctioned = yes
             global_var:ffpa_sc_credibility_tier = 1
             global_var:ffpa_sc_hq_maritime_pm = 3
             has_variable = ffpa_sc_severe_sanction

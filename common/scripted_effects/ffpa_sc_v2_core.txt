@@ -1140,46 +1140,6 @@ ffpa_sc_v2_refresh_subject = {
         limit = {
             exists = overlord
             has_global_variable = ffpa_sc_founded
-            global_var:ffpa_sc_credibility_tier = 2
-            overlord ?= { ffpa_sc_v2_sanctioned = yes }
-            global_var:ffpa_sc_hq_maritime_pm != 3
-        }
-        if = {
-            limit = { NOT = { has_modifier = ffpa_sc_v2_subject_sanction_full_normal_modifier } }
-            add_modifier = { name = ffpa_sc_v2_subject_sanction_full_normal_modifier }
-        }
-        set_variable = ffpa_sc_subject_exposure
-    }
-    else = {
-        if = {
-            limit = { has_modifier = ffpa_sc_v2_subject_sanction_full_normal_modifier }
-            remove_modifier = ffpa_sc_v2_subject_sanction_full_normal_modifier
-        }
-    }
-    if = {
-        limit = {
-            exists = overlord
-            has_global_variable = ffpa_sc_founded
-            global_var:ffpa_sc_credibility_tier = 2
-            overlord ?= { ffpa_sc_v2_sanctioned = yes }
-            global_var:ffpa_sc_hq_maritime_pm = 3
-        }
-        if = {
-            limit = { NOT = { has_modifier = ffpa_sc_v2_subject_sanction_full_enforced_modifier } }
-            add_modifier = { name = ffpa_sc_v2_subject_sanction_full_enforced_modifier }
-        }
-        set_variable = ffpa_sc_subject_exposure
-    }
-    else = {
-        if = {
-            limit = { has_modifier = ffpa_sc_v2_subject_sanction_full_enforced_modifier }
-            remove_modifier = ffpa_sc_v2_subject_sanction_full_enforced_modifier
-        }
-    }
-    if = {
-        limit = {
-            exists = overlord
-            has_global_variable = ffpa_sc_founded
             global_var:ffpa_sc_credibility_tier = 1
             overlord ?= { ffpa_sc_member = yes ffpa_sc_v2_sanction_clear = yes }
         }
@@ -1193,46 +1153,6 @@ ffpa_sc_v2_refresh_subject = {
         if = {
             limit = { has_modifier = ffpa_sc_v2_subject_trade_mid_modifier }
             remove_modifier = ffpa_sc_v2_subject_trade_mid_modifier
-        }
-    }
-    if = {
-        limit = {
-            exists = overlord
-            has_global_variable = ffpa_sc_founded
-            global_var:ffpa_sc_credibility_tier = 1
-            overlord ?= { ffpa_sc_v2_sanctioned = yes }
-            global_var:ffpa_sc_hq_maritime_pm != 3
-        }
-        if = {
-            limit = { NOT = { has_modifier = ffpa_sc_v2_subject_sanction_mid_normal_modifier } }
-            add_modifier = { name = ffpa_sc_v2_subject_sanction_mid_normal_modifier }
-        }
-        set_variable = ffpa_sc_subject_exposure
-    }
-    else = {
-        if = {
-            limit = { has_modifier = ffpa_sc_v2_subject_sanction_mid_normal_modifier }
-            remove_modifier = ffpa_sc_v2_subject_sanction_mid_normal_modifier
-        }
-    }
-    if = {
-        limit = {
-            exists = overlord
-            has_global_variable = ffpa_sc_founded
-            global_var:ffpa_sc_credibility_tier = 1
-            overlord ?= { ffpa_sc_v2_sanctioned = yes }
-            global_var:ffpa_sc_hq_maritime_pm = 3
-        }
-        if = {
-            limit = { NOT = { has_modifier = ffpa_sc_v2_subject_sanction_mid_enforced_modifier } }
-            add_modifier = { name = ffpa_sc_v2_subject_sanction_mid_enforced_modifier }
-        }
-        set_variable = ffpa_sc_subject_exposure
-    }
-    else = {
-        if = {
-            limit = { has_modifier = ffpa_sc_v2_subject_sanction_mid_enforced_modifier }
-            remove_modifier = ffpa_sc_v2_subject_sanction_mid_enforced_modifier
         }
     }
 }

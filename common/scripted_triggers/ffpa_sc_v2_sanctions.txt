@@ -4,6 +4,12 @@ ffpa_sc_v2_sanctioned = {
     var:ffpa_sc_sanction_months > 0
 }
 
+# The raw clock also exists on old non-member saves. Only members can be sanctioned.
+ffpa_sc_v2_member_sanctioned = {
+    ffpa_sc_v2_sanctioned = yes
+    ffpa_sc_member = yes
+}
+
 # Preserve exact-zero gates separately from the non-positive gates.
 ffpa_sc_v2_sanction_clear = {
     OR = {
@@ -35,20 +41,16 @@ ffpa_sc_v2_liable = {
 }
 
 ffpa_sc_v2_emergency_target_1 = {
-    ffpa_sc_eligible = yes
-    OR = {
-        ffpa_sc_member = yes
-        ffpa_sc_v2_major = yes
-        has_variable = ffpa_sc_hq_breach
-    }
+    ffpa_sc_member = yes
     ffpa_sc_v2_sanctioned = no
     ffpa_sc_v2_liable = yes
 }
 
-ffpa_sc_v2_emergency_target_2 = { ffpa_sc_v2_sanctioned = yes }
+ffpa_sc_v2_emergency_target_2 = { ffpa_sc_v2_member_sanctioned = yes }
 
 ffpa_sc_v2_can_emergency = {
     ffpa_sc_operational = yes
+    ffpa_sc_member = yes
     has_variable = ffpa_sc_council_member
     ffpa_sc_v2_sanction_clear = yes
     var:ffpa_sc_emergency_cooldown = 0
@@ -80,7 +82,9 @@ ffpa_sc_v2_can_end_hegemony = {
 }
 
 ffpa_sc_v2_can_sanction_response = {
-    ffpa_sc_v2_sanctioned = yes
+    ffpa_sc_v2_member_sanctioned = yes
+    NOT = { has_variable = ffpa_sc_severe_sanction }
+    has_variable = ffpa_sc_sanction_round
     this = scope:ffpa_sc_event_target
     scope:ffpa_sc_event_round = var:ffpa_sc_sanction_round
     NOT = { has_variable = ffpa_sc_sanction_answered }
