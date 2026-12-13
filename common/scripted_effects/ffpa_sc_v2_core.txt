@@ -341,7 +341,10 @@ ffpa_sc_v2_init_country = {
         set_variable = { name = ffpa_sc_endorsement value = 0 }
         set_variable = { name = ffpa_sc_bid_choice value = 0 }
         set_variable = { name = ffpa_sc_bid_effective_choice value = 0 }
-        set_variable = { name = ffpa_sc_sanction_months value = 0 }
+        if = {
+            limit = { NOT = { has_variable = ffpa_sc_sanction_months } }
+            set_variable = { name = ffpa_sc_sanction_months value = 0 }
+        }
         set_variable = { name = ffpa_sc_emergency_cooldown value = 0 }
         set_variable = { name = ffpa_sc_hegemony_months value = 0 }
         set_variable = { name = ffpa_sc_reform_cooldown value = 0 }
@@ -477,6 +480,7 @@ ffpa_sc_v2_initialize = {
     if = {
         limit = { NOT = { has_global_variable = ffpa_sc_v2_state_ready } }
         set_global_variable = ffpa_sc_v2_state_ready
+        set_global_variable = ffpa_sc_member_sanctions_migrated
         ffpa_sc_v2_reset_session = yes
         set_global_variable = { name = ffpa_sc_rebuild_cooldown value = 0 }
         set_global_variable = { name = ffpa_sc_epoch value = 0 }
@@ -490,6 +494,11 @@ ffpa_sc_v2_initialize = {
         set_global_variable = { name = ffpa_sc_crisis_migration_cooldown value = 0 }
         every_country = { ffpa_sc_v2_init_country = yes }
         ffpa_sc_v2_count_founders = yes
+    }
+    else_if = {
+        limit = { NOT = { has_global_variable = ffpa_sc_member_sanctions_migrated } }
+        ffpa_sc_v2_migrate_sanctions = yes
+        set_global_variable = ffpa_sc_member_sanctions_migrated
     }
 }
 

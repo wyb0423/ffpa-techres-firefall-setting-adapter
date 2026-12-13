@@ -840,6 +840,56 @@ def situations():
             assert not any(w.vars[c][prefix + "_side"] for c in w.countries)
 
 
+def sanction_migration():
+    for valid in (False, True):
+        w = World()
+        w.g.update(ffpa_sc_v2_state_ready=1, ffpa_sc_v2_schema=1, ffpa_sc_founded=1, ffpa_sc_epoch=1,
+                   ffpa_sc_member_count=2, ffpa_sc_age_months=168, ffpa_sc_credibility_tier=2,
+                   ffpa_sc_emergency_ballot_open=1, ffpa_sc_emergency_months_left=2,
+                   ffpa_sc_emergency_kind=2 if valid else 1,
+                   ffpa_sc_emergency_target="member" if valid else "outside",
+                   ffpa_sc_ballot_open=1, ffpa_sc_regular_month=37)
+        w.countries = ["outside", "subject", "host", "member", "severe", "orphan"]
+        for c in w.countries:
+            w.facts[c]["ffpa_sc_eligible"] = c != "subject"
+            w.vars[c].update(ffpa_sc_emergency_eligible=1, ffpa_sc_regular_eligible=1)
+        w.vars["host"].update(ffpa_sc_target_1="outside", ffpa_sc_target_2="member")
+        w.vars["outside"].update(ffpa_sc_sanction_months=30, ffpa_sc_sanction_round=11,
+                                 ffpa_sc_sanction_answered=1, ffpa_sc_loan_months=18)
+        w.vars["host"].update(ffpa_sc_sanction_months=24, ffpa_sc_hq_breach=1,
+                              ffpa_sc_hegemony_active=1, ffpa_sc_severe_sanction=1)
+        w.vars["member"].update(ffpa_sc_membership=1, ffpa_sc_sanction_months=41, ffpa_sc_sanction_round=9)
+        w.vars["severe"].update(ffpa_sc_membership=1, ffpa_sc_sanction_months=81, ffpa_sc_severe_sanction=1)
+        w.mods["outside"][V2 + "sanction_full_normal_modifier"] = 0
+        w.mods["host"].update(ffpa_sc_v2_containment_mid_enforced_modifier=0, ffpa_sc_v2_hq_breach_modifier=12)
+        w.mods["orphan"][V2 + "sanction_mid_normal_modifier"] = 0
+        for tier in ("full", "mid"):
+            for mode in ("normal", "enforced"):
+                w.mods["subject"][V2 + f"subject_sanction_{tier}_{mode}_modifier"] = 0
+        run(w, "initialize")
+        assert all(not w.mods[c] for c in ("outside", "subject", "orphan"))
+        assert w.mods["host"] == {V2 + "hq_breach_modifier": 12}
+        assert w.vars["host"]["ffpa_sc_hegemony_active"] and w.vars["host"]["ffpa_sc_hq_breach"]
+        assert not any("sanction" in k and v for c in ("outside", "host") for k, v in w.vars[c].items())
+        assert "ffpa_sc_target_1" not in w.vars["host"] and w.vars["host"]["ffpa_sc_target_2"] == "member"
+        assert w.vars["outside"]["ffpa_sc_loan_months"] == 18
+        assert w.vars["member"]["ffpa_sc_sanction_months"] == 41
+        assert w.vars["member"]["ffpa_sc_sanction_clean_months"] == 0
+        assert w.vars["severe"]["ffpa_sc_sanction_months"] == 81
+        assert w.vars["severe"]["ffpa_sc_severe_sanction"] and "ffpa_sc_sanction_clean_months" not in w.vars["severe"]
+        assert ("ffpa_sc_emergency_ballot_open" in w.g) == valid
+        assert w.g["ffpa_sc_regular_month"] == 37 and w.g["ffpa_sc_ballot_open"]
+        assert w.g["ffpa_sc_age_months"] == 168 and w.g["ffpa_sc_epoch"] == 1
+        w.vars["member"]["ffpa_sc_sanction_clean_months"] = 4
+        run(w, "initialize")
+        assert w.vars["member"]["ffpa_sc_sanction_clean_months"] == 4
+        assert w.calls.count((V2 + "migrate_sanctions", None)) == 1
+    w = World()
+    w.g.update(ffpa_sc_v2_state_ready=1, ffpa_sc_v2_schema=1, ffpa_sc_founding_ready_months=5)
+    run(w, "initialize")
+    assert w.g["ffpa_sc_founding_ready_months"] == 0 and "ffpa_sc_founded" not in w.g
+
+
 def compatibility():
     w = World()
     w.countries = ["survivor"]
@@ -864,6 +914,6 @@ def compatibility():
 if __name__ == "__main__":
     for scenario in (founding, emergency_review, sanction_targets, sanctions, sanction_expiry, council, ballots, ballot_journal, treaty_buyers, ai_relations,
                      headquarters, bank_capacity, finance, charter, compliance_drive, withdrawal, hegemony,
-                     collapse, situations, compatibility):
+                     collapse, situations, sanction_migration, compatibility):
         scenario()
         print("PASS", scenario.__name__)

@@ -126,6 +126,76 @@ ffpa_sc_v2_cancel_target_motion = {
     }
 }
 
+# One pass over pre-reform 2.0 saves, before their next monthly tick.
+ffpa_sc_v2_migrate_sanctions = {
+    if = {
+        limit = { NOT = { has_global_variable = ffpa_sc_founded } }
+        # The old streak could have accrued with only 12 qualified countries.
+        set_global_variable = { name = ffpa_sc_founding_ready_months value = 0 }
+        ffpa_sc_v2_count_founders = yes
+    }
+    every_country = {
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_subject_sanction_full_normal_modifier }
+            remove_modifier = ffpa_sc_v2_subject_sanction_full_normal_modifier
+        }
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_subject_sanction_full_enforced_modifier }
+            remove_modifier = ffpa_sc_v2_subject_sanction_full_enforced_modifier
+        }
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_subject_sanction_mid_normal_modifier }
+            remove_modifier = ffpa_sc_v2_subject_sanction_mid_normal_modifier
+        }
+        if = {
+            limit = { has_modifier = ffpa_sc_v2_subject_sanction_mid_enforced_modifier }
+            remove_modifier = ffpa_sc_v2_subject_sanction_mid_enforced_modifier
+        }
+        if = {
+            limit = { ffpa_sc_v2_member_sanctioned = yes }
+            if = {
+                limit = { NOT = { has_variable = ffpa_sc_severe_sanction } }
+                # Old saves recorded neither a reason nor a history of compliant months.
+                set_variable = { name = ffpa_sc_sanction_clean_months value = 0 }
+            }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    ffpa_sc_v2_sanctioned = yes
+                    has_variable = ffpa_sc_severe_sanction
+                    has_variable = ffpa_sc_sanction_round
+                    has_variable = ffpa_sc_sanction_answered
+                }
+            }
+            ffpa_sc_v2_reset_sanction = yes
+        }
+        # Also remove orphaned modifiers when the old clock is already absent or zero.
+        ffpa_sc_v2_apply_sanction = yes
+        if = {
+            limit = {
+                has_variable = ffpa_sc_target_1
+                NOT = { var:ffpa_sc_target_1 ?= { ffpa_sc_v2_emergency_target_1 = yes } }
+            }
+            remove_variable = ffpa_sc_target_1
+        }
+        if = {
+            limit = {
+                has_variable = ffpa_sc_target_2
+                NOT = { var:ffpa_sc_target_2 ?= { ffpa_sc_v2_emergency_target_2 = yes } }
+            }
+            remove_variable = ffpa_sc_target_2
+        }
+    }
+    if = {
+        limit = {
+            ffpa_sc_v2_open_emergency = yes
+            ffpa_sc_v2_valid_emergency = no
+        }
+        ffpa_sc_v2_cancel_emergency = yes
+    }
+}
+
 # Shared state cleanup. Callers refresh the country or apply sanctions once after the transition.
 ffpa_sc_v2_reset_sanction = {
     set_variable = { name = ffpa_sc_sanction_months value = 0 }
