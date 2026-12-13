@@ -82,7 +82,7 @@ def ballots():
          "crisis_tick", "refresh_public", "collapse_tick", "recount_agenda", "ai_vote_regular",
          "ai_vote_emergency", "verify_regular_articles", "verify_emergency_articles", "seat_council",
          "membership_changed", "diagnose_market")
-    w.facts["con"].update(infamy=50, ffpa_sc_v2_major=False)
+    w.facts["con"].update(infamy=60, ffpa_sc_v2_major=False)
     w.facts["pro"]["ffpa_sc_v2_can_emergency"] = True
     for month in range(1, 127):
         w.date = month
@@ -557,7 +557,7 @@ def emergency_review():
         w.g.update(ffpa_sc_founded=1, ffpa_sc_member_count=2, ffpa_sc_credibility=70,
                    ffpa_sc_credibility_tier=2, ffpa_sc_charter_security=0)
         for c in w.countries:
-            w.facts[c].update(ffpa_sc_eligible=True, ffpa_sc_v2_major=True, infamy=50,
+            w.facts[c].update(ffpa_sc_eligible=True, ffpa_sc_v2_major=True, infamy=60,
                               is_ai=False, is_at_war=False)
             w.vars[c].update(ffpa_sc_membership=1, ffpa_sc_diplo_weight=10)
         w.vars["pro"].update(ffpa_sc_council_member=1, ffpa_sc_emergency_cooldown=0)
@@ -578,7 +578,7 @@ def emergency_review():
         if case == "ineligible":
             w.facts["target"]["ffpa_sc_eligible"] = False
         if case == "no_liability":
-            w.facts["target"]["infamy"] = 49
+            w.facts["target"]["infamy"] = 59.99
         if case == "no_quorum":
             w.g["ffpa_sc_member_count"] = 1
         if case == "superseded":
@@ -609,7 +609,7 @@ def sanction_targets():
     for member in (False, True):
         if member:
             w.vars[c]["ffpa_sc_membership"] = 1
-        for axis, minimum in ((0, 50), (1, 50), (-1, 35)):
+        for axis, minimum in ((0, 60), (1, 60), (-1, 45)):
             w.g["ffpa_sc_charter_security"] = axis
             for infamy in (minimum - 0.01, minimum, 100):
                 w.facts[c]["infamy"] = infamy
@@ -630,6 +630,31 @@ def sanction_targets():
         assert ("ffpa_sc_severe_sanction" in w.vars[c]) == member
     assert not any(n.key == "add_modifier" and "subject_sanction" in child(n, "name").value
                    for n in walk(body("scripted_effects", V2 + "refresh_subject")))
+
+
+def sanction_vote_weight():
+    w = World()
+    w.countries = ["voter", "target"]
+    w.g.update(ffpa_sc_emergency_target="target", ffpa_sc_charter_security=-1, ffpa_sc_emergency_round=1)
+    w.facts["voter"].update(ffpa_sc_member=True, is_ai=True)
+    w.vars["voter"]["ffpa_sc_emergency_eligible"] = 1
+    w.facts["target"].update(ffpa_sc_member=True, is_ai=False, is_at_war=False,
+                             is_in_same_power_bloc=False, relations={"voter": 50})
+    w.facts["target"]["relations_threshold:amicable"] = 50
+    stub(w, "align_emergency", "tally")
+    # An amicable voter opposes a charter-only case, but abstains at the general threshold.
+    for infamy, reason, vote in ((59.99, 4, -1), (60, 3, 0)):
+        w.facts["target"]["infamy"] = infamy
+        assert test(w, "emergency_target_1", "target")
+        w.g["ffpa_sc_emergency_kind"] = 1
+        run(w, "ai_vote_emergency")
+        assert w.vars["voter"]["ffpa_sc_emergency_vote"] == vote
+        run(w, "begin_sanction", "target")
+        assert w.vars["target"]["ffpa_sc_sanction_reason"] == reason
+        w.g["ffpa_sc_emergency_kind"] = 2
+        run(w, "ai_vote_emergency")
+        assert w.vars["voter"]["ffpa_sc_emergency_vote"] == -vote
+        run(w, "reset_sanction", "target")
 
 
 def sanctions():
@@ -670,11 +695,11 @@ def sanction_wars():
     w.countries = ["actor", "defender"]
     w.facts["actor"].update(ffpa_sc_member=True, is_at_war=True, any_diplomatic_play=["play"])
     for infamy, initiator, war, member, expected in (
-        (24.99, "actor", True, True, False),
-        (25, "actor", True, True, True),
-        (25, "defender", True, True, False),
-        (25, "actor", False, True, False),
-        (25, "actor", True, False, False),
+        (34.99, "actor", True, True, False),
+        (35, "actor", True, True, True),
+        (35, "defender", True, True, False),
+        (35, "actor", False, True, False),
+        (35, "actor", True, False, False),
     ):
         w.facts["actor"]["infamy"] = infamy
         w.facts["defender"]["ffpa_sc_member"] = member
@@ -684,6 +709,21 @@ def sanction_wars():
             run(w, "begin_sanction", "actor")
             assert w.vars["actor"]["ffpa_sc_sanction_reason"] == 2
             run(w, "reset_sanction", "actor")
+    # The war continues under collective security, but the member drops below 35 infamy.
+    w.g["ffpa_sc_charter_security"] = -1
+    w.facts["play"].update(initiator="actor", is_war=True)
+    w.facts["defender"]["ffpa_sc_member"] = True
+    w.facts["actor"]["infamy"] = 39.42
+    assert test(w, "emergency_target_1", "actor")
+    run(w, "begin_sanction", "actor")
+    assert w.vars["actor"]["ffpa_sc_sanction_reason"] == 2
+    w.facts["actor"]["infamy"] = 32.72
+    stub(w, "apply_sanction")
+    for month in range(1, 6):
+        run(w, "tick_sanction", "actor")
+        assert w.vars["actor"]["ffpa_sc_sanction_clean_months"] == month
+    run(w, "tick_sanction", "actor")
+    assert not test(w, "sanctioned", "actor")
     w.vars["actor"]["ffpa_sc_hq_breach"] = 1
     run(w, "begin_sanction", "actor")
     assert w.vars["actor"]["ffpa_sc_sanction_reason"] == 1
@@ -697,20 +737,20 @@ def sanction_expiry():
                ffpa_sc_emergency_round=3, ffpa_sc_charter_security=-1)
     state, facts = w.vars[c], w.facts[c]
     state["ffpa_sc_membership"] = 1
-    facts.update(ffpa_sc_eligible=True, is_at_war=False, infamy=35, ffpa_sc_v2_major=False)
+    facts.update(ffpa_sc_eligible=True, is_at_war=False, infamy=45, ffpa_sc_v2_major=False)
     run(w, "begin_sanction", c)
     run(w, "apply_sanction", c)
     state["ffpa_sc_sanction_answered"] = 1
     assert state["ffpa_sc_sanction_reason"] == 4
     for ground in ("infamy", "war", "breach", "none"):
-        facts["infamy"] = 34.99
+        facts["infamy"] = 44.99
         facts["ffpa_sc_v2_aggressor"] = False
         state.pop("ffpa_sc_hq_breach", None)
         for m in range(1, 6):
             run(w, "tick_sanction", c)
             assert state["ffpa_sc_sanction_clean_months"] == m and w.mods[c]
         if ground == "infamy":
-            facts["infamy"] = 35
+            facts["infamy"] = 45
         elif ground == "war":
             facts["ffpa_sc_v2_aggressor"] = True
         elif ground == "breach":
@@ -721,7 +761,7 @@ def sanction_expiry():
             assert state["ffpa_sc_sanction_reason"] == 4
     assert not w.mods[c] and state["ffpa_sc_sanction_months"] == 0 and w.g["ffpa_sc_roster_dirty"]
     assert not any("sanction" in k and k != "ffpa_sc_sanction_months" for k in state)
-    facts["infamy"] = 55
+    facts["infamy"] = 60
     run(w, "begin_sanction", c)
     assert state["ffpa_sc_sanction_reason"] == 3
     for _ in range(59):
@@ -937,7 +977,8 @@ def compatibility():
 
 
 if __name__ == "__main__":
-    for scenario in (founding, emergency_review, sanction_targets, sanctions, sanction_wars, sanction_expiry,
+    for scenario in (founding, emergency_review, sanction_targets, sanction_vote_weight,
+                     sanctions, sanction_wars, sanction_expiry,
                      council, ballots, ballot_journal, treaty_buyers, ai_relations,
                      headquarters, bank_capacity, finance, charter, compliance_drive, withdrawal, hegemony,
                      collapse, situations, sanction_migration, compatibility):

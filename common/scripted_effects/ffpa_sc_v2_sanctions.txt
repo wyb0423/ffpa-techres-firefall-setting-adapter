@@ -221,7 +221,7 @@ ffpa_sc_v2_begin_sanction = {
         set_variable = { name = ffpa_sc_sanction_reason value = 2 }
     }
     else_if = {
-        limit = { infamy >= 50 }
+        limit = { ffpa_sc_v2_sanction_high_infamy = yes }
         set_variable = { name = ffpa_sc_sanction_reason value = 3 }
     }
     else = { set_variable = { name = ffpa_sc_sanction_reason value = 4 } }

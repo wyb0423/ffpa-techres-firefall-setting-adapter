@@ -18,22 +18,25 @@ ffpa_sc_v2_sanction_clear = {
     }
 }
 
+# The ordinary threshold also determines the recorded grounds and the AI vote bonus.
+ffpa_sc_v2_sanction_high_infamy = { infamy >= 60 }
+
 ffpa_sc_v2_aggressor = {
+    infamy >= 35
     is_at_war = yes
     any_diplomatic_play = {
         initiator = prev
         is_war = yes
         target = { ffpa_sc_member = yes }
     }
-    infamy >= 25
 }
 
 ffpa_sc_v2_liable = {
     OR = {
-        infamy >= 50
+        ffpa_sc_v2_sanction_high_infamy = yes
         AND = {
             global_var:ffpa_sc_charter_security = -1
-            infamy >= 35
+            infamy >= 45
         }
         ffpa_sc_v2_aggressor = yes
         has_variable = ffpa_sc_hq_breach

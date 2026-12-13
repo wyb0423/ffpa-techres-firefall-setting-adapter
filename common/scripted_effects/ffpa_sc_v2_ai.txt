@@ -122,7 +122,7 @@ ffpa_sc_v2_ai_vote_emergency = {
         save_scope_as = ffpa_sc_voter
         set_variable = { name = ffpa_sc_ai_lean value = 10 }
         if = {
-            limit = { global_var:ffpa_sc_emergency_target ?= { infamy >= 50 } }
+            limit = { global_var:ffpa_sc_emergency_target ?= { ffpa_sc_v2_sanction_high_infamy = yes } }
             change_variable = { name = ffpa_sc_ai_lean add = 30 }
         }
         if = {
