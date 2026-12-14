@@ -172,13 +172,16 @@ def check_history(layers, flavor):
     }
     changed = {'oscar_wilde_events.1', 'psychology_events.5', 'caste_conflict.1', 'caste_conflict.5',
                'positivism.1', 'paraguay.12', 'nihilism.1', 'nihilism.4', 'nihilism.10', 'factory_councils.2'}
+    # Current ideology patches use the original mixed-event paths. An extra file
+    # can register the same event twice even when both main definitions agree.
+    for root in (ROOT, flavor):
+        if root:
+            leftovers = sorted((root / 'events').glob('zzzz_ffpa_global_ig_compat_*.txt'))
+            assert not leftovers, f'Obsolete event overlays: {leftovers}'
     retired = set()
     for rel, patch in local.items():
         if rel.parts[1] in ('decolonization', 'international_organizations') or rel.name in (
                 'ffpa_survivor_compact.txt', 'ffpa_reconstruction.txt'):
-            continue
-        if rel.name.startswith('zzzz_ffpa_global_ig_compat_'):
-            assert not tokens(read(patch)), rel
             continue
         before = read(upstream[rel])
         if not before.strip():
@@ -290,18 +293,6 @@ def check_history(layers, flavor):
                   (isinstance(n.value, list) and any(c.key == 'TEMPLATE' for c in n.value))]
         assert births and all(any(c.key.lower() == 'template' for c in n.value) for n in births), key
     if flavor:
-        expected_shadows = set()
-        for p in (flavor / 'events').glob('zzzz_ffpa_global_ig_compat_*.txt'):
-            keys = set(event_blocks(read(p)))
-            shadow = ROOT / p.relative_to(flavor)
-            if keys & retired:
-                assert keys <= retired and shadow.exists() and not tokens(read(shadow)), p
-                expected_shadows.add(shadow)
-            else:
-                assert not shadow.exists(), p
-        # Retain empty shadows for older releases. Current ports reuse native paths.
-        if expected_shadows:
-            assert expected_shadows == set((ROOT / 'events').glob('zzzz_ffpa_global_ig_compat_*.txt'))
         for name in hooks:
             rel = Path('events') / name
             assert upstream[rel] == flavor / rel and rel in local
