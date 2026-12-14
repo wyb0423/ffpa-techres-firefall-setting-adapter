@@ -27,25 +27,25 @@ CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Communit
 - 「协定宪章履约推力」`ffpa_sc_v2_reform_modifier` 仅绑定正在审议且能解除市场、福利或迁徙宪章冲突的具体法案。制裁期及安全轴禁用。激活时触发保守派反噬并进入 12 个月冷却期。允许手动撤回，换法或任一资格失效时立即自动撤回。
 - 主动退会后 60 个月内不得重返，信用损失持续 48 个月。与理事国关系降低 25，与其他主要列强及列强成员关系降低 15。总部东道国在 96 个月保护期内主动退会或卸任，均触发 24 个月的违约惩罚，理事会可在 60 个月内对仍在会内的违约国提请制裁。自主霸权须保留恶名衰减放缓和进出口优势下降的代价。
 - 四种总部各三套专属 PM，一国至多一座。硬失格时在记录的原州拆楼。重建银行三种 PM 均无建造效率加成。六档贷款锁定签约时的档位和收款国，按在贷笔数使用静态分红份额。两场国际局势独立结算。
-- 拓展机制时先追踪脚本和 UI 调用链。沿用旧档清理与原生国家行为，限定定点覆盖。开局科技只允许替换 `tff_tech_advanced`，并且只删除 `neoimperialism` 的授予，保留其他授予顺序。禁止整份恢复 Firefall 已删除的上游 on_action、复制原版生产方式或其他 FFPA Mod 的定居与统一战争逻辑。历史门禁仅放行已批准的 `common/production_methods/ffpa_sc_v2_headquarters.txt`。
+- 拓展机制时先追踪脚本和 UI 调用链。保留上游开局清理与原生国家行为，限定定点覆盖。开局科技只允许替换 `tff_tech_advanced`，并且只删除 `neoimperialism` 的授予，保留其他授予顺序。禁止整份恢复 Firefall 已删除的上游 on_action、复制原版生产方式或其他 FFPA Mod 的定居与统一战争逻辑。历史门禁仅放行已批准的 `common/production_methods/ffpa_sc_v2_headquarters.txt`。
 - 界面可见条件通过语义 tooltip 与 `hidden_trigger` 包装。`scripted_progress_bar` 的 `desc` 及其引用必须单行，禁用 `\n`，多行规则用 `#tooltip:` 引用独立键。沿用原生深色卡片（`dark_area`、`entry_bg_simple`、`default_header_bg`、`divider_clean`），避免无背景的纯文本和缺图标的空暗框。
 - `ffpa_sc_v2_refresh_cmf` 等 CMF 视觉同步须放入 `hidden_effect`，防止 `JournalEntry` 宏泄入 `country_event` 选项悬浮窗并截断提示。排名和理事会排序时，在 `hidden_effect` 内先用 `has_global_variable` 检查，再读取 `ffpa_sc_rank_cursor` 等游标。
 - 16 个抉择事件中，超事件限 .101、.112、.114、.116。当前接口以 [2.0 契约](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-contracts.md) 为准，任务分工见[分波计划](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-plan.md)。
 
 ## 日志实例、制裁与兼容入口
 
-- `ffpa_sc_national` 的可见和激活条件共用 `ffpa_sc_member`。由引擎激活已有实例。`ffpa_sc_v2_refresh_country` 只在成员既无活动实例又无未激活实例时补挂。缓存引用不能当作实例存在性的证据。仅对活动日志写入公信力进度。覆盖退出、再加入、旧档和连续两次刷新。
+- `ffpa_sc_national` 的可见和激活条件共用 `ffpa_sc_member`。由引擎激活已有实例。`ffpa_sc_v2_refresh_country` 只在成员既无活动实例又无未激活实例时补挂。缓存引用不能当作实例存在性的证据。仅对活动日志写入公信力进度。覆盖退出、再加入、同版读档和连续两次刷新。
 - 读取制裁月份复用 [制裁触发器](common/scripted_triggers/ffpa_sc_v2_sanctions.txt)。`ffpa_sc_v2_sanctioned = yes` 表示计时器存在且大于零，`= no` 对应未制裁或非正值。原本要求严格为零的门槛用 `ffpa_sc_v2_sanction_clear = yes`，允许缺失或零，排除负值。不能用界面查询初始化计时器。
-- 直接制裁只适用于现会员。对外展示、实施制裁及外交禁运的制裁加权使用 `ffpa_sc_v2_member_sanctioned`。附庸不承受连带制裁。紧急轨结算前重新验证目标，撤销不改变公信力、关系或局势得分。退会和失格统一清理。普通制裁最长 60 个月，连续 6 个月不再满足任何追责条件即可解除。霸权局势的 96 个月严厉制裁独立于合规观察期。首次迁移保留会员剩余期限，不推断旧案事由。
+- 直接制裁只适用于现会员。对外展示、实施制裁及外交禁运的制裁加权使用 `ffpa_sc_v2_member_sanctioned`。附庸不承受连带制裁。紧急轨结算前重新验证目标，撤销不改变公信力、关系或局势得分。退会和失格统一清理。普通制裁最长 60 个月，连续 6 个月不再满足任何追责条件即可解除。霸权局势的 96 个月严厉制裁独立于合规观察期。同版读档和重复初始化须保留现会员的剩余期限、事由和合规月数。
 - 检查触发器、外交行动、AI、宪章、总部及服务的每个读取点。`hidden_trigger` 不会保护未定义变量。按 [状态机回归](scripts/check_compact_v2_model.py) 测缺失、负值、零、1、2 和 96 月，缺失读取应能使测试失败。只在正值时扣减，1 到 0 时清除严重制裁并重算一次。
 - 保持 `REPLACE:ztr_is_un_member` 委托本包成员判断。覆盖同一政治运动时保留 CMF 的其余字段，单独核对创建与解散。历史屏蔽以事件 ID 和有效路径为单位，避免整份删掉活跃分支或依赖可选风味包提供必要效果。
 
 ## 历史剧情屏蔽
 
-世界观适配还负责原版与 Tech & Res 的史实重演。保留 Firefall 成立表、通用事件和已改写的 Flavor 剧情。更新 1.15 上游时按 README 分别对基础与可选组合运行 `scripts/check_history.py`，对照共享成立回调、混合事件文件、旧档静默结算和可选包同路径覆盖。新增可成立国家时同时复核通用成立事件的排除表。
+世界观适配还负责原版与 Tech & Res 的史实重演。保留 Firefall 成立表、通用事件和已改写的 Flavor 剧情。更新 1.15 上游时按 README 分别对基础与可选组合运行 `scripts/check_history.py`，对照共享成立回调、混合事件文件、失效内容的静默结算和可选包同路径覆盖。新增可成立国家时同时复核通用成立事件的排除表。
 
 ## 最低验证
 
 从仓库根目录运行 README「离线验证」中的全部命令，另须运行 `python3 scripts/check_compact_v2_guardrails.py`，检查双语键与 BOM、进度条单行说明、排名游标保护、CMF 同步及事件选项键。联合门禁对照五个只读根目录，检查元数据、解析、ID、资产、本地化与界面。状态机检查运行实际脚本分支。修改公信力、时钟、贷款、宪章、条约或局势时，补充对应的边界回归。保留历史与 DDS 检查，通过 `git diff --check` 后提交本次文件。
 
-游戏内验收覆盖新局、旧档、玩家和 AI、财政周结算、条约生命周期、总部与 PM、局势、双语 GUI 及音频。以[验收清单](docs/2026-12-09-survivor-compact-v2-validation.md)记录存档时间、加载组合、操作及日志。本轮开发机禁止启动游戏。
+游戏内验收覆盖新局、同版读档、玩家和 AI、财政周结算、条约生命周期、总部与 PM、局势、双语 GUI 及音频。以[验收清单](docs/2026-12-09-survivor-compact-v2-validation.md)记录存档时间、加载组合、操作及日志。本轮开发机禁止启动游戏。

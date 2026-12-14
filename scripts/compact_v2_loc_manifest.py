@@ -165,7 +165,7 @@ def inventory():
             "Counts are distinct keys across both languages. Sources use file#object.",
             "Treaty article names use the bare object ID. Building, group, PMG, PM and modifier descriptions are included in the approved translation scope.",
             "JE names, reason and status are native defaults. The national collapse timer is rendered only in the crisis widget.",
-            "Keep legacy keys for save migration. Rewrite the indicated old text before retiring its script bindings.",
+            "Preserve existing text while its journal or modifier binding is still shipped.",
         ],
     }
 

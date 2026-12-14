@@ -3,8 +3,8 @@
 - **日期**：2026-12-08
 - **适用仓库**：`ffpa-techres-firefall-setting-adapter`（`com.wyb.ffpa-techres-firefall-setting-adapter`）
 - **目标运行栈**：Victoria 3 `1.15.*`（核对 `1.15.3`）、`[1.15] Community Mod Framework`（核对 `1.68.1`）、`[1.15] Tech & Res`、`2050: The Fire Falls`、`2050 Firefall — Victoria 3 1.15 Compatibility`
-- **参考范式**：吸收 `2050-firefall-myflavor` 的核心玩法哲学（[flavor-design-toolkit.md](../../../2050-firefall-myflavor/docs/flavor-design-toolkit.md)）、统一文风（[agent-style-guide.md](../../../2050-firefall-myflavor/docs/agent-style-guide.md)）与 12-05 日志表现层/零裸变量/事件窗口收口规约（[2026-12-05 规约](../../../2050-firefall-myflavor/docs/superpowers/specs/2026-12-05-je-ui-and-event-window-standard-design.md)），**但不引入对 `2050-firefall-myflavor` 的硬依赖**（全仓仅使用 Victoria 3 原版深色富文本标签与 CMF 公开接口）。
-- **状态**：头脑风暴与 6 轮深度访谈定稿（Design Tree 前沿清空）；作为后续分阶段实施的唯一设计基准。本文正式替代旧版 `2026-09-07` / `09-08` / `09-09` 的幸存者协定机制文档。
+- **参考范式**：吸收 `2050-firefall-myflavor` 的核心玩法哲学（[flavor-design-toolkit.md](../../../../2050-firefall-myflavor/docs/flavor-design-toolkit.md)）、统一文风（[agent-style-guide.md](../../../../2050-firefall-myflavor/docs/agent-style-guide.md)）与 12-05 日志表现层/零裸变量/事件窗口收口规约（[2026-12-05 规约](../../../../2050-firefall-myflavor/docs/superpowers/specs/2026-12-05-je-ui-and-event-window-standard-design.md)），**但不引入对 `2050-firefall-myflavor` 的硬依赖**（全仓仅使用 Victoria 3 原版深色富文本标签与 CMF 公开接口）。
+- **适用范围** 本文记录 12 月 8 日的设计。成立门槛、制裁和新局验证以[现行说明](../../../README.md)和[验收记录](../../2026-12-09-survivor-compact-v2-validation.md)为准。
 
 ---
 
@@ -25,7 +25,7 @@
   - 废除 5 个同质化援助资金池（教育/人才/生产/社会/军事池）、旧 3 项开关协议与 12 个月高频循环；
   - 废除无实权的“报名制协调国”；
   - 不依赖“全球变暖”（实测 Firefall 存档未启用）与“核武器”（玩家常开无核流程，保留 `ztr_is_un_member` 兼容识别即可，不将核武作为协定主轴）；
-  - 不为旧版 0.3.0 幸存者协定存档变量做复杂平滑继承（旧档载入执行一次**安全清理旧状态 + 按 2.0 规则重新评估/初始化**）。
+  - 只支持本版新局及其同版读档。重复初始化不应改写现有会期、贷款或制裁。
 - **明确保留的本仓库既有模块**：
   - 14 项时代科技与人口恢复适配不变；
   - 2050 年后历史剧情屏蔽模块不变；
@@ -380,11 +380,11 @@ $$\text{Diplomatic Weight} = \text{Base}(10) + \text{RankBonus} + \text{Prestige
 - **全局单点调度**：全协定的权重重算、公信力结算、议会推进、总部失格检查与局势判定统一挂载在单一全局 `on_monthly_pulse`（其中重型权重排座与公信力结算仅按**季度或届期/事件触发**刷新，不每月全图 O(N²) 扫描）；
 - 严禁在 `customizable_localization`、GUI 或 `script_value` 里写嵌套 `every_country` 遍历（全部读取单点预计算好的全局变量与国家缓存变量）。
 
-### 9.3 上游兼容与旧档清理边界
+### 9.3 上游兼容与初始化边界
 
 - **严格遵守本仓库加载顺序**：最后加载，不使用 `replace_path`，不覆盖 CMF 源码，不反向依赖 `2050-firefall-myflavor`；
 - **保留接口**：`ztr_is_un_member` 继续指向 `ffpa_sc_member`；`common/technology/`、`common/journal_entries/zzzzzz_ffpa_retired_history.txt` 与历史屏蔽脚本零破坏；
-- **旧版 0.3.0 存档安全清理**：保留一次性幂等迁移入口 `ffpa_sc_v2_purge_legacy`，检测到旧版变量（`ffpa_sc_aid_*`、`ffpa_sc_cooperation_months`、`ffpa_sc_education_joined` 等）时，安静清除所有旧修正、旧变量与旧任务日志，然后按 2.0 规则重新评估成立与会员状态（不回滚任何既有国内法律、建筑或领土）。
+- **新局初始化** 保留现行上游会员与邀请状态的清理，移除仅供旧版协定存档迁移的变量和修正清理。回归口径见[当前验收记录](../../2026-12-09-survivor-compact-v2-validation.md)。
 
 ---
 
