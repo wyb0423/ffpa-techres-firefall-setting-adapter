@@ -1,0 +1,105 @@
+# Only the settlement writes the world result. Each track retains its own
+# record even if the other track closes on the same day or the Compact dissolves.
+ffpa_sc_v2_record_legacy = {
+    set_global_variable = { name = ffpa_sc_last_crisis_legacy value = $ID$ }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_legacy value = $ID$ }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_legacy_score value = global_var:ffpa_sc_crisis_$CRISIS$_score }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_legacy_date value = game_date }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_winning_side value = $SIDE$ }
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_winner
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_loser
+    global_var:ffpa_sc_crisis_$CRISIS$_$WINNER$ ?= {
+        if = {
+            limit = { ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
+            set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_winner value = this }
+        }
+    }
+    global_var:ffpa_sc_crisis_$CRISIS$_$LOSER$ ?= {
+        if = {
+            limit = { ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
+            set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_loser value = this }
+        }
+    }
+    # State-level support applies to existing and future movements. No override
+    # of CMF creation, disbanding or pressure rules. Vanilla reads chance on IG.
+    every_country = {
+        limit = { ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
+        add_modifier = { name = ffpa_sc_v2_crisis_$LEGACY$_movement_modifier months = 120 }
+        every_interest_group = {
+            add_modifier = { name = ffpa_sc_v2_crisis_$LEGACY$_leaders_modifier months = 120 }
+        }
+        if = {
+            limit = { var:ffpa_sc_crisis_$CRISIS$_side = $SIDE$ }
+            ffpa_sc_v2_crisis_relations = { CRISIS = $CRISIS$ TARGET = winner CHANGE = 10 }
+            ffpa_sc_v2_crisis_relations = { CRISIS = $CRISIS$ TARGET = loser CHANGE = -15 }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_crisis_$CRISIS$_side > 0 }
+            ffpa_sc_v2_crisis_relations = { CRISIS = $CRISIS$ TARGET = loser CHANGE = 5 }
+            if = {
+                limit = { NOT = { global_var:ffpa_sc_crisis_$CRISIS$_loser ?= this } }
+                ffpa_sc_v2_crisis_relations = { CRISIS = $CRISIS$ TARGET = winner CHANGE = -10 }
+            }
+            add_radicals = { value = small_radicals strata = lower }
+        }
+    }
+}
+
+ffpa_sc_v2_crisis_relations = {
+    if = {
+        limit = {
+            exists = global_var:ffpa_sc_crisis_$CRISIS$_$TARGET$
+            NOT = { this = global_var:ffpa_sc_crisis_$CRISIS$_$TARGET$ }
+        }
+        change_relations = { country = global_var:ffpa_sc_crisis_$CRISIS$_$TARGET$ value = $CHANGE$ }
+    }
+}
+
+# Choose a role before close_crisis clears the ledgers. A country that backed
+# a camp without spending resources keeps the original domestic debate.
+ffpa_sc_v2_crisis_dispatch = {
+    ffpa_sc_v2_crisis_context_$CRISIS$ = yes
+    save_scope_value_as = { name = ffpa_sc_event_result value = global_var:ffpa_sc_crisis_$CRISIS$_outcome }
+    every_country = {
+        limit = { ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
+        set_variable = { name = ffpa_sc_crisis_$CRISIS$_response_pending value = global_var:ffpa_sc_crisis_$CRISIS$_serial months = 1 }
+        if = {
+            limit = { global_var:ffpa_sc_crisis_$CRISIS$_winner ?= this }
+            if = { limit = { scope:ffpa_sc_event_crisis = 1 } trigger_event = ffpa_sc.182 }
+            else = { trigger_event = ffpa_sc.186 }
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_crisis_$CRISIS$_loser ?= this }
+            if = { limit = { scope:ffpa_sc_event_crisis = 1 } trigger_event = ffpa_sc.183 }
+            else = { trigger_event = ffpa_sc.187 }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_crisis_$CRISIS$_contribution > 0 }
+            if = { limit = { scope:ffpa_sc_event_crisis = 1 } trigger_event = ffpa_sc.184 }
+            else = { trigger_event = ffpa_sc.188 }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_crisis_$CRISIS$_side = 0 }
+            if = { limit = { scope:ffpa_sc_event_crisis = 1 } trigger_event = ffpa_sc.185 }
+            else = { trigger_event = ffpa_sc.189 }
+        }
+        else = {
+            remove_variable = ffpa_sc_crisis_$CRISIS$_response_pending
+            if = { limit = { scope:ffpa_sc_event_crisis = 1 } trigger_event = ffpa_sc.113 }
+            else = { trigger_event = ffpa_sc.115 }
+        }
+    }
+}
+
+ffpa_sc_v2_crisis_response = {
+    if = {
+        limit = {
+            exists = scope:ffpa_sc_event_crisis_serial
+            ffpa_sc_v2_valid_context_$CRISIS$ = yes
+            var:ffpa_sc_crisis_$CRISIS$_response_pending ?= scope:ffpa_sc_event_crisis_serial
+            scope:ffpa_sc_event_result = global_var:ffpa_sc_crisis_$CRISIS$_outcome
+        }
+        remove_variable = ffpa_sc_crisis_$CRISIS$_response_pending
+        ffpa_sc_v2_response_$CHOICE$ = yes
+    }
+}

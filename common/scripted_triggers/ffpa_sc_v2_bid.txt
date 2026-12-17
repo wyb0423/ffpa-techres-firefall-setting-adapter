@@ -1,0 +1,84 @@
+# Live membership alone does not confer a vote after the opening snapshot.
+ffpa_sc_v2_bid_voter = {
+    has_global_variable = ffpa_sc_bid_ballot_open
+    ffpa_sc_member = yes
+    has_variable = ffpa_sc_bid_eligible
+    var:ffpa_sc_bid_round ?= global_var:ffpa_sc_bid_round
+}
+
+ffpa_sc_v2_bid_nominee = {
+    ffpa_sc_v2_bid_voter = yes
+    OR = {
+        AND = { var:ffpa_sc_hq_bid_rank = 1 global_var:ffpa_sc_bid_candidate_1 ?= this }
+        AND = { var:ffpa_sc_hq_bid_rank = 2 global_var:ffpa_sc_bid_candidate_2 ?= this }
+        AND = { var:ffpa_sc_hq_bid_rank = 3 global_var:ffpa_sc_bid_candidate_3 ?= this }
+    }
+    ffpa_sc_v2_bid_eligible_now = yes
+}
+
+ffpa_sc_v2_slot_0 = { always = yes }
+
+ffpa_sc_v2_slot_1 = {
+    exists = global_var:ffpa_sc_bid_candidate_1
+    global_var:ffpa_sc_bid_candidate_1 ?= { var:ffpa_sc_hq_bid_rank = 1 ffpa_sc_v2_bid_nominee = yes }
+}
+
+ffpa_sc_v2_slot_2 = {
+    exists = global_var:ffpa_sc_bid_candidate_2
+    global_var:ffpa_sc_bid_candidate_2 ?= { var:ffpa_sc_hq_bid_rank = 2 ffpa_sc_v2_bid_nominee = yes }
+}
+
+ffpa_sc_v2_slot_3 = {
+    exists = global_var:ffpa_sc_bid_candidate_3
+    global_var:ffpa_sc_bid_candidate_3 ?= { var:ffpa_sc_hq_bid_rank = 3 ffpa_sc_v2_bid_nominee = yes }
+}
+
+ffpa_sc_v2_bid_unbound = {
+    NOT = { has_variable = ffpa_sc_bid_pledge_locked }
+    NOT = { has_variable = ffpa_sc_bid_forced_neutral }
+}
+
+ffpa_sc_v2_can_vote_bid = {
+    ffpa_sc_v2_bid_voter = yes
+    ffpa_sc_v2_bid_unbound = yes
+    ffpa_sc_v2_slot_$CANDIDATE$ = yes
+}
+
+# Diplomacy is evaluated from the voter towards the nominee.
+ffpa_sc_v2_bid_hostile = {
+    OR = {
+        has_war_with = $TARGET$
+        has_diplomatic_pact = { who = $TARGET$ type = rivalry }
+        has_attitude = { who = $TARGET$ attitude = antagonistic }
+        has_attitude = { who = $TARGET$ attitude = belligerent }
+        "relations($TARGET$)" <= relations_threshold:hostile
+    }
+}
+
+ffpa_sc_v2_bid_swing = {
+    is_ai = yes
+    ffpa_sc_v2_bid_voter = yes
+    ffpa_sc_v2_bid_unbound = yes
+    var:ffpa_sc_bid_choice = 0
+    var:ffpa_sc_hq_bid_rank = 0
+    NOT = { ffpa_sc_v2_bid_hostile = { TARGET = scope:ffpa_sc_bid_sponsor } }
+}
+
+ffpa_sc_v2_can_bid_commit = {
+    ffpa_sc_v2_bid_nominee = yes
+    scope:ffpa_sc_event_epoch ?= global_var:ffpa_sc_epoch
+    scope:ffpa_sc_event_round ?= global_var:ffpa_sc_bid_round
+    scope:ffpa_sc_event_hq ?= global_var:ffpa_sc_bid_hq
+    scope:ffpa_sc_bid_sponsor ?= this
+    global_var:ffpa_sc_bid_months_left <= 3
+    global_var:ffpa_sc_bid_months_left > 0
+    NOT = { has_variable = ffpa_sc_bid_committed_round }
+    ffpa_sc_v2_zero <= $MODE$
+    ffpa_sc_v2_const_2 >= $MODE$
+    trigger_if = {
+        limit = { ffpa_sc_v2_zero < $MODE$ }
+        exists = scope:ffpa_sc_bid_contact
+        scope:ffpa_sc_bid_contact != this
+        scope:ffpa_sc_bid_contact = { ffpa_sc_v2_bid_swing = yes }
+    }
+}

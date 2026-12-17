@@ -6,7 +6,7 @@ from pathlib import Path
 
 from compact_v2_simulation import World
 from compact_script import bind, child, definitions, parse, walk
-from compact_v2_loc_manifest import ROOT, parse_gui
+from compact_v2_loc_manifest import ROOT, compact_locale, parse_gui
 
 
 def check_crisis_visibility(sguis):
@@ -108,7 +108,14 @@ def check(roots):
     definitions_sgui = definitions("scripted_guis")
     check_crisis_visibility(definitions_sgui)
     check_sanction_report(definitions_sgui)
-    assert refs["GetCustom"] == definitions("customizable_localization").keys()
+    for lang in ("english", "simp_chinese"):
+        rows = compact_locale(lang)
+        text = "\n".join(rows.values())
+        custom = refs["GetCustom"] | set(re.findall(r"GetCustom\('(ffpa_sc_[^']+)'\)", text))
+        selectors = definitions("customizable_localization").keys()
+        assert custom == selectors, (lang, custom ^ selectors)
+        for method in ("ScriptValue", "GetTimedModifier", "GetScriptedGui"):
+            refs[method].update(re.findall(rf"{method}\('(ffpa_sc_[^']+)'\)", text))
     assert refs["GetScriptedGui"] == definitions_sgui.keys()
     assert refs["GetTimedModifier"] <= definitions("static_modifiers").keys()
     values = definitions("script_values")
@@ -167,7 +174,7 @@ def check(roots):
     fields = {"visible", "is_shown", "possible", "should_be_involved", "should_show_when_not_involved",
               "is_shown_when_inactive", "potential", "allow", "is_valid", "complete", "invalid", "trigger", "show_as_unavailable"}
     checked = 0
-    event_text = (ROOT / "events/ffpa_survivor_compact.txt").read_text()
+    event_text = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted((ROOT / "events").glob("ffpa*.txt")))
     events = {e.key: e for e in parse(event_text) if e.key.startswith("ffpa_sc.")}
     for obj in (*definitions_sgui.values(), *definitions("customizable_localization").values(), *events.values()):
         for node in walk(obj.value):
@@ -195,7 +202,22 @@ def check(roots):
     effects = "\n".join(p.read_text() for p in (ROOT / "common/scripted_effects").glob("ffpa_sc_v2_*.txt"))
     assert effects.count("add_contextless_journal_entry = ffpa_sc_cmf_organization") == 1
     assert "com_add_interorg_journal_entry" not in effects
-    assert speaking == set(re.findall(r"\btrigger_event\s*=\s*(ffpa_sc\.\d+)", effects)) == {f"ffpa_sc.{i}" for i in range(101, 117)}
+    posted = set()
+    milestones = {f"ffpa_sc.{i}" for i in (101, 112, 114, 116)}
+    for call in walk(parse(effects)):
+        if call.key != "trigger_event":
+            continue
+        fields = {f.key: f.value for f in call.value} if isinstance(call.value, list) else {}
+        event_id = fields.get("id", call.value)
+        if event_id.startswith("ffpa_sc."):
+            posted.add(event_id)
+            if event_id in milestones:
+                assert fields.get("popup") == "yes", ("missing milestone popup", event_id)
+            if event_id == "ffpa_sc.117":
+                assert fields.get("popup") != "yes"
+    expected = {f"ffpa_sc.{i}" for span in (range(101, 118), range(120, 129), range(130, 133),
+                                            (140,), range(160, 166), range(180, 190)) for i in span}
+    assert speaking == posted == expected, (speaking ^ posted, expected ^ speaking)
     opened = {key: e.value.strip('"') for key, obj in events.items() for e in obj.value if e.key == "on_opened_soundeffect"}
     tracks = {"101": "political", "112": "dramatic", "114": "civil", "116": "sadness"}
     assert opened == {"ffpa_sc." + key: "event:/MUSIC/Stingers/events/" + track for key, track in tracks.items()}
@@ -227,7 +249,7 @@ def check(roots):
             break
         else:
             raise AssertionError(path)
-    print(f"{len(widgets)} widgets, {len(refs['GetScriptedGui'])} scripted GUIs, {len(refs['GetCustom'])} custom locs, "
+    print(f"{len(widgets)} widgets, {len(refs['GetScriptedGui'])} scripted GUIs, {len(selectors)} custom locs, "
           f"{checked} condition blocks, {len(speaking)} events, {len(opened)} FMOD hooks, {len(paths)} asset paths OK")
 
 

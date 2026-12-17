@@ -1,9 +1,6 @@
 ffpa_sc_eligible = {
- is_subject = no
- is_revolutionary = no
- is_secessionist = no
- NOT = { is_country_type = decentralized }
- exists = capital
+    is_subject = no
+    NOT = { is_country_type = decentralized }
 }
 ffpa_sc_member = {
     has_variable = ffpa_sc_membership

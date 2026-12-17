@@ -1,7 +1,10 @@
 # Lists belong to the seller. Each list contains the buyers for one direction of one live round.
 ffpa_sc_v2_register_pledge = {
     if = {
-        limit = { ffpa_sc_v2_can_pledge = { TRACK = $TRACK$ CHOICE = $CHOICE$ BUYER = $BUYER$ } }
+        limit = {
+            $ROUND$ ?= global_var:ffpa_sc_$TRACK$_round
+            ffpa_sc_v2_can_pledge = { TRACK = $TRACK$ CHOICE = $CHOICE$ BUYER = $BUYER$ }
+        }
         add_to_variable_list = { name = ffpa_sc_$TRACK$_buyers_$CHOICE$ target = $BUYER$ }
         $BUYER$ = { change_variable = { name = ffpa_sc_$TRACK$_purchases add = 1 } }
         ffpa_sc_v2_tally = { TRACK = $TRACK$ }
@@ -10,7 +13,10 @@ ffpa_sc_v2_register_pledge = {
 
 ffpa_sc_v2_unregister_pledge = {
     if = {
-        limit = { is_target_in_variable_list = { name = ffpa_sc_$TRACK$_buyers_$CHOICE$ target = $BUYER$ } }
+        limit = {
+            $ROUND$ ?= global_var:ffpa_sc_$TRACK$_round
+            is_target_in_variable_list = { name = ffpa_sc_$TRACK$_buyers_$CHOICE$ target = $BUYER$ }
+        }
         remove_list_variable = { name = ffpa_sc_$TRACK$_buyers_$CHOICE$ target = $BUYER$ }
         ffpa_sc_v2_tally = { TRACK = $TRACK$ }
     }
@@ -57,71 +63,6 @@ ffpa_sc_v2_refresh_pledges = {
         limit = { has_variable = ffpa_sc_$TRACK$_pledge_against }
         set_variable = { name = ffpa_sc_$TRACK$_effective_vote value = -1 }
     }
-    ffpa_sc_v2_refresh_$TRACK$_bid = yes
-}
-
-ffpa_sc_v2_refresh_emergency_bid = {
-    # The emergency track has no candidates.
-}
-
-ffpa_sc_v2_refresh_regular_bid = {
-    remove_variable = ffpa_sc_bid_forced_neutral
-    set_variable = { name = ffpa_sc_bid_effective_choice value = 0 }
-    if = {
-        limit = { global_var:ffpa_sc_regular_motion >= 9 }
-        if = {
-            limit = {
-                var:ffpa_sc_bid_choice = 1
-                ffpa_sc_v2_slot_1 = yes
-            }
-            set_variable = { name = ffpa_sc_bid_effective_choice value = 1 }
-        }
-        else_if = {
-            limit = {
-                var:ffpa_sc_bid_choice = 2
-                ffpa_sc_v2_slot_2 = yes
-            }
-            set_variable = { name = ffpa_sc_bid_effective_choice value = 2 }
-        }
-        else_if = {
-            limit = {
-                var:ffpa_sc_bid_choice = 3
-                ffpa_sc_v2_slot_3 = yes
-            }
-            set_variable = { name = ffpa_sc_bid_effective_choice value = 3 }
-        }
-        set_variable = { name = ffpa_sc_promised_candidates value = 0 }
-        if = {
-            limit = {
-                ffpa_sc_v2_slot_1 = yes
-                is_target_in_variable_list = { name = ffpa_sc_regular_buyers_bid target = global_var:ffpa_sc_bid_candidate_1 }
-            }
-            change_variable = { name = ffpa_sc_promised_candidates add = 1 }
-            set_variable = { name = ffpa_sc_bid_effective_choice value = 1 }
-        }
-        if = {
-            limit = {
-                ffpa_sc_v2_slot_2 = yes
-                is_target_in_variable_list = { name = ffpa_sc_regular_buyers_bid target = global_var:ffpa_sc_bid_candidate_2 }
-            }
-            change_variable = { name = ffpa_sc_promised_candidates add = 1 }
-            set_variable = { name = ffpa_sc_bid_effective_choice value = 2 }
-        }
-        if = {
-            limit = {
-                ffpa_sc_v2_slot_3 = yes
-                is_target_in_variable_list = { name = ffpa_sc_regular_buyers_bid target = global_var:ffpa_sc_bid_candidate_3 }
-            }
-            change_variable = { name = ffpa_sc_promised_candidates add = 1 }
-            set_variable = { name = ffpa_sc_bid_effective_choice value = 3 }
-        }
-        if = {
-            limit = { var:ffpa_sc_promised_candidates > 1 }
-            set_variable = { name = ffpa_sc_bid_effective_choice value = 0 }
-            set_variable = ffpa_sc_bid_forced_neutral
-            set_variable = ffpa_sc_regular_forced_neutral
-        }
-    }
 }
 
 ffpa_sc_v2_verify_regular_articles = {
@@ -131,7 +72,6 @@ ffpa_sc_v2_verify_regular_articles = {
             OR = {
                 has_variable_list = ffpa_sc_regular_buyers_support
                 has_variable_list = ffpa_sc_regular_buyers_against
-                has_variable_list = ffpa_sc_regular_buyers_bid
             }
         }
         save_scope_as = ffpa_sc_seller
@@ -145,6 +85,7 @@ ffpa_sc_v2_verify_regular_articles = {
                         binds = scope:ffpa_sc_seller
                         any_scope_article = {
                             has_type = ffpa_sc_pledge_support
+                            input_quantity ?= global_var:ffpa_sc_regular_round
                             source_country = scope:ffpa_sc_seller
                             target_country = scope:ffpa_sc_pledge_buyer
                         }
@@ -168,6 +109,7 @@ ffpa_sc_v2_verify_regular_articles = {
                         binds = scope:ffpa_sc_seller
                         any_scope_article = {
                             has_type = ffpa_sc_pledge_against
+                            input_quantity ?= global_var:ffpa_sc_regular_round
                             source_country = scope:ffpa_sc_seller
                             target_country = scope:ffpa_sc_pledge_buyer
                         }
@@ -181,29 +123,6 @@ ffpa_sc_v2_verify_regular_articles = {
             scope:ffpa_sc_seller = { remove_list_variable = { name = ffpa_sc_regular_buyers_against target = prev } }
         }
         clear_variable_list = ffpa_sc_expired_regular_against
-        clear_variable_list = ffpa_sc_expired_regular_bid
-        every_in_list = {
-            variable = ffpa_sc_regular_buyers_bid
-            limit = {
-                save_temporary_scope_as = ffpa_sc_pledge_buyer
-                NOT = {
-                    any_scope_treaty = {
-                        binds = scope:ffpa_sc_seller
-                        any_scope_article = {
-                            has_type = ffpa_sc_pledge_bid
-                            source_country = scope:ffpa_sc_seller
-                            target_country = scope:ffpa_sc_pledge_buyer
-                        }
-                    }
-                }
-            }
-            scope:ffpa_sc_seller = { add_to_variable_list = { name = ffpa_sc_expired_regular_bid target = prev } }
-        }
-        every_in_list = {
-            variable = ffpa_sc_expired_regular_bid
-            scope:ffpa_sc_seller = { remove_list_variable = { name = ffpa_sc_regular_buyers_bid target = prev } }
-        }
-        clear_variable_list = ffpa_sc_expired_regular_bid
     }
 }
 
@@ -227,6 +146,7 @@ ffpa_sc_v2_verify_emergency_articles = {
                         binds = scope:ffpa_sc_seller
                         any_scope_article = {
                             has_type = ffpa_sc_pledge_emergency_support
+                            input_quantity ?= global_var:ffpa_sc_emergency_round
                             source_country = scope:ffpa_sc_seller
                             target_country = scope:ffpa_sc_pledge_buyer
                         }
@@ -250,6 +170,7 @@ ffpa_sc_v2_verify_emergency_articles = {
                         binds = scope:ffpa_sc_seller
                         any_scope_article = {
                             has_type = ffpa_sc_pledge_emergency_against
+                            input_quantity ?= global_var:ffpa_sc_emergency_round
                             source_country = scope:ffpa_sc_seller
                             target_country = scope:ffpa_sc_pledge_buyer
                         }
@@ -263,5 +184,122 @@ ffpa_sc_v2_verify_emergency_articles = {
             scope:ffpa_sc_seller = { remove_list_variable = { name = ffpa_sc_emergency_buyers_against target = prev } }
         }
         clear_variable_list = ffpa_sc_expired_emergency_against
+    }
+}
+
+# The three slots are immutable for a round. Store each actual counterparty on
+# the seller, never a shared "committed" flag or a promise against the next host.
+ffpa_sc_v2_register_bid_pledge = {
+    if = {
+        limit = {
+            has_global_variable = ffpa_sc_bid_ballot_open
+            $ROUND$ ?= global_var:ffpa_sc_bid_round
+            ffpa_sc_v2_can_pledge_bid = { BUYER = $BUYER$ }
+        }
+        if = {
+            limit = { global_var:ffpa_sc_bid_candidate_1 ?= $BUYER$ }
+            set_variable = { name = ffpa_sc_bid_buyer_1 value = $BUYER$ }
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_bid_candidate_2 ?= $BUYER$ }
+            set_variable = { name = ffpa_sc_bid_buyer_2 value = $BUYER$ }
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_bid_candidate_3 ?= $BUYER$ }
+            set_variable = { name = ffpa_sc_bid_buyer_3 value = $BUYER$ }
+        }
+        $BUYER$ = { change_variable = { name = ffpa_sc_bid_purchases add = 1 } }
+        ffpa_sc_v2_refresh_bid = yes
+    }
+}
+
+ffpa_sc_v2_unregister_bid_pledge = {
+    if = {
+        limit = {
+            has_global_variable = ffpa_sc_bid_ballot_open
+            $ROUND$ ?= global_var:ffpa_sc_bid_round
+            ffpa_sc_v2_bid_promised_to = { BUYER = $BUYER$ }
+        }
+        if = { limit = { var:ffpa_sc_bid_buyer_1 ?= $BUYER$ } remove_variable = ffpa_sc_bid_buyer_1 }
+        if = { limit = { var:ffpa_sc_bid_buyer_2 ?= $BUYER$ } remove_variable = ffpa_sc_bid_buyer_2 }
+        if = { limit = { var:ffpa_sc_bid_buyer_3 ?= $BUYER$ } remove_variable = ffpa_sc_bid_buyer_3 }
+        ffpa_sc_v2_refresh_bid = yes
+    }
+}
+
+ffpa_sc_v2_verify_bid_article = {
+    if = {
+        limit = {
+            has_variable = ffpa_sc_bid_buyer_$N$
+            NOT = {
+                any_scope_treaty = {
+                    binds = scope:ffpa_sc_bid_seller.var:ffpa_sc_bid_buyer_$N$
+                    any_scope_article = {
+                        has_type = ffpa_sc_pledge_bid
+                        source_country = scope:ffpa_sc_bid_seller
+                        target_country = scope:ffpa_sc_bid_seller.var:ffpa_sc_bid_buyer_$N$
+                        input_quantity ?= global_var:ffpa_sc_bid_round
+                    }
+                }
+            }
+        }
+        remove_variable = ffpa_sc_bid_buyer_$N$
+    }
+}
+
+ffpa_sc_v2_verify_bid_articles = {
+    every_country = {
+        limit = {
+            ffpa_sc_v2_bid_voter = yes
+            OR = {
+                has_variable = ffpa_sc_bid_buyer_1
+                has_variable = ffpa_sc_bid_buyer_2
+                has_variable = ffpa_sc_bid_buyer_3
+            }
+        }
+        save_scope_as = ffpa_sc_bid_seller
+        ffpa_sc_v2_verify_bid_article = { N = 1 }
+        ffpa_sc_v2_verify_bid_article = { N = 2 }
+        ffpa_sc_v2_verify_bid_article = { N = 3 }
+    }
+}
+
+# Called after the invalid nominees have been removed, before counting any votes.
+ffpa_sc_v2_resolve_bid_slot = {
+    if = {
+        limit = { NOT = { exists = global_var:ffpa_sc_bid_candidate_$N$ } }
+        remove_variable = ffpa_sc_bid_buyer_$N$
+        remove_variable = ffpa_sc_bid_pitch_$N$
+        if = {
+            limit = { var:ffpa_sc_bid_choice = $N$ }
+            set_variable = { name = ffpa_sc_bid_choice value = 0 }
+        }
+    }
+    else_if = {
+        limit = { var:ffpa_sc_bid_buyer_$N$ ?= global_var:ffpa_sc_bid_candidate_$N$ }
+        if = {
+            limit = { has_variable = ffpa_sc_bid_pledge_locked }
+            set_variable = ffpa_sc_bid_forced_neutral
+        }
+        set_variable = ffpa_sc_bid_pledge_locked
+        set_variable = { name = ffpa_sc_bid_effective_choice value = $N$ }
+    }
+    else = { remove_variable = ffpa_sc_bid_buyer_$N$ }
+}
+
+ffpa_sc_v2_refresh_bid_pledges = {
+    remove_variable = ffpa_sc_bid_forced_neutral
+    remove_variable = ffpa_sc_bid_pledge_locked
+    ffpa_sc_v2_resolve_bid_slot = { N = 1 }
+    ffpa_sc_v2_resolve_bid_slot = { N = 2 }
+    ffpa_sc_v2_resolve_bid_slot = { N = 3 }
+    if = {
+        limit = { has_variable = ffpa_sc_bid_forced_neutral }
+        remove_variable = ffpa_sc_bid_pledge_locked
+        set_variable = { name = ffpa_sc_bid_effective_choice value = 0 }
+    }
+    else_if = {
+        limit = { NOT = { has_variable = ffpa_sc_bid_pledge_locked } }
+        set_variable = { name = ffpa_sc_bid_effective_choice value = var:ffpa_sc_bid_choice }
     }
 }

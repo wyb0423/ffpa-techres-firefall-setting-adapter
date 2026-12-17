@@ -1,0 +1,24 @@
+ffpa_sc_v2_bid_venue = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_bid_hq ?= 1 }
+        localization_key = ffpa_sc_v2_hq_recon_bank_title
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_bid_hq ?= 2 }
+        localization_key = ffpa_sc_v2_hq_academy_title
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_bid_hq ?= 3 }
+        localization_key = ffpa_sc_v2_hq_health_title
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_bid_hq ?= 4 }
+        localization_key = ffpa_sc_v2_hq_maritime_title
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_bid_venue_generic
+    }
+}

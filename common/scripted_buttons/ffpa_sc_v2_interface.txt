@@ -13,12 +13,16 @@ ffpa_sc_v2_endorse_button = {
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                ffpa_sc_member = yes
-                global_var:ffpa_sc_regular_month < 36
-                NOT = { has_variable = ffpa_sc_agenda_menu }
-            }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
         }
     }
     effect = { set_variable = ffpa_sc_agenda_menu }
@@ -49,17 +53,30 @@ ffpa_sc_v2_endorse_button_1 = {
     desc = ffpa_sc_v2_endorse_button_1_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 1 }
-            }
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { has_variable = ffpa_sc_agenda_menu global_var:ffpa_sc_regular_month < 36 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 1 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_can_shift
+            hidden_trigger = { ffpa_sc_v2_motion_1 = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_not_signed
+            hidden_trigger = { var:ffpa_sc_endorsement != 1 }
         }
     }
     effect = {
@@ -74,17 +91,30 @@ ffpa_sc_v2_endorse_button_2 = {
     desc = ffpa_sc_v2_endorse_button_2_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 2 }
-            }
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { has_variable = ffpa_sc_agenda_menu global_var:ffpa_sc_regular_month < 36 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 2 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_can_shift
+            hidden_trigger = { ffpa_sc_v2_motion_2 = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_not_signed
+            hidden_trigger = { var:ffpa_sc_endorsement != 2 }
         }
     }
     effect = {
@@ -99,17 +129,30 @@ ffpa_sc_v2_endorse_button_3 = {
     desc = ffpa_sc_v2_endorse_button_3_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 3 }
-            }
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { has_variable = ffpa_sc_agenda_menu global_var:ffpa_sc_regular_month < 36 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 3 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_can_shift
+            hidden_trigger = { ffpa_sc_v2_motion_3 = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_not_signed
+            hidden_trigger = { var:ffpa_sc_endorsement != 3 }
         }
     }
     effect = {
@@ -124,17 +167,30 @@ ffpa_sc_v2_endorse_button_4 = {
     desc = ffpa_sc_v2_endorse_button_4_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 4 }
-            }
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { has_variable = ffpa_sc_agenda_menu global_var:ffpa_sc_regular_month < 36 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 4 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_can_shift
+            hidden_trigger = { ffpa_sc_v2_motion_4 = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_not_signed
+            hidden_trigger = { var:ffpa_sc_endorsement != 4 }
         }
     }
     effect = {
@@ -149,17 +205,30 @@ ffpa_sc_v2_endorse_button_5 = {
     desc = ffpa_sc_v2_endorse_button_5_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 5 }
-            }
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { has_variable = ffpa_sc_agenda_menu global_var:ffpa_sc_regular_month < 36 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 5 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_can_shift
+            hidden_trigger = { ffpa_sc_v2_motion_5 = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_not_signed
+            hidden_trigger = { var:ffpa_sc_endorsement != 5 }
         }
     }
     effect = {
@@ -174,17 +243,30 @@ ffpa_sc_v2_endorse_button_6 = {
     desc = ffpa_sc_v2_endorse_button_6_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 6 }
-            }
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { has_variable = ffpa_sc_agenda_menu global_var:ffpa_sc_regular_month < 36 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 6 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_can_shift
+            hidden_trigger = { ffpa_sc_v2_motion_6 = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_not_signed
+            hidden_trigger = { var:ffpa_sc_endorsement != 6 }
         }
     }
     effect = {
@@ -199,17 +281,30 @@ ffpa_sc_v2_endorse_button_7 = {
     desc = ffpa_sc_v2_endorse_button_7_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 7 }
-            }
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { has_variable = ffpa_sc_agenda_menu global_var:ffpa_sc_regular_month < 36 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 7 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_can_shift
+            hidden_trigger = { ffpa_sc_v2_motion_7 = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_not_signed
+            hidden_trigger = { var:ffpa_sc_endorsement != 7 }
         }
     }
     effect = {
@@ -224,121 +319,34 @@ ffpa_sc_v2_endorse_button_8 = {
     desc = ffpa_sc_v2_endorse_button_8_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 8 }
-            }
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { has_variable = ffpa_sc_agenda_menu global_var:ffpa_sc_regular_month < 36 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 8 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_in_session
+            hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_can_shift
+            hidden_trigger = { ffpa_sc_v2_motion_8 = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_not_signed
+            hidden_trigger = { var:ffpa_sc_endorsement != 8 }
         }
     }
     effect = {
         ffpa_sc_v2_endorse = { MOTION = 8 }
-        remove_variable = ffpa_sc_agenda_menu
-    }
-    ai_chance = { value = 0 }
-}
-
-ffpa_sc_v2_endorse_button_9 = {
-    name = ffpa_sc_v2_endorse_button_9
-    desc = ffpa_sc_v2_endorse_button_9_desc
-    visible = {
-        custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 9 }
-            }
-        }
-    }
-    possible = {
-        custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 9 } }
-        }
-    }
-    effect = {
-        ffpa_sc_v2_endorse = { MOTION = 9 }
-        remove_variable = ffpa_sc_agenda_menu
-    }
-    ai_chance = { value = 0 }
-}
-
-ffpa_sc_v2_endorse_button_10 = {
-    name = ffpa_sc_v2_endorse_button_10
-    desc = ffpa_sc_v2_endorse_button_10_desc
-    visible = {
-        custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 10 }
-            }
-        }
-    }
-    possible = {
-        custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 10 } }
-        }
-    }
-    effect = {
-        ffpa_sc_v2_endorse = { MOTION = 10 }
-        remove_variable = ffpa_sc_agenda_menu
-    }
-    ai_chance = { value = 0 }
-}
-
-ffpa_sc_v2_endorse_button_11 = {
-    name = ffpa_sc_v2_endorse_button_11
-    desc = ffpa_sc_v2_endorse_button_11_desc
-    visible = {
-        custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 11 }
-            }
-        }
-    }
-    possible = {
-        custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 11 } }
-        }
-    }
-    effect = {
-        ffpa_sc_v2_endorse = { MOTION = 11 }
-        remove_variable = ffpa_sc_agenda_menu
-    }
-    ai_chance = { value = 0 }
-}
-
-ffpa_sc_v2_endorse_button_12 = {
-    name = ffpa_sc_v2_endorse_button_12
-    desc = ffpa_sc_v2_endorse_button_12_desc
-    visible = {
-        custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = {
-                has_variable = ffpa_sc_agenda_menu
-                ffpa_sc_v2_can_endorse = { MOTION = 12 }
-            }
-        }
-    }
-    possible = {
-        custom_tooltip = {
-            text = ffpa_sc_tt_v2_endorse
-            hidden_trigger = { ffpa_sc_v2_can_endorse = { MOTION = 12 } }
-        }
-    }
-    effect = {
-        ffpa_sc_v2_endorse = { MOTION = 12 }
         remove_variable = ffpa_sc_agenda_menu
     }
     ai_chance = { value = 0 }
@@ -372,13 +380,17 @@ ffpa_sc_v2_vote_regular_button_against = {
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = -1 } }
+            hidden_trigger = { ffpa_sc_v2_binary_regular = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = -1 } }
+            text = ffpa_sc_tt_bid_elector
+            hidden_trigger = { ffpa_sc_v2_binary_voter = { TRACK = regular } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_binary_free
+            hidden_trigger = { ffpa_sc_v2_binary_unlocked = { TRACK = regular } }
         }
     }
     effect = { ffpa_sc_v2_vote = { TRACK = regular CHOICE = -1 } }
@@ -391,13 +403,17 @@ ffpa_sc_v2_vote_regular_button_neutral = {
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 0 } }
+            hidden_trigger = { ffpa_sc_v2_binary_regular = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 0 } }
+            text = ffpa_sc_tt_bid_elector
+            hidden_trigger = { ffpa_sc_v2_binary_voter = { TRACK = regular } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_binary_free
+            hidden_trigger = { ffpa_sc_v2_binary_unlocked = { TRACK = regular } }
         }
     }
     effect = { ffpa_sc_v2_vote = { TRACK = regular CHOICE = 0 } }
@@ -410,13 +426,17 @@ ffpa_sc_v2_vote_regular_button_support = {
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 1 } }
+            hidden_trigger = { ffpa_sc_v2_binary_regular = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 1 } }
+            text = ffpa_sc_tt_bid_elector
+            hidden_trigger = { ffpa_sc_v2_binary_voter = { TRACK = regular } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_binary_free
+            hidden_trigger = { ffpa_sc_v2_binary_unlocked = { TRACK = regular } }
         }
     }
     effect = { ffpa_sc_v2_vote = { TRACK = regular CHOICE = 1 } }
@@ -429,13 +449,17 @@ ffpa_sc_v2_vote_emergency_button_against = {
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = -1 } }
+            hidden_trigger = { ffpa_sc_v2_binary_emergency = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = -1 } }
+            text = ffpa_sc_tt_bid_elector
+            hidden_trigger = { ffpa_sc_v2_binary_voter = { TRACK = emergency } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_binary_free
+            hidden_trigger = { ffpa_sc_v2_binary_unlocked = { TRACK = emergency } }
         }
     }
     effect = { ffpa_sc_v2_vote = { TRACK = emergency CHOICE = -1 } }
@@ -448,13 +472,17 @@ ffpa_sc_v2_vote_emergency_button_neutral = {
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = 0 } }
+            hidden_trigger = { ffpa_sc_v2_binary_emergency = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = 0 } }
+            text = ffpa_sc_tt_bid_elector
+            hidden_trigger = { ffpa_sc_v2_binary_voter = { TRACK = emergency } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_binary_free
+            hidden_trigger = { ffpa_sc_v2_binary_unlocked = { TRACK = emergency } }
         }
     }
     effect = { ffpa_sc_v2_vote = { TRACK = emergency CHOICE = 0 } }
@@ -467,13 +495,17 @@ ffpa_sc_v2_vote_emergency_button_support = {
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = 1 } }
+            hidden_trigger = { ffpa_sc_v2_binary_emergency = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_vote
-            hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = emergency CHOICE = 1 } }
+            text = ffpa_sc_tt_bid_elector
+            hidden_trigger = { ffpa_sc_v2_binary_voter = { TRACK = emergency } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_binary_free
+            hidden_trigger = { ffpa_sc_v2_binary_unlocked = { TRACK = emergency } }
         }
     }
     effect = { ffpa_sc_v2_vote = { TRACK = emergency CHOICE = 1 } }
@@ -486,13 +518,21 @@ ffpa_sc_v2_vote_bid_button_0 = {
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_vote_bid
-            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 0 } }
+            hidden_trigger = { has_global_variable = ffpa_sc_bid_ballot_open ffpa_sc_v2_slot_0 = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_vote_bid
-            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 0 } }
+            text = ffpa_sc_tt_bid_elector
+            hidden_trigger = { ffpa_sc_v2_bid_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bid_free
+            hidden_trigger = { ffpa_sc_v2_bid_unbound = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bid_slot
+            hidden_trigger = { ffpa_sc_v2_slot_0 = yes }
         }
     }
     effect = { ffpa_sc_v2_vote_bid = { CANDIDATE = 0 } }
@@ -505,13 +545,21 @@ ffpa_sc_v2_vote_bid_button_1 = {
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_vote_bid
-            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 1 } }
+            hidden_trigger = { has_global_variable = ffpa_sc_bid_ballot_open ffpa_sc_v2_slot_1 = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_vote_bid
-            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 1 } }
+            text = ffpa_sc_tt_bid_elector
+            hidden_trigger = { ffpa_sc_v2_bid_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bid_free
+            hidden_trigger = { ffpa_sc_v2_bid_unbound = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bid_slot
+            hidden_trigger = { ffpa_sc_v2_slot_1 = yes }
         }
     }
     effect = { ffpa_sc_v2_vote_bid = { CANDIDATE = 1 } }
@@ -524,13 +572,21 @@ ffpa_sc_v2_vote_bid_button_2 = {
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_vote_bid
-            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 2 } }
+            hidden_trigger = { has_global_variable = ffpa_sc_bid_ballot_open ffpa_sc_v2_slot_2 = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_vote_bid
-            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 2 } }
+            text = ffpa_sc_tt_bid_elector
+            hidden_trigger = { ffpa_sc_v2_bid_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bid_free
+            hidden_trigger = { ffpa_sc_v2_bid_unbound = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bid_slot
+            hidden_trigger = { ffpa_sc_v2_slot_2 = yes }
         }
     }
     effect = { ffpa_sc_v2_vote_bid = { CANDIDATE = 2 } }
@@ -543,13 +599,21 @@ ffpa_sc_v2_vote_bid_button_3 = {
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_vote_bid
-            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 3 } }
+            hidden_trigger = { has_global_variable = ffpa_sc_bid_ballot_open ffpa_sc_v2_slot_3 = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_vote_bid
-            hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 3 } }
+            text = ffpa_sc_tt_bid_elector
+            hidden_trigger = { ffpa_sc_v2_bid_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bid_free
+            hidden_trigger = { ffpa_sc_v2_bid_unbound = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bid_slot
+            hidden_trigger = { ffpa_sc_v2_slot_3 = yes }
         }
     }
     effect = { ffpa_sc_v2_vote_bid = { CANDIDATE = 3 } }
@@ -567,8 +631,24 @@ ffpa_sc_v2_reform_button = {
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_reform
-            hidden_trigger = { ffpa_sc_v2_can_reform = yes }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanction_clear = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_tier
+            hidden_trigger = { global_var:ffpa_sc_credibility_tier > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bill
+            hidden_trigger = { ffpa_sc_v2_is_reforming_law_axis = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_drive_ready
+            hidden_trigger = { OR = { NOT = { has_variable = ffpa_sc_reform_cooldown } var:ffpa_sc_reform_cooldown ?= 0 } }
         }
     }
     effect = { ffpa_sc_v2_reform = yes }
@@ -624,8 +704,48 @@ ffpa_sc_v2_borrow_button = {
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_borrow
-            hidden_trigger = { ffpa_sc_v2_can_borrow = yes }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanctioned = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_tier
+            hidden_trigger = { global_var:ffpa_sc_credibility_tier > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bank_office
+            hidden_trigger = { global_var:ffpa_sc_hq_recon_bank_host ?= { ffpa_sc_v2_retain_recon_bank = yes } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_bank_ready
+            hidden_trigger = { var:ffpa_sc_bank_action_cooldown <= 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_not_host
+            hidden_trigger = { NOT = { global_var:ffpa_sc_hq_recon_bank_host ?= this } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_paid
+            hidden_trigger = { var:ffpa_sc_loan_months <= 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_positive_gdp
+            hidden_trigger = { gdp > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_credit_room
+            hidden_trigger = { scaled_debt < 0.80 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_has_capacity
+            hidden_trigger = { ffpa_sc_v2_tier_available = yes }
         }
     }
     effect = { ffpa_sc_v2_borrow = yes }
@@ -643,8 +763,28 @@ ffpa_sc_v2_recover_button = {
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_recover
-            hidden_trigger = { ffpa_sc_v2_can_recover = yes }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanctioned = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_tier
+            hidden_trigger = { global_var:ffpa_sc_credibility_tier > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_health_office
+            hidden_trigger = { global_var:ffpa_sc_hq_health_host ?= { ffpa_sc_v2_retain_health = yes } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_health_ready
+            hidden_trigger = { var:ffpa_sc_health_action_cooldown <= 0 }
         }
     }
     effect = { ffpa_sc_v2_recover = yes }
@@ -662,8 +802,28 @@ ffpa_sc_v2_escort_button = {
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_escort
-            hidden_trigger = { ffpa_sc_v2_can_escort = yes }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanctioned = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_tier
+            hidden_trigger = { global_var:ffpa_sc_credibility_tier > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_maritime_office
+            hidden_trigger = { global_var:ffpa_sc_hq_maritime_host ?= { ffpa_sc_v2_retain_maritime = yes } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_maritime_ready
+            hidden_trigger = { var:ffpa_sc_maritime_action_cooldown <= 0 }
         }
     }
     effect = { ffpa_sc_v2_escort = yes }
@@ -681,11 +841,28 @@ ffpa_sc_v2_certify_button = {
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_certify
-            hidden_trigger = {
-                ffpa_sc_v2_can_certify = { CATEGORY = 1 }
-                NOT = { has_variable = ffpa_sc_certify_menu }
-            }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanctioned = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_tier
+            hidden_trigger = { global_var:ffpa_sc_credibility_tier > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_academy_office
+            hidden_trigger = { global_var:ffpa_sc_hq_academy_host ?= { ffpa_sc_v2_retain_academy = yes } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_academy_ready
+            hidden_trigger = { var:ffpa_sc_academy_action_cooldown <= 0 }
         }
     }
     effect = { set_variable = ffpa_sc_certify_menu }
@@ -697,17 +874,34 @@ ffpa_sc_v2_certify_button_1 = {
     desc = ffpa_sc_v2_certify_button_1_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_certify
-            hidden_trigger = {
-                has_variable = ffpa_sc_certify_menu
-                ffpa_sc_v2_can_certify = { CATEGORY = 1 }
-            }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes has_variable = ffpa_sc_certify_menu }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_certify
-            hidden_trigger = { ffpa_sc_v2_can_certify = { CATEGORY = 1 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanctioned = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_tier
+            hidden_trigger = { global_var:ffpa_sc_credibility_tier > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_academy_office
+            hidden_trigger = { global_var:ffpa_sc_hq_academy_host ?= { ffpa_sc_v2_retain_academy = yes } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_academy_ready
+            hidden_trigger = { var:ffpa_sc_academy_action_cooldown <= 0 }
         }
     }
     effect = {
@@ -722,17 +916,34 @@ ffpa_sc_v2_certify_button_2 = {
     desc = ffpa_sc_v2_certify_button_2_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_certify
-            hidden_trigger = {
-                has_variable = ffpa_sc_certify_menu
-                ffpa_sc_v2_can_certify = { CATEGORY = 2 }
-            }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes has_variable = ffpa_sc_certify_menu }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_certify
-            hidden_trigger = { ffpa_sc_v2_can_certify = { CATEGORY = 2 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanctioned = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_tier
+            hidden_trigger = { global_var:ffpa_sc_credibility_tier > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_academy_office
+            hidden_trigger = { global_var:ffpa_sc_hq_academy_host ?= { ffpa_sc_v2_retain_academy = yes } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_academy_ready
+            hidden_trigger = { var:ffpa_sc_academy_action_cooldown <= 0 }
         }
     }
     effect = {
@@ -747,17 +958,34 @@ ffpa_sc_v2_certify_button_3 = {
     desc = ffpa_sc_v2_certify_button_3_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_certify
-            hidden_trigger = {
-                has_variable = ffpa_sc_certify_menu
-                ffpa_sc_v2_can_certify = { CATEGORY = 3 }
-            }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes has_variable = ffpa_sc_certify_menu }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_certify
-            hidden_trigger = { ffpa_sc_v2_can_certify = { CATEGORY = 3 } }
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanctioned = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_tier
+            hidden_trigger = { global_var:ffpa_sc_credibility_tier > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_academy_office
+            hidden_trigger = { global_var:ffpa_sc_hq_academy_host ?= { ffpa_sc_v2_retain_academy = yes } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_academy_ready
+            hidden_trigger = { var:ffpa_sc_academy_action_cooldown <= 0 }
         }
     }
     effect = {
@@ -772,14 +1000,38 @@ ffpa_sc_v2_start_emergency_button_select_1 = {
     desc = ffpa_sc_v2_start_emergency_button_select_1_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_select_target
-            hidden_trigger = { ffpa_sc_v2_can_select_target_1 = yes }
+            text = ffpa_sc_tt_is_council
+            hidden_trigger = { has_variable = ffpa_sc_council_member }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_select_target
-            hidden_trigger = { ffpa_sc_v2_can_select_target_1 = yes }
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_is_council
+            hidden_trigger = { has_variable = ffpa_sc_council_member }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanction_clear = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_rest
+            hidden_trigger = { var:ffpa_sc_emergency_cooldown = 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_free
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_emergency_ballot_open } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_date
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_emergency_settled_this_month } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_eligible_target_1
+            hidden_trigger = { any_country = { ffpa_sc_v2_emergency_target_1 = yes NOT = { this = prev } } }
         }
     }
     effect = { ffpa_sc_v2_select_target_1 = yes }
@@ -791,14 +1043,38 @@ ffpa_sc_v2_start_emergency_button_1 = {
     desc = ffpa_sc_v2_start_emergency_button_1_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_start_emergency
-            hidden_trigger = { ffpa_sc_v2_can_emergency = { KIND = 1 TARGET = var:ffpa_sc_target_1 } }
+            text = ffpa_sc_tt_is_council
+            hidden_trigger = { has_variable = ffpa_sc_council_member exists = var:ffpa_sc_target_1 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_start_emergency
-            hidden_trigger = { ffpa_sc_v2_can_emergency = { KIND = 1 TARGET = var:ffpa_sc_target_1 } }
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_is_council
+            hidden_trigger = { has_variable = ffpa_sc_council_member }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanction_clear = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_rest
+            hidden_trigger = { var:ffpa_sc_emergency_cooldown = 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_free
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_emergency_ballot_open } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_date
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_emergency_settled_this_month } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_target_still
+            hidden_trigger = { var:ffpa_sc_target_1 ?= { ffpa_sc_v2_emergency_target_1 = yes } NOT = { this = var:ffpa_sc_target_1 } }
         }
     }
     effect = { ffpa_sc_v2_start_emergency = { KIND = 1 TARGET = var:ffpa_sc_target_1 } }
@@ -810,14 +1086,38 @@ ffpa_sc_v2_start_emergency_button_select_2 = {
     desc = ffpa_sc_v2_start_emergency_button_select_2_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_select_target
-            hidden_trigger = { ffpa_sc_v2_can_select_target_2 = yes }
+            text = ffpa_sc_tt_is_council
+            hidden_trigger = { has_variable = ffpa_sc_council_member }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_select_target
-            hidden_trigger = { ffpa_sc_v2_can_select_target_2 = yes }
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_is_council
+            hidden_trigger = { has_variable = ffpa_sc_council_member }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanction_clear = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_rest
+            hidden_trigger = { var:ffpa_sc_emergency_cooldown = 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_free
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_emergency_ballot_open } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_date
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_emergency_settled_this_month } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_eligible_target_2
+            hidden_trigger = { any_country = { ffpa_sc_v2_emergency_target_2 = yes NOT = { this = prev } } }
         }
     }
     effect = { ffpa_sc_v2_select_target_2 = yes }
@@ -829,14 +1129,38 @@ ffpa_sc_v2_start_emergency_button_2 = {
     desc = ffpa_sc_v2_start_emergency_button_2_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_start_emergency
-            hidden_trigger = { ffpa_sc_v2_can_emergency = { KIND = 2 TARGET = var:ffpa_sc_target_2 } }
+            text = ffpa_sc_tt_is_council
+            hidden_trigger = { has_variable = ffpa_sc_council_member exists = var:ffpa_sc_target_2 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_start_emergency
-            hidden_trigger = { ffpa_sc_v2_can_emergency = { KIND = 2 TARGET = var:ffpa_sc_target_2 } }
+            text = ffpa_sc_tt_quorum
+            hidden_trigger = { ffpa_sc_operational = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_is_council
+            hidden_trigger = { has_variable = ffpa_sc_council_member }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_service_clear
+            hidden_trigger = { ffpa_sc_v2_sanction_clear = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_rest
+            hidden_trigger = { var:ffpa_sc_emergency_cooldown = 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_free
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_emergency_ballot_open } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_urgent_date
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_emergency_settled_this_month } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_target_still
+            hidden_trigger = { var:ffpa_sc_target_2 ?= { ffpa_sc_v2_emergency_target_2 = yes } NOT = { this = var:ffpa_sc_target_2 } }
         }
     }
     effect = { ffpa_sc_v2_start_emergency = { KIND = 2 TARGET = var:ffpa_sc_target_2 } }
@@ -886,14 +1210,18 @@ ffpa_sc_v2_contribute_button_hegemony_1 = {
     desc = ffpa_sc_v2_contribute_button_hegemony_1_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_contribute
-            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 1 } }
+            text = ffpa_sc_tt_crisis_aligned
+            hidden_trigger = { has_global_variable = ffpa_sc_crisis_hegemony_active ffpa_sc_v2_crisis_participant_hegemony = yes var:ffpa_sc_crisis_hegemony_side = 1 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_contribute
-            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 1 } }
+            text = ffpa_sc_tt_crisis_hegemony_ready
+            hidden_trigger = { var:ffpa_sc_crisis_hegemony_action_cooldown <= 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
         }
     }
     effect = { ffpa_sc_v2_contribute = { CRISIS = hegemony SIDE = 1 } }
@@ -924,14 +1252,18 @@ ffpa_sc_v2_contribute_button_hegemony_2 = {
     desc = ffpa_sc_v2_contribute_button_hegemony_2_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_contribute
-            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 2 } }
+            text = ffpa_sc_tt_crisis_aligned
+            hidden_trigger = { has_global_variable = ffpa_sc_crisis_hegemony_active ffpa_sc_v2_crisis_participant_hegemony = yes var:ffpa_sc_crisis_hegemony_side = 2 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_contribute
-            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = hegemony SIDE = 2 } }
+            text = ffpa_sc_tt_crisis_hegemony_ready
+            hidden_trigger = { var:ffpa_sc_crisis_hegemony_action_cooldown <= 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
         }
     }
     effect = { ffpa_sc_v2_contribute = { CRISIS = hegemony SIDE = 2 } }
@@ -981,14 +1313,18 @@ ffpa_sc_v2_contribute_button_migration_1 = {
     desc = ffpa_sc_v2_contribute_button_migration_1_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_contribute
-            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 1 } }
+            text = ffpa_sc_tt_crisis_aligned
+            hidden_trigger = { has_global_variable = ffpa_sc_crisis_migration_active ffpa_sc_v2_crisis_participant_migration = yes var:ffpa_sc_crisis_migration_side = 1 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_contribute
-            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 1 } }
+            text = ffpa_sc_tt_crisis_migration_ready
+            hidden_trigger = { var:ffpa_sc_crisis_migration_action_cooldown <= 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
         }
     }
     effect = { ffpa_sc_v2_contribute = { CRISIS = migration SIDE = 1 } }
@@ -1019,14 +1355,18 @@ ffpa_sc_v2_contribute_button_migration_2 = {
     desc = ffpa_sc_v2_contribute_button_migration_2_desc
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_contribute
-            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 2 } }
+            text = ffpa_sc_tt_crisis_aligned
+            hidden_trigger = { has_global_variable = ffpa_sc_crisis_migration_active ffpa_sc_v2_crisis_participant_migration = yes var:ffpa_sc_crisis_migration_side = 2 }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_contribute
-            hidden_trigger = { ffpa_sc_v2_can_contribute = { CRISIS = migration SIDE = 2 } }
+            text = ffpa_sc_tt_crisis_migration_ready
+            hidden_trigger = { var:ffpa_sc_crisis_migration_action_cooldown <= 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_solvent
+            hidden_trigger = { in_default = no }
         }
     }
     effect = { ffpa_sc_v2_contribute = { CRISIS = migration SIDE = 2 } }

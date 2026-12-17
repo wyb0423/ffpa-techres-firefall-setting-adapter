@@ -89,6 +89,7 @@ ffpa_sc_v2_retain_maritime = {
 
 ffpa_sc_v2_can_bid = {
     ffpa_sc_member = yes
+    ffpa_sc_v2_qualified = yes
     ffpa_sc_v2_sanctioned = no
     OR = {
         var:ffpa_sc_hq_kind = 0
@@ -100,19 +101,19 @@ ffpa_sc_v2_can_bid = {
 ffpa_sc_v2_bid_eligible_now = {
     OR = {
         AND = {
-            global_var:ffpa_sc_regular_hq = 1
+            global_var:ffpa_sc_bid_hq ?= 1
             ffpa_sc_v2_can_bid = { HQ = 1 }
         }
         AND = {
-            global_var:ffpa_sc_regular_hq = 2
+            global_var:ffpa_sc_bid_hq ?= 2
             ffpa_sc_v2_can_bid = { HQ = 2 }
         }
         AND = {
-            global_var:ffpa_sc_regular_hq = 3
+            global_var:ffpa_sc_bid_hq ?= 3
             ffpa_sc_v2_can_bid = { HQ = 3 }
         }
         AND = {
-            global_var:ffpa_sc_regular_hq = 4
+            global_var:ffpa_sc_bid_hq ?= 4
             ffpa_sc_v2_can_bid = { HQ = 4 }
         }
     }
@@ -144,18 +145,6 @@ ffpa_sc_v2_protected_host = {
 }
 
 ffpa_sc_v2_can_relinquish_hq = { var:ffpa_sc_hq_kind > 0 }
-
-ffpa_sc_v2_can_bid_commit = {
-    has_variable = ffpa_sc_regular_eligible
-    has_global_variable = ffpa_sc_ballot_open
-    var:ffpa_sc_hq_bid_rank > 0
-    ffpa_sc_v2_bid_eligible_now = yes
-    scope:ffpa_sc_event_round = global_var:ffpa_sc_regular_round
-    scope:ffpa_sc_event_hq = global_var:ffpa_sc_regular_hq
-    NOT = { var:ffpa_sc_bid_committed_round ?= global_var:ffpa_sc_regular_round }
-    ffpa_sc_v2_zero <= $MODE$
-    ffpa_sc_v2_const_2 >= $MODE$
-}
 
 ffpa_sc_v2_can_hq_choice = {
     exists = scope:ffpa_sc_event_hq

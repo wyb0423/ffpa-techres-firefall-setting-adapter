@@ -47,9 +47,36 @@ flowcontainer = {
   spacing = 6
   ignoreinvisible = yes
   visible = "[Or(GetVariableSystem.HasValue('ffpa_sc_v2_public_tab', 'council'), Not(GetVariableSystem.Exists('ffpa_sc_v2_public_tab')))]"
+    ffpa_sc_v2_overview_card = {}
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_annual_sources" }
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_annual_guide" }
+ }
+   ffpa_sc_v2_queue_card = {}
+   ffpa_sc_v2_queue_rows = {}
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_legacy_title" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_hegemony_record')]" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_migration_record')]" }
+ }
+  ffpa_sc_v2_country_slot = {
+   blockoverride "slot_visible" { visible = "[GetGlobalVariable('ffpa_sc_chair_country').IsSet]" }
+   blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_chair_country').GetCountry]" }
+   blockoverride "slot_label" { text = "ffpa_sc_v2_council_chair" }
+  }
   ffpa_sc_v2_title = { text = "ffpa_sc_v2_council_title" }
   ffpa_sc_v2_text = { visible = "[Not(GetGlobalVariable('ffpa_sc_council_1').IsSet)]" text = "ffpa_sc_v2_council_empty" }
-  ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_council_1').IsSet, GetScriptedGui('ffpa_sc_v2_council_1_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_council_1').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_council_chair" } blockoverride "slot_highlight" { background = { using = entry_bg_simple alpha = 0.9 } } }
+  ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_council_1').IsSet, GetScriptedGui('ffpa_sc_v2_council_1_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_council_1').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_1" } blockoverride "slot_highlight" { background = { using = entry_bg_simple alpha = 0.9 } } }
   ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_council_2').IsSet, GetScriptedGui('ffpa_sc_v2_council_2_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_council_2').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_2" } }
   ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_council_3').IsSet, GetScriptedGui('ffpa_sc_v2_council_3_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_council_3').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_3" } }
   ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_council_4').IsSet, GetScriptedGui('ffpa_sc_v2_council_4_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_council_4').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_4" } }
@@ -77,10 +104,8 @@ flowcontainer = {
    spacing = 4
    ignoreinvisible = yes
    visible = "[Not(GetScriptedGui('ffpa_sc_v2_regular_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_agenda_leader_text')]" }
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_endorsement_text')]" }
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_last_regular_motion_text')]" }
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_result_text')]" }
+   ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_previous_motion" }
+   ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_result_text')]" }
   }
   ffpa_sc_v2_regular_tally = {}
   ffpa_sc_v2_divider = {}
@@ -90,7 +115,7 @@ flowcontainer = {
    spacing = 4
    ignoreinvisible = yes
    visible = "[Not(GetScriptedGui('ffpa_sc_v2_emergency_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_last_emergency_kind_text')]" }
+   ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_last_emergency" }
    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_emergency_result_text')]" }
   }
   ffpa_sc_v2_emergency_tally = {}
@@ -105,7 +130,8 @@ flowcontainer = {
   ffpa_sc_v2_title = { text = "ffpa_sc_v2_charter_title" }
   ffpa_sc_v2_text = { text = "ffpa_sc_v2_charter_help" }
   ffpa_sc_v2_charter_row = {
-   blockoverride "axis_title" { text = "ffpa_sc_v2_charter_market_title" }
+   blockoverride "axis_title" { text = "ffpa_sc_v2_charter_market_title" tooltip = "ffpa_sc_v2_diag_market" }
+   blockoverride "axis_details" { text = "ffpa_sc_v2_details_market" tooltip = "ffpa_sc_v2_diag_market" }
    blockoverride "axis_stance" { text = "[GetPlayer.GetCustom('ffpa_sc_v2_charter_market_stance_text')]" }
    blockoverride "axis_status" { text = "[GetPlayer.GetCustom('ffpa_sc_v2_charter_market_status_text')]" }
    blockoverride "axis_aligned" { visible = "[GetScriptedGui('ffpa_sc_v2_charter_market_aligned').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
@@ -114,7 +140,8 @@ flowcontainer = {
   }
   ffpa_sc_v2_divider = {}
   ffpa_sc_v2_charter_row = {
-   blockoverride "axis_title" { text = "ffpa_sc_v2_charter_welfare_title" }
+   blockoverride "axis_title" { text = "ffpa_sc_v2_charter_welfare_title" tooltip = "ffpa_sc_v2_diag_welfare" }
+   blockoverride "axis_details" { text = "ffpa_sc_v2_details_welfare" tooltip = "ffpa_sc_v2_diag_welfare" }
    blockoverride "axis_stance" { text = "[GetPlayer.GetCustom('ffpa_sc_v2_charter_welfare_stance_text')]" }
    blockoverride "axis_status" { text = "[GetPlayer.GetCustom('ffpa_sc_v2_charter_welfare_status_text')]" }
    blockoverride "axis_aligned" { visible = "[GetScriptedGui('ffpa_sc_v2_charter_welfare_aligned').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
@@ -123,7 +150,8 @@ flowcontainer = {
   }
   ffpa_sc_v2_divider = {}
   ffpa_sc_v2_charter_row = {
-   blockoverride "axis_title" { text = "ffpa_sc_v2_charter_migration_title" }
+   blockoverride "axis_title" { text = "ffpa_sc_v2_charter_migration_title" tooltip = "ffpa_sc_v2_diag_migration" }
+   blockoverride "axis_details" { text = "ffpa_sc_v2_details_migration" tooltip = "ffpa_sc_v2_diag_migration" }
    blockoverride "axis_stance" { text = "[GetPlayer.GetCustom('ffpa_sc_v2_charter_migration_stance_text')]" }
    blockoverride "axis_status" { text = "[GetPlayer.GetCustom('ffpa_sc_v2_charter_migration_status_text')]" }
    blockoverride "axis_aligned" { visible = "[GetScriptedGui('ffpa_sc_v2_charter_migration_aligned').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
@@ -132,7 +160,8 @@ flowcontainer = {
   }
   ffpa_sc_v2_divider = {}
   ffpa_sc_v2_charter_row = {
-   blockoverride "axis_title" { text = "ffpa_sc_v2_charter_security_title" }
+   blockoverride "axis_title" { text = "ffpa_sc_v2_charter_security_title" tooltip = "ffpa_sc_v2_diag_security" }
+   blockoverride "axis_details" { text = "ffpa_sc_v2_details_security" tooltip = "ffpa_sc_v2_diag_security" }
    blockoverride "axis_stance" { text = "[GetPlayer.GetCustom('ffpa_sc_v2_charter_security_stance_text')]" }
    blockoverride "axis_status" { text = "[GetPlayer.GetCustom('ffpa_sc_v2_charter_security_status_text')]" }
    blockoverride "axis_aligned" { visible = "[GetScriptedGui('ffpa_sc_v2_charter_security_aligned').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
@@ -211,10 +240,15 @@ flowcontainer = {
  ignoreinvisible = yes
  margin = { 8 8 }
  background = { using = dark_area }
+ flowcontainer = { spacing = 8 ignoreinvisible = yes ffpa_sc_v2_to_public = {} ffpa_sc_v2_to_national = {} }
+ ffpa_sc_v2_overview_card = {}
  ffpa_sc_v2_text = { visible = "[GetScriptedGui('ffpa_sc_v2_regular_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_regular_deadline" }
  ffpa_sc_v2_regular_tally = {}
  ffpa_sc_v2_title = { visible = "[GetScriptedGui('ffpa_sc_v2_emergency_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_emergency_title" tooltip = "ffpa_sc_v2_sanction_rules_tt" }
  ffpa_sc_v2_emergency_tally = {}
+ ffpa_sc_v2_bid_roll = {}
+ ffpa_sc_v2_chair_roll = {}
+ ffpa_sc_v2_recall_tally = {}
 }
 
 flowcontainer = {
@@ -224,12 +258,70 @@ flowcontainer = {
  ignoreinvisible = yes
  margin = { 8 8 }
  background = { using = dark_area }
- ffpa_sc_v2_to_ballot = {}
+ flowcontainer = { spacing = 8 ignoreinvisible = yes ffpa_sc_v2_to_public = {} ffpa_sc_v2_to_ballot = {} }
  ffpa_sc_v2_sanction_report = {}
+ ffpa_sc_v2_overview_card = {}
+ ffpa_sc_v2_queue_card = {}
  ffpa_sc_v2_title = { text = "ffpa_sc_v2_service_heading" tooltip = "ffpa_sc_v2_credibility_bar_tt" }
- ffpa_sc_v2_text = { text = "ffpa_sc_v2_loan_preview" tooltip = "ffpa_sc_v2_borrow_button_desc" }
- ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_loan_tier_text')]" }
- ffpa_sc_v2_text = { text = "ffpa_sc_v2_service_cooldowns" }
+ flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  flowcontainer = {
+   spacing = 8
+   icon = { size = { 44 44 } texture = "gfx/interface/icons/ffsc_icons/ffsc_building_hq_recon_bank.dds" }
+   textbox = { text = "ffpa_sc_v2_hq_recon_bank_title" min_width = 420 max_width = 420 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+  }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_availability_bank')]" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_active_bank').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_live_bank" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_bank_book').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_bank_book" }
+  ffpa_sc_v2_card_text = { visible = "[Not(GetScriptedGui('ffpa_sc_v2_active_bank').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" text = "ffpa_sc_v2_loan_preview" tooltip = "ffpa_sc_v2_borrow_button_desc" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_loan_tier_text')]" }
+ }
+ flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  flowcontainer = {
+   spacing = 8
+   icon = { size = { 44 44 } texture = "gfx/interface/icons/ffsc_icons/ffsc_building_hq_academy.dds" }
+   textbox = { text = "ffpa_sc_v2_hq_academy_title" min_width = 420 max_width = 420 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+  }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_availability_academy')]" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_active_academy').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_live_academy" }
+ }
+ flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  flowcontainer = {
+   spacing = 8
+   icon = { size = { 44 44 } texture = "gfx/interface/icons/ffsc_icons/ffsc_building_hq_health.dds" }
+   textbox = { text = "ffpa_sc_v2_hq_health_title" min_width = 420 max_width = 420 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+  }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_availability_health')]" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_active_health').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_live_health" }
+ }
+ flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  flowcontainer = {
+   spacing = 8
+   icon = { size = { 44 44 } texture = "gfx/interface/icons/ffsc_icons/ffsc_building_hq_maritime.dds" }
+   textbox = { text = "ffpa_sc_v2_hq_maritime_title" min_width = 420 max_width = 420 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+  }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_availability_maritime')]" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_active_maritime').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_live_maritime" }
+ }
 }
 
 types ffpa_sc_v2_detail_types {
@@ -248,13 +340,8 @@ types ffpa_sc_v2_detail_types {
    minimumsize = { 504 0 }
    background = { using = entry_bg_simple }
    visible = "[GetScriptedGui('ffpa_sc_v2_regular_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_motion_text')]" }
-   flowcontainer = {
-    direction = vertical
-    spacing = 2
-    ignoreinvisible = yes
-    visible = "[Not(GetScriptedGui('ffpa_sc_v2_bid_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
-    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_support" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_support_weight').GetValue|0]" } }
+   ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_current_motion" }
+   ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_support" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_support_weight').GetValue|0]" } }
     ffpa_sc_v2_share = {
      blockoverride "bar_tex" { progresstexture = "gfx/interface/progressbar/progressbar_green.dds" }
      blockoverride "weight" {
@@ -279,40 +366,6 @@ types ffpa_sc_v2_detail_types {
      }
     }
     ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_total" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue|0]" } }
-   }
-   flowcontainer = {
-    direction = vertical
-    spacing = 4
-    ignoreinvisible = yes
-    visible = "[GetScriptedGui('ffpa_sc_v2_bid_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-    ffpa_sc_v2_title = { text = "ffpa_sc_v2_bid_title" }
-    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_1').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_1_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_1').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_1" } blockoverride "slot_extra" { text = "[GetGlobalVariable('ffpa_sc_bid_weight_1').GetValue|0]" } }
-    ffpa_sc_v2_share = {
-     visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_1').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_1_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
-     blockoverride "weight" {
-      max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue))]"
-      value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_bid_weight_1').GetValue)]"
-     }
-    }
-    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_2').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_2_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_2').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_2" } blockoverride "slot_extra" { text = "[GetGlobalVariable('ffpa_sc_bid_weight_2').GetValue|0]" } }
-    ffpa_sc_v2_share = {
-     visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_2').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_2_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
-     blockoverride "weight" {
-      max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue))]"
-      value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_bid_weight_2').GetValue)]"
-     }
-    }
-    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_3').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_3_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_3').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_slot_3" } blockoverride "slot_extra" { text = "[GetGlobalVariable('ffpa_sc_bid_weight_3').GetValue|0]" } }
-    ffpa_sc_v2_share = {
-     visible = "[And(GetGlobalVariable('ffpa_sc_bid_candidate_3').IsSet, GetScriptedGui('ffpa_sc_v2_bid_candidate_3_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
-     blockoverride "weight" {
-      max = "[FixedPointToFloat(Max_CFixedPoint('(CFixedPoint)1', GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue))]"
-      value = "[FixedPointToFloat(GetGlobalVariable('ffpa_sc_bid_weight_3').GetValue)]"
-     }
-    }
-    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_bid_vote_text')]" }
-    ffpa_sc_v2_text = { visible = "[GetScriptedGui('ffpa_sc_v2_bid_promised').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_bid_promised" }
-   }
    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_forced_neutral_count" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_forced_neutral_count').GetValue|0]" } }
    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_vote_text')]" }
    ffpa_sc_v2_text = { visible = "[GetPlayer.MakeScope.Var('ffpa_sc_regular_purchases').IsSet]" text = "ffpa_sc_v2_regular_purchases" }
@@ -325,7 +378,7 @@ types ffpa_sc_v2_detail_types {
    minimumsize = { 504 0 }
    background = { using = entry_bg_simple }
    visible = "[GetScriptedGui('ffpa_sc_v2_emergency_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-   ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_emergency_kind_text')]" }
+   ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_current_emergency" }
    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_months_left" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_months_left').GetValue|0]" } }
    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[GetGlobalVariable('ffpa_sc_emergency_target').IsSet]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_emergency_target').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_emergency_target" } blockoverride "slot_extra" { visible = no } }
    ffpa_sc_v2_country_slot = { blockoverride "slot_visible" { visible = "[GetGlobalVariable('ffpa_sc_emergency_proposer').IsSet]" } blockoverride "slot_context" { datacontext = "[GetGlobalVariable('ffpa_sc_emergency_proposer').GetCountry]" } blockoverride "slot_label" { text = "ffpa_sc_v2_emergency_proposer" } blockoverride "slot_extra" { visible = no } }
@@ -451,7 +504,8 @@ types ffpa_sc_v2_detail_types {
    ffpa_sc_v2_label = { margin = { 8 2 } background = { using = entry_bg_simple_colored color = { 0.68 0.22 0.22 1 } margin = { 3 5 } } text = "ffpa_sc_v2_charter_badge_opposed" block "axis_opposed" { visible = no } }
    ffpa_sc_v2_label = { margin = { 8 2 } background = { using = entry_bg_simple_colored color = { 0.3 0.48 0.7 1 } margin = { 3 5 } } text = "ffpa_sc_v2_charter_badge_exempt" block "axis_exempt" { visible = no } }
   }
-  ffpa_sc_v2_text = { block "axis_status" { text = "" } }
+  ffpa_sc_v2_card_text = { block "axis_status" { text = "" } }
+  ffpa_sc_v2_card_text = { block "axis_details" {} }
  }
  type ffpa_sc_v2_hq_row = flowcontainer {
   direction = vertical
@@ -516,5 +570,498 @@ types ffpa_sc_v2_detail_types {
     textbox = { text = "ffpa_sc_v2_open_national" parentanchor = center min_width = 230 max_width = 230 multiline = yes autoresize = yes fontsize = 14 align = hcenter|nobaseline }
    }
   }
+ }
+ type ffpa_sc_v2_overview_card = flowcontainer {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_ui_member').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_own_weight" tooltip = "ffpa_sc_v2_weight_tt" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_phase')]" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_bid_phase')]" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_chair_phase')]" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_emergency_phase')]" }
+  ffpa_sc_v2_card_text = { visible = "[GetGlobalVariable('ffpa_sc_recall_ballot_open').IsSet]" text = "ffpa_sc_v2_clock_recall" }
+  ffpa_sc_v2_card_text = { visible = "[GetGlobalVariable('ffpa_sc_chair_priority').IsSet]" text = "ffpa_sc_v2_priority" }
+ }
+ type ffpa_sc_v2_queue_card = flowcontainer {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  visible = "[GetScriptedGui('ffpa_sc_v2_endorsement_phase').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_agenda_head" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_leader_stats')]" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_ui_member').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_my_endorsement" }
+ }
+ type ffpa_sc_v2_queue_rows = flowcontainer {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  visible = "[GetScriptedGui('ffpa_sc_v2_endorsement_phase').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_queue_guide" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_queued_1').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_entry_1" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_queued_2').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_entry_2" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_queued_3').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_entry_3" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_queued_4').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_entry_4" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_queued_5').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_entry_5" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_queued_6').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_entry_6" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_queued_7').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_entry_7" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_queued_8').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_entry_8" }
+ }
+ type ffpa_sc_v2_to_public = flowcontainer {
+  ignoreinvisible = yes
+  visible = "[GetGlobalVariable('ffpa_sc_v2_public_ref').IsSet]"
+  flowcontainer = {
+   datacontext = "[GetGlobalVariable('ffpa_sc_v2_public_ref').GetJournalEntry]"
+   button = {
+    size = { 248 44 }
+    using = default_button
+    enabled = "[And(JournalEntry.IsValid, JournalEntry.IsActive)]"
+    onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+    textbox = { text = "ffpa_sc_v2_open_public" parentanchor = center min_width = 230 max_width = 230 multiline = yes autoresize = yes fontsize = 14 align = hcenter|nobaseline }
+   }
+  }
+ }
+ type ffpa_sc_v2_bid_supporter = flowcontainer {
+   datacontext = "[Scope.GetCountry]"
+   spacing = 8
+   ignoreinvisible = yes
+   widget = { size = { 60 30 } small_flag = {} }
+   textbox = { text = "[Country.GetName]" min_width = 196 max_width = 196 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+   ffpa_sc_v2_label = { text = "[Country.MakeScope.Var('ffpa_sc_diplo_weight').GetValue|0]" parentanchor = vcenter }
+   ffpa_sc_v2_label = { visible = "[Country.MakeScope.Var('ffpa_sc_bid_pledge_locked').IsSet]" text = "ffpa_sc_v2_locked" parentanchor = vcenter }
+   ffpa_sc_v2_label = { visible = "[Country.MakeScope.Var('ffpa_sc_bid_forced_neutral').IsSet]" text = "ffpa_sc_v2_forced" parentanchor = vcenter }
+  }
+ type ffpa_sc_v2_bid_roll = flowcontainer {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  visible = "[GetScriptedGui('ffpa_sc_v2_bid_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_bid_heading" }
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_bid_totals" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_bid_vote_text')]" }
+  ffpa_sc_v2_card_text = { visible = "[GetScriptedGui('ffpa_sc_v2_bid_promised').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" text = "ffpa_sc_v2_bid_promised" }
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = dark_area }
+  visible = "[GetScriptedGui('ffpa_sc_v2_bid_candidate_1_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  flowcontainer = {
+    datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_1').GetCountry]"
+    spacing = 8
+    widget = { size = { 60 30 } small_flag = {} }
+    textbox = { text = "[Country.GetName]" min_width = 265 max_width = 265 multiline = yes autoresize = yes fontsize = 18 parentanchor = vcenter align = left|nobaseline }
+    ffpa_sc_v2_label = { text = "[GetGlobalVariable('ffpa_sc_bid_weight_1').GetValue|0]" parentanchor = vcenter }
+   }
+  ffpa_sc_v2_card_text = { visible = "[IsDataModelEmpty(GetGlobalList('ffpa_sc_bid_supporters_1'))]" text = "ffpa_sc_v2_empty_support" }
+  button = {
+    size = { 450 32 }
+    using = default_button
+    visible = "[GreaterThan_int32(GetDataModelSize(GetGlobalList('ffpa_sc_bid_supporters_1')), '(int32)3')]"
+    onclick = "[GetVariableSystem.Toggle('ffpa_sc_v2_expand_bid_supporters_1')]"
+    textbox = { parentanchor = center autoresize = yes visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_1'))]" text = "ffpa_sc_v2_more" }
+    textbox = { parentanchor = center autoresize = yes visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_1')]" text = "ffpa_sc_v2_less" }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_1'))]"
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_bid_supporters_1'), '(int32)3')]"
+    item = { ffpa_sc_v2_bid_supporter = {} }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_1')]"
+    datamodel = "[GetGlobalList('ffpa_sc_bid_supporters_1')]"
+    item = { ffpa_sc_v2_bid_supporter = {} }
+   }
+ }
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = dark_area }
+  visible = "[GetScriptedGui('ffpa_sc_v2_bid_candidate_2_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  flowcontainer = {
+    datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_2').GetCountry]"
+    spacing = 8
+    widget = { size = { 60 30 } small_flag = {} }
+    textbox = { text = "[Country.GetName]" min_width = 265 max_width = 265 multiline = yes autoresize = yes fontsize = 18 parentanchor = vcenter align = left|nobaseline }
+    ffpa_sc_v2_label = { text = "[GetGlobalVariable('ffpa_sc_bid_weight_2').GetValue|0]" parentanchor = vcenter }
+   }
+  ffpa_sc_v2_card_text = { visible = "[IsDataModelEmpty(GetGlobalList('ffpa_sc_bid_supporters_2'))]" text = "ffpa_sc_v2_empty_support" }
+  button = {
+    size = { 450 32 }
+    using = default_button
+    visible = "[GreaterThan_int32(GetDataModelSize(GetGlobalList('ffpa_sc_bid_supporters_2')), '(int32)3')]"
+    onclick = "[GetVariableSystem.Toggle('ffpa_sc_v2_expand_bid_supporters_2')]"
+    textbox = { parentanchor = center autoresize = yes visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_2'))]" text = "ffpa_sc_v2_more" }
+    textbox = { parentanchor = center autoresize = yes visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_2')]" text = "ffpa_sc_v2_less" }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_2'))]"
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_bid_supporters_2'), '(int32)3')]"
+    item = { ffpa_sc_v2_bid_supporter = {} }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_2')]"
+    datamodel = "[GetGlobalList('ffpa_sc_bid_supporters_2')]"
+    item = { ffpa_sc_v2_bid_supporter = {} }
+   }
+ }
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = dark_area }
+  visible = "[GetScriptedGui('ffpa_sc_v2_bid_candidate_3_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  flowcontainer = {
+    datacontext = "[GetGlobalVariable('ffpa_sc_bid_candidate_3').GetCountry]"
+    spacing = 8
+    widget = { size = { 60 30 } small_flag = {} }
+    textbox = { text = "[Country.GetName]" min_width = 265 max_width = 265 multiline = yes autoresize = yes fontsize = 18 parentanchor = vcenter align = left|nobaseline }
+    ffpa_sc_v2_label = { text = "[GetGlobalVariable('ffpa_sc_bid_weight_3').GetValue|0]" parentanchor = vcenter }
+   }
+  ffpa_sc_v2_card_text = { visible = "[IsDataModelEmpty(GetGlobalList('ffpa_sc_bid_supporters_3'))]" text = "ffpa_sc_v2_empty_support" }
+  button = {
+    size = { 450 32 }
+    using = default_button
+    visible = "[GreaterThan_int32(GetDataModelSize(GetGlobalList('ffpa_sc_bid_supporters_3')), '(int32)3')]"
+    onclick = "[GetVariableSystem.Toggle('ffpa_sc_v2_expand_bid_supporters_3')]"
+    textbox = { parentanchor = center autoresize = yes visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_3'))]" text = "ffpa_sc_v2_more" }
+    textbox = { parentanchor = center autoresize = yes visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_3')]" text = "ffpa_sc_v2_less" }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_3'))]"
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_bid_supporters_3'), '(int32)3')]"
+    item = { ffpa_sc_v2_bid_supporter = {} }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_supporters_3')]"
+    datamodel = "[GetGlobalList('ffpa_sc_bid_supporters_3')]"
+    item = { ffpa_sc_v2_bid_supporter = {} }
+   }
+ }
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = dark_area }
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_undecided" }
+  ffpa_sc_v2_card_text = { visible = "[IsDataModelEmpty(GetGlobalList('ffpa_sc_bid_undecided'))]" text = "ffpa_sc_v2_empty_support" }
+  button = {
+    size = { 450 32 }
+    using = default_button
+    visible = "[GreaterThan_int32(GetDataModelSize(GetGlobalList('ffpa_sc_bid_undecided')), '(int32)3')]"
+    onclick = "[GetVariableSystem.Toggle('ffpa_sc_v2_expand_bid_undecided')]"
+    textbox = { parentanchor = center autoresize = yes visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_undecided'))]" text = "ffpa_sc_v2_more" }
+    textbox = { parentanchor = center autoresize = yes visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_undecided')]" text = "ffpa_sc_v2_less" }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_undecided'))]"
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_bid_undecided'), '(int32)3')]"
+    item = { ffpa_sc_v2_bid_supporter = {} }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_bid_undecided')]"
+    datamodel = "[GetGlobalList('ffpa_sc_bid_undecided')]"
+    item = { ffpa_sc_v2_bid_supporter = {} }
+   }
+ }
+ }
+ type ffpa_sc_v2_chair_supporter = flowcontainer {
+   datacontext = "[Scope.GetCountry]"
+   spacing = 8
+   ignoreinvisible = yes
+   widget = { size = { 60 30 } small_flag = {} }
+   textbox = { text = "[Country.GetName]" min_width = 196 max_width = 196 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+   ffpa_sc_v2_label = { text = "[Country.MakeScope.Var('ffpa_sc_diplo_weight').GetValue|0]" parentanchor = vcenter }
+   ffpa_sc_v2_label = { visible = "[Country.MakeScope.Var('ffpa_sc_chair_pledge_locked').IsSet]" text = "ffpa_sc_v2_locked" parentanchor = vcenter }
+   ffpa_sc_v2_label = { visible = "[Country.MakeScope.Var('ffpa_sc_chair_forced_neutral').IsSet]" text = "ffpa_sc_v2_forced" parentanchor = vcenter }
+  }
+ type ffpa_sc_v2_chair_roll = flowcontainer {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  visible = "[GetGlobalVariable('ffpa_sc_chair_ballot_open').IsSet]"
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_chair_heading" }
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_chair_totals" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_chair_vote_text')]" }
+  ffpa_sc_v2_card_text = { visible = "[GetPlayer.MakeScope.Var('ffpa_sc_chair_pledge_locked').IsSet]" text = "ffpa_sc_v2_chair_promised" }
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = dark_area }
+  visible = "[GetGlobalVariable('ffpa_sc_chair_candidate_1').IsSet]"
+  flowcontainer = {
+    datacontext = "[GetGlobalVariable('ffpa_sc_chair_candidate_1').GetCountry]"
+    spacing = 8
+    widget = { size = { 60 30 } small_flag = {} }
+    textbox = { text = "[Country.GetName]" min_width = 265 max_width = 265 multiline = yes autoresize = yes fontsize = 18 parentanchor = vcenter align = left|nobaseline }
+    ffpa_sc_v2_label = { text = "[GetGlobalVariable('ffpa_sc_chair_weight_1').GetValue|0]" parentanchor = vcenter }
+   }
+  ffpa_sc_v2_card_text = { visible = "[IsDataModelEmpty(GetGlobalList('ffpa_sc_chair_supporters_1'))]" text = "ffpa_sc_v2_empty_support" }
+  button = {
+    size = { 450 32 }
+    using = default_button
+    visible = "[GreaterThan_int32(GetDataModelSize(GetGlobalList('ffpa_sc_chair_supporters_1')), '(int32)3')]"
+    onclick = "[GetVariableSystem.Toggle('ffpa_sc_v2_expand_chair_supporters_1')]"
+    textbox = { parentanchor = center autoresize = yes visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_1'))]" text = "ffpa_sc_v2_more" }
+    textbox = { parentanchor = center autoresize = yes visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_1')]" text = "ffpa_sc_v2_less" }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_1'))]"
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_chair_supporters_1'), '(int32)3')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_1')]"
+    datamodel = "[GetGlobalList('ffpa_sc_chair_supporters_1')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+ }
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = dark_area }
+  visible = "[GetGlobalVariable('ffpa_sc_chair_candidate_2').IsSet]"
+  flowcontainer = {
+    datacontext = "[GetGlobalVariable('ffpa_sc_chair_candidate_2').GetCountry]"
+    spacing = 8
+    widget = { size = { 60 30 } small_flag = {} }
+    textbox = { text = "[Country.GetName]" min_width = 265 max_width = 265 multiline = yes autoresize = yes fontsize = 18 parentanchor = vcenter align = left|nobaseline }
+    ffpa_sc_v2_label = { text = "[GetGlobalVariable('ffpa_sc_chair_weight_2').GetValue|0]" parentanchor = vcenter }
+   }
+  ffpa_sc_v2_card_text = { visible = "[IsDataModelEmpty(GetGlobalList('ffpa_sc_chair_supporters_2'))]" text = "ffpa_sc_v2_empty_support" }
+  button = {
+    size = { 450 32 }
+    using = default_button
+    visible = "[GreaterThan_int32(GetDataModelSize(GetGlobalList('ffpa_sc_chair_supporters_2')), '(int32)3')]"
+    onclick = "[GetVariableSystem.Toggle('ffpa_sc_v2_expand_chair_supporters_2')]"
+    textbox = { parentanchor = center autoresize = yes visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_2'))]" text = "ffpa_sc_v2_more" }
+    textbox = { parentanchor = center autoresize = yes visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_2')]" text = "ffpa_sc_v2_less" }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_2'))]"
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_chair_supporters_2'), '(int32)3')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_2')]"
+    datamodel = "[GetGlobalList('ffpa_sc_chair_supporters_2')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+ }
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = dark_area }
+  visible = "[GetGlobalVariable('ffpa_sc_chair_candidate_3').IsSet]"
+  flowcontainer = {
+    datacontext = "[GetGlobalVariable('ffpa_sc_chair_candidate_3').GetCountry]"
+    spacing = 8
+    widget = { size = { 60 30 } small_flag = {} }
+    textbox = { text = "[Country.GetName]" min_width = 265 max_width = 265 multiline = yes autoresize = yes fontsize = 18 parentanchor = vcenter align = left|nobaseline }
+    ffpa_sc_v2_label = { text = "[GetGlobalVariable('ffpa_sc_chair_weight_3').GetValue|0]" parentanchor = vcenter }
+   }
+  ffpa_sc_v2_card_text = { visible = "[IsDataModelEmpty(GetGlobalList('ffpa_sc_chair_supporters_3'))]" text = "ffpa_sc_v2_empty_support" }
+  button = {
+    size = { 450 32 }
+    using = default_button
+    visible = "[GreaterThan_int32(GetDataModelSize(GetGlobalList('ffpa_sc_chair_supporters_3')), '(int32)3')]"
+    onclick = "[GetVariableSystem.Toggle('ffpa_sc_v2_expand_chair_supporters_3')]"
+    textbox = { parentanchor = center autoresize = yes visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_3'))]" text = "ffpa_sc_v2_more" }
+    textbox = { parentanchor = center autoresize = yes visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_3')]" text = "ffpa_sc_v2_less" }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_3'))]"
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_chair_supporters_3'), '(int32)3')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_3')]"
+    datamodel = "[GetGlobalList('ffpa_sc_chair_supporters_3')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+ }
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = dark_area }
+  visible = "[GetGlobalVariable('ffpa_sc_chair_candidate_4').IsSet]"
+  flowcontainer = {
+    datacontext = "[GetGlobalVariable('ffpa_sc_chair_candidate_4').GetCountry]"
+    spacing = 8
+    widget = { size = { 60 30 } small_flag = {} }
+    textbox = { text = "[Country.GetName]" min_width = 265 max_width = 265 multiline = yes autoresize = yes fontsize = 18 parentanchor = vcenter align = left|nobaseline }
+    ffpa_sc_v2_label = { text = "[GetGlobalVariable('ffpa_sc_chair_weight_4').GetValue|0]" parentanchor = vcenter }
+   }
+  ffpa_sc_v2_card_text = { visible = "[IsDataModelEmpty(GetGlobalList('ffpa_sc_chair_supporters_4'))]" text = "ffpa_sc_v2_empty_support" }
+  button = {
+    size = { 450 32 }
+    using = default_button
+    visible = "[GreaterThan_int32(GetDataModelSize(GetGlobalList('ffpa_sc_chair_supporters_4')), '(int32)3')]"
+    onclick = "[GetVariableSystem.Toggle('ffpa_sc_v2_expand_chair_supporters_4')]"
+    textbox = { parentanchor = center autoresize = yes visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_4'))]" text = "ffpa_sc_v2_more" }
+    textbox = { parentanchor = center autoresize = yes visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_4')]" text = "ffpa_sc_v2_less" }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_4'))]"
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_chair_supporters_4'), '(int32)3')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_4')]"
+    datamodel = "[GetGlobalList('ffpa_sc_chair_supporters_4')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+ }
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = dark_area }
+  visible = "[GetGlobalVariable('ffpa_sc_chair_candidate_5').IsSet]"
+  flowcontainer = {
+    datacontext = "[GetGlobalVariable('ffpa_sc_chair_candidate_5').GetCountry]"
+    spacing = 8
+    widget = { size = { 60 30 } small_flag = {} }
+    textbox = { text = "[Country.GetName]" min_width = 265 max_width = 265 multiline = yes autoresize = yes fontsize = 18 parentanchor = vcenter align = left|nobaseline }
+    ffpa_sc_v2_label = { text = "[GetGlobalVariable('ffpa_sc_chair_weight_5').GetValue|0]" parentanchor = vcenter }
+   }
+  ffpa_sc_v2_card_text = { visible = "[IsDataModelEmpty(GetGlobalList('ffpa_sc_chair_supporters_5'))]" text = "ffpa_sc_v2_empty_support" }
+  button = {
+    size = { 450 32 }
+    using = default_button
+    visible = "[GreaterThan_int32(GetDataModelSize(GetGlobalList('ffpa_sc_chair_supporters_5')), '(int32)3')]"
+    onclick = "[GetVariableSystem.Toggle('ffpa_sc_v2_expand_chair_supporters_5')]"
+    textbox = { parentanchor = center autoresize = yes visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_5'))]" text = "ffpa_sc_v2_more" }
+    textbox = { parentanchor = center autoresize = yes visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_5')]" text = "ffpa_sc_v2_less" }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_5'))]"
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_chair_supporters_5'), '(int32)3')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_supporters_5')]"
+    datamodel = "[GetGlobalList('ffpa_sc_chair_supporters_5')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+ }
+  flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = dark_area }
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_undecided" }
+  ffpa_sc_v2_card_text = { visible = "[IsDataModelEmpty(GetGlobalList('ffpa_sc_chair_undecided'))]" text = "ffpa_sc_v2_empty_support" }
+  button = {
+    size = { 450 32 }
+    using = default_button
+    visible = "[GreaterThan_int32(GetDataModelSize(GetGlobalList('ffpa_sc_chair_undecided')), '(int32)3')]"
+    onclick = "[GetVariableSystem.Toggle('ffpa_sc_v2_expand_chair_undecided')]"
+    textbox = { parentanchor = center autoresize = yes visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_undecided'))]" text = "ffpa_sc_v2_more" }
+    textbox = { parentanchor = center autoresize = yes visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_undecided')]" text = "ffpa_sc_v2_less" }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[Not(GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_undecided'))]"
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_chair_undecided'), '(int32)3')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    visible = "[GetVariableSystem.Exists('ffpa_sc_v2_expand_chair_undecided')]"
+    datamodel = "[GetGlobalList('ffpa_sc_chair_undecided')]"
+    item = { ffpa_sc_v2_chair_supporter = {} }
+   }
+ }
+ }
+ type ffpa_sc_v2_recall_tally = flowcontainer {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  visible = "[GetGlobalVariable('ffpa_sc_recall_ballot_open').IsSet]"
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_recall_heading" }
+  ffpa_sc_v2_card_text = { text = "ffpa_sc_v2_recall_totals" }
+  ffpa_sc_v2_card_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_recall_vote_text')]" }
  }
 }

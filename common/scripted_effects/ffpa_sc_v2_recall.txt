@@ -1,0 +1,164 @@
+ffpa_sc_v2_reset_recall_vote = {
+    remove_variable = ffpa_sc_recall_eligible
+    remove_variable = ffpa_sc_recall_round
+    set_variable = { name = ffpa_sc_recall_vote value = 0 }
+}
+
+ffpa_sc_v2_reset_recall_tally = {
+    set_global_variable = { name = ffpa_sc_recall_support_weight value = 0 }
+    set_global_variable = { name = ffpa_sc_recall_against_weight value = 0 }
+    set_global_variable = { name = ffpa_sc_recall_neutral_weight value = 0 }
+    set_global_variable = { name = ffpa_sc_recall_total_weight value = 0 }
+}
+
+ffpa_sc_v2_tally_recall = {
+    ffpa_sc_v2_reset_recall_tally = yes
+    every_country = {
+        limit = { ffpa_sc_v2_recall_voter = yes }
+        change_global_variable = { name = ffpa_sc_recall_total_weight add = var:ffpa_sc_diplo_weight }
+        if = {
+            limit = { var:ffpa_sc_recall_vote = 1 }
+            change_global_variable = { name = ffpa_sc_recall_support_weight add = var:ffpa_sc_diplo_weight }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_recall_vote = -1 }
+            change_global_variable = { name = ffpa_sc_recall_against_weight add = var:ffpa_sc_diplo_weight }
+        }
+        else = { change_global_variable = { name = ffpa_sc_recall_neutral_weight add = var:ffpa_sc_diplo_weight } }
+    }
+}
+
+ffpa_sc_v2_start_recall = {
+    if = {
+        limit = { ffpa_sc_v2_can_recall = yes }
+        set_global_variable = ffpa_sc_recall_ballot_open
+        set_global_variable = { name = ffpa_sc_recall_target value = global_var:ffpa_sc_chair_country }
+        set_global_variable = { name = ffpa_sc_recall_proposer value = this }
+        set_global_variable = { name = ffpa_sc_recall_start_stamp value = game_date }
+        set_global_variable = { name = ffpa_sc_recall_months_left value = 3 }
+        change_global_variable = { name = ffpa_sc_recall_round add = 1 }
+        every_country = {
+            limit = { ffpa_sc_member = yes }
+            set_variable = ffpa_sc_recall_eligible
+            set_variable = { name = ffpa_sc_recall_round value = global_var:ffpa_sc_recall_round }
+            set_variable = { name = ffpa_sc_recall_vote value = 0 }
+            if = {
+                limit = { is_ai = yes }
+                if = {
+                    limit = {
+                        OR = {
+                            ffpa_sc_v2_is_chair = yes
+                            is_in_same_power_bloc = global_var:ffpa_sc_recall_target
+                        }
+                    }
+                    set_variable = { name = ffpa_sc_recall_vote value = -1 }
+                }
+                else = { set_variable = { name = ffpa_sc_recall_vote value = 1 } }
+            }
+            else = { trigger_event = ffpa_sc.161 }
+            ffpa_sc_v2_refresh_ballot = yes
+        }
+        set_variable = { name = ffpa_sc_recall_vote value = 1 }
+        ffpa_sc_v2_tally_recall = yes
+    }
+}
+
+ffpa_sc_v2_vote_recall = {
+    if = {
+        limit = { ffpa_sc_v2_recall_voter = yes ffpa_sc_v2_valid_recall = yes }
+        set_variable = { name = ffpa_sc_recall_vote value = $VOTE$ }
+        ffpa_sc_v2_tally_recall = yes
+    }
+}
+
+ffpa_sc_v2_close_recall = {
+    remove_global_variable = ffpa_sc_recall_ballot_open
+    remove_global_variable = ffpa_sc_recall_proposer
+    remove_global_variable = ffpa_sc_recall_target
+    remove_global_variable = ffpa_sc_recall_start_stamp
+    set_global_variable = { name = ffpa_sc_recall_months_left value = 0 }
+    every_country = {
+        limit = { has_variable = ffpa_sc_recall_eligible }
+        ffpa_sc_v2_reset_recall_vote = yes
+        ffpa_sc_v2_refresh_ballot = yes
+    }
+    ffpa_sc_v2_reset_recall_tally = yes
+}
+
+ffpa_sc_v2_refresh_recall = {
+    if = {
+        limit = { has_global_variable = ffpa_sc_recall_ballot_open }
+        if = {
+            limit = { ffpa_sc_v2_valid_recall = yes }
+            ffpa_sc_v2_tally_recall = yes
+        }
+        else = { ffpa_sc_v2_cancel_recall = yes }
+    }
+}
+
+ffpa_sc_v2_cancel_recall = {
+    ffpa_sc_v2_close_recall = yes
+    every_country = {
+        limit = { ffpa_sc_member = yes is_ai = no }
+        trigger_event = ffpa_sc.164
+    }
+}
+
+ffpa_sc_v2_recall_tick = {
+    if = {
+        limit = { global_var:ffpa_sc_recall_rest > 0 }
+        change_global_variable = { name = ffpa_sc_recall_rest add = -1 }
+    }
+    if = {
+        limit = { has_global_variable = ffpa_sc_recall_ballot_open }
+        if = {
+            limit = { ffpa_sc_v2_valid_recall = no }
+            ffpa_sc_v2_cancel_recall = yes
+        }
+        else_if = {
+            limit = { NOT = { global_var:ffpa_sc_recall_start_stamp ?= game_date } }
+            change_global_variable = { name = ffpa_sc_recall_months_left add = -1 }
+            if = {
+                limit = { global_var:ffpa_sc_recall_months_left <= 0 }
+                ffpa_sc_v2_tally_recall = yes
+                if = {
+                    limit = {
+                        global_var:ffpa_sc_recall_support_weight > { value = global_var:ffpa_sc_recall_total_weight multiply = 0.5 }
+                    }
+                    global_var:ffpa_sc_recall_target = { ffpa_sc_v2_chair_disgrace = yes }
+                    ffpa_sc_v2_close_recall = yes
+                    ffpa_sc_v2_unseat_chair = yes
+                    every_country = {
+                        limit = { ffpa_sc_member = yes is_ai = no }
+                        trigger_event = ffpa_sc.162
+                    }
+                }
+                else = {
+                    ffpa_sc_v2_close_recall = yes
+                    set_global_variable = { name = ffpa_sc_recall_rest value = 12 }
+                    every_country = {
+                        limit = { ffpa_sc_member = yes is_ai = no }
+                        trigger_event = ffpa_sc.163
+                    }
+                }
+            }
+        }
+    }
+    else_if = {
+        limit = {
+            global_var:ffpa_sc_recall_rest = 0
+            global_var:ffpa_sc_chair_country ?= { ffpa_sc_v2_chair_breach = yes }
+        }
+        ordered_country = {
+            limit = {
+                is_ai = yes
+                ffpa_sc_v2_can_recall = yes
+                NOT = { is_in_same_power_bloc = global_var:ffpa_sc_chair_country }
+            }
+            order_by = ffpa_sc_v2_rank_order
+            position = 0
+            check_range_bounds = no
+            ffpa_sc_v2_start_recall = yes
+        }
+    }
+}

@@ -1,0 +1,134 @@
+ffpa_sc_v2_clear_chair_benefits = {
+    if = { limit = { has_modifier = ffpa_sc_v2_chair_secretariat_modifier } remove_modifier = ffpa_sc_v2_chair_secretariat_modifier }
+    if = { limit = { has_modifier = ffpa_sc_v2_chair_high_modifier } remove_modifier = ffpa_sc_v2_chair_high_modifier }
+    if = { limit = { has_modifier = ffpa_sc_v2_chair_middle_modifier } remove_modifier = ffpa_sc_v2_chair_middle_modifier }
+}
+
+# The secretariat remains funded when credibility falls below 35.
+ffpa_sc_v2_chair_benefits = {
+    if = {
+        limit = { NOT = { has_modifier = ffpa_sc_v2_chair_secretariat_modifier } }
+        add_modifier = { name = ffpa_sc_v2_chair_secretariat_modifier }
+    }
+    if = {
+        limit = { global_var:ffpa_sc_credibility_tier = 2 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_chair_high_modifier } }
+            add_modifier = { name = ffpa_sc_v2_chair_high_modifier }
+        }
+    }
+    else_if = { limit = { has_modifier = ffpa_sc_v2_chair_high_modifier } remove_modifier = ffpa_sc_v2_chair_high_modifier }
+    if = {
+        limit = { global_var:ffpa_sc_credibility_tier = 1 }
+        if = {
+            limit = { NOT = { has_modifier = ffpa_sc_v2_chair_middle_modifier } }
+            add_modifier = { name = ffpa_sc_v2_chair_middle_modifier }
+        }
+    }
+    else_if = { limit = { has_modifier = ffpa_sc_v2_chair_middle_modifier } remove_modifier = ffpa_sc_v2_chair_middle_modifier }
+
+    # Do not punish a successor for inheriting a crisis. Retain the incumbent for .116.
+    if = {
+        limit = { global_var:ffpa_sc_credibility >= 15 }
+        set_global_variable = ffpa_sc_chair_above_crisis
+    }
+    else_if = {
+        limit = { has_global_variable = ffpa_sc_chair_above_crisis }
+        remove_global_variable = ffpa_sc_chair_above_crisis
+        ffpa_sc_v2_chair_disgrace = yes
+        ffpa_sc_v2_rebuild_ranks = yes
+        if = { limit = { is_ai = no } trigger_event = ffpa_sc.165 }
+    }
+}
+
+ffpa_sc_v2_chair_disgrace = {
+    if = {
+        limit = { has_modifier = ffpa_sc_v2_chair_disgrace_modifier }
+        remove_modifier = ffpa_sc_v2_chair_disgrace_modifier
+    }
+    add_modifier = { name = ffpa_sc_v2_chair_disgrace_modifier months = 60 }
+    set_variable = { name = ffpa_sc_chair_barred months = 168 }
+    save_scope_as = ffpa_sc_disgraced_chair
+    every_country = {
+        limit = { ffpa_sc_member = yes NOT = { this = scope:ffpa_sc_disgraced_chair } }
+        change_relations = { country = scope:ffpa_sc_disgraced_chair value = -35 }
+    }
+}
+
+ffpa_sc_v2_chair_annual = {
+    set_global_variable = { name = ffpa_sc_chair_annual_delta value = 0 }
+    if = {
+        limit = {
+            global_var:ffpa_sc_chair_country ?= {
+                ffpa_sc_v2_council_eligible = yes
+                ffpa_sc_v2_chair_breach = yes
+            }
+        }
+        set_global_variable = { name = ffpa_sc_chair_annual_delta value = { value = global_var:ffpa_sc_credibility min = 0 max = 10 multiply = -1 } }
+        change_global_variable = { name = ffpa_sc_credibility add = global_var:ffpa_sc_chair_annual_delta }
+    }
+}
+
+# Reserve the currently endorsed motion, not a mutable reference to future endorsements.
+ffpa_sc_v2_chair_prioritize = {
+    if = {
+        limit = { ffpa_sc_v2_chair_can_prioritize = yes }
+        set_global_variable = ffpa_sc_chair_priority_used
+        set_global_variable = { name = ffpa_sc_chair_priority value = var:ffpa_sc_endorsement }
+        add_treasury = { value = gdp multiply = -0.005 }
+        add_modifier = { name = ffpa_sc_v2_chair_priority_modifier months = 24 }
+    }
+}
+
+# Called once at the regular opening, after selecting the ordinary fallback motion.
+ffpa_sc_v2_apply_chair_priority = {
+    if = {
+        limit = {
+            has_global_variable = ffpa_sc_chair_priority
+            global_var:ffpa_sc_chair_country ?= { ffpa_sc_v2_chair_authority = yes }
+            OR = {
+                AND = { global_var:ffpa_sc_chair_priority = 1 ffpa_sc_v2_motion_1 = yes }
+                AND = { global_var:ffpa_sc_chair_priority = 2 ffpa_sc_v2_motion_2 = yes }
+                AND = { global_var:ffpa_sc_chair_priority = 3 ffpa_sc_v2_motion_3 = yes }
+                AND = { global_var:ffpa_sc_chair_priority = 4 ffpa_sc_v2_motion_4 = yes }
+                AND = { global_var:ffpa_sc_chair_priority = 5 ffpa_sc_v2_motion_5 = yes }
+                AND = { global_var:ffpa_sc_chair_priority = 6 ffpa_sc_v2_motion_6 = yes }
+                AND = { global_var:ffpa_sc_chair_priority = 7 ffpa_sc_v2_motion_7 = yes }
+                AND = { global_var:ffpa_sc_chair_priority = 8 ffpa_sc_v2_motion_8 = yes }
+            }
+        }
+        set_global_variable = { name = ffpa_sc_regular_motion value = global_var:ffpa_sc_chair_priority }
+    }
+    remove_global_variable = ffpa_sc_chair_priority
+}
+
+ffpa_sc_v2_chair_summit = {
+    if = {
+        limit = { ffpa_sc_v2_chair_can_summit = yes }
+        set_global_variable = ffpa_sc_chair_summit_used
+        add_treasury = { value = gdp multiply = -0.012 }
+        add_modifier = { name = ffpa_sc_v2_chair_summit_modifier months = 24 }
+        change_global_variable = { name = ffpa_sc_credibility add = 15 }
+        hidden_effect = { ffpa_sc_v2_refresh_public = yes }
+    }
+}
+
+# Both crises use 1 = left (+) and 2 = right (-). The two interventions share a term limit.
+ffpa_sc_v2_chair_intervene = {
+    if = {
+        limit = { ffpa_sc_v2_chair_can_intervene = { CRISIS = $CRISIS$ } }
+        set_global_variable = ffpa_sc_chair_intervention_used
+        add_treasury = { value = gdp multiply = -0.01 }
+        add_modifier = { name = ffpa_sc_v2_chair_intervention_modifier months = 36 }
+        change_global_variable = { name = ffpa_sc_credibility add = -8 }
+        if = {
+            limit = { var:ffpa_sc_crisis_$CRISIS$_side = 1 }
+            change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score add = 10 }
+        }
+        else = { change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score add = -10 } }
+        hidden_effect = {
+            ffpa_sc_v2_update_crisis_bar = { CRISIS = $CRISIS$ }
+            ffpa_sc_v2_refresh_public = yes
+        }
+    }
+}

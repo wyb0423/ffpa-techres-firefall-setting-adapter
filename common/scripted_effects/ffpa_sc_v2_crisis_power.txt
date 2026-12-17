@@ -1,0 +1,126 @@
+# Rebuild on a roster or weight change, without consuming this month's actions.
+ffpa_sc_v2_refresh_crises = {
+    if = {
+        limit = { has_global_variable = ffpa_sc_crisis_hegemony_active }
+        ffpa_sc_v2_refresh_crisis_power = { CRISIS = hegemony }
+    }
+    if = {
+        limit = { has_global_variable = ffpa_sc_crisis_migration_active }
+        ffpa_sc_v2_refresh_crisis_power = { CRISIS = migration }
+    }
+}
+
+ffpa_sc_v2_clear_crisis_power = {
+    clear_global_variable_list = ffpa_sc_crisis_$CRISIS$_left_supporters
+    clear_global_variable_list = ffpa_sc_crisis_$CRISIS$_right_supporters
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_left_power value = 0 }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_right_power value = 0 }
+}
+
+ffpa_sc_v2_refresh_crisis_power = {
+    hidden_effect = {
+        ffpa_sc_v2_clear_crisis_power = { CRISIS = $CRISIS$ }
+        # A departing sponsor cannot speak for a camp. Use the strongest
+        # remaining supporter below. The original challenger is irreplaceable.
+        if = {
+            limit = { NOT = { global_var:ffpa_sc_crisis_$CRISIS$_left ?= { ffpa_sc_member = yes } } }
+            remove_global_variable = ffpa_sc_crisis_$CRISIS$_left
+        }
+        if = {
+            limit = {
+                ffpa_sc_v2_replaceable_right_$CRISIS$ = yes
+                NOT = { global_var:ffpa_sc_crisis_$CRISIS$_right ?= { ffpa_sc_member = yes } }
+            }
+            remove_global_variable = ffpa_sc_crisis_$CRISIS$_right
+        }
+        every_country = {
+            limit = {
+                has_variable = ffpa_sc_crisis_$CRISIS$_side
+                var:ffpa_sc_crisis_$CRISIS$_side > 0
+                ffpa_sc_v2_crisis_participant_$CRISIS$ = no
+            }
+            ffpa_sc_v2_clear_crisis_country = { CRISIS = $CRISIS$ }
+        }
+        ordered_country = {
+            limit = {
+                ffpa_sc_v2_crisis_participant_$CRISIS$ = yes
+                has_variable = ffpa_sc_crisis_$CRISIS$_side
+                var:ffpa_sc_crisis_$CRISIS$_side > 0
+            }
+            order_by = ffpa_sc_v2_crisis_weight
+            set_variable = { name = ffpa_sc_crisis_$CRISIS$_power value = ffpa_sc_v2_crisis_weight }
+            if = {
+                limit = { var:ffpa_sc_crisis_$CRISIS$_side = 1 }
+                if = {
+                    limit = { NOT = { exists = global_var:ffpa_sc_crisis_$CRISIS$_left } }
+                    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_left value = this }
+                }
+                change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_left_power add = var:ffpa_sc_crisis_$CRISIS$_power }
+                add_to_global_variable_list = { name = ffpa_sc_crisis_$CRISIS$_left_supporters target = this }
+            }
+            else = {
+                if = {
+                    limit = {
+                        ffpa_sc_v2_replaceable_right_$CRISIS$ = yes
+                        NOT = { exists = global_var:ffpa_sc_crisis_$CRISIS$_right }
+                    }
+                    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_right value = this }
+                }
+                change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_right_power add = var:ffpa_sc_crisis_$CRISIS$_power }
+                add_to_global_variable_list = { name = ffpa_sc_crisis_$CRISIS$_right_supporters target = this }
+            }
+        }
+        set_global_variable = {
+            name = ffpa_sc_crisis_$CRISIS$_gap
+            value = {
+                value = global_var:ffpa_sc_crisis_$CRISIS$_left_power
+                subtract = global_var:ffpa_sc_crisis_$CRISIS$_right_power
+            }
+        }
+        set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_push value = 0 }
+        ffpa_sc_v2_crisis_band = { CRISIS = $CRISIS$ THRESHOLD = 1 }
+        ffpa_sc_v2_crisis_band = { CRISIS = $CRISIS$ THRESHOLD = 100 }
+        ffpa_sc_v2_crisis_band = { CRISIS = $CRISIS$ THRESHOLD = 400 }
+        ffpa_sc_v2_crisis_band = { CRISIS = $CRISIS$ THRESHOLD = 1000 }
+        ffpa_sc_v2_crisis_forecast = { CRISIS = $CRISIS$ }
+    }
+}
+
+ffpa_sc_v2_crisis_band = {
+    if = {
+        limit = { global_var:ffpa_sc_crisis_$CRISIS$_gap >= $THRESHOLD$ }
+        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_push add = 1 }
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_crisis_$CRISIS$_gap <= -$THRESHOLD$ }
+        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_push add = -1 }
+    }
+}
+
+# Net before clamping so event order cannot break a tie. Positive favours the left.
+ffpa_sc_v2_crisis_forecast = {
+    set_global_variable = {
+        name = ffpa_sc_crisis_$CRISIS$_action_push
+        value = { value = global_var:ffpa_sc_crisis_$CRISIS$_actions min = -3 max = 3 }
+    }
+    set_global_variable = {
+        name = ffpa_sc_crisis_$CRISIS$_battle_push
+        value = { value = global_var:ffpa_sc_crisis_$CRISIS$_battles min = -6 max = 6 }
+    }
+    set_global_variable = {
+        name = ffpa_sc_crisis_$CRISIS$_forecast
+        value = {
+            value = global_var:ffpa_sc_crisis_$CRISIS$_score
+            subtract = global_var:ffpa_sc_crisis_$CRISIS$_anchor
+            add = global_var:ffpa_sc_crisis_$CRISIS$_push
+            add = global_var:ffpa_sc_crisis_$CRISIS$_action_push
+            add = global_var:ffpa_sc_crisis_$CRISIS$_battle_push
+            min = -8
+            max = 8
+            add = global_var:ffpa_sc_crisis_$CRISIS$_anchor
+            min = 0
+            max = 100
+            subtract = global_var:ffpa_sc_crisis_$CRISIS$_anchor
+        }
+    }
+}

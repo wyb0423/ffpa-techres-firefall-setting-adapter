@@ -1,0 +1,242 @@
+# session_tick owns the four protection clocks and inspects the actual buildings first.
+# Keep the serial through dissolution. An old offer or event must never fit a new ballot.
+ffpa_sc_v2_init_bid = {
+    if = {
+        limit = { NOT = { has_global_variable = ffpa_sc_bid_round } }
+        set_global_variable = { name = ffpa_sc_bid_round value = 0 }
+        ffpa_sc_v2_close_bid = yes
+    }
+}
+
+ffpa_sc_v2_clear_bid_voter = {
+    remove_variable = ffpa_sc_bid_eligible
+    remove_variable = ffpa_sc_bid_round
+    remove_variable = ffpa_sc_bid_committed_round
+    remove_variable = ffpa_sc_bid_concession
+    remove_variable = ffpa_sc_bid_pledge_locked
+    remove_variable = ffpa_sc_bid_forced_neutral
+    remove_variable = ffpa_sc_bid_fit
+    set_variable = { name = ffpa_sc_hq_bid_rank value = 0 }
+    set_variable = { name = ffpa_sc_bid_choice value = 0 }
+    set_variable = { name = ffpa_sc_bid_effective_choice value = 0 }
+    set_variable = { name = ffpa_sc_bid_purchases value = 0 }
+    remove_variable = ffpa_sc_bid_pitch_1
+    remove_variable = ffpa_sc_bid_pitch_2
+    remove_variable = ffpa_sc_bid_pitch_3
+    remove_variable = ffpa_sc_bid_buyer_1
+    remove_variable = ffpa_sc_bid_buyer_2
+    remove_variable = ffpa_sc_bid_buyer_3
+}
+
+ffpa_sc_v2_reset_bid_totals = {
+    set_global_variable = { name = ffpa_sc_bid_total_weight value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_neutral_weight value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_forced_neutral_count value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_weight_1 value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_weight_2 value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_weight_3 value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_top value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_second value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_lead value = 0 }
+}
+
+ffpa_sc_v2_close_bid = {
+    remove_global_variable = ffpa_sc_bid_ballot_open
+    remove_global_variable = ffpa_sc_bid_candidate_1
+    remove_global_variable = ffpa_sc_bid_candidate_2
+    remove_global_variable = ffpa_sc_bid_candidate_3
+    set_global_variable = { name = ffpa_sc_bid_candidate_count value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_hq value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_months_left value = 0 }
+    every_country = {
+        limit = { has_variable = ffpa_sc_bid_eligible }
+        ffpa_sc_v2_clear_bid_voter = yes
+    }
+    ffpa_sc_v2_reset_bid_totals = yes
+    ffpa_sc_v2_roll_call = { TRACK = bid }
+}
+
+# Never compact the slots. Dropping a bidder must not redirect votes or promises.
+ffpa_sc_v2_check_bid_slot = {
+    if = {
+        limit = { ffpa_sc_v2_slot_$N$ = yes }
+        change_global_variable = { name = ffpa_sc_bid_candidate_count add = 1 }
+    }
+    else = {
+        global_var:ffpa_sc_bid_candidate_$N$ ?= {
+            set_variable = { name = ffpa_sc_hq_bid_rank value = 0 }
+            remove_variable = ffpa_sc_bid_fit
+            remove_variable = ffpa_sc_bid_concession
+        }
+        remove_global_variable = ffpa_sc_bid_candidate_$N$
+    }
+}
+
+ffpa_sc_v2_refresh_candidates = {
+    if = {
+        limit = { has_global_variable = ffpa_sc_bid_ballot_open }
+        set_global_variable = { name = ffpa_sc_bid_candidate_count value = 0 }
+        ffpa_sc_v2_check_bid_slot = { N = 1 }
+        ffpa_sc_v2_check_bid_slot = { N = 2 }
+        ffpa_sc_v2_check_bid_slot = { N = 3 }
+    }
+}
+
+ffpa_sc_v2_bid_margin = {
+    if = {
+        limit = { global_var:ffpa_sc_bid_weight_$N$ >= global_var:ffpa_sc_bid_top }
+        set_global_variable = { name = ffpa_sc_bid_second value = global_var:ffpa_sc_bid_top }
+        set_global_variable = { name = ffpa_sc_bid_top value = global_var:ffpa_sc_bid_weight_$N$ }
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_bid_weight_$N$ > global_var:ffpa_sc_bid_second }
+        set_global_variable = { name = ffpa_sc_bid_second value = global_var:ffpa_sc_bid_weight_$N$ }
+    }
+}
+
+ffpa_sc_v2_refresh_bid = {
+    ffpa_sc_v2_init_bid = yes
+    if = {
+        limit = { has_global_variable = ffpa_sc_bid_ballot_open }
+        ffpa_sc_v2_refresh_candidates = yes
+        ffpa_sc_v2_reset_bid_totals = yes
+        every_country = {
+            limit = { ffpa_sc_v2_bid_voter = yes }
+            ffpa_sc_v2_refresh_bid_pledges = yes
+            change_global_variable = { name = ffpa_sc_bid_total_weight add = var:ffpa_sc_diplo_weight }
+            if = {
+                limit = { var:ffpa_sc_bid_effective_choice = 1 }
+                change_global_variable = { name = ffpa_sc_bid_weight_1 add = var:ffpa_sc_diplo_weight }
+            }
+            else_if = {
+                limit = { var:ffpa_sc_bid_effective_choice = 2 }
+                change_global_variable = { name = ffpa_sc_bid_weight_2 add = var:ffpa_sc_diplo_weight }
+            }
+            else_if = {
+                limit = { var:ffpa_sc_bid_effective_choice = 3 }
+                change_global_variable = { name = ffpa_sc_bid_weight_3 add = var:ffpa_sc_diplo_weight }
+            }
+            else = {
+                change_global_variable = { name = ffpa_sc_bid_neutral_weight add = var:ffpa_sc_diplo_weight }
+                if = {
+                    limit = { has_variable = ffpa_sc_bid_forced_neutral }
+                    change_global_variable = { name = ffpa_sc_bid_forced_neutral_count add = 1 }
+                }
+            }
+        }
+        ffpa_sc_v2_bid_margin = { N = 1 }
+        ffpa_sc_v2_bid_margin = { N = 2 }
+        ffpa_sc_v2_bid_margin = { N = 3 }
+        set_global_variable = { name = ffpa_sc_bid_lead value = { value = global_var:ffpa_sc_bid_top subtract = global_var:ffpa_sc_bid_second } }
+        ffpa_sc_v2_roll_call = { TRACK = bid }
+    }
+}
+
+ffpa_sc_v2_vote_bid = {
+    hidden_effect = {
+        if = {
+            limit = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = $CANDIDATE$ } }
+            set_variable = { name = ffpa_sc_bid_choice value = $CANDIDATE$ }
+            ffpa_sc_v2_refresh_bid = yes
+        }
+    }
+}
+
+# One month between ballots for treaty maintenance. A failed bid goes to the back
+# of the queue just like a successful one. Empty or protected seats cannot block it.
+ffpa_sc_v2_try_bid = {
+    if = {
+        limit = {
+            NOT = { has_global_variable = ffpa_sc_bid_ballot_open }
+            global_var:ffpa_sc_bid_next_hq = $HQ$
+        }
+        set_global_variable = { name = ffpa_sc_bid_next_hq value = $NEXT$ }
+        if = {
+            limit = {
+                global_var:ffpa_sc_hq_$K$_term_months <= 0
+                any_country = { ffpa_sc_v2_can_bid = { HQ = $HQ$ } }
+            }
+            set_global_variable = ffpa_sc_bid_ballot_open
+            set_global_variable = { name = ffpa_sc_bid_hq value = $HQ$ }
+            change_global_variable = { name = ffpa_sc_bid_round add = 1 }
+            set_global_variable = { name = ffpa_sc_bid_months_left value = 6 }
+            every_country = {
+                limit = { ffpa_sc_member = yes }
+                ffpa_sc_v2_clear_bid_voter = yes
+                set_variable = ffpa_sc_bid_eligible
+                set_variable = { name = ffpa_sc_bid_round value = global_var:ffpa_sc_bid_round }
+                ffpa_sc_v2_refresh_ballot = yes
+            }
+            ffpa_sc_v2_nominate = { HQ = $HQ$ }
+            ffpa_sc_v2_bid_poll = yes
+            every_country = {
+                limit = { ffpa_sc_v2_bid_voter = yes is_ai = no }
+                save_scope_value_as = { name = ffpa_sc_event_hq value = $HQ$ }
+                save_scope_value_as = { name = ffpa_sc_event_round value = global_var:ffpa_sc_bid_round }
+                trigger_event = ffpa_sc.140
+            }
+        }
+    }
+}
+
+ffpa_sc_v2_schedule_bid = {
+    if = {
+        limit = { NOT = { global_var:ffpa_sc_bid_epoch ?= global_var:ffpa_sc_epoch } }
+        set_global_variable = { name = ffpa_sc_bid_epoch value = global_var:ffpa_sc_epoch }
+        set_global_variable = { name = ffpa_sc_bid_next_hq value = 1 }
+    }
+    # Scan from the cursor, then wrap once without trying any seat twice.
+    set_global_variable = { name = ffpa_sc_bid_start value = global_var:ffpa_sc_bid_next_hq }
+    ffpa_sc_v2_try_bid = { HQ = 1 NEXT = 2 K = recon_bank }
+    ffpa_sc_v2_try_bid = { HQ = 2 NEXT = 3 K = academy }
+    ffpa_sc_v2_try_bid = { HQ = 3 NEXT = 4 K = health }
+    ffpa_sc_v2_try_bid = { HQ = 4 NEXT = 1 K = maritime }
+    if = {
+        limit = { global_var:ffpa_sc_bid_start > 1 }
+        ffpa_sc_v2_try_bid = { HQ = 1 NEXT = 2 K = recon_bank }
+    }
+    if = {
+        limit = { global_var:ffpa_sc_bid_start > 2 }
+        ffpa_sc_v2_try_bid = { HQ = 2 NEXT = 3 K = academy }
+    }
+    if = {
+        limit = { global_var:ffpa_sc_bid_start > 3 }
+        ffpa_sc_v2_try_bid = { HQ = 3 NEXT = 4 K = health }
+    }
+    remove_global_variable = ffpa_sc_bid_start
+}
+
+ffpa_sc_v2_bid_tick = {
+    ffpa_sc_v2_init_bid = yes
+    if = {
+        limit = { has_global_variable = ffpa_sc_bid_ballot_open }
+        ffpa_sc_v2_verify_bid_articles = yes
+        ffpa_sc_v2_bid_poll = yes
+        change_global_variable = { name = ffpa_sc_bid_months_left add = -1 }
+        if = {
+            limit = { global_var:ffpa_sc_bid_candidate_count = 0 }
+            ffpa_sc_v2_close_bid = yes
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_bid_months_left = 3 }
+            ordered_country = {
+                limit = { ffpa_sc_v2_bid_nominee = yes }
+                order_by = ffpa_sc_v2_rank_order
+                ffpa_sc_v2_bid_midpoint = yes
+            }
+            every_country = {
+                limit = { has_variable = ffpa_sc_bid_contact_reserved }
+                remove_variable = ffpa_sc_bid_contact_reserved
+            }
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_bid_months_left <= 0 }
+            ffpa_sc_v2_award_bid = yes
+            ffpa_sc_v2_close_bid = yes
+        }
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_age_months >= 12 }
+        ffpa_sc_v2_schedule_bid = yes
+    }
+}

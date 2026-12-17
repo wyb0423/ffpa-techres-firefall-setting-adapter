@@ -1,0 +1,89 @@
+# Compute once per nominee per monthly poll. Each institutional fit is worth up
+# to 20 points. A host needs some real affinity to reach the 24-point vote floor.
+ffpa_sc_v2_bid_fit = {
+    value = 0
+    if = {
+        limit = { global_var:ffpa_sc_bid_hq = 1 }
+        # Convert to millions before multiplying. Fiscal room falls to zero at 50% debt.
+        add = {
+            value = gdp
+            divide = 1000000
+            multiply = 12
+            divide = { value = gdp divide = 1000000 add = 1000 }
+        }
+        add = { value = 8 subtract = { value = scaled_debt multiply = 16 } min = 0 max = 8 }
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_bid_hq = 2 }
+        add = { value = 11 subtract = var:ffpa_sc_tech_rank min = 0 max = 10 }
+        add = { value = literacy_rate subtract = 0.6 multiply = 25 min = 0 max = 10 }
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_bid_hq = 3 }
+        add = { value = average_sol subtract = 12 min = 0 max = 10 }
+        # Public health coverage is measured by the operating health institution.
+        if = { limit = { institution_investment_level = { institution = institution_health_system value >= 5 } } add = 10 }
+        else_if = { limit = { institution_investment_level = { institution = institution_health_system value >= 4 } } add = 6 }
+        else = { add = 2 }
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_bid_hq = 4 }
+        add = { value = naval_power_projection multiply = 10 divide = { value = naval_power_projection add = 3000 } }
+        add = { value = "country_has_building_group_levels(bg_trade)" divide = 10 max = 10 }
+    }
+}
+
+# Called only for a foreign candidate. Hostile relationships override alignment.
+ffpa_sc_v2_bid_affinity = {
+    value = 0
+    if = { limit = { has_war_with = scope:ffpa_sc_bid_competitor } value = -90 }
+    else_if = {
+        limit = { has_diplomatic_pact = { who = scope:ffpa_sc_bid_competitor type = rivalry } }
+        value = -65
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_bid_hostile = { TARGET = scope:ffpa_sc_bid_competitor } }
+        value = -45
+    }
+    else = {
+        if = {
+            limit = {
+                OR = {
+                    is_subject_of = scope:ffpa_sc_bid_competitor
+                    scope:ffpa_sc_bid_competitor = { is_subject_of = prev }
+                }
+            }
+            add = 45
+        }
+        if = {
+            limit = {
+                any_scope_treaty = {
+                    binds = scope:ffpa_sc_bid_competitor
+                    any_scope_article = { has_type = alliance }
+                }
+            }
+            add = 36
+        }
+        else_if = {
+            limit = {
+                any_scope_treaty = {
+                    binds = scope:ffpa_sc_bid_competitor
+                    any_scope_article = { has_type = defensive_pact }
+                }
+            }
+            add = 26
+        }
+        if = { limit = { is_in_same_power_bloc = scope:ffpa_sc_bid_competitor } add = 24 }
+        add = { value = "relations(scope:ffpa_sc_bid_competitor)" multiply = 0.3 }
+        add = { value = "ai_ideological_opinion(scope:ffpa_sc_bid_competitor)" multiply = 0.2 min = -8 max = 8 }
+    }
+}
+
+# Article input ranges are also queried outside of a live ballot.
+ffpa_sc_v2_bid_serial = {
+    value = 1
+    if = {
+        limit = { has_global_variable = ffpa_sc_bid_ballot_open }
+        value = global_var:ffpa_sc_bid_round
+    }
+}

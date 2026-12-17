@@ -115,6 +115,8 @@ ffpa_sc_v2_choose_side = {
             limit = { has_modifier = ffpa_sc_v2_crisis_$CRISIS$_right_modifier }
             remove_modifier = ffpa_sc_v2_crisis_$CRISIS$_right_modifier
         }
+        remove_variable = ffpa_sc_crisis_$CRISIS$_turn_pending
+        remove_variable = ffpa_sc_crisis_$CRISIS$_power
         set_variable = { name = ffpa_sc_crisis_$CRISIS$_side value = $SIDE$ }
         set_variable = { name = ffpa_sc_crisis_$CRISIS$_switch_lock months = 3 }
         if = {
@@ -129,6 +131,7 @@ ffpa_sc_v2_choose_side = {
         if = {
             limit = { NOT = { has_global_variable = ffpa_sc_batch } }
             ffpa_sc_v2_rebuild_ranks = yes
+            ffpa_sc_v2_refresh_crisis_power = { CRISIS = $CRISIS$ }
             ffpa_sc_v2_refresh_public = yes
         }
     }
@@ -136,28 +139,13 @@ ffpa_sc_v2_choose_side = {
 
 ffpa_sc_v2_cost_hegemony_right = {
     if = {
-        limit = { NOT = { this = global_var:ffpa_sc_crisis_hegemony_right } }
+        limit = { NOT = { global_var:ffpa_sc_crisis_hegemony_right ?= this } }
         change_global_variable = { name = ffpa_sc_credibility add = -1 }
-        global_var:ffpa_sc_crisis_hegemony_left ?= { change_relations = { country = prev value = -10 } }
+        ffpa_sc_v2_crisis_pressure = { CRISIS = hegemony COST = 10 }
     }
 }
 
 ffpa_sc_v2_cost_migration_right = { add_treasury = { value = gdp multiply = -0.00025 } }
-
-ffpa_sc_v2_contribute = {
-    if = {
-        limit = { ffpa_sc_v2_can_contribute = { CRISIS = $CRISIS$ SIDE = $SIDE$ } }
-        add_treasury = { value = gdp multiply = -0.001 }
-        set_variable = { name = ffpa_sc_crisis_$CRISIS$_action_cooldown value = 6 }
-        change_variable = { name = ffpa_sc_crisis_$CRISIS$_contribution add = 1 }
-        if = {
-            limit = { ffpa_sc_v2_const_1 = $SIDE$ }
-            change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score add = 1 }
-        }
-        else = { change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score add = -1 } }
-        ffpa_sc_v2_update_crisis_bar = { CRISIS = $CRISIS$ }
-    }
-}
 
 ffpa_sc_v2_start_crisis = {
     set_global_variable = ffpa_sc_crisis_$CRISIS$_active
@@ -166,15 +154,28 @@ ffpa_sc_v2_start_crisis = {
     set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_months value = 36 }
     set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score value = 50 }
     set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_outcome value = 0 }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_anchor value = 50 }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_push value = 0 }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_actions value = 0 }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_battles value = 0 }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_last_delta value = 0 }
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_escalated
     set_global_variable = ffpa_sc_batch
-    ffpa_sc_v2_register_situation = yes
+    hidden_effect = { ffpa_sc_v2_register_situation = yes }
     add_contextless_journal_entry = ffpa_sc_cmf_crisis_$CRISIS$
+    ffpa_sc_v2_crisis_context_$CRISIS$ = yes
     global_var:ffpa_sc_crisis_$CRISIS$_left = { ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 1 } }
     global_var:ffpa_sc_crisis_$CRISIS$_right = { ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 2 } }
     ffpa_sc_v2_invite_$CRISIS$ = yes
     remove_global_variable = ffpa_sc_batch
     ffpa_sc_v2_rebuild_ranks = yes
+    ffpa_sc_v2_refresh_crisis_power = { CRISIS = $CRISIS$ }
     ffpa_sc_v2_refresh_public = yes
+}
+
+ffpa_sc_v2_crisis_context_hegemony = {
+    save_scope_value_as = { name = ffpa_sc_event_crisis value = 1 }
+    save_scope_value_as = { name = ffpa_sc_event_crisis_serial value = global_var:ffpa_sc_crisis_hegemony_serial }
 }
 
 ffpa_sc_v2_invite_hegemony = {
@@ -187,12 +188,15 @@ ffpa_sc_v2_invite_hegemony = {
         limit = { ffpa_sc_v2_crisis_participant_hegemony = yes }
         if = {
             limit = { is_ai = no }
-            save_scope_value_as = { name = ffpa_sc_event_crisis value = 1 }
-            save_scope_value_as = { name = ffpa_sc_event_crisis_serial value = global_var:ffpa_sc_crisis_hegemony_serial }
-            trigger_event = ffpa_sc.112
+            trigger_event = { id = ffpa_sc.112 popup = yes }
         }
         else = { ffpa_sc_v2_ai_side_hegemony = yes }
     }
+}
+
+ffpa_sc_v2_crisis_context_migration = {
+    save_scope_value_as = { name = ffpa_sc_event_crisis value = 2 }
+    save_scope_value_as = { name = ffpa_sc_event_crisis_serial value = global_var:ffpa_sc_crisis_migration_serial }
 }
 
 ffpa_sc_v2_invite_migration = {
@@ -200,57 +204,67 @@ ffpa_sc_v2_invite_migration = {
         limit = { ffpa_sc_v2_crisis_participant_migration = yes }
         if = {
             limit = { is_ai = no }
-            save_scope_value_as = { name = ffpa_sc_event_crisis value = 2 }
-            save_scope_value_as = { name = ffpa_sc_event_crisis_serial value = global_var:ffpa_sc_crisis_migration_serial }
-            trigger_event = ffpa_sc.114
+            trigger_event = { id = ffpa_sc.114 popup = yes }
         }
         else = { ffpa_sc_v2_ai_side_migration = yes }
     }
 }
 
 ffpa_sc_v2_advance_crisis = {
+    ffpa_sc_v2_crisis_context_$CRISIS$ = yes
     change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_months add = -1 }
-    set_global_variable = { name = ffpa_sc_left_power value = 0 }
-    set_global_variable = { name = ffpa_sc_right_power value = 0 }
-    set_global_variable = ffpa_sc_batch
-    every_country = {
-        limit = { ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
-        if = {
-            limit = {
-                is_ai = yes
-                global_var:ffpa_sc_quarter = 0
-            }
+    if = {
+        limit = { global_var:ffpa_sc_quarter = 0 }
+        set_global_variable = ffpa_sc_batch
+        every_country = {
+            limit = { is_ai = yes ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
             ffpa_sc_v2_ai_side_$CRISIS$ = yes
         }
-        if = {
-            limit = { var:ffpa_sc_crisis_$CRISIS$_side = 1 }
-            change_global_variable = { name = ffpa_sc_left_power add = { value = var:ffpa_sc_diplo_weight max = 25 } }
-        }
-        else_if = {
-            limit = { var:ffpa_sc_crisis_$CRISIS$_side = 2 }
-            change_global_variable = { name = ffpa_sc_right_power add = { value = var:ffpa_sc_diplo_weight max = 25 } }
-        }
+        remove_global_variable = ffpa_sc_batch
+        ffpa_sc_v2_rebuild_ranks = yes
     }
-    remove_global_variable = ffpa_sc_batch
-    if = {
-        limit = { global_var:ffpa_sc_left_power > global_var:ffpa_sc_right_power }
-        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score add = 1 }
-    }
-    else_if = {
-        limit = { global_var:ffpa_sc_right_power > global_var:ffpa_sc_left_power }
-        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score add = -1 }
-    }
-    ffpa_sc_v2_update_crisis_bar = { CRISIS = $CRISIS$ }
+    ffpa_sc_v2_refresh_crisis_power = { CRISIS = $CRISIS$ }
+    # Emergency decisions can move score between pulses. Count them against
+    # the same ceiling as the rest of the change since the last settlement.
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_last_delta value = global_var:ffpa_sc_crisis_$CRISIS$_forecast }
+    change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_anchor add = global_var:ffpa_sc_crisis_$CRISIS$_last_delta }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_score value = global_var:ffpa_sc_crisis_$CRISIS$_anchor }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_actions value = 0 }
+    set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_battles value = 0 }
+    ffpa_sc_v2_crisis_forecast = { CRISIS = $CRISIS$ }
+    hidden_effect = { ffpa_sc_v2_update_crisis_bar = { CRISIS = $CRISIS$ } }
     if = {
         limit = {
             OR = {
                 global_var:ffpa_sc_crisis_$CRISIS$_months <= 0
                 global_var:ffpa_sc_crisis_$CRISIS$_score >= 100
                 global_var:ffpa_sc_crisis_$CRISIS$_score <= 0
-                NOT = { exists = global_var:ffpa_sc_crisis_$CRISIS$_right }
+                AND = {
+                    scope:ffpa_sc_event_crisis = 1
+                    NOT = { global_var:ffpa_sc_crisis_hegemony_right ?= { ffpa_sc_v2_crisis_participant_hegemony = yes } }
+                }
             }
         }
         ffpa_sc_v2_finish_$CRISIS$ = yes
+    }
+    else_if = {
+        limit = {
+            NOT = { has_global_variable = ffpa_sc_crisis_$CRISIS$_escalated }
+            OR = {
+                global_var:ffpa_sc_crisis_$CRISIS$_months <= 18
+                global_var:ffpa_sc_crisis_$CRISIS$_score >= 70
+                global_var:ffpa_sc_crisis_$CRISIS$_score <= 30
+            }
+        }
+        set_global_variable = ffpa_sc_crisis_$CRISIS$_escalated
+        every_country = {
+            limit = {
+                ffpa_sc_v2_crisis_participant_$CRISIS$ = yes
+                var:ffpa_sc_crisis_$CRISIS$_side > 0
+            }
+            set_variable = { name = ffpa_sc_crisis_$CRISIS$_turn_pending value = var:ffpa_sc_crisis_$CRISIS$_side }
+            ffpa_sc_v2_turn_$CRISIS$ = yes
+        }
     }
 }
 
@@ -259,10 +273,14 @@ ffpa_sc_v2_finish_hegemony = {
         limit = {
             OR = {
                 global_var:ffpa_sc_crisis_hegemony_score >= 50
-                NOT = { exists = global_var:ffpa_sc_crisis_hegemony_right }
+                NOT = { global_var:ffpa_sc_crisis_hegemony_right ?= { ffpa_sc_v2_crisis_participant_hegemony = yes } }
             }
         }
         set_global_variable = { name = ffpa_sc_crisis_hegemony_outcome value = 1 }
+        ffpa_sc_v2_record_legacy = {
+            CRISIS = hegemony WINNER = left LOSER = right SIDE = 1
+            LEGACY = order_maker ID = 1
+        }
         change_global_variable = { name = ffpa_sc_credibility add = 25 }
         set_global_variable = { name = ffpa_sc_charter_security value = { value = global_var:ffpa_sc_charter_security add = -1 max = 1 min = -1 } }
         global_var:ffpa_sc_crisis_hegemony_right ?= {
@@ -285,6 +303,10 @@ ffpa_sc_v2_finish_hegemony = {
     }
     else = {
         set_global_variable = { name = ffpa_sc_crisis_hegemony_outcome value = -1 }
+        ffpa_sc_v2_record_legacy = {
+            CRISIS = hegemony WINNER = right LOSER = left SIDE = 2
+            LEGACY = iron_order ID = 2
+        }
         change_global_variable = { name = ffpa_sc_credibility add = -35 }
         set_global_variable = { name = ffpa_sc_charter_security value = { value = global_var:ffpa_sc_charter_security add = 1 max = 1 min = -1 } }
         global_var:ffpa_sc_crisis_hegemony_right = {
@@ -295,13 +317,7 @@ ffpa_sc_v2_finish_hegemony = {
         }
     }
     set_global_variable = { name = ffpa_sc_crisis_hegemony_cooldown value = 240 }
-    every_country = {
-        limit = { ffpa_sc_v2_crisis_participant_hegemony = yes }
-        save_scope_value_as = { name = ffpa_sc_event_crisis value = 1 }
-        save_scope_value_as = { name = ffpa_sc_event_crisis_serial value = global_var:ffpa_sc_crisis_hegemony_serial }
-        save_scope_value_as = { name = ffpa_sc_event_result value = global_var:ffpa_sc_crisis_hegemony_outcome }
-        trigger_event = ffpa_sc.113
-    }
+    ffpa_sc_v2_crisis_dispatch = { CRISIS = hegemony }
     ffpa_sc_v2_close_crisis = { CRISIS = hegemony }
     ffpa_sc_v2_membership_changed = yes
 }
@@ -310,6 +326,10 @@ ffpa_sc_v2_finish_migration = {
     if = {
         limit = { global_var:ffpa_sc_crisis_migration_score >= 50 }
         set_global_variable = { name = ffpa_sc_crisis_migration_outcome value = 1 }
+        ffpa_sc_v2_record_legacy = {
+            CRISIS = migration WINNER = left LOSER = right SIDE = 1
+            LEGACY = great_migration ID = 3
+        }
         set_global_variable = { name = ffpa_sc_charter_migration value = { value = global_var:ffpa_sc_charter_migration add = -1 max = 1 min = -1 } }
         every_country = {
             limit = { ffpa_sc_member = yes }
@@ -327,6 +347,10 @@ ffpa_sc_v2_finish_migration = {
     }
     else = {
         set_global_variable = { name = ffpa_sc_crisis_migration_outcome value = -1 }
+        ffpa_sc_v2_record_legacy = {
+            CRISIS = migration WINNER = right LOSER = left SIDE = 2
+            LEGACY = native_revival ID = 4
+        }
         set_global_variable = { name = ffpa_sc_charter_migration value = { value = global_var:ffpa_sc_charter_migration add = 1 max = 1 min = -1 } }
         every_country = {
             limit = { ffpa_sc_member = yes }
@@ -334,36 +358,53 @@ ffpa_sc_v2_finish_migration = {
         }
     }
     set_global_variable = { name = ffpa_sc_crisis_migration_cooldown value = 216 }
-    every_country = {
-        limit = { ffpa_sc_v2_crisis_participant_migration = yes }
-        save_scope_value_as = { name = ffpa_sc_event_crisis value = 2 }
-        save_scope_value_as = { name = ffpa_sc_event_crisis_serial value = global_var:ffpa_sc_crisis_migration_serial }
-        save_scope_value_as = { name = ffpa_sc_event_result value = global_var:ffpa_sc_crisis_migration_outcome }
-        trigger_event = ffpa_sc.115
-    }
+    ffpa_sc_v2_crisis_dispatch = { CRISIS = migration }
     ffpa_sc_v2_close_crisis = { CRISIS = migration }
+}
+
+ffpa_sc_v2_clear_crisis_country = {
+    if = {
+        limit = { has_modifier = ffpa_sc_v2_crisis_$CRISIS$_left_modifier }
+        remove_modifier = ffpa_sc_v2_crisis_$CRISIS$_left_modifier
+    }
+    if = {
+        limit = { has_modifier = ffpa_sc_v2_crisis_$CRISIS$_right_modifier }
+        remove_modifier = ffpa_sc_v2_crisis_$CRISIS$_right_modifier
+    }
+    remove_variable = ffpa_sc_crisis_$CRISIS$_power
+    remove_variable = ffpa_sc_crisis_$CRISIS$_switch_lock
+    remove_variable = ffpa_sc_crisis_$CRISIS$_turn_pending
+    set_variable = { name = ffpa_sc_crisis_$CRISIS$_side value = 0 }
+    set_variable = { name = ffpa_sc_crisis_$CRISIS$_contribution value = 0 }
+    set_variable = { name = ffpa_sc_crisis_$CRISIS$_action_cooldown value = 0 }
 }
 
 ffpa_sc_v2_close_crisis = {
     remove_global_variable = ffpa_sc_crisis_$CRISIS$_active
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_escalated
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_anchor
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_gap
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_push
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_actions
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_battles
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_action_push
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_battle_push
+    remove_global_variable = ffpa_sc_crisis_$CRISIS$_forecast
+    ffpa_sc_v2_clear_crisis_power = { CRISIS = $CRISIS$ }
     every_country = {
         limit = {
             OR = {
-                var:ffpa_sc_crisis_$CRISIS$_side != 0
-                var:ffpa_sc_crisis_$CRISIS$_contribution > 0
+                var:ffpa_sc_crisis_$CRISIS$_side ?= 1
+                var:ffpa_sc_crisis_$CRISIS$_side ?= 2
+                AND = {
+                    has_variable = ffpa_sc_crisis_$CRISIS$_contribution
+                    var:ffpa_sc_crisis_$CRISIS$_contribution > 0
+                }
+                has_variable = ffpa_sc_crisis_$CRISIS$_switch_lock
+                has_variable = ffpa_sc_crisis_$CRISIS$_turn_pending
             }
         }
-        if = {
-            limit = { has_modifier = ffpa_sc_v2_crisis_$CRISIS$_left_modifier }
-            remove_modifier = ffpa_sc_v2_crisis_$CRISIS$_left_modifier
-        }
-        if = {
-            limit = { has_modifier = ffpa_sc_v2_crisis_$CRISIS$_right_modifier }
-            remove_modifier = ffpa_sc_v2_crisis_$CRISIS$_right_modifier
-        }
-        set_variable = { name = ffpa_sc_crisis_$CRISIS$_side value = 0 }
-        set_variable = { name = ffpa_sc_crisis_$CRISIS$_contribution value = 0 }
-        set_variable = { name = ffpa_sc_crisis_$CRISIS$_action_cooldown value = 0 }
+        ffpa_sc_v2_clear_crisis_country = { CRISIS = $CRISIS$ }
     }
     set_global_variable = { name = ffpa_sc_crisis_$CRISIS$_months value = 0 }
     remove_global_variable = ffpa_sc_crisis_$CRISIS$_ref
@@ -410,7 +451,7 @@ ffpa_sc_v2_collapse_tick = {
                     limit = { exists = global_var:ffpa_sc_chair_country }
                     global_var:ffpa_sc_chair_country = {
                         save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
-                        trigger_event = ffpa_sc.116
+                        trigger_event = { id = ffpa_sc.116 popup = yes }
                     }
                 }
                 else = { ffpa_sc_v2_wind_up = yes }
@@ -424,9 +465,9 @@ ffpa_sc_v2_wind_up = {
     remove_global_variable = ffpa_sc_founded
     remove_global_variable = ffpa_sc_collapse_pending
     remove_global_variable = ffpa_sc_ballot_open
-    remove_global_variable = ffpa_sc_emergency_ballot_open
-    remove_global_variable = ffpa_sc_emergency_target
-    remove_global_variable = ffpa_sc_emergency_proposer
+    ffpa_sc_v2_close_emergency = yes
+    ffpa_sc_v2_close_bid = yes
+    ffpa_sc_v2_close_chair = yes
     remove_global_variable = ffpa_sc_v2_public_ref
     ffpa_sc_v2_vacate = { K = recon_bank }
     ffpa_sc_v2_vacate = { K = academy }
@@ -446,9 +487,6 @@ ffpa_sc_v2_wind_up = {
             ffpa_sc_v2_refresh_subject = yes
         }
     }
-    remove_global_variable = ffpa_sc_bid_candidate_1
-    remove_global_variable = ffpa_sc_bid_candidate_2
-    remove_global_variable = ffpa_sc_bid_candidate_3
     ffpa_sc_v2_reset_session = yes
     ffpa_sc_v2_rebuild_ranks = yes
     ffpa_sc_v2_seat_council = yes

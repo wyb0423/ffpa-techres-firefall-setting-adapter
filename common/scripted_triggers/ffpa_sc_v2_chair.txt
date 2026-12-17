@@ -1,0 +1,121 @@
+# Nomination is distinct from retaining office. Council reseating cannot recall a chair.
+ffpa_sc_v2_chair_eligible = {
+    ffpa_sc_v2_council_eligible = yes
+    OR = {
+        has_variable = ffpa_sc_council_member
+        ffpa_sc_v2_major = yes
+    }
+    NOT = { has_variable = ffpa_sc_chair_barred }
+    NOT = { has_variable = ffpa_sc_chair_rest }
+    NOT = {
+        ffpa_sc_v2_is_chair = yes
+        global_var:ffpa_sc_chair_terms >= 2
+    }
+}
+
+ffpa_sc_v2_chair_voter = {
+    has_global_variable = ffpa_sc_chair_ballot_open
+    ffpa_sc_member = yes
+    has_variable = ffpa_sc_chair_eligible
+    var:ffpa_sc_chair_round ?= global_var:ffpa_sc_chair_round
+}
+
+ffpa_sc_v2_chair_candidate = {
+    ffpa_sc_v2_chair_voter = yes
+    ffpa_sc_v2_chair_eligible = yes
+    OR = {
+        global_var:ffpa_sc_chair_candidate_1 ?= this
+        global_var:ffpa_sc_chair_candidate_2 ?= this
+        global_var:ffpa_sc_chair_candidate_3 ?= this
+        global_var:ffpa_sc_chair_candidate_4 ?= this
+        global_var:ffpa_sc_chair_candidate_5 ?= this
+    }
+}
+
+ffpa_sc_v2_chair_slot = {
+    global_var:ffpa_sc_chair_candidate_$N$ ?= {
+        ffpa_sc_v2_chair_voter = yes
+        ffpa_sc_v2_chair_eligible = yes
+    }
+}
+
+ffpa_sc_v2_chair_unlocked = {
+    NOT = { has_variable = ffpa_sc_chair_pledge_locked }
+    NOT = { has_variable = ffpa_sc_chair_forced_neutral }
+}
+
+ffpa_sc_v2_chair_ai_buy = {
+    ffpa_sc_v2_chair_candidate = yes
+    var:ffpa_sc_chair_purchases < 2
+    global_var:ffpa_sc_chair_candidate_count >= 2
+    global_var:ffpa_sc_chair_months_left >= 2
+}
+
+ffpa_sc_v2_chair_pair = {
+    ffpa_sc_v2_chair_voter = yes
+    NOT = { this = $BUYER$ }
+    $BUYER$ = { ffpa_sc_v2_chair_candidate = yes }
+}
+
+ffpa_sc_v2_chair_can_pledge = {
+    ffpa_sc_v2_chair_pair = { BUYER = $BUYER$ }
+    NOT = { is_target_in_variable_list = { name = ffpa_sc_chair_buyers target = $BUYER$ } }
+    trigger_if = {
+        limit = { $BUYER$ = { is_ai = yes } }
+        $BUYER$ = { ffpa_sc_v2_chair_ai_buy = yes }
+        ffpa_sc_v2_ai_vote_worth_buying = yes
+        var:ffpa_sc_chair_effective_choice = 0
+        ffpa_sc_v2_chair_unlocked = yes
+    }
+}
+
+ffpa_sc_v2_chair_authority = {
+    ffpa_sc_v2_is_chair = yes
+    ffpa_sc_v2_council_eligible = yes
+    ffpa_sc_operational = yes
+    global_var:ffpa_sc_chair_term_months > 0
+}
+
+ffpa_sc_v2_chair_can_prioritize = {
+    ffpa_sc_v2_chair_authority = yes
+    global_var:ffpa_sc_regular_month < 36
+    global_var:ffpa_sc_chair_term_months >= global_var:ffpa_sc_regular_months_left
+    var:ffpa_sc_endorsement >= 1
+    var:ffpa_sc_endorsement <= 8
+    NOT = { has_global_variable = ffpa_sc_chair_priority_used }
+    in_default = no
+}
+
+ffpa_sc_v2_chair_can_summit = {
+    ffpa_sc_v2_chair_authority = yes
+    global_var:ffpa_sc_credibility < 50
+    NOT = { has_global_variable = ffpa_sc_chair_summit_used }
+    in_default = no
+}
+
+ffpa_sc_v2_chair_can_intervene = {
+    ffpa_sc_v2_chair_authority = yes
+    has_global_variable = ffpa_sc_crisis_$CRISIS$_active
+    var:ffpa_sc_crisis_$CRISIS$_side > 0
+    NOT = { has_global_variable = ffpa_sc_chair_intervention_used }
+    in_default = no
+}
+
+# A solvent AI chair will risk its reputation only to turn a close, losing crisis.
+ffpa_sc_v2_chair_ai_intervene = {
+    ffpa_sc_v2_chair_can_intervene = { CRISIS = $CRISIS$ }
+    scaled_debt < 0.35
+    global_var:ffpa_sc_credibility >= 50
+    OR = {
+        AND = {
+            var:ffpa_sc_crisis_$CRISIS$_side = 1
+            global_var:ffpa_sc_crisis_$CRISIS$_score >= 40
+            global_var:ffpa_sc_crisis_$CRISIS$_score < 50
+        }
+        AND = {
+            var:ffpa_sc_crisis_$CRISIS$_side = 2
+            global_var:ffpa_sc_crisis_$CRISIS$_score >= 50
+            global_var:ffpa_sc_crisis_$CRISIS$_score < 60
+        }
+    }
+}

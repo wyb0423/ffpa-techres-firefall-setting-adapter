@@ -1,4 +1,5 @@
 ffpa_sc_v2_revisionist = {
+    OR = { ffpa_sc_member = yes ffpa_sc_eligible = yes }
     ffpa_sc_v2_major = yes
     OR = {
         AND = {
@@ -30,29 +31,37 @@ ffpa_sc_v2_migration_pressure = {
 ffpa_sc_v2_crisis_participant_hegemony = {
     OR = {
         ffpa_sc_member = yes
-        this = global_var:ffpa_sc_crisis_hegemony_right
+        AND = {
+            exists = global_var:ffpa_sc_crisis_hegemony_right
+            this = global_var:ffpa_sc_crisis_hegemony_right
+            ffpa_sc_eligible = yes
+        }
     }
 }
 
 ffpa_sc_v2_crisis_participant_migration = { ffpa_sc_member = yes }
 
+# The challenger is the subject of the case. Border policy has no such target.
+ffpa_sc_v2_replaceable_right_hegemony = { always = no }
+ffpa_sc_v2_replaceable_right_migration = { always = yes }
+
 ffpa_sc_v2_side_hegemony_0 = {
-    NOT = { this = global_var:ffpa_sc_crisis_hegemony_left }
-    NOT = { this = global_var:ffpa_sc_crisis_hegemony_right }
+    NOT = { global_var:ffpa_sc_crisis_hegemony_left ?= this }
+    NOT = { global_var:ffpa_sc_crisis_hegemony_right ?= this }
 }
 
-ffpa_sc_v2_side_hegemony_1 = { NOT = { this = global_var:ffpa_sc_crisis_hegemony_right } }
+ffpa_sc_v2_side_hegemony_1 = { NOT = { global_var:ffpa_sc_crisis_hegemony_right ?= this } }
 
-ffpa_sc_v2_side_hegemony_2 = { NOT = { this = global_var:ffpa_sc_crisis_hegemony_left } }
+ffpa_sc_v2_side_hegemony_2 = { NOT = { global_var:ffpa_sc_crisis_hegemony_left ?= this } }
 
 ffpa_sc_v2_side_migration_0 = {
-    NOT = { this = global_var:ffpa_sc_crisis_migration_left }
-    NOT = { this = global_var:ffpa_sc_crisis_migration_right }
+    NOT = { global_var:ffpa_sc_crisis_migration_left ?= this }
+    NOT = { global_var:ffpa_sc_crisis_migration_right ?= this }
 }
 
-ffpa_sc_v2_side_migration_1 = { NOT = { this = global_var:ffpa_sc_crisis_migration_right } }
+ffpa_sc_v2_side_migration_1 = { NOT = { global_var:ffpa_sc_crisis_migration_right ?= this } }
 
-ffpa_sc_v2_side_migration_2 = { NOT = { this = global_var:ffpa_sc_crisis_migration_left } }
+ffpa_sc_v2_side_migration_2 = { NOT = { global_var:ffpa_sc_crisis_migration_left ?= this } }
 
 ffpa_sc_v2_can_choose_side = {
     has_global_variable = ffpa_sc_crisis_$CRISIS$_active
@@ -64,12 +73,16 @@ ffpa_sc_v2_can_choose_side = {
 }
 
 ffpa_sc_v2_can_contribute = {
+    ffpa_sc_v2_crisis_can_act = { CRISIS = $CRISIS$ }
+    var:ffpa_sc_crisis_$CRISIS$_side = $SIDE$
+}
+
+ffpa_sc_v2_crisis_can_act = {
     has_global_variable = ffpa_sc_crisis_$CRISIS$_active
     ffpa_sc_v2_crisis_participant_$CRISIS$ = yes
     ffpa_sc_v2_valid_context_$CRISIS$ = yes
-    var:ffpa_sc_crisis_$CRISIS$_side = $SIDE$
-    ffpa_sc_v2_const_1 <= $SIDE$
-    ffpa_sc_v2_const_2 >= $SIDE$
+    var:ffpa_sc_crisis_$CRISIS$_side >= 1
+    var:ffpa_sc_crisis_$CRISIS$_side <= 2
     var:ffpa_sc_crisis_$CRISIS$_action_cooldown <= 0
     in_default = no
 }
@@ -95,12 +108,27 @@ ffpa_sc_v2_can_dissolve = {
     global_var:ffpa_sc_credibility < 15
     exists = scope:ffpa_sc_event_epoch
     scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
-    this = global_var:ffpa_sc_chair_country
-    has_variable = ffpa_sc_council_member
+    ffpa_sc_v2_is_chair = yes
 }
 
 ffpa_sc_v2_can_rescue = {
     ffpa_sc_v2_can_dissolve = yes
     in_default = no
     scaled_debt < 0.85
+}
+
+ffpa_sc_v2_crisis_turn_valid = {
+    has_global_variable = ffpa_sc_crisis_$CRISIS$_active
+    has_global_variable = ffpa_sc_crisis_$CRISIS$_escalated
+    exists = scope:ffpa_sc_event_crisis_serial
+    ffpa_sc_v2_valid_context_$CRISIS$ = yes
+    ffpa_sc_v2_crisis_participant_$CRISIS$ = yes
+    var:ffpa_sc_crisis_$CRISIS$_side > 0
+    var:ffpa_sc_crisis_$CRISIS$_turn_pending ?= var:ffpa_sc_crisis_$CRISIS$_side
+}
+
+ffpa_sc_v2_crisis_can_defect = {
+    ffpa_sc_v2_crisis_turn_valid = { CRISIS = $CRISIS$ }
+    ffpa_sc_v2_side_$CRISIS$_0 = yes
+    NOT = { has_variable = ffpa_sc_crisis_$CRISIS$_switch_lock }
 }

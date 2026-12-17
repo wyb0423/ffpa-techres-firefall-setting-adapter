@@ -1,0 +1,168 @@
+# Identical positions on an active charter draw delegates together. Opposite
+# positions push them apart. Neutral and reform-exempt members have no signal.
+ffpa_sc_v2_bid_charter = {
+    if = {
+        limit = {
+            OR = { var:ffpa_sc_charter_$AXIS$_status = 1 var:ffpa_sc_charter_$AXIS$_status = -1 }
+            scope:ffpa_sc_bid_competitor = {
+                OR = { var:ffpa_sc_charter_$AXIS$_status = 1 var:ffpa_sc_charter_$AXIS$_status = -1 }
+            }
+        }
+        if = {
+            limit = { var:ffpa_sc_charter_$AXIS$_status = scope:ffpa_sc_bid_competitor.var:ffpa_sc_charter_$AXIS$_status }
+            change_variable = { name = ffpa_sc_bid_score add = 3 }
+        }
+        else = { change_variable = { name = ffpa_sc_bid_score add = -3 } }
+    }
+}
+
+ffpa_sc_v2_score_bid = {
+    if = {
+        limit = { exists = global_var:ffpa_sc_bid_candidate_$N$ }
+        global_var:ffpa_sc_bid_candidate_$N$ = { save_scope_as = ffpa_sc_bid_competitor }
+        set_variable = { name = ffpa_sc_bid_score value = ffpa_sc_v2_bid_affinity }
+        if = {
+            limit = { var:ffpa_sc_bid_score > -45 }
+            change_variable = { name = ffpa_sc_bid_score add = scope:ffpa_sc_bid_competitor.var:ffpa_sc_bid_fit }
+            ffpa_sc_v2_bid_charter = { AXIS = market }
+            ffpa_sc_v2_bid_charter = { AXIS = welfare }
+            ffpa_sc_v2_bid_charter = { AXIS = migration }
+            ffpa_sc_v2_bid_charter = { AXIS = security }
+            if = {
+                limit = { has_variable = ffpa_sc_bid_pitch_$N$ }
+                change_variable = { name = ffpa_sc_bid_score add = var:ffpa_sc_bid_pitch_$N$ }
+            }
+        }
+        if = {
+            limit = { var:ffpa_sc_bid_score > var:ffpa_sc_bid_best }
+            set_variable = { name = ffpa_sc_bid_runner_up value = var:ffpa_sc_bid_best }
+            set_variable = { name = ffpa_sc_bid_best value = var:ffpa_sc_bid_score }
+            set_variable = { name = ffpa_sc_bid_choice value = $N$ }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_bid_score > var:ffpa_sc_bid_runner_up }
+            set_variable = { name = ffpa_sc_bid_runner_up value = var:ffpa_sc_bid_score }
+        }
+    }
+}
+
+# Country scope. Never call this on a human or on an already committed delegate.
+ffpa_sc_v2_choose_bid = {
+    if = {
+        limit = { var:ffpa_sc_hq_bid_rank > 0 }
+        set_variable = { name = ffpa_sc_bid_choice value = var:ffpa_sc_hq_bid_rank }
+    }
+    else = {
+        set_variable = { name = ffpa_sc_bid_best value = 0 }
+        set_variable = { name = ffpa_sc_bid_runner_up value = 0 }
+        ffpa_sc_v2_score_bid = { N = 1 }
+        ffpa_sc_v2_score_bid = { N = 2 }
+        ffpa_sc_v2_score_bid = { N = 3 }
+        if = {
+            limit = {
+                OR = {
+                    var:ffpa_sc_bid_best < 24
+                    var:ffpa_sc_bid_best < { value = var:ffpa_sc_bid_runner_up add = 5 }
+                }
+            }
+            set_variable = { name = ffpa_sc_bid_choice value = 0 }
+        }
+        remove_variable = ffpa_sc_bid_best
+        remove_variable = ffpa_sc_bid_runner_up
+        remove_variable = ffpa_sc_bid_score
+    }
+}
+
+# A declaration of war or rivalry can invalidate an AI preference mid-round.
+# Contracts remain binding, and no change here ever overrides a player's ballot.
+ffpa_sc_v2_bid_check_alignment = {
+    if = {
+        limit = { var:ffpa_sc_bid_choice = $N$ }
+        global_var:ffpa_sc_bid_candidate_$N$ = { save_scope_as = ffpa_sc_bid_competitor }
+        if = {
+            limit = { ffpa_sc_v2_bid_hostile = { TARGET = scope:ffpa_sc_bid_competitor } }
+            set_variable = { name = ffpa_sc_bid_choice value = 0 }
+        }
+    }
+}
+
+# Only monthly polls solicit fresh votes. A GUI refresh or a treaty change
+# re-counts effective votes without reconsidering anyone's preferences.
+ffpa_sc_v2_bid_poll = {
+    ffpa_sc_v2_refresh_candidates = yes
+    global_var:ffpa_sc_bid_candidate_1 ?= { set_variable = { name = ffpa_sc_bid_fit value = ffpa_sc_v2_bid_fit } }
+    global_var:ffpa_sc_bid_candidate_2 ?= { set_variable = { name = ffpa_sc_bid_fit value = ffpa_sc_v2_bid_fit } }
+    global_var:ffpa_sc_bid_candidate_3 ?= { set_variable = { name = ffpa_sc_bid_fit value = ffpa_sc_v2_bid_fit } }
+    every_country = {
+        limit = { is_ai = yes ffpa_sc_v2_bid_voter = yes }
+        ffpa_sc_v2_refresh_bid_pledges = yes
+        if = {
+            limit = { var:ffpa_sc_hq_bid_rank = 0 var:ffpa_sc_bid_choice > 0 }
+            ffpa_sc_v2_bid_check_alignment = { N = 1 }
+            ffpa_sc_v2_bid_check_alignment = { N = 2 }
+            ffpa_sc_v2_bid_check_alignment = { N = 3 }
+        }
+        if = {
+            limit = { ffpa_sc_v2_bid_unbound = yes var:ffpa_sc_bid_choice = 0 }
+            ffpa_sc_v2_choose_bid = yes
+        }
+    }
+    ffpa_sc_v2_refresh_bid = yes
+}
+
+ffpa_sc_v2_bid_midpoint = {
+    save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
+    save_scope_value_as = { name = ffpa_sc_event_round value = global_var:ffpa_sc_bid_round }
+    save_scope_value_as = { name = ffpa_sc_event_hq value = global_var:ffpa_sc_bid_hq }
+    save_scope_as = ffpa_sc_bid_sponsor
+    # Sentinel prevents a previous nominee's target leaking into an empty pool.
+    save_scope_as = ffpa_sc_bid_contact
+    ordered_country = {
+        limit = {
+            ffpa_sc_v2_bid_swing = yes
+            NOT = { has_variable = ffpa_sc_bid_contact_reserved }
+        }
+        order_by = ffpa_sc_v2_rank_order
+        max = 1
+        check_range_bounds = no
+        save_scope_as = ffpa_sc_bid_contact
+        set_variable = ffpa_sc_bid_contact_reserved
+    }
+    trigger_event = ffpa_sc.108
+}
+
+ffpa_sc_v2_bid_pitch = {
+    if = {
+        limit = { var:ffpa_sc_hq_bid_rank = $N$ }
+        scope:ffpa_sc_bid_contact = {
+            set_variable = { name = ffpa_sc_bid_pitch_$N$ value = $POINTS$ }
+            ffpa_sc_v2_choose_bid = yes
+        }
+    }
+}
+
+ffpa_sc_v2_bid_outreach = {
+    ffpa_sc_v2_bid_pitch = { N = 1 POINTS = $POINTS$ }
+    ffpa_sc_v2_bid_pitch = { N = 2 POINTS = $POINTS$ }
+    ffpa_sc_v2_bid_pitch = { N = 3 POINTS = $POINTS$ }
+    ffpa_sc_v2_refresh_bid = yes
+}
+
+ffpa_sc_v2_bid_commit = {
+    hidden_effect = {
+        if = {
+            limit = { ffpa_sc_v2_can_bid_commit = { MODE = $MODE$ } }
+            set_variable = { name = ffpa_sc_bid_committed_round value = global_var:ffpa_sc_bid_round }
+            if = {
+                limit = { ffpa_sc_v2_const_1 = $MODE$ }
+                set_variable = ffpa_sc_bid_concession
+                ffpa_sc_v2_bid_outreach = { POINTS = 20 }
+            }
+            else_if = {
+                limit = { ffpa_sc_v2_const_2 = $MODE$ }
+                add_modifier = { name = ffpa_sc_v2_bid_envoy_modifier months = 12 }
+                ffpa_sc_v2_bid_outreach = { POINTS = 12 }
+            }
+        }
+    }
+}

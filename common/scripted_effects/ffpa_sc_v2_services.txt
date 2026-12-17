@@ -34,11 +34,16 @@ ffpa_sc_v2_prepare_bank = {
 ffpa_sc_v2_borrow = {
     if = {
         limit = { ffpa_sc_v2_can_borrow = yes }
+        hidden_effect = {
+            save_scope_value_as = { name = ffpa_sc_principal value = ffpa_sc_v2_loan_quote_cash }
+            save_scope_value_as = { name = ffpa_sc_repayment value = ffpa_sc_v2_loan_quote_weekly }
+        }
         set_global_variable = ffpa_sc_loans_issued
         set_variable = { name = ffpa_sc_loan_bank value = global_var:ffpa_sc_hq_recon_bank_host }
         var:ffpa_sc_loan_bank = {
             ffpa_sc_v2_prepare_bank = yes
             set_variable = ffpa_sc_lender
+            ffpa_sc_v2_notice_finance = yes
         }
         set_variable = { name = ffpa_sc_loan_tier value = ffpa_sc_v2_gdp_tier }
         set_variable = { name = ffpa_sc_loan_months value = 60 }
@@ -97,6 +102,17 @@ ffpa_sc_v2_borrow = {
                 ffpa_sc_v2_pay_dividend = { TIER = 6 }
             }
         }
+        hidden_effect = {
+            var:ffpa_sc_loan_bank = {
+                save_scope_as = ffpa_sc_signing_bank
+                ffpa_sc_v2_notice_finance = yes
+            }
+            ffpa_sc_v2_notify = { KIND = borrowed }
+            if = {
+                limit = { is_ai = no }
+                set_variable = ffpa_sc_notice_bank_cooling
+            }
+        }
     }
 }
 
@@ -130,6 +146,12 @@ ffpa_sc_v2_loan_tick = {
                 limit = { var:ffpa_sc_loan_tier = 6 }
                 remove_modifier = ffpa_sc_v2_loan_repay_6_modifier
             }
+            if = {
+                limit = { exists = var:ffpa_sc_loan_bank }
+                var:ffpa_sc_loan_bank = { save_scope_as = ffpa_sc_signing_bank }
+                ffpa_sc_v2_notify = { KIND = repaid }
+            }
+            else = { ffpa_sc_v2_notify = { KIND = repaid_no_bank } }
             set_variable = { name = ffpa_sc_loan_tier value = 0 }
             remove_variable = ffpa_sc_loan_bank
         }
@@ -369,6 +391,7 @@ ffpa_sc_v2_reconcile_loans = {
                 set_variable = { name = ffpa_sc_loan_count_6 value = var:ffpa_sc_ledger_6 }
                 ffpa_sc_v2_pay_dividend = { TIER = 6 }
             }
+            ffpa_sc_v2_notice_finance = yes
         }
     }
 }
@@ -390,6 +413,12 @@ ffpa_sc_v2_certify = {
             limit = { ffpa_sc_v2_const_3 = $CATEGORY$ }
             add_modifier = { name = ffpa_sc_v2_certify_military_modifier months = 36 }
         }
+        hidden_effect = {
+            if = {
+                limit = { is_ai = no }
+                ffpa_sc_v2_notice_services = yes
+            }
+        }
     }
 }
 
@@ -399,6 +428,12 @@ ffpa_sc_v2_recover = {
         add_treasury = { value = gdp multiply = -0.0005 }
         set_variable = { name = ffpa_sc_health_action_cooldown value = 48 }
         add_modifier = { name = ffpa_sc_v2_recovery_modifier months = 36 }
+        hidden_effect = {
+            if = {
+                limit = { is_ai = no }
+                ffpa_sc_v2_notice_services = yes
+            }
+        }
     }
 }
 
@@ -408,5 +443,11 @@ ffpa_sc_v2_escort = {
         add_treasury = { value = gdp multiply = -0.0005 }
         set_variable = { name = ffpa_sc_maritime_action_cooldown value = 48 }
         add_modifier = { name = ffpa_sc_v2_escort_modifier months = 36 }
+        hidden_effect = {
+            if = {
+                limit = { is_ai = no }
+                ffpa_sc_v2_notice_services = yes
+            }
+        }
     }
 }

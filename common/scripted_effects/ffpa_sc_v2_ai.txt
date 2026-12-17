@@ -118,6 +118,7 @@ ffpa_sc_v2_ai_vote_emergency = {
             ffpa_sc_member = yes
             is_ai = yes
             has_variable = ffpa_sc_emergency_eligible
+            var:ffpa_sc_emergency_round ?= global_var:ffpa_sc_emergency_round
         }
         save_scope_as = ffpa_sc_voter
         set_variable = { name = ffpa_sc_ai_lean value = 10 }
@@ -146,14 +147,14 @@ ffpa_sc_v2_ai_vote_emergency = {
             set_variable = { name = ffpa_sc_ai_lean value = { value = var:ffpa_sc_ai_lean multiply = -1 } }
         }
         if = {
-    limit = { var:ffpa_sc_ai_lean > 5 }
-    set_variable = { name = ffpa_sc_emergency_vote value = 1 }
-}
-else_if = {
-    limit = { var:ffpa_sc_ai_lean < -5 }
-    set_variable = { name = ffpa_sc_emergency_vote value = -1 }
-}
-else = { set_variable = { name = ffpa_sc_emergency_vote value = 0 } }
+            limit = { var:ffpa_sc_ai_lean > 5 }
+            set_variable = { name = ffpa_sc_emergency_vote value = 1 }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_ai_lean < -5 }
+            set_variable = { name = ffpa_sc_emergency_vote value = -1 }
+        }
+        else = { set_variable = { name = ffpa_sc_emergency_vote value = 0 } }
     }
     every_country = {
         limit = { has_variable = ffpa_sc_emergency_eligible }
@@ -175,10 +176,11 @@ ffpa_sc_v2_ai_vote_regular = {
             ffpa_sc_member = yes
             is_ai = yes
             has_variable = ffpa_sc_regular_eligible
+            var:ffpa_sc_regular_round ?= global_var:ffpa_sc_regular_round
         }
         save_scope_as = ffpa_sc_voter
         if = {
-            limit = { global_var:ffpa_sc_regular_motion <= 8 }
+            limit = { ffpa_sc_v2_binary_regular = yes }
             if = {
                 limit = { global_var:ffpa_sc_regular_motion = 1 }
                 set_variable = { name = ffpa_sc_ai_lean value = ffpa_sc_v2_util_1 }
@@ -212,106 +214,18 @@ ffpa_sc_v2_ai_vote_regular = {
                 set_variable = { name = ffpa_sc_ai_lean value = ffpa_sc_v2_util_8 }
             }
             if = {
-    limit = { var:ffpa_sc_ai_lean > 5 }
-    set_variable = { name = ffpa_sc_regular_vote value = 1 }
-}
-else_if = {
-    limit = { var:ffpa_sc_ai_lean < -5 }
-    set_variable = { name = ffpa_sc_regular_vote value = -1 }
-}
-else = { set_variable = { name = ffpa_sc_regular_vote value = 0 } }
-        }
-        else = {
-            set_variable = { name = ffpa_sc_bid_choice value = 0 }
-            set_variable = { name = ffpa_sc_best_bid_score value = -100 }
-            if = {
-                limit = { ffpa_sc_v2_slot_1 = yes }
-                set_variable = { name = ffpa_sc_bid_score value = 0 }
-                if = {
-                    limit = { this = global_var:ffpa_sc_bid_candidate_1 }
-                    change_variable = { name = ffpa_sc_bid_score add = 80 }
-                }
-                if = {
-                    limit = { is_in_same_power_bloc = global_var:ffpa_sc_bid_candidate_1 }
-                    change_variable = { name = ffpa_sc_bid_score add = 50 }
-                }
-                if = {
-                    limit = {
-                        global_var:ffpa_sc_bid_candidate_1 = { "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable }
-                    }
-                    change_variable = { name = ffpa_sc_bid_score add = 25 }
-                }
-                if = {
-                    limit = { global_var:ffpa_sc_bid_candidate_1 = { has_modifier = ffpa_sc_v2_bid_campaign_modifier } }
-                    change_variable = { name = ffpa_sc_bid_score add = 15 }
-                }
-                change_variable = { name = ffpa_sc_bid_score add = { value = global_var:ffpa_sc_bid_candidate_1.prestige divide = 20 max = 20 } }
-                if = {
-                    limit = { var:ffpa_sc_bid_score > var:ffpa_sc_best_bid_score }
-                    set_variable = { name = ffpa_sc_bid_choice value = 1 }
-                    set_variable = { name = ffpa_sc_best_bid_score value = var:ffpa_sc_bid_score }
-                }
+                limit = { var:ffpa_sc_ai_lean > 5 }
+                set_variable = { name = ffpa_sc_regular_vote value = 1 }
             }
-            if = {
-                limit = { ffpa_sc_v2_slot_2 = yes }
-                set_variable = { name = ffpa_sc_bid_score value = 0 }
-                if = {
-                    limit = { this = global_var:ffpa_sc_bid_candidate_2 }
-                    change_variable = { name = ffpa_sc_bid_score add = 80 }
-                }
-                if = {
-                    limit = { is_in_same_power_bloc = global_var:ffpa_sc_bid_candidate_2 }
-                    change_variable = { name = ffpa_sc_bid_score add = 50 }
-                }
-                if = {
-                    limit = {
-                        global_var:ffpa_sc_bid_candidate_2 = { "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable }
-                    }
-                    change_variable = { name = ffpa_sc_bid_score add = 25 }
-                }
-                if = {
-                    limit = { global_var:ffpa_sc_bid_candidate_2 = { has_modifier = ffpa_sc_v2_bid_campaign_modifier } }
-                    change_variable = { name = ffpa_sc_bid_score add = 15 }
-                }
-                change_variable = { name = ffpa_sc_bid_score add = { value = global_var:ffpa_sc_bid_candidate_2.prestige divide = 20 max = 20 } }
-                if = {
-                    limit = { var:ffpa_sc_bid_score > var:ffpa_sc_best_bid_score }
-                    set_variable = { name = ffpa_sc_bid_choice value = 2 }
-                    set_variable = { name = ffpa_sc_best_bid_score value = var:ffpa_sc_bid_score }
-                }
+            else_if = {
+                limit = { var:ffpa_sc_ai_lean < -5 }
+                set_variable = { name = ffpa_sc_regular_vote value = -1 }
             }
-            if = {
-                limit = { ffpa_sc_v2_slot_3 = yes }
-                set_variable = { name = ffpa_sc_bid_score value = 0 }
-                if = {
-                    limit = { this = global_var:ffpa_sc_bid_candidate_3 }
-                    change_variable = { name = ffpa_sc_bid_score add = 80 }
-                }
-                if = {
-                    limit = { is_in_same_power_bloc = global_var:ffpa_sc_bid_candidate_3 }
-                    change_variable = { name = ffpa_sc_bid_score add = 50 }
-                }
-                if = {
-                    limit = {
-                        global_var:ffpa_sc_bid_candidate_3 = { "relations(scope:ffpa_sc_voter)" >= relations_threshold:amicable }
-                    }
-                    change_variable = { name = ffpa_sc_bid_score add = 25 }
-                }
-                if = {
-                    limit = { global_var:ffpa_sc_bid_candidate_3 = { has_modifier = ffpa_sc_v2_bid_campaign_modifier } }
-                    change_variable = { name = ffpa_sc_bid_score add = 15 }
-                }
-                change_variable = { name = ffpa_sc_bid_score add = { value = global_var:ffpa_sc_bid_candidate_3.prestige divide = 20 max = 20 } }
-                if = {
-                    limit = { var:ffpa_sc_bid_score > var:ffpa_sc_best_bid_score }
-                    set_variable = { name = ffpa_sc_bid_choice value = 3 }
-                    set_variable = { name = ffpa_sc_best_bid_score value = var:ffpa_sc_bid_score }
-                }
-            }
+            else = { set_variable = { name = ffpa_sc_regular_vote value = 0 } }
         }
     }
     if = {
-        limit = { global_var:ffpa_sc_regular_motion <= 8 }
+        limit = { ffpa_sc_v2_binary_regular = yes }
         every_country = {
             limit = { has_variable = ffpa_sc_regular_eligible }
             set_variable = { name = ffpa_sc_regular_alignment value = var:ffpa_sc_regular_vote }
@@ -393,38 +307,6 @@ ffpa_sc_v2_ai_endorse = {
         }
         set_variable = { name = ffpa_sc_endorsement value = 8 }
         set_variable = { name = ffpa_sc_best_utility value = ffpa_sc_v2_util_8 }
-    }
-    if = {
-        limit = {
-            has_global_variable = ffpa_sc_can_agenda_9
-            ffpa_sc_v2_util_9 > var:ffpa_sc_best_utility
-        }
-        set_variable = { name = ffpa_sc_endorsement value = 9 }
-        set_variable = { name = ffpa_sc_best_utility value = ffpa_sc_v2_util_9 }
-    }
-    if = {
-        limit = {
-            has_global_variable = ffpa_sc_can_agenda_10
-            ffpa_sc_v2_util_10 > var:ffpa_sc_best_utility
-        }
-        set_variable = { name = ffpa_sc_endorsement value = 10 }
-        set_variable = { name = ffpa_sc_best_utility value = ffpa_sc_v2_util_10 }
-    }
-    if = {
-        limit = {
-            has_global_variable = ffpa_sc_can_agenda_11
-            ffpa_sc_v2_util_11 > var:ffpa_sc_best_utility
-        }
-        set_variable = { name = ffpa_sc_endorsement value = 11 }
-        set_variable = { name = ffpa_sc_best_utility value = ffpa_sc_v2_util_11 }
-    }
-    if = {
-        limit = {
-            has_global_variable = ffpa_sc_can_agenda_12
-            ffpa_sc_v2_util_12 > var:ffpa_sc_best_utility
-        }
-        set_variable = { name = ffpa_sc_endorsement value = 12 }
-        set_variable = { name = ffpa_sc_best_utility value = ffpa_sc_v2_util_12 }
     }
 }
 
@@ -710,26 +592,6 @@ ffpa_sc_v2_ai_quarter = {
     if = {
         limit = { ffpa_sc_v2_motion_8 = yes }
         set_global_variable = ffpa_sc_can_agenda_8
-    }
-    remove_global_variable = ffpa_sc_can_agenda_9
-    if = {
-        limit = { ffpa_sc_v2_motion_9 = yes }
-        set_global_variable = ffpa_sc_can_agenda_9
-    }
-    remove_global_variable = ffpa_sc_can_agenda_10
-    if = {
-        limit = { ffpa_sc_v2_motion_10 = yes }
-        set_global_variable = ffpa_sc_can_agenda_10
-    }
-    remove_global_variable = ffpa_sc_can_agenda_11
-    if = {
-        limit = { ffpa_sc_v2_motion_11 = yes }
-        set_global_variable = ffpa_sc_can_agenda_11
-    }
-    remove_global_variable = ffpa_sc_can_agenda_12
-    if = {
-        limit = { ffpa_sc_v2_motion_12 = yes }
-        set_global_variable = ffpa_sc_can_agenda_12
     }
     every_country = {
         limit = {

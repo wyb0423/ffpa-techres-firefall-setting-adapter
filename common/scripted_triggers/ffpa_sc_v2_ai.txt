@@ -142,15 +142,5 @@ ffpa_sc_v2_ai_law = {
                 type = law_type:law_national_supremacy
             }
         }
-        AND = {
-            owner = {
-                var:ffpa_sc_charter_security_status = -1
-                global_var:ffpa_sc_charter_security = 1
-            }
-            OR = {
-                type = law_type:law_professional_army
-                type = law_type:law_mass_conscription
-            }
-        }
     }
 }

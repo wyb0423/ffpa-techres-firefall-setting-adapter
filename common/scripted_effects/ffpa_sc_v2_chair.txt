@@ -1,0 +1,166 @@
+# Only chair_tick advances timers. Never advance a round on initialization or a UI refresh.
+ffpa_sc_v2_init_chair = {
+    if = {
+        limit = { NOT = { has_global_variable = ffpa_sc_chair_round } }
+        set_global_variable = { name = ffpa_sc_chair_round value = 0 }
+        set_global_variable = { name = ffpa_sc_chair_months_left value = 0 }
+        set_global_variable = { name = ffpa_sc_chair_term_months value = 0 }
+        set_global_variable = { name = ffpa_sc_chair_terms value = 0 }
+        set_global_variable = { name = ffpa_sc_recall_round value = 0 }
+        set_global_variable = { name = ffpa_sc_recall_months_left value = 0 }
+        set_global_variable = { name = ffpa_sc_recall_rest value = 0 }
+        ffpa_sc_v2_reset_chair_tally = yes
+        ffpa_sc_v2_reset_recall_tally = yes
+    }
+    if = {
+        limit = { NOT = { has_global_variable = ffpa_sc_chair_annual_delta } }
+        set_global_variable = { name = ffpa_sc_chair_annual_delta value = 0 }
+    }
+}
+
+ffpa_sc_v2_reset_mandate = {
+    remove_global_variable = ffpa_sc_chair_priority
+    remove_global_variable = ffpa_sc_chair_priority_used
+    remove_global_variable = ffpa_sc_chair_summit_used
+    remove_global_variable = ffpa_sc_chair_intervention_used
+    remove_global_variable = ffpa_sc_chair_above_crisis
+    set_global_variable = { name = ffpa_sc_recall_rest value = 0 }
+    if = {
+        limit = { has_global_variable = ffpa_sc_recall_ballot_open }
+        ffpa_sc_v2_cancel_recall = yes
+    }
+}
+
+ffpa_sc_v2_vacate_chair = {
+    global_var:ffpa_sc_chair_country ?= {
+        ffpa_sc_v2_clear_chair_benefits = yes
+        if = {
+            limit = { global_var:ffpa_sc_chair_terms >= 2 }
+            set_variable = { name = ffpa_sc_chair_rest months = 84 }
+        }
+    }
+    remove_global_variable = ffpa_sc_chair_country
+    set_global_variable = { name = ffpa_sc_chair_term_months value = 0 }
+    set_global_variable = { name = ffpa_sc_chair_terms value = 0 }
+    ffpa_sc_v2_reset_mandate = yes
+    ffpa_sc_v2_rebuild_ranks = yes
+}
+
+# On an exceptional vacancy invalidate any outgoing election before taking a fresh snapshot.
+ffpa_sc_v2_unseat_chair = {
+    if = {
+        limit = { has_global_variable = ffpa_sc_chair_ballot_open }
+        ffpa_sc_v2_close_chair_ballot = yes
+    }
+    ffpa_sc_v2_vacate_chair = yes
+    set_global_variable = ffpa_sc_chair_vacancy
+}
+
+ffpa_sc_v2_clear_chair_voter = {
+    if = {
+        limit = { has_variable = ffpa_sc_chair_eligible }
+        ffpa_sc_v2_reset_chair_vote = yes
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_recall_eligible }
+        ffpa_sc_v2_reset_recall_vote = yes
+    }
+    if = {
+        limit = { has_global_variable = ffpa_sc_founded global_var:ffpa_sc_chair_country ?= this }
+        ffpa_sc_v2_unseat_chair = yes
+    }
+}
+
+# Called at wind-up before removing members. Keep serials, sanctions for misconduct and cooldowns.
+ffpa_sc_v2_close_chair = {
+    ffpa_sc_v2_init_chair = yes
+    ffpa_sc_v2_close_recall = yes
+    ffpa_sc_v2_close_chair_ballot = yes
+    ffpa_sc_v2_vacate_chair = yes
+    remove_global_variable = ffpa_sc_chair_vacancy
+    set_global_variable = { name = ffpa_sc_chair_annual_delta value = 0 }
+}
+
+ffpa_sc_v2_install_chair = {
+    if = {
+        limit = { ffpa_sc_v2_is_chair = yes }
+        ffpa_sc_v2_reset_mandate = yes
+        change_global_variable = { name = ffpa_sc_chair_terms add = 1 }
+    }
+    else = {
+        ffpa_sc_v2_vacate_chair = yes
+        set_global_variable = { name = ffpa_sc_chair_country value = this }
+        set_global_variable = { name = ffpa_sc_chair_terms value = 1 }
+    }
+    set_global_variable = { name = ffpa_sc_chair_term_months value = 84 }
+    ffpa_sc_v2_chair_benefits = yes
+    ffpa_sc_v2_rebuild_ranks = yes
+    save_scope_as = ffpa_sc_elected_chair
+    every_country = {
+        limit = { ffpa_sc_member = yes is_ai = no }
+        trigger_event = ffpa_sc.160
+    }
+}
+
+ffpa_sc_v2_check_chair = {
+    if = {
+        limit = {
+            global_var:ffpa_sc_chair_term_months > 0
+            NOT = { global_var:ffpa_sc_chair_country ?= { ffpa_sc_v2_council_eligible = yes } }
+        }
+        ffpa_sc_v2_unseat_chair = yes
+    }
+    global_var:ffpa_sc_chair_country ?= { ffpa_sc_v2_chair_benefits = yes }
+}
+
+ffpa_sc_v2_refresh_chair = {
+    ffpa_sc_v2_init_chair = yes
+    ffpa_sc_v2_check_chair = yes
+    ffpa_sc_v2_refresh_recall = yes
+    if = {
+        limit = { has_global_variable = ffpa_sc_chair_ballot_open }
+        ffpa_sc_v2_tally_chair = yes
+        if = {
+            limit = { global_var:ffpa_sc_chair_candidate_count = 0 }
+            ffpa_sc_v2_close_chair_ballot = yes
+            set_global_variable = ffpa_sc_chair_vacancy
+        }
+    }
+    if = {
+        limit = { has_global_variable = ffpa_sc_chair_vacancy }
+        ffpa_sc_v2_open_chair = yes
+    }
+}
+
+ffpa_sc_v2_chair_tick = {
+    ffpa_sc_v2_init_chair = yes
+    ffpa_sc_v2_check_chair = yes
+    ffpa_sc_v2_recall_tick = yes
+    if = {
+        limit = { global_var:ffpa_sc_chair_term_months > 0 }
+        change_global_variable = { name = ffpa_sc_chair_term_months add = -1 }
+    }
+    if = {
+        limit = {
+            has_global_variable = ffpa_sc_chair_ballot_open
+            NOT = { global_var:ffpa_sc_chair_start_stamp ?= game_date }
+        }
+        ffpa_sc_v2_verify_chair_articles = yes
+        change_global_variable = { name = ffpa_sc_chair_months_left add = -1 }
+        if = {
+            limit = { global_var:ffpa_sc_chair_months_left <= 0 }
+            ffpa_sc_v2_settle_chair = yes
+        }
+    }
+    if = {
+        limit = {
+            global_var:ffpa_sc_chair_term_months = 0
+            has_global_variable = ffpa_sc_chair_country
+        }
+        ffpa_sc_v2_vacate_chair = yes
+    }
+    if = {
+        limit = { global_var:ffpa_sc_chair_term_months <= 6 }
+        ffpa_sc_v2_open_chair = yes
+    }
+}

@@ -37,7 +37,10 @@ def check(cmf):
                      any(x.key == "name" and x.value == f'"ffpa_sc_v2_{tab}_panel"' for x in n.value))
         assert f"HasValue('ffpa_sc_v2_public_tab', '{tab}')" in child(panel, "visible").value
     expected = [f"[GetVariableSystem.Set('ffpa_sc_v2_public_tab', '{t}')]" for t in tabs]
-    expected.extend(["[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"] * 2)
+    expected.extend(["[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"] * 3)
+    for track, slots in (("bid", 3), ("chair", 5)):
+        for key in ["undecided", *(f"supporters_{i}" for i in range(1, slots + 1))]:
+            expected.append(f"[GetVariableSystem.Toggle('ffpa_sc_v2_expand_{track}_{key}')]")
     clicks = [n.value.strip('"') for gui in guis.values() for n in walk(gui) if n.key.startswith("onclick")]
     assert sorted(clicks) == sorted(expected)
     assert not any(n.key == "effect" for obj in definitions("scripted_guis").values() for n in obj.value)
@@ -45,7 +48,7 @@ def check(cmf):
     votes = [n.value for n in ballot.value if n.key == "scripted_button"]
     all_buttons = {key for key in definitions("scripted_buttons") if key.startswith("ffpa_sc_v2_")}
     assert set(votes) == {key for key in all_buttons if key.startswith("ffpa_sc_v2_vote_")}
-    assert len(votes) == 10
+    assert len(votes) == 19
     placed = buttons + votes
     for entry in situations:
         assert child(entries[entry], "group").value == group_name
@@ -55,9 +58,15 @@ def check(cmf):
         crisis = entry.rsplit("_", 1)[1]
         assert {n.value for n in entries[entry].value if n.key == "scripted_button"} == {
             *(f"ffpa_sc_v2_choose_side_button_{crisis}_{i}" for i in (0, 1, 2)),
-            *(f"ffpa_sc_v2_contribute_button_{crisis}_{i}" for i in (1, 2))}
+            *(f"ffpa_sc_v2_contribute_button_{crisis}_{i}" for i in (1, 2)),
+            *(f"ffpa_sc_v2_crisis_{action}_button" for action in
+              (("lobby", "deterrence") if crisis == "hegemony" else ("quota",)))}
     assert sorted(placed) == sorted(all_buttons)
-    events = parse((ROOT / "events/ffpa_survivor_compact.txt").read_text(encoding="utf-8-sig"))
+    events = [e for path in (ROOT / "events").glob("ffpa*.txt") for e in parse(path.read_text(encoding="utf-8-sig"))]
+    # Event responses cannot place a second vote outside the live journal.
+    assert not any(n.key in {"ffpa_sc_v2_vote", "ffpa_sc_v2_vote_bid", "ffpa_sc_v2_vote_chair",
+                             "ffpa_sc_v2_abstain_chair", "ffpa_sc_v2_vote_recall"}
+                   for n in walk(events))
     super_window = "event_window_superevent_modern"
     assert {e.key for e in events if isinstance(e.value, list) and
             any(n.key == "gui_window" and n.value == super_window for n in e.value)} == {

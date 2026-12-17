@@ -29,6 +29,10 @@ ffpa_sc_v2_can_borrow = {
     gdp > 0
     in_default = no
     scaled_debt < 0.80
+    ffpa_sc_v2_tier_available = yes
+}
+
+ffpa_sc_v2_tier_available = {
     OR = {
         AND = {
             ffpa_sc_v2_gdp_tier = 1

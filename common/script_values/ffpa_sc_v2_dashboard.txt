@@ -1,0 +1,139 @@
+ffpa_sc_v2_remaining_academy = {
+    value = var:ffpa_sc_academy_action_cooldown
+    subtract = 12
+    min = 0
+}
+
+ffpa_sc_v2_remaining_health = {
+    value = var:ffpa_sc_health_action_cooldown
+    subtract = 12
+    min = 0
+}
+
+ffpa_sc_v2_remaining_maritime = {
+    value = var:ffpa_sc_maritime_action_cooldown
+    subtract = 12
+    min = 0
+}
+
+ffpa_sc_v2_bid_wait = { value = 12 subtract = global_var:ffpa_sc_age_months min = 0 }
+
+ffpa_sc_v2_queue_top = {
+    value = 0
+    min = global_var:ffpa_sc_agenda_weight_1
+    min = global_var:ffpa_sc_agenda_weight_2
+    min = global_var:ffpa_sc_agenda_weight_3
+    min = global_var:ffpa_sc_agenda_weight_4
+    min = global_var:ffpa_sc_agenda_weight_5
+    min = global_var:ffpa_sc_agenda_weight_6
+    min = global_var:ffpa_sc_agenda_weight_7
+    min = global_var:ffpa_sc_agenda_weight_8
+}
+
+ffpa_sc_v2_queue_rank_1 = {
+    value = 1
+    if = { limit = { global_var:ffpa_sc_agenda_weight_2 > global_var:ffpa_sc_agenda_weight_1 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_3 > global_var:ffpa_sc_agenda_weight_1 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_4 > global_var:ffpa_sc_agenda_weight_1 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_5 > global_var:ffpa_sc_agenda_weight_1 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_6 > global_var:ffpa_sc_agenda_weight_1 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_7 > global_var:ffpa_sc_agenda_weight_1 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_8 > global_var:ffpa_sc_agenda_weight_1 } add = 1 }
+}
+
+ffpa_sc_v2_gap_1 = { value = ffpa_sc_v2_queue_top subtract = global_var:ffpa_sc_agenda_weight_1 }
+
+ffpa_sc_v2_queue_rank_2 = {
+    value = 1
+    if = { limit = { global_var:ffpa_sc_agenda_weight_1 > global_var:ffpa_sc_agenda_weight_2 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_3 > global_var:ffpa_sc_agenda_weight_2 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_4 > global_var:ffpa_sc_agenda_weight_2 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_5 > global_var:ffpa_sc_agenda_weight_2 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_6 > global_var:ffpa_sc_agenda_weight_2 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_7 > global_var:ffpa_sc_agenda_weight_2 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_8 > global_var:ffpa_sc_agenda_weight_2 } add = 1 }
+}
+
+ffpa_sc_v2_gap_2 = { value = ffpa_sc_v2_queue_top subtract = global_var:ffpa_sc_agenda_weight_2 }
+
+ffpa_sc_v2_queue_rank_3 = {
+    value = 1
+    if = { limit = { global_var:ffpa_sc_agenda_weight_1 > global_var:ffpa_sc_agenda_weight_3 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_2 > global_var:ffpa_sc_agenda_weight_3 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_4 > global_var:ffpa_sc_agenda_weight_3 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_5 > global_var:ffpa_sc_agenda_weight_3 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_6 > global_var:ffpa_sc_agenda_weight_3 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_7 > global_var:ffpa_sc_agenda_weight_3 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_8 > global_var:ffpa_sc_agenda_weight_3 } add = 1 }
+}
+
+ffpa_sc_v2_gap_3 = { value = ffpa_sc_v2_queue_top subtract = global_var:ffpa_sc_agenda_weight_3 }
+
+ffpa_sc_v2_queue_rank_4 = {
+    value = 1
+    if = { limit = { global_var:ffpa_sc_agenda_weight_1 > global_var:ffpa_sc_agenda_weight_4 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_2 > global_var:ffpa_sc_agenda_weight_4 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_3 > global_var:ffpa_sc_agenda_weight_4 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_5 > global_var:ffpa_sc_agenda_weight_4 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_6 > global_var:ffpa_sc_agenda_weight_4 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_7 > global_var:ffpa_sc_agenda_weight_4 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_8 > global_var:ffpa_sc_agenda_weight_4 } add = 1 }
+}
+
+ffpa_sc_v2_gap_4 = { value = ffpa_sc_v2_queue_top subtract = global_var:ffpa_sc_agenda_weight_4 }
+
+ffpa_sc_v2_queue_rank_5 = {
+    value = 1
+    if = { limit = { global_var:ffpa_sc_agenda_weight_1 > global_var:ffpa_sc_agenda_weight_5 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_2 > global_var:ffpa_sc_agenda_weight_5 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_3 > global_var:ffpa_sc_agenda_weight_5 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_4 > global_var:ffpa_sc_agenda_weight_5 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_6 > global_var:ffpa_sc_agenda_weight_5 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_7 > global_var:ffpa_sc_agenda_weight_5 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_8 > global_var:ffpa_sc_agenda_weight_5 } add = 1 }
+}
+
+ffpa_sc_v2_gap_5 = { value = ffpa_sc_v2_queue_top subtract = global_var:ffpa_sc_agenda_weight_5 }
+
+ffpa_sc_v2_queue_rank_6 = {
+    value = 1
+    if = { limit = { global_var:ffpa_sc_agenda_weight_1 > global_var:ffpa_sc_agenda_weight_6 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_2 > global_var:ffpa_sc_agenda_weight_6 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_3 > global_var:ffpa_sc_agenda_weight_6 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_4 > global_var:ffpa_sc_agenda_weight_6 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_5 > global_var:ffpa_sc_agenda_weight_6 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_7 > global_var:ffpa_sc_agenda_weight_6 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_8 > global_var:ffpa_sc_agenda_weight_6 } add = 1 }
+}
+
+ffpa_sc_v2_gap_6 = { value = ffpa_sc_v2_queue_top subtract = global_var:ffpa_sc_agenda_weight_6 }
+
+ffpa_sc_v2_queue_rank_7 = {
+    value = 1
+    if = { limit = { global_var:ffpa_sc_agenda_weight_1 > global_var:ffpa_sc_agenda_weight_7 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_2 > global_var:ffpa_sc_agenda_weight_7 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_3 > global_var:ffpa_sc_agenda_weight_7 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_4 > global_var:ffpa_sc_agenda_weight_7 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_5 > global_var:ffpa_sc_agenda_weight_7 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_6 > global_var:ffpa_sc_agenda_weight_7 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_8 > global_var:ffpa_sc_agenda_weight_7 } add = 1 }
+}
+
+ffpa_sc_v2_gap_7 = { value = ffpa_sc_v2_queue_top subtract = global_var:ffpa_sc_agenda_weight_7 }
+
+ffpa_sc_v2_queue_rank_8 = {
+    value = 1
+    if = { limit = { global_var:ffpa_sc_agenda_weight_1 > global_var:ffpa_sc_agenda_weight_8 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_2 > global_var:ffpa_sc_agenda_weight_8 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_3 > global_var:ffpa_sc_agenda_weight_8 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_4 > global_var:ffpa_sc_agenda_weight_8 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_5 > global_var:ffpa_sc_agenda_weight_8 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_6 > global_var:ffpa_sc_agenda_weight_8 } add = 1 }
+    if = { limit = { global_var:ffpa_sc_agenda_weight_7 > global_var:ffpa_sc_agenda_weight_8 } add = 1 }
+}
+
+ffpa_sc_v2_gap_8 = { value = ffpa_sc_v2_queue_top subtract = global_var:ffpa_sc_agenda_weight_8 }
+
+ffpa_sc_v2_hegemony_legacy_months = { value = global_var:ffpa_sc_crisis_hegemony_cooldown subtract = 120 min = 0 }
+
+ffpa_sc_v2_migration_legacy_months = { value = global_var:ffpa_sc_crisis_migration_cooldown subtract = 96 min = 0 }

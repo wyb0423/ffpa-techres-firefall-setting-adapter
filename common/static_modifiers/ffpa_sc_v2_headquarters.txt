@@ -123,9 +123,14 @@ ffpa_sc_v2_bid_campaign_modifier = {
     country_prestige_mult = 0.1
 }
 
-ffpa_sc_v2_bid_diplomacy_modifier = {
+ffpa_sc_v2_bid_concession_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    country_influence_mult = -0.15
+}
+
+ffpa_sc_v2_bid_envoy_modifier = {
     icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
-    country_influence_mult = 0.12
+    country_influence_mult = -0.10
 }
 
 ffpa_sc_v2_hq_relief_modifier = {

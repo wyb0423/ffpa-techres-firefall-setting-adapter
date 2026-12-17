@@ -1,0 +1,383 @@
+namespace = ffpa_sc
+
+ffpa_sc.180 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.180.t
+    desc = ffpa_sc.180.d
+    flavor = ffpa_sc.180.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 14
+
+    option = {
+        name = ffpa_sc.180.a
+        trigger = {
+            custom_tooltip = {
+                text = ffpa_sc_tt_crisis_escalate
+                hidden_trigger = {
+                    ffpa_sc_v2_crisis_turn_valid = { CRISIS = hegemony }
+                    in_default = no
+                }
+            }
+        }
+        custom_tooltip = ffpa_sc_tt_crisis_escalate_effect
+        ffpa_sc_v2_crisis_turn = { CRISIS = hegemony ACTION = escalate }
+        ai_chance = { base = 35 }
+    }
+
+    option = {
+        name = ffpa_sc.180.b
+        trigger = {
+            custom_tooltip = {
+                text = ffpa_sc_tt_crisis_defect
+                hidden_trigger = {
+                    ffpa_sc_v2_crisis_can_defect = { CRISIS = hegemony }
+                }
+            }
+        }
+        custom_tooltip = ffpa_sc_tt_crisis_defect_hegemony_effect
+        ffpa_sc_v2_crisis_turn = { CRISIS = hegemony ACTION = defect }
+        ai_chance = { base = 8 }
+    }
+
+    option = {
+        name = ffpa_sc.180.c
+        default_option = yes
+        custom_tooltip = ffpa_sc_tt_crisis_compromise_effect
+        ffpa_sc_v2_crisis_turn = { CRISIS = hegemony ACTION = compromise }
+        ai_chance = { base = 57 }
+    }
+}
+
+ffpa_sc.181 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.181.t
+    desc = ffpa_sc.181.d
+    flavor = ffpa_sc.181.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 14
+
+    option = {
+        name = ffpa_sc.181.a
+        trigger = {
+            custom_tooltip = {
+                text = ffpa_sc_tt_crisis_escalate
+                hidden_trigger = {
+                    ffpa_sc_v2_crisis_turn_valid = { CRISIS = migration }
+                    in_default = no
+                }
+            }
+        }
+        custom_tooltip = ffpa_sc_tt_crisis_escalate_effect
+        ffpa_sc_v2_crisis_turn = { CRISIS = migration ACTION = escalate }
+        ai_chance = { base = 35 }
+    }
+
+    option = {
+        name = ffpa_sc.181.b
+        trigger = {
+            custom_tooltip = {
+                text = ffpa_sc_tt_crisis_defect
+                hidden_trigger = {
+                    ffpa_sc_v2_crisis_can_defect = { CRISIS = migration }
+                }
+            }
+        }
+        custom_tooltip = ffpa_sc_tt_crisis_defect_migration_effect
+        ffpa_sc_v2_crisis_turn = { CRISIS = migration ACTION = defect }
+        ai_chance = { base = 8 }
+    }
+
+    option = {
+        name = ffpa_sc.181.c
+        default_option = yes
+        custom_tooltip = ffpa_sc_tt_crisis_compromise_effect
+        ffpa_sc_v2_crisis_turn = { CRISIS = migration ACTION = compromise }
+        ai_chance = { base = 57 }
+    }
+}
+
+ffpa_sc.182 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.182.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:ffpa_sc_event_result = 1 }
+                desc = ffpa_sc_crisis_hegemony_left_report
+            }
+            desc = ffpa_sc_crisis_hegemony_right_report
+        }
+    }
+    flavor = ffpa_sc.182.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 14
+
+    option = {
+        name = ffpa_sc.182.a
+        default_option = yes
+        custom_tooltip = ffpa_sc.182.a.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = hegemony CHOICE = guarantee } }
+        ai_chance = { base = 55 }
+    }
+
+    option = {
+        name = ffpa_sc.182.b
+        custom_tooltip = ffpa_sc.182.b.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = hegemony CHOICE = summit } }
+        ai_chance = { base = 45 }
+    }
+}
+
+ffpa_sc.183 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.183.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:ffpa_sc_event_result = 1 }
+                desc = ffpa_sc_crisis_hegemony_left_report
+            }
+            desc = ffpa_sc_crisis_hegemony_right_report
+        }
+    }
+    flavor = ffpa_sc.183.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 14
+
+    option = {
+        name = ffpa_sc.183.a
+        default_option = yes
+        custom_tooltip = ffpa_sc.183.a.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = hegemony CHOICE = concede } }
+        ai_chance = { base = 55 }
+    }
+
+    option = {
+        name = ffpa_sc.183.b
+        custom_tooltip = ffpa_sc.183.b.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = hegemony CHOICE = resist } }
+        ai_chance = { base = 45 }
+    }
+}
+
+ffpa_sc.184 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.184.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:ffpa_sc_event_result = 1 }
+                desc = ffpa_sc_crisis_hegemony_left_report
+            }
+            desc = ffpa_sc_crisis_hegemony_right_report
+        }
+    }
+    flavor = ffpa_sc.184.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 14
+
+    option = {
+        name = ffpa_sc.184.a
+        default_option = yes
+        custom_tooltip = ffpa_sc.184.a.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = hegemony CHOICE = demobilize } }
+        ai_chance = { base = 55 }
+    }
+
+    option = {
+        name = ffpa_sc.184.b
+        custom_tooltip = ffpa_sc.184.b.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = hegemony CHOICE = reserve } }
+        ai_chance = { base = 45 }
+    }
+}
+
+ffpa_sc.185 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.185.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:ffpa_sc_event_result = 1 }
+                desc = ffpa_sc_crisis_hegemony_left_report
+            }
+            desc = ffpa_sc_crisis_hegemony_right_report
+        }
+    }
+    flavor = ffpa_sc.185.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 14
+
+    option = {
+        name = ffpa_sc.185.a
+        default_option = yes
+        custom_tooltip = ffpa_sc.185.a.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = hegemony CHOICE = mediate } }
+        ai_chance = { base = 55 }
+    }
+
+    option = {
+        name = ffpa_sc.185.b
+        custom_tooltip = ffpa_sc.185.b.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = hegemony CHOICE = recognize } }
+        ai_chance = { base = 45 }
+    }
+}
+
+ffpa_sc.186 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.186.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:ffpa_sc_event_result = 1 }
+                desc = ffpa_sc_crisis_migration_left_report
+            }
+            desc = ffpa_sc_crisis_migration_right_report
+        }
+    }
+    flavor = ffpa_sc.186.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 14
+
+    option = {
+        name = ffpa_sc.186.a
+        default_option = yes
+        custom_tooltip = ffpa_sc.186.a.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = migration CHOICE = schools } }
+        ai_chance = { base = 55 }
+    }
+
+    option = {
+        name = ffpa_sc.186.b
+        custom_tooltip = ffpa_sc.186.b.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = migration CHOICE = registry } }
+        ai_chance = { base = 45 }
+    }
+}
+
+ffpa_sc.187 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.187.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:ffpa_sc_event_result = 1 }
+                desc = ffpa_sc_crisis_migration_left_report
+            }
+            desc = ffpa_sc_crisis_migration_right_report
+        }
+    }
+    flavor = ffpa_sc.187.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 14
+
+    option = {
+        name = ffpa_sc.187.a
+        default_option = yes
+        custom_tooltip = ffpa_sc.187.a.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = migration CHOICE = honor } }
+        ai_chance = { base = 55 }
+    }
+
+    option = {
+        name = ffpa_sc.187.b
+        custom_tooltip = ffpa_sc.187.b.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = migration CHOICE = appeal } }
+        ai_chance = { base = 45 }
+    }
+}
+
+ffpa_sc.188 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.188.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:ffpa_sc_event_result = 1 }
+                desc = ffpa_sc_crisis_migration_left_report
+            }
+            desc = ffpa_sc_crisis_migration_right_report
+        }
+    }
+    flavor = ffpa_sc.188.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 14
+
+    option = {
+        name = ffpa_sc.188.a
+        default_option = yes
+        custom_tooltip = ffpa_sc.188.a.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = migration CHOICE = extend } }
+        ai_chance = { base = 55 }
+    }
+
+    option = {
+        name = ffpa_sc.188.b
+        custom_tooltip = ffpa_sc.188.b.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = migration CHOICE = reassign } }
+        ai_chance = { base = 45 }
+    }
+}
+
+ffpa_sc.189 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.189.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:ffpa_sc_event_result = 1 }
+                desc = ffpa_sc_crisis_migration_left_report
+            }
+            desc = ffpa_sc_crisis_migration_right_report
+        }
+    }
+    flavor = ffpa_sc.189.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 14
+
+    option = {
+        name = ffpa_sc.189.a
+        default_option = yes
+        custom_tooltip = ffpa_sc.189.a.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = migration CHOICE = transit } }
+        ai_chance = { base = 55 }
+    }
+
+    option = {
+        name = ffpa_sc.189.b
+        custom_tooltip = ffpa_sc.189.b.tt
+        hidden_effect = { ffpa_sc_v2_crisis_response = { CRISIS = migration CHOICE = permits } }
+        ai_chance = { base = 45 }
+    }
+}

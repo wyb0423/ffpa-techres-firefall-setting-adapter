@@ -58,6 +58,30 @@ flowcontainer = {
    blockoverride "side_player" { visible = "[GetScriptedGui('ffpa_sc_v2_crisis_hegemony_on_right').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
   }
  }
+ flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  ffpa_sc_v2_sit_card_text = { text = "ffpa_sc_v2_hegemony_forecast" }
+  ffpa_sc_v2_sit_card_text = { text = "ffpa_sc_v2_hegemony_left_power" }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_crisis_hegemony_left_supporters'), '(int32)3')]"
+    item = { ffpa_sc_v2_hegemony_supporter = {} }
+   }
+  ffpa_sc_v2_sit_card_text = { text = "ffpa_sc_v2_hegemony_right_power" }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_crisis_hegemony_right_supporters'), '(int32)3')]"
+    item = { ffpa_sc_v2_hegemony_supporter = {} }
+   }
+ }
  # Contest bar with a 50% centre marker
  widget = {
   size = { 504 24 }
@@ -139,6 +163,30 @@ flowcontainer = {
    blockoverride "side_outcome" { text = "ffpa_sc_v2_crisis_migration_right_outcome" }
    blockoverride "side_player" { visible = "[GetScriptedGui('ffpa_sc_v2_crisis_migration_on_right').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
   }
+ }
+ flowcontainer = {
+  direction = vertical
+  spacing = 4
+  ignoreinvisible = yes
+  margin = { 10 8 }
+  background = { using = entry_bg_simple }
+  ffpa_sc_v2_sit_card_text = { text = "ffpa_sc_v2_migration_forecast" }
+  ffpa_sc_v2_sit_card_text = { text = "ffpa_sc_v2_migration_left_power" }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_crisis_migration_left_supporters'), '(int32)3')]"
+    item = { ffpa_sc_v2_migration_supporter = {} }
+   }
+  ffpa_sc_v2_sit_card_text = { text = "ffpa_sc_v2_migration_right_power" }
+  flowcontainer = {
+    direction = vertical
+    spacing = 2
+    ignoreinvisible = yes
+    datamodel = "[DataModelFirst(GetGlobalList('ffpa_sc_crisis_migration_right_supporters'), '(int32)3')]"
+    item = { ffpa_sc_v2_migration_supporter = {} }
+   }
  }
  # Contest bar with a 50% centre marker
  widget = {
@@ -230,4 +278,22 @@ types ffpa_sc_v2_situation_types {
   ffpa_sc_v2_sit_text = { block "side_outcome" { text = "" } }
   ffpa_sc_v2_sit_text = { text = "ffpa_sc_v2_crisis_you_are_here" block "side_player" { visible = no } }
  }
+ type ffpa_sc_v2_hegemony_supporter = flowcontainer {
+   datacontext = "[Scope.GetCountry]"
+   spacing = 8
+   ignoreinvisible = yes
+   widget = { size = { 60 30 } small_flag = {} }
+   textbox = { text = "[Country.GetName]" min_width = 196 max_width = 196 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+   ffpa_sc_v2_label = { text = "[Country.MakeScope.Var('ffpa_sc_crisis_hegemony_power').GetValue|0]" parentanchor = vcenter }
+  }
+
+ type ffpa_sc_v2_migration_supporter = flowcontainer {
+   datacontext = "[Scope.GetCountry]"
+   spacing = 8
+   ignoreinvisible = yes
+   widget = { size = { 60 30 } small_flag = {} }
+   textbox = { text = "[Country.GetName]" min_width = 196 max_width = 196 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+   ffpa_sc_v2_label = { text = "[Country.MakeScope.Var('ffpa_sc_crisis_migration_power').GetValue|0]" parentanchor = vcenter }
+  }
+
 }

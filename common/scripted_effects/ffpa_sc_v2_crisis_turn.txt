@@ -1,0 +1,49 @@
+ffpa_sc_v2_turn_hegemony = { trigger_event = ffpa_sc.180 }
+ffpa_sc_v2_turn_migration = { trigger_event = ffpa_sc.181 }
+
+# One reply per aligned country. Stale windows cannot act on a new camp,
+# a closed crisis or another track with the same serial.
+ffpa_sc_v2_crisis_turn = {
+    hidden_effect = {
+        if = {
+            limit = { ffpa_sc_v2_crisis_turn_valid = { CRISIS = $CRISIS$ } }
+            ffpa_sc_v2_crisis_turn_$ACTION$ = { CRISIS = $CRISIS$ }
+            remove_variable = ffpa_sc_crisis_$CRISIS$_turn_pending
+        }
+    }
+}
+
+ffpa_sc_v2_crisis_turn_escalate = {
+    if = {
+        limit = { in_default = no }
+        add_treasury = { value = gdp multiply = -0.002 }
+        add_radicals = { value = small_radicals strata = lower }
+        ffpa_sc_v2_crisis_effort = { CRISIS = $CRISIS$ POINTS = 3 }
+    }
+}
+
+ffpa_sc_v2_crisis_turn_defect = {
+    if = {
+        limit = { ffpa_sc_v2_crisis_can_defect = { CRISIS = $CRISIS$ } }
+        add_modifier = { name = ffpa_sc_v2_crisis_defection_modifier months = 24 }
+        if = {
+            limit = { var:ffpa_sc_crisis_$CRISIS$_side = 1 }
+            ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 2 }
+        }
+        else = { ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 1 } }
+        ffpa_sc_v2_crisis_pressure = { CRISIS = $CRISIS$ COST = 15 }
+    }
+}
+
+ffpa_sc_v2_crisis_turn_compromise = {
+    add_modifier = { name = ffpa_sc_v2_crisis_truce_modifier months = 12 }
+    if = {
+        limit = { global_var:ffpa_sc_crisis_$CRISIS$_score > 50 }
+        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_actions add = -1 }
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_crisis_$CRISIS$_score < 50 }
+        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_actions add = 1 }
+    }
+    ffpa_sc_v2_crisis_forecast = { CRISIS = $CRISIS$ }
+}

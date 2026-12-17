@@ -60,10 +60,6 @@ ffpa_sc_national = {
     scripted_button = ffpa_sc_v2_endorse_button_6
     scripted_button = ffpa_sc_v2_endorse_button_7
     scripted_button = ffpa_sc_v2_endorse_button_8
-    scripted_button = ffpa_sc_v2_endorse_button_9
-    scripted_button = ffpa_sc_v2_endorse_button_10
-    scripted_button = ffpa_sc_v2_endorse_button_11
-    scripted_button = ffpa_sc_v2_endorse_button_12
     scripted_button = ffpa_sc_v2_withdraw_endorsement_button
     scripted_button = ffpa_sc_v2_reform_button
     scripted_button = ffpa_sc_v2_withdraw_drive_button
@@ -72,6 +68,11 @@ ffpa_sc_national = {
     scripted_button = ffpa_sc_v2_start_emergency_button_1
     scripted_button = ffpa_sc_v2_start_emergency_button_select_2
     scripted_button = ffpa_sc_v2_start_emergency_button_2
+    scripted_button = ffpa_sc_v2_recall_button
+    scripted_button = ffpa_sc_v2_chair_priority_button
+    scripted_button = ffpa_sc_v2_chair_summit_button
+    scripted_button = ffpa_sc_v2_chair_hegemony_button
+    scripted_button = ffpa_sc_v2_chair_migration_button
 }
 
 ffpa_sc_ballot = {
@@ -111,6 +112,15 @@ ffpa_sc_ballot = {
     scripted_button = ffpa_sc_v2_vote_bid_button_1
     scripted_button = ffpa_sc_v2_vote_bid_button_2
     scripted_button = ffpa_sc_v2_vote_bid_button_3
+    scripted_button = ffpa_sc_v2_vote_chair_button_1
+    scripted_button = ffpa_sc_v2_vote_chair_button_2
+    scripted_button = ffpa_sc_v2_vote_chair_button_3
+    scripted_button = ffpa_sc_v2_vote_chair_button_4
+    scripted_button = ffpa_sc_v2_vote_chair_button_5
+    scripted_button = ffpa_sc_v2_vote_chair_button_0
+    scripted_button = ffpa_sc_v2_vote_recall_button_support
+    scripted_button = ffpa_sc_v2_vote_recall_button_against
+    scripted_button = ffpa_sc_v2_vote_recall_button_neutral
 }
 
 ffpa_sc_overview = {

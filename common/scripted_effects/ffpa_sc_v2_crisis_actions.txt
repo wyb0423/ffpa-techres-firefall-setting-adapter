@@ -1,0 +1,154 @@
+# Compatibility entry point for .112/.114, the original side-specific buttons
+# and quarterly AI. All actions on one track share the chosen route's cooldown.
+ffpa_sc_v2_contribute = {
+    if = {
+        limit = { ffpa_sc_v2_can_contribute = { CRISIS = $CRISIS$ SIDE = $SIDE$ } }
+        if = {
+            limit = { is_ai = yes }
+            random = {
+                chance = 30
+                ffpa_sc_v2_crisis_ai_$CRISIS$ = yes
+            }
+        }
+        else = { ffpa_sc_v2_crisis_fund_$CRISIS$ = yes }
+    }
+}
+
+ffpa_sc_v2_crisis_ai_hegemony = {
+    if = {
+        limit = { is_at_war = yes }
+        ffpa_sc_v2_crisis_deterrence = yes
+    }
+    else_if = {
+        limit = { ffpa_sc_v2_major = yes scaled_debt >= 0.15 }
+        ffpa_sc_v2_crisis_lobby = yes
+    }
+    else = { ffpa_sc_v2_crisis_fund_hegemony = yes }
+}
+
+ffpa_sc_v2_crisis_ai_migration = {
+    if = {
+        limit = { scaled_debt >= 0.15 }
+        ffpa_sc_v2_crisis_quota = yes
+    }
+    else = { ffpa_sc_v2_crisis_fund_migration = yes }
+}
+
+ffpa_sc_v2_crisis_commit = {
+    hidden_effect = {
+        set_variable = { name = ffpa_sc_crisis_$CRISIS$_action_cooldown value = $MONTHS$ }
+        ffpa_sc_v2_crisis_effort = { CRISIS = $CRISIS$ POINTS = $POINTS$ }
+    }
+}
+
+ffpa_sc_v2_crisis_effort = {
+    change_variable = { name = ffpa_sc_crisis_$CRISIS$_contribution add = 1 }
+    if = {
+        limit = { var:ffpa_sc_crisis_$CRISIS$_side = 1 }
+        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_actions add = $POINTS$ }
+    }
+    else = { change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_actions add = -$POINTS$ } }
+    ffpa_sc_v2_crisis_forecast = { CRISIS = $CRISIS$ }
+}
+
+ffpa_sc_v2_crisis_pressure = {
+    if = {
+        limit = {
+            var:ffpa_sc_crisis_$CRISIS$_side = 1
+            global_var:ffpa_sc_crisis_$CRISIS$_right ?= { ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
+        }
+        change_relations = { country = global_var:ffpa_sc_crisis_$CRISIS$_right value = -$COST$ }
+    }
+    else_if = {
+        limit = {
+            var:ffpa_sc_crisis_$CRISIS$_side = 2
+            global_var:ffpa_sc_crisis_$CRISIS$_left ?= { ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
+        }
+        change_relations = { country = global_var:ffpa_sc_crisis_$CRISIS$_left value = -$COST$ }
+    }
+}
+
+# A diplomatic mission may recruit one friendly, uncommitted AI. Never overwrite
+# a player's choice, a recent switch, a principal or a country at war with us.
+ffpa_sc_v2_crisis_lobby = {
+    if = {
+        limit = { ffpa_sc_v2_crisis_can_act = { CRISIS = hegemony } }
+        add_modifier = { name = ffpa_sc_v2_crisis_lobby_modifier months = 4 }
+        ffpa_sc_v2_crisis_pressure = { CRISIS = hegemony COST = 5 }
+        ffpa_sc_v2_crisis_commit = { CRISIS = hegemony MONTHS = 4 POINTS = 1 }
+        hidden_effect = {
+            save_scope_as = ffpa_sc_envoy
+            ordered_country = {
+                limit = {
+                    ffpa_sc_member = yes
+                    is_ai = yes
+                    var:ffpa_sc_crisis_hegemony_side = 0
+                    ffpa_sc_v2_side_hegemony_0 = yes
+                    NOT = { has_variable = ffpa_sc_crisis_hegemony_switch_lock }
+                    NOT = { has_war_with = scope:ffpa_sc_envoy }
+                    "relations(scope:ffpa_sc_envoy)" >= 30
+                }
+                order_by = ffpa_sc_v2_crisis_weight
+                position = 0
+                check_range_bounds = no
+                if = {
+                    limit = { scope:ffpa_sc_envoy = { var:ffpa_sc_crisis_hegemony_side = 1 } }
+                    ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 1 }
+                }
+                else = { ffpa_sc_v2_choose_side = { CRISIS = hegemony SIDE = 2 } }
+            }
+        }
+    }
+}
+
+# A trade squeeze is a domestic mobilisation, never a second formal sanction.
+ffpa_sc_v2_crisis_fund_hegemony = {
+    if = {
+        limit = { ffpa_sc_v2_crisis_can_act = { CRISIS = hegemony } }
+        add_treasury = { value = gdp multiply = -0.001 }
+        add_modifier = { name = ffpa_sc_v2_crisis_embargo_modifier months = 6 }
+        ffpa_sc_v2_crisis_pressure = { CRISIS = hegemony COST = 8 }
+        ffpa_sc_v2_crisis_commit = { CRISIS = hegemony MONTHS = 6 POINTS = 2 }
+    }
+}
+
+ffpa_sc_v2_crisis_deterrence = {
+    if = {
+        limit = { ffpa_sc_v2_crisis_can_act = { CRISIS = hegemony } }
+        add_modifier = { name = ffpa_sc_v2_crisis_deterrence_modifier months = 9 }
+        add_radicals = { value = small_radicals strata = lower }
+        ffpa_sc_v2_crisis_pressure = { CRISIS = hegemony COST = 12 }
+        ffpa_sc_v2_crisis_commit = { CRISIS = hegemony MONTHS = 9 POINTS = 3 }
+    }
+}
+
+ffpa_sc_v2_crisis_fund_migration = {
+    if = {
+        limit = { ffpa_sc_v2_crisis_can_act = { CRISIS = migration } }
+        if = {
+            limit = { var:ffpa_sc_crisis_migration_side = 1 }
+            add_treasury = { value = gdp multiply = -0.001 }
+            add_modifier = { name = ffpa_sc_v2_crisis_resettle_modifier months = 6 }
+            ffpa_sc_v2_crisis_commit = { CRISIS = migration MONTHS = 6 POINTS = 2 }
+        }
+        else = {
+            add_treasury = { value = gdp multiply = -0.0005 }
+            add_modifier = { name = ffpa_sc_v2_crisis_border_modifier months = 8 }
+            add_radicals = { value = small_radicals pop_type = academics }
+            ffpa_sc_v2_crisis_commit = { CRISIS = migration MONTHS = 8 POINTS = 3 }
+        }
+    }
+}
+
+ffpa_sc_v2_crisis_quota = {
+    if = {
+        limit = { ffpa_sc_v2_crisis_can_act = { CRISIS = migration } }
+        if = {
+            limit = { var:ffpa_sc_crisis_migration_side = 1 }
+            add_modifier = { name = ffpa_sc_v2_crisis_expand_modifier months = 4 }
+        }
+        else = { add_modifier = { name = ffpa_sc_v2_crisis_restrict_modifier months = 4 } }
+        ffpa_sc_v2_crisis_pressure = { CRISIS = migration COST = 6 }
+        ffpa_sc_v2_crisis_commit = { CRISIS = migration MONTHS = 4 POINTS = 1 }
+    }
+}

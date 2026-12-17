@@ -2,64 +2,82 @@ ffpa_sc_v2_credibility_value = { value = global_var:ffpa_sc_credibility }
 
 ffpa_sc_v2_collapse_progress = { value = global_var:ffpa_sc_collapse_months }
 
-ffpa_sc_v2_weight = {
-    value = 10
-    if = {
-        limit = { country_rank = rank_value:great_power }
-        add = 40
-    }
-    else_if = {
-        limit = { country_rank = rank_value:major_power }
-        add = 20
-    }
-    else_if = {
-        limit = { country_rank = rank_value:minor_power }
-        add = 8
-    }
-    else_if = {
-        limit = { country_rank = rank_value:unrecognized_major_power }
-        add = 15
-    }
-    add = {
-        value = prestige
-        every_direct_subject = {
-            add = {
-                value = prestige
-                multiply = 0.5
-            }
-        }
-        divide = 20
-        max = 120
-    }
-    add = {
-        value = gdp
-        every_direct_subject = {
-            add = {
-                value = gdp
-                multiply = 0.5
-            }
-        }
-        divide = 5000000
-        max = 120
-    }
-    add = {
-        value = 0
-        every_direct_subject = { add = 4 }
-        max = 24
-    }
+ffpa_sc_v2_weight_rank = {
+    value = 0
+    if = { limit = { country_rank = rank_value:great_power } add = 42 }
+    else_if = { limit = { country_rank = rank_value:major_power } add = 18 }
+    else_if = { limit = { country_rank = rank_value:unrecognized_major_power } add = 14 }
+    else_if = { limit = { country_rank = rank_value:minor_power } add = 4 }
+    else_if = { limit = { country_rank = rank_value:unrecognized_regional_power } add = 3 }
+}
+
+# Fold direct subjects into the sovereign's inputs before diminishing returns.
+ffpa_sc_v2_weight_gdp_millions = {
+    value = gdp
+    every_direct_subject = { add = { value = gdp multiply = 0.5 } }
+    divide = 1000000
+    min = 0
+}
+
+ffpa_sc_v2_weight_combined_prestige = {
+    value = prestige
+    every_direct_subject = { add = { value = prestige multiply = 0.5 } }
+    min = 0
+}
+
+# Each component reaches half of its asymptote at the denominator's offset.
+ffpa_sc_v2_weight_gdp = {
+    value = ffpa_sc_v2_weight_gdp_millions
+    multiply = 1600
+    divide = { value = ffpa_sc_v2_weight_gdp_millions add = 8000 }
+}
+
+ffpa_sc_v2_weight_prestige = {
+    value = ffpa_sc_v2_weight_combined_prestige
+    multiply = 1200
+    divide = { value = ffpa_sc_v2_weight_combined_prestige add = 24000 }
+}
+
+ffpa_sc_v2_weight_army = {
+    value = army_power_projection
+    multiply = 300
+    divide = { value = army_power_projection add = 15000 }
+}
+
+ffpa_sc_v2_weight_navy = {
+    value = naval_power_projection
+    multiply = 300
+    divide = { value = naval_power_projection add = 12000 }
+}
+
+ffpa_sc_v2_weight_bloc = {
+    value = 0
     if = {
         limit = { is_power_bloc_leader = yes }
-        add = 20
+        add = 12
         add = {
-            value = -3
-            add = {
-                value = power_bloc.num_power_bloc_members
-                multiply = 3
-            }
+            value = power_bloc.num_power_bloc_members
+            subtract = 1
+            multiply = 2
             max = 18
             min = 0
         }
     }
+}
+
+ffpa_sc_v2_weight_base = {
+    value = 3
+    add = ffpa_sc_v2_weight_rank
+    add = ffpa_sc_v2_weight_gdp
+    add = ffpa_sc_v2_weight_prestige
+    add = ffpa_sc_v2_weight_army
+    add = ffpa_sc_v2_weight_navy
+    add = ffpa_sc_v2_weight_bloc
+}
+
+ffpa_sc_v2_weight_standing = {
+    value = ffpa_sc_v2_weight_base
+    multiply = ffpa_sc_v2_chair_disgrace_factor
     if = {
         limit = { var:ffpa_sc_hq_kind = 4 }
         if = {
@@ -73,7 +91,7 @@ ffpa_sc_v2_weight = {
     }
     if = {
         limit = {
-            ffpa_sc_v2_sanctioned = yes
+            ffpa_sc_v2_member_sanctioned = yes
             global_var:ffpa_sc_credibility_tier > 0
         }
         multiply = 0.5
@@ -82,7 +100,31 @@ ffpa_sc_v2_weight = {
         limit = { var:ffpa_sc_crisis_hegemony_side = 1 }
         multiply = 1.1
     }
+}
+
+ffpa_sc_v2_weight_institution = {
+    value = 1
+    if = { limit = { has_variable = ffpa_sc_council_member } multiply = 1.08 }
+    if = {
+        limit = { ffpa_sc_v2_is_chair = yes }
+        if = { limit = { global_var:ffpa_sc_credibility_tier = 2 } multiply = 1.10 }
+        else_if = { limit = { global_var:ffpa_sc_credibility_tier = 1 } multiply = 1.05 }
+    }
+}
+
+ffpa_sc_v2_weight = {
+    value = ffpa_sc_v2_weight_standing
+    multiply = ffpa_sc_v2_weight_institution
     round = yes
+    min = 1
+}
+
+# Do not let an incumbent award itself a seat via its institutional multiplier.
+ffpa_sc_v2_council_order = {
+    value = ffpa_sc_v2_weight_standing
+    round = yes
+    multiply = 10000
+    subtract = var:ffpa_sc_prestige_rank
 }
 
 ffpa_sc_v2_rank_order = {

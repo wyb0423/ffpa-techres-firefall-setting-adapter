@@ -1,0 +1,420 @@
+ffpa_sc_v2_vote_chair_button_1 = {
+    name = ffpa_sc_v2_vote_chair_button_1
+    desc = ffpa_sc_v2_vote_chair_button_1_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_slot
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes ffpa_sc_v2_chair_slot = { N = 1 } }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_voter
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_unlocked
+            hidden_trigger = { ffpa_sc_v2_chair_unlocked = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_slot
+            hidden_trigger = { ffpa_sc_v2_chair_slot = { N = 1 } }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_vote_chair = { N = 1 } } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_chair_button_2 = {
+    name = ffpa_sc_v2_vote_chair_button_2
+    desc = ffpa_sc_v2_vote_chair_button_2_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_slot
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes ffpa_sc_v2_chair_slot = { N = 2 } }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_voter
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_unlocked
+            hidden_trigger = { ffpa_sc_v2_chair_unlocked = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_slot
+            hidden_trigger = { ffpa_sc_v2_chair_slot = { N = 2 } }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_vote_chair = { N = 2 } } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_chair_button_3 = {
+    name = ffpa_sc_v2_vote_chair_button_3
+    desc = ffpa_sc_v2_vote_chair_button_3_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_slot
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes ffpa_sc_v2_chair_slot = { N = 3 } }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_voter
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_unlocked
+            hidden_trigger = { ffpa_sc_v2_chair_unlocked = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_slot
+            hidden_trigger = { ffpa_sc_v2_chair_slot = { N = 3 } }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_vote_chair = { N = 3 } } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_chair_button_4 = {
+    name = ffpa_sc_v2_vote_chair_button_4
+    desc = ffpa_sc_v2_vote_chair_button_4_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_slot
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes ffpa_sc_v2_chair_slot = { N = 4 } }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_voter
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_unlocked
+            hidden_trigger = { ffpa_sc_v2_chair_unlocked = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_slot
+            hidden_trigger = { ffpa_sc_v2_chair_slot = { N = 4 } }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_vote_chair = { N = 4 } } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_chair_button_5 = {
+    name = ffpa_sc_v2_vote_chair_button_5
+    desc = ffpa_sc_v2_vote_chair_button_5_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_slot
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes ffpa_sc_v2_chair_slot = { N = 5 } }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_voter
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_unlocked
+            hidden_trigger = { ffpa_sc_v2_chair_unlocked = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_slot
+            hidden_trigger = { ffpa_sc_v2_chair_slot = { N = 5 } }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_vote_chair = { N = 5 } } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_chair_button_0 = {
+    name = ffpa_sc_v2_vote_chair_button_0
+    desc = ffpa_sc_v2_vote_chair_button_0_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_voter
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_voter
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_unlocked
+            hidden_trigger = { ffpa_sc_v2_chair_unlocked = yes }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_abstain_chair = yes } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_recall_button_support = {
+    name = ffpa_sc_v2_vote_recall_button_support
+    desc = ffpa_sc_v2_vote_recall_button_support_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_voter
+            hidden_trigger = { ffpa_sc_v2_recall_voter = yes }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_voter
+            hidden_trigger = { ffpa_sc_v2_recall_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_live
+            hidden_trigger = { ffpa_sc_v2_valid_recall = yes }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_vote_recall = { VOTE = 1 } } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_recall_button_against = {
+    name = ffpa_sc_v2_vote_recall_button_against
+    desc = ffpa_sc_v2_vote_recall_button_against_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_voter
+            hidden_trigger = { ffpa_sc_v2_recall_voter = yes }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_voter
+            hidden_trigger = { ffpa_sc_v2_recall_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_live
+            hidden_trigger = { ffpa_sc_v2_valid_recall = yes }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_vote_recall = { VOTE = -1 } } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_vote_recall_button_neutral = {
+    name = ffpa_sc_v2_vote_recall_button_neutral
+    desc = ffpa_sc_v2_vote_recall_button_neutral_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_voter
+            hidden_trigger = { ffpa_sc_v2_recall_voter = yes }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_voter
+            hidden_trigger = { ffpa_sc_v2_recall_voter = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_live
+            hidden_trigger = { ffpa_sc_v2_valid_recall = yes }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_vote_recall = { VOTE = 0 } } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_recall_button = {
+    name = ffpa_sc_v2_recall_button
+    desc = ffpa_sc_v2_recall_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_proposer
+            hidden_trigger = { ffpa_sc_v2_recall_proposer = yes }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_proposer
+            hidden_trigger = { ffpa_sc_v2_recall_proposer = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_authority
+            hidden_trigger = { global_var:ffpa_sc_chair_country ?= { ffpa_sc_v2_chair_authority = yes } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_breach
+            hidden_trigger = { global_var:ffpa_sc_chair_country ?= { ffpa_sc_v2_chair_breach = yes } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_window
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_recall_ballot_open } }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_recall_rest
+            hidden_trigger = { global_var:ffpa_sc_recall_rest ?= 0 }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_start_recall = yes } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_chair_priority_button = {
+    name = ffpa_sc_v2_chair_priority_button
+    desc = ffpa_sc_v2_chair_priority_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_authority
+            hidden_trigger = { ffpa_sc_v2_chair_authority = yes }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_authority
+            hidden_trigger = { ffpa_sc_v2_chair_authority = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_funding
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_queue
+            hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_time
+            hidden_trigger = { global_var:ffpa_sc_chair_term_months >= global_var:ffpa_sc_regular_months_left }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_endorse
+            hidden_trigger = { var:ffpa_sc_endorsement >= 1 var:ffpa_sc_endorsement <= 8 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_priority
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_chair_priority_used } }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_chair_prioritize = yes } }
+    ai_chance = {
+        value = 0
+        if = {
+            limit = {
+                ffpa_sc_v2_chair_can_prioritize = yes
+                scaled_debt < 0.35
+                global_var:ffpa_sc_regular_months_left <= 3
+                global_var:ffpa_sc_agenda_leader != var:ffpa_sc_endorsement
+            }
+            add = 35
+        }
+    }
+}
+
+ffpa_sc_v2_chair_summit_button = {
+    name = ffpa_sc_v2_chair_summit_button
+    desc = ffpa_sc_v2_chair_summit_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_authority
+            hidden_trigger = { ffpa_sc_v2_chair_authority = yes }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_authority
+            hidden_trigger = { ffpa_sc_v2_chair_authority = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_funding
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_low
+            hidden_trigger = { global_var:ffpa_sc_credibility < 50 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_summit
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_chair_summit_used } }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_chair_summit = yes } }
+    ai_chance = {
+        value = 0
+        if = {
+            limit = {
+                ffpa_sc_v2_chair_can_summit = yes
+                scaled_debt < 0.50
+                global_var:ffpa_sc_credibility < 35
+            }
+            add = 50
+        }
+    }
+}
+
+ffpa_sc_v2_chair_hegemony_button = {
+    name = ffpa_sc_v2_chair_hegemony_button
+    desc = ffpa_sc_v2_chair_hegemony_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_crisis
+            hidden_trigger = { ffpa_sc_v2_chair_authority = yes has_global_variable = ffpa_sc_crisis_hegemony_active }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_authority
+            hidden_trigger = { ffpa_sc_v2_chair_authority = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_funding
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_side
+            hidden_trigger = { var:ffpa_sc_crisis_hegemony_side > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_intervention
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_chair_intervention_used } }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_chair_intervene = { CRISIS = hegemony } } }
+    ai_chance = {
+        value = 0
+        if = { limit = { ffpa_sc_v2_chair_ai_intervene = { CRISIS = hegemony } } add = 35 }
+    }
+}
+
+ffpa_sc_v2_chair_migration_button = {
+    name = ffpa_sc_v2_chair_migration_button
+    desc = ffpa_sc_v2_chair_migration_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_crisis
+            hidden_trigger = { ffpa_sc_v2_chair_authority = yes has_global_variable = ffpa_sc_crisis_migration_active }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_authority
+            hidden_trigger = { ffpa_sc_v2_chair_authority = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_funding
+            hidden_trigger = { in_default = no }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_side
+            hidden_trigger = { var:ffpa_sc_crisis_migration_side > 0 }
+        }
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_intervention
+            hidden_trigger = { NOT = { has_global_variable = ffpa_sc_chair_intervention_used } }
+        }
+    }
+    effect = { hidden_effect = { ffpa_sc_v2_chair_intervene = { CRISIS = migration } } }
+    ai_chance = {
+        value = 0
+        if = { limit = { ffpa_sc_v2_chair_ai_intervene = { CRISIS = migration } } add = 35 }
+    }
+}

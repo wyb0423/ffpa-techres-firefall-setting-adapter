@@ -1,0 +1,67 @@
+ffpa_sc_pledge_chair = {
+    kind = directed
+    cost = 50
+    maintenance_paid_by = target_country
+    usage_limit = once_per_side
+    icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_support.dds"
+    required_inputs = { quantity }
+    quantity_min_value = { value = ffpa_sc_v2_chair_serial }
+    quantity_max_value = { value = ffpa_sc_v2_chair_serial }
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_voter
+            hidden_trigger = { ffpa_sc_v2_chair_voter = yes }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_chair_pair
+            hidden_trigger = { ffpa_sc_v2_chair_can_pledge = { BUYER = scope:other_country } }
+        }
+    }
+    requirement_to_maintain = {
+        trigger = {
+            custom_tooltip = {
+                text = ffpa_sc_tt_chair_maintenance
+                hidden_trigger = {
+                    trigger_if = {
+                        limit = { exists = scope:article.input_quantity }
+                        scope:article.input_quantity = global_var:ffpa_sc_chair_round
+                    }
+                    scope:source_country = {
+                        ffpa_sc_v2_chair_pair = { BUYER = scope:target_country }
+                        trigger_if = {
+                            limit = { exists = scope:is_treaty_active }
+                            is_target_in_variable_list = { name = ffpa_sc_chair_buyers target = scope:target_country }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    on_entry_into_force = {
+        scope:article_options.source_country = {
+            ffpa_sc_v2_register_chair_pledge = { BUYER = scope:article_options.target_country ROUND = scope:article_options.input_quantity }
+        }
+    }
+    on_withdrawal = {
+        scope:article.source_country = {
+            ffpa_sc_v2_unregister_chair_pledge = { BUYER = scope:article.target_country ROUND = scope:article.input_quantity }
+        }
+    }
+    ai = {
+        treaty_categories = { other }
+        article_ai_usage = { request }
+        quantity_input_value = { value = ffpa_sc_v2_chair_serial }
+        evaluation_chance = {
+            value = 0
+            if = { limit = { ffpa_sc_v2_chair_ai_buy = yes } value = 0.15 }
+        }
+        proposal_weight = { value = 2 }
+        inherent_accept_score = {
+            value = -25
+            if = { limit = { "relations(scope:other_country)" >= relations_threshold:amicable } add = 30 }
+            if = { limit = { is_in_same_power_bloc = scope:other_country } add = 25 }
+        }
+    }
+}

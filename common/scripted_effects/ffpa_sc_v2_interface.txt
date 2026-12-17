@@ -84,6 +84,55 @@ ffpa_sc_v2_select_target_2 = {
     }
 }
 
+# Entry activation only evaluates should_be_involved once. Compare against the
+# engine's actual roster, including non-members left in it after a reload.
+ffpa_sc_v2_sync_involvement = {
+    if = {
+        limit = { exists = global_var:$REF$ }
+        if = {
+            limit = { $PARTICIPANT$ = yes }
+            if = {
+                limit = { NOT = { is_involved_in_journal_entry = $ENTRY$ } }
+                save_scope_as = ffpa_sc_roster_country
+                global_var:$REF$ = { add_involved_country = scope:ffpa_sc_roster_country }
+            }
+        }
+        else_if = {
+            limit = { is_involved_in_journal_entry = $ENTRY$ }
+            save_scope_as = ffpa_sc_roster_country
+            global_var:$REF$ = { remove_involved_country = scope:ffpa_sc_roster_country }
+        }
+    }
+}
+
+ffpa_sc_v2_sync_rosters = {
+    hidden_effect = {
+        every_country = {
+            ffpa_sc_v2_sync_involvement = {
+                REF = ffpa_sc_v2_public_ref
+                ENTRY = ffpa_sc_cmf_organization
+                PARTICIPANT = ffpa_sc_member
+            }
+            if = {
+                limit = { has_global_variable = ffpa_sc_crisis_hegemony_active }
+                ffpa_sc_v2_sync_involvement = {
+                    REF = ffpa_sc_crisis_hegemony_ref
+                    ENTRY = ffpa_sc_cmf_crisis_hegemony
+                    PARTICIPANT = ffpa_sc_v2_crisis_participant_hegemony
+                }
+            }
+            if = {
+                limit = { has_global_variable = ffpa_sc_crisis_migration_active }
+                ffpa_sc_v2_sync_involvement = {
+                    REF = ffpa_sc_crisis_migration_ref
+                    ENTRY = ffpa_sc_cmf_crisis_migration
+                    PARTICIPANT = ffpa_sc_v2_crisis_participant_migration
+                }
+            }
+        }
+    }
+}
+
 ffpa_sc_v2_refresh_cmf = {
     hidden_effect = {
         if = {
@@ -105,6 +154,7 @@ ffpa_sc_v2_refresh_cmf = {
                 limit = { NOT = { exists = global_var:ffpa_sc_v2_public_ref } }
                 add_contextless_journal_entry = ffpa_sc_cmf_organization
             }
+            ffpa_sc_v2_sync_rosters = yes
             global_var:ffpa_sc_v2_public_ref ?= {
                 set_bar_progress = { name = ffpa_sc_v2_credibility_bar value = ffpa_sc_v2_credibility_value }
                 if = {

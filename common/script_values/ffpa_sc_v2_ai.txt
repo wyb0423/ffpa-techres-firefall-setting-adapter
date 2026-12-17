@@ -1,7 +1,7 @@
 ffpa_sc_v2_util_market_left = {
     value = 0
     if = {
-        limit = { ffpa_sc_v2_market_left_aligned = yes }
+        limit = { ffpa_sc_v2_market_left_aligned = yes ffpa_sc_v2_market_left_opposed = no }
         add = 48
     }
     if = {
@@ -117,10 +117,6 @@ ffpa_sc_v2_util_security_right = {
         add = 48
     }
     if = {
-        limit = { ffpa_sc_v2_security_right_opposed = yes }
-        subtract = 65
-    }
-    if = {
         limit = { infamy >= 35 }
         add = 15
     }
@@ -195,70 +191,6 @@ ffpa_sc_v2_util_8 = {
         limit = { global_var:ffpa_sc_charter_security != 0 }
         value = 0
         subtract = ffpa_sc_v2_util_security_left
-    }
-}
-
-ffpa_sc_v2_util_9 = {
-    value = 8
-    if = {
-        limit = { NOT = { has_global_variable = ffpa_sc_hq_recon_bank_host } }
-        add = 16
-    }
-    if = {
-        limit = { ffpa_sc_v2_can_bid = { HQ = 1 } }
-        add = 42
-    }
-    if = {
-        limit = { global_var:ffpa_sc_hq_recon_bank_host ?= this }
-        subtract = 80
-    }
-}
-
-ffpa_sc_v2_util_10 = {
-    value = 8
-    if = {
-        limit = { NOT = { has_global_variable = ffpa_sc_hq_academy_host } }
-        add = 16
-    }
-    if = {
-        limit = { ffpa_sc_v2_can_bid = { HQ = 2 } }
-        add = 42
-    }
-    if = {
-        limit = { global_var:ffpa_sc_hq_academy_host ?= this }
-        subtract = 80
-    }
-}
-
-ffpa_sc_v2_util_11 = {
-    value = 8
-    if = {
-        limit = { NOT = { has_global_variable = ffpa_sc_hq_health_host } }
-        add = 16
-    }
-    if = {
-        limit = { ffpa_sc_v2_can_bid = { HQ = 3 } }
-        add = 42
-    }
-    if = {
-        limit = { global_var:ffpa_sc_hq_health_host ?= this }
-        subtract = 80
-    }
-}
-
-ffpa_sc_v2_util_12 = {
-    value = 8
-    if = {
-        limit = { NOT = { has_global_variable = ffpa_sc_hq_maritime_host } }
-        add = 16
-    }
-    if = {
-        limit = { ffpa_sc_v2_can_bid = { HQ = 4 } }
-        add = 42
-    }
-    if = {
-        limit = { global_var:ffpa_sc_hq_maritime_host ?= this }
-        subtract = 80
     }
 }
 

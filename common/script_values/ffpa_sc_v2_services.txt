@@ -113,3 +113,59 @@ ffpa_sc_v2_loan_quote_dividend = {
         value = 2400
     }
 }
+
+ffpa_sc_v2_weekly_receipts = {
+    value = 0
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_1 }
+        add = { value = var:ffpa_sc_loan_count_1 multiply = 4 }
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_2 }
+        add = { value = var:ffpa_sc_loan_count_2 multiply = 20 }
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_3 }
+        add = { value = var:ffpa_sc_loan_count_3 multiply = 80 }
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_4 }
+        add = { value = var:ffpa_sc_loan_count_4 multiply = 240 }
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_5 }
+        add = { value = var:ffpa_sc_loan_count_5 multiply = 800 }
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_6 }
+        add = { value = var:ffpa_sc_loan_count_6 multiply = 2400 }
+    }
+}
+
+ffpa_sc_v2_contract_count = {
+    value = 0
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_1 }
+        add = var:ffpa_sc_loan_count_1
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_2 }
+        add = var:ffpa_sc_loan_count_2
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_3 }
+        add = var:ffpa_sc_loan_count_3
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_4 }
+        add = var:ffpa_sc_loan_count_4
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_5 }
+        add = var:ffpa_sc_loan_count_5
+    }
+    if = {
+        limit = { has_variable = ffpa_sc_loan_count_6 }
+        add = var:ffpa_sc_loan_count_6
+    }
+}

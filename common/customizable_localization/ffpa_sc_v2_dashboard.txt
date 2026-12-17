@@ -1,0 +1,580 @@
+ffpa_sc_v2_availability_bank = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { NOT = { global_var:ffpa_sc_hq_recon_bank_host ?= { ffpa_sc_v2_retain_recon_bank = yes } } }
+        localization_key = ffpa_sc_v2_service_vacant
+    }
+    text = {
+        trigger = { ffpa_sc_v2_sanctioned = yes }
+        localization_key = ffpa_sc_v2_service_banned
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_credibility_tier <= 0 }
+        localization_key = ffpa_sc_v2_service_suspended
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_hq_recon_bank_host ?= this }
+        localization_key = ffpa_sc_v2_service_host
+    }
+    text = {
+        trigger = { var:ffpa_sc_loan_months > 0 }
+        localization_key = ffpa_sc_v2_service_paying
+    }
+    text = {
+        trigger = { var:ffpa_sc_bank_action_cooldown > 0 }
+        localization_key = ffpa_sc_v2_cooling_bank
+    }
+    text = {
+        trigger = { in_default = yes }
+        localization_key = ffpa_sc_v2_service_default
+    }
+    text = {
+        trigger = { gdp <= 0 }
+        localization_key = ffpa_sc_v2_service_gdp
+    }
+    text = {
+        trigger = { scaled_debt >= 0.80 }
+        localization_key = ffpa_sc_v2_service_debt
+    }
+    text = {
+        trigger = { ffpa_sc_v2_can_borrow = no }
+        localization_key = ffpa_sc_v2_service_capacity
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_service_ready
+    }
+}
+
+ffpa_sc_v2_availability_academy = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { NOT = { global_var:ffpa_sc_hq_academy_host ?= { ffpa_sc_v2_retain_academy = yes } } }
+        localization_key = ffpa_sc_v2_service_vacant
+    }
+    text = {
+        trigger = { ffpa_sc_v2_sanctioned = yes }
+        localization_key = ffpa_sc_v2_service_banned
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_credibility_tier <= 0 }
+        localization_key = ffpa_sc_v2_service_suspended
+    }
+    text = {
+        trigger = { var:ffpa_sc_academy_action_cooldown > 0 }
+        localization_key = ffpa_sc_v2_cooling_academy
+    }
+    text = {
+        trigger = { in_default = yes }
+        localization_key = ffpa_sc_v2_service_default
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_service_ready
+    }
+}
+
+ffpa_sc_v2_availability_health = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { NOT = { global_var:ffpa_sc_hq_health_host ?= { ffpa_sc_v2_retain_health = yes } } }
+        localization_key = ffpa_sc_v2_service_vacant
+    }
+    text = {
+        trigger = { ffpa_sc_v2_sanctioned = yes }
+        localization_key = ffpa_sc_v2_service_banned
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_credibility_tier <= 0 }
+        localization_key = ffpa_sc_v2_service_suspended
+    }
+    text = {
+        trigger = { var:ffpa_sc_health_action_cooldown > 0 }
+        localization_key = ffpa_sc_v2_cooling_health
+    }
+    text = {
+        trigger = { in_default = yes }
+        localization_key = ffpa_sc_v2_service_default
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_service_ready
+    }
+}
+
+ffpa_sc_v2_availability_maritime = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { NOT = { global_var:ffpa_sc_hq_maritime_host ?= { ffpa_sc_v2_retain_maritime = yes } } }
+        localization_key = ffpa_sc_v2_service_vacant
+    }
+    text = {
+        trigger = { ffpa_sc_v2_sanctioned = yes }
+        localization_key = ffpa_sc_v2_service_banned
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_credibility_tier <= 0 }
+        localization_key = ffpa_sc_v2_service_suspended
+    }
+    text = {
+        trigger = { var:ffpa_sc_maritime_action_cooldown > 0 }
+        localization_key = ffpa_sc_v2_cooling_maritime
+    }
+    text = {
+        trigger = { in_default = yes }
+        localization_key = ffpa_sc_v2_service_default
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_service_ready
+    }
+}
+
+ffpa_sc_v2_loan_payee = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { exists = var:ffpa_sc_loan_bank }
+        localization_key = ffpa_sc_v2_payee
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_payee_missing
+    }
+}
+
+ffpa_sc_v2_regular_phase = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_regular_month < 36 }
+        localization_key = ffpa_sc_v2_clock_endorse
+    }
+    text = {
+        trigger = { has_global_variable = ffpa_sc_ballot_open }
+        localization_key = ffpa_sc_v2_regular_deadline
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_clock_empty
+    }
+}
+
+ffpa_sc_v2_bid_phase = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { has_global_variable = ffpa_sc_bid_ballot_open }
+        localization_key = ffpa_sc_v2_clock_bid
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_age_months < 12 }
+        localization_key = ffpa_sc_v2_clock_first
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_clock_wait
+    }
+}
+
+ffpa_sc_v2_chair_phase = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { has_global_variable = ffpa_sc_chair_ballot_open }
+        localization_key = ffpa_sc_v2_clock_elect
+    }
+    text = {
+        trigger = { exists = global_var:ffpa_sc_chair_country }
+        localization_key = ffpa_sc_v2_clock_term
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_clock_vacant
+    }
+}
+
+ffpa_sc_v2_emergency_phase = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { has_global_variable = ffpa_sc_emergency_ballot_open }
+        localization_key = ffpa_sc_v2_clock_urgent
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_clock_quiet
+    }
+}
+
+ffpa_sc_v2_chair_vote_text = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_chair_voter = no }
+        localization_key = ffpa_sc_v2_vote_ineligible
+    }
+    text = {
+        trigger = { has_variable = ffpa_sc_chair_forced_neutral }
+        localization_key = ffpa_sc_v2_vote_forced_neutral
+    }
+    text = {
+        trigger = { var:ffpa_sc_chair_effective_choice ?= 1 exists = global_var:ffpa_sc_chair_candidate_1 }
+        localization_key = ffpa_sc_v2_support_chair_1
+    }
+    text = {
+        trigger = { var:ffpa_sc_chair_effective_choice ?= 2 exists = global_var:ffpa_sc_chair_candidate_2 }
+        localization_key = ffpa_sc_v2_support_chair_2
+    }
+    text = {
+        trigger = { var:ffpa_sc_chair_effective_choice ?= 3 exists = global_var:ffpa_sc_chair_candidate_3 }
+        localization_key = ffpa_sc_v2_support_chair_3
+    }
+    text = {
+        trigger = { var:ffpa_sc_chair_effective_choice ?= 4 exists = global_var:ffpa_sc_chair_candidate_4 }
+        localization_key = ffpa_sc_v2_support_chair_4
+    }
+    text = {
+        trigger = { var:ffpa_sc_chair_effective_choice ?= 5 exists = global_var:ffpa_sc_chair_candidate_5 }
+        localization_key = ffpa_sc_v2_support_chair_5
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_vote_abstain
+    }
+}
+
+ffpa_sc_v2_recall_vote_text = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_recall_voter = no }
+        localization_key = ffpa_sc_v2_vote_ineligible
+    }
+    text = {
+        trigger = { var:ffpa_sc_recall_vote ?= 1 }
+        localization_key = ffpa_sc_v2_recall_yes
+    }
+    text = {
+        trigger = { var:ffpa_sc_recall_vote ?= -1 }
+        localization_key = ffpa_sc_v2_recall_no
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_vote_abstain
+    }
+}
+
+ffpa_sc_v2_priority_text = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_chair_priority ?= 1 }
+        localization_key = ffpa_sc_v2_motion_1
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_chair_priority ?= 2 }
+        localization_key = ffpa_sc_v2_motion_2
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_chair_priority ?= 3 }
+        localization_key = ffpa_sc_v2_motion_3
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_chair_priority ?= 4 }
+        localization_key = ffpa_sc_v2_motion_4
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_chair_priority ?= 5 }
+        localization_key = ffpa_sc_v2_motion_5
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_chair_priority ?= 6 }
+        localization_key = ffpa_sc_v2_motion_6
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_chair_priority ?= 7 }
+        localization_key = ffpa_sc_v2_motion_7
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_chair_priority ?= 8 }
+        localization_key = ffpa_sc_v2_motion_8
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_status_unavailable
+    }
+}
+
+ffpa_sc_v2_hegemony_record = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_crisis_hegemony_legacy ?= 1 }
+        localization_key = ffpa_sc_v2_record_1
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_crisis_hegemony_legacy ?= 2 }
+        localization_key = ffpa_sc_v2_record_2
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_hegemony_unsettled
+    }
+}
+
+ffpa_sc_v2_migration_record = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_crisis_migration_legacy ?= 3 }
+        localization_key = ffpa_sc_v2_record_3
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_crisis_migration_legacy ?= 4 }
+        localization_key = ffpa_sc_v2_record_4
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_migration_unsettled
+    }
+}
+
+ffpa_sc_v2_admission_1 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_motion_1 = no }
+        localization_key = ffpa_sc_v2_inadmissible
+    }
+    text = {
+        trigger = { has_global_variable = ffpa_sc_agenda_council_1 }
+        localization_key = ffpa_sc_v2_sponsored
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_count_1 >= 3 }
+        localization_key = ffpa_sc_v2_admitted
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_pending
+    }
+}
+
+ffpa_sc_v2_admission_2 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_motion_2 = no }
+        localization_key = ffpa_sc_v2_inadmissible
+    }
+    text = {
+        trigger = { has_global_variable = ffpa_sc_agenda_council_2 }
+        localization_key = ffpa_sc_v2_sponsored
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_count_2 >= 3 }
+        localization_key = ffpa_sc_v2_admitted
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_pending
+    }
+}
+
+ffpa_sc_v2_admission_3 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_motion_3 = no }
+        localization_key = ffpa_sc_v2_inadmissible
+    }
+    text = {
+        trigger = { has_global_variable = ffpa_sc_agenda_council_3 }
+        localization_key = ffpa_sc_v2_sponsored
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_count_3 >= 3 }
+        localization_key = ffpa_sc_v2_admitted
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_pending
+    }
+}
+
+ffpa_sc_v2_admission_4 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_motion_4 = no }
+        localization_key = ffpa_sc_v2_inadmissible
+    }
+    text = {
+        trigger = { has_global_variable = ffpa_sc_agenda_council_4 }
+        localization_key = ffpa_sc_v2_sponsored
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_count_4 >= 3 }
+        localization_key = ffpa_sc_v2_admitted
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_pending
+    }
+}
+
+ffpa_sc_v2_admission_5 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_motion_5 = no }
+        localization_key = ffpa_sc_v2_inadmissible
+    }
+    text = {
+        trigger = { has_global_variable = ffpa_sc_agenda_council_5 }
+        localization_key = ffpa_sc_v2_sponsored
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_count_5 >= 3 }
+        localization_key = ffpa_sc_v2_admitted
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_pending
+    }
+}
+
+ffpa_sc_v2_admission_6 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_motion_6 = no }
+        localization_key = ffpa_sc_v2_inadmissible
+    }
+    text = {
+        trigger = { has_global_variable = ffpa_sc_agenda_council_6 }
+        localization_key = ffpa_sc_v2_sponsored
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_count_6 >= 3 }
+        localization_key = ffpa_sc_v2_admitted
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_pending
+    }
+}
+
+ffpa_sc_v2_admission_7 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_motion_7 = no }
+        localization_key = ffpa_sc_v2_inadmissible
+    }
+    text = {
+        trigger = { has_global_variable = ffpa_sc_agenda_council_7 }
+        localization_key = ffpa_sc_v2_sponsored
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_count_7 >= 3 }
+        localization_key = ffpa_sc_v2_admitted
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_pending
+    }
+}
+
+ffpa_sc_v2_admission_8 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_motion_8 = no }
+        localization_key = ffpa_sc_v2_inadmissible
+    }
+    text = {
+        trigger = { has_global_variable = ffpa_sc_agenda_council_8 }
+        localization_key = ffpa_sc_v2_sponsored
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_count_8 >= 3 }
+        localization_key = ffpa_sc_v2_admitted
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_pending
+    }
+}
+
+ffpa_sc_v2_leader_stats = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_leader = 1 }
+        localization_key = ffpa_sc_v2_lead_1
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_leader = 2 }
+        localization_key = ffpa_sc_v2_lead_2
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_leader = 3 }
+        localization_key = ffpa_sc_v2_lead_3
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_leader = 4 }
+        localization_key = ffpa_sc_v2_lead_4
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_leader = 5 }
+        localization_key = ffpa_sc_v2_lead_5
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_leader = 6 }
+        localization_key = ffpa_sc_v2_lead_6
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_leader = 7 }
+        localization_key = ffpa_sc_v2_lead_7
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_agenda_leader = 8 }
+        localization_key = ffpa_sc_v2_lead_8
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_awaiting
+    }
+}
+
+ffpa_sc_v2_hegemony_period = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_hegemony_legacy_months > 0 }
+        localization_key = ffpa_sc_v2_hegemony_remaining
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_period_ended
+    }
+}
+
+ffpa_sc_v2_migration_period = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_migration_legacy_months > 0 }
+        localization_key = ffpa_sc_v2_migration_remaining
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_period_ended
+    }
+}

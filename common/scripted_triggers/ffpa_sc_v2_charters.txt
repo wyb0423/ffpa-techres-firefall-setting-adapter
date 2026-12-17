@@ -23,8 +23,6 @@ ffpa_sc_v2_market_left_reforming = {
                 currently_enacting_law.type = law_type:law_mercantilism
                 currently_enacting_law.type = law_type:law_protectionism
                 currently_enacting_law.type = law_type:law_free_trade
-                currently_enacting_law.type = law_type:law_canton_system
-                currently_enacting_law.type = law_type:law_sakoku
             }
         }
         AND = {
@@ -144,6 +142,7 @@ ffpa_sc_v2_welfare_right_reforming = {
             }
             OR = {
                 currently_enacting_law.type = law_type:law_poor_laws
+                currently_enacting_law.type = law_type:law_chiefs_distribute_aid
                 currently_enacting_law.type = law_type:law_no_social_security
             }
         }
@@ -240,11 +239,7 @@ ffpa_sc_v2_security_left_aligned = {
 
 ffpa_sc_v2_security_left_opposed = { infamy >= 35 }
 
-ffpa_sc_v2_security_left_reforming = {
-    enacting_any_law = yes
-    NOT = { has_variable = ffpa_sc_law_ending }
-    always = no
-}
+ffpa_sc_v2_security_left_reforming = { always = no }
 
 ffpa_sc_v2_security_right_aligned = {
     OR = {
@@ -256,24 +251,10 @@ ffpa_sc_v2_security_right_aligned = {
     }
 }
 
-ffpa_sc_v2_security_right_opposed = {
-    ffpa_sc_v2_major = no
-    NOT = {
-        OR = {
-            has_law_or_variant = law_type:law_professional_army
-            has_law_or_variant = law_type:law_mass_conscription
-        }
-    }
-}
+# Deterrence rewards qualifying powers. No friction or legislative waiver.
+ffpa_sc_v2_security_right_opposed = { always = no }
 
-ffpa_sc_v2_security_right_reforming = {
-    enacting_any_law = yes
-    NOT = { has_variable = ffpa_sc_law_ending }
-    OR = {
-        currently_enacting_law.type = law_type:law_professional_army
-        currently_enacting_law.type = law_type:law_mass_conscription
-    }
-}
+ffpa_sc_v2_security_right_reforming = { always = no }
 
 ffpa_sc_v2_is_reforming = {
     ffpa_sc_member = yes
@@ -281,7 +262,6 @@ ffpa_sc_v2_is_reforming = {
         var:ffpa_sc_charter_market_status = 2
         var:ffpa_sc_charter_welfare_status = 2
         var:ffpa_sc_charter_migration_status = 2
-        var:ffpa_sc_charter_security_status = 2
     }
 }
 
@@ -336,3 +316,45 @@ ffpa_sc_v2_can_activate_compliance_drive = {
 }
 
 ffpa_sc_v2_can_reform = { ffpa_sc_v2_can_activate_compliance_drive = yes }
+
+ffpa_sc_v2_debate_valid = {
+    ffpa_sc_member = yes
+    ffpa_sc_v2_sanction_clear = yes
+    global_var:ffpa_sc_credibility_tier > 0
+    scope:ffpa_sc_debate_epoch = global_var:ffpa_sc_epoch
+}
+
+ffpa_sc_v2_still_debating = {
+    ffpa_sc_v2_debate_valid = yes
+    OR = {
+        AND = {
+            scope:ffpa_sc_debate_axis = 1
+            scope:ffpa_sc_debate_direction = global_var:ffpa_sc_charter_market
+            var:ffpa_sc_charter_market_status = $STATUS$
+        }
+        AND = {
+            scope:ffpa_sc_debate_axis = 2
+            scope:ffpa_sc_debate_direction = global_var:ffpa_sc_charter_welfare
+            var:ffpa_sc_charter_welfare_status = $STATUS$
+        }
+        AND = {
+            scope:ffpa_sc_debate_axis = 3
+            scope:ffpa_sc_debate_direction = global_var:ffpa_sc_charter_migration
+            var:ffpa_sc_charter_migration_status = $STATUS$
+        }
+        AND = {
+            scope:ffpa_sc_debate_axis = 4
+            scope:ffpa_sc_debate_direction = global_var:ffpa_sc_charter_security
+            var:ffpa_sc_charter_security_status = $STATUS$
+        }
+    }
+}
+
+ffpa_sc_v2_same_debate_law = {
+    ffpa_sc_v2_debate_valid = yes
+    ffpa_sc_v2_drive_eligible = yes
+    exists = scope:ffpa_sc_debate_law
+    var:ffpa_sc_compliance_drive_active ?= scope:ffpa_sc_debate_law
+    currently_enacting_law ?= scope:ffpa_sc_debate_law
+    enactment_phase < 2
+}

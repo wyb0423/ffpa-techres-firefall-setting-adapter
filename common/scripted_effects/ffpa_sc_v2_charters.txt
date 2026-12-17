@@ -155,54 +155,25 @@ ffpa_sc_v2_diagnose_migration = {
 }
 
 ffpa_sc_v2_diagnose_security = {
-    set_variable = { name = ffpa_sc_old_status value = var:ffpa_sc_charter_security_status }
     set_variable = { name = ffpa_sc_charter_security_status value = 0 }
     if = {
-        limit = { ffpa_sc_member = yes }
+        limit = { ffpa_sc_member = yes global_var:ffpa_sc_charter_security = -1 }
         if = {
-            limit = { global_var:ffpa_sc_charter_security = -1 }
-            if = {
-                limit = { ffpa_sc_v2_security_left_opposed = yes }
-                if = {
-                    limit = { ffpa_sc_v2_security_left_reforming = yes }
-                    set_variable = { name = ffpa_sc_charter_security_status value = 2 }
-                }
-                else = { set_variable = { name = ffpa_sc_charter_security_status value = -1 } }
-            }
-            else_if = {
-                limit = { ffpa_sc_v2_security_left_aligned = yes }
-                set_variable = { name = ffpa_sc_charter_security_status value = 1 }
-            }
+            limit = { ffpa_sc_v2_security_left_opposed = yes }
+            set_variable = { name = ffpa_sc_charter_security_status value = -1 }
         }
         else_if = {
-            limit = { global_var:ffpa_sc_charter_security = 1 }
-            if = {
-                limit = { ffpa_sc_v2_security_right_opposed = yes }
-                if = {
-                    limit = { ffpa_sc_v2_security_right_reforming = yes }
-                    set_variable = { name = ffpa_sc_charter_security_status value = 2 }
-                }
-                else = { set_variable = { name = ffpa_sc_charter_security_status value = -1 } }
-            }
-            else_if = {
-                limit = { ffpa_sc_v2_security_right_aligned = yes }
-                set_variable = { name = ffpa_sc_charter_security_status value = 1 }
-            }
+            limit = { ffpa_sc_v2_security_left_aligned = yes }
+            set_variable = { name = ffpa_sc_charter_security_status value = 1 }
         }
     }
-    if = {
+    else_if = {
         limit = {
-            var:ffpa_sc_charter_security_status = 2
-            var:ffpa_sc_old_status != 2
-            NOT = { has_variable = ffpa_sc_observer_security_rest }
-            global_var:ffpa_sc_credibility_tier > 0
-            is_ai = no
+            ffpa_sc_member = yes
+            global_var:ffpa_sc_charter_security = 1
+            ffpa_sc_v2_security_right_aligned = yes
         }
-        set_variable = { name = ffpa_sc_observer_security_rest months = 12 }
-        currently_enacting_law = { save_scope_as = ffpa_sc_event_law }
-        save_scope_value_as = { name = ffpa_sc_event_axis value = 4 }
-        save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
-        trigger_event = ffpa_sc.106
+        set_variable = { name = ffpa_sc_charter_security_status value = 1 }
     }
 }
 
@@ -249,15 +220,27 @@ ffpa_sc_v2_apply_charters = {
     if = {
         limit = { ffpa_sc_member = yes }
         set_variable = ffpa_sc_modifiers_live
+        # Enactment start/end hooks apply charters directly, without a public refresh.
+        hidden_effect = {
+            if = {
+                limit = { has_variable = ffpa_sc_notice_member is_ai = no }
+                ffpa_sc_v2_notice_charters = yes
+            }
+        }
     }
     else = { remove_variable = ffpa_sc_modifiers_live }
 }
 
 ffpa_sc_v2_withdraw_drive = {
+    remove_variable = ffpa_sc_drive_debated
     remove_variable = ffpa_sc_compliance_drive_active
     if = {
         limit = { has_modifier = ffpa_sc_v2_reform_modifier }
         remove_modifier = ffpa_sc_v2_reform_modifier
+        if = {
+            limit = { has_variable = ffpa_sc_notice_member }
+            ffpa_sc_v2_notify = { KIND = drive_ended }
+        }
     }
 }
 
@@ -278,7 +261,9 @@ ffpa_sc_v2_reform_observer = {
     if = {
         limit = {
             ffpa_sc_v2_is_reforming = yes
-            currently_enacting_law = scope:ffpa_sc_event_law
+            ffpa_sc_v2_is_reforming_law_axis = yes
+            exists = scope:ffpa_sc_event_law
+            currently_enacting_law ?= scope:ffpa_sc_event_law
             scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
             OR = {
                 AND = {
@@ -292,10 +277,6 @@ ffpa_sc_v2_reform_observer = {
                 AND = {
                     scope:ffpa_sc_event_axis = 3
                     var:ffpa_sc_charter_migration_status = 2
-                }
-                AND = {
-                    scope:ffpa_sc_event_axis = 4
-                    var:ffpa_sc_charter_security_status = 2
                 }
             }
             global_var:ffpa_sc_credibility_tier > 0
@@ -357,4 +338,67 @@ ffpa_sc_v2_charter_variant = {
         ffpa_sc_v2_scale_modifier = { ID = $ID$ }
     }
     else = { ffpa_sc_v2_remove_pair = { ID = $ID$ } }
+}
+
+# Once per bill while the drive remains live. Other debates use the two
+# intersession reviews, sharing one 48-month cooldown across all axes.
+ffpa_sc_v2_charter_debate = {
+    every_country = {
+        limit = {
+            is_ai = no
+            ffpa_sc_member = yes
+            ffpa_sc_v2_sanction_clear = yes
+            global_var:ffpa_sc_credibility_tier > 0
+        }
+        if = {
+            limit = {
+                has_variable = ffpa_sc_compliance_drive_active
+                NOT = { has_variable = ffpa_sc_drive_debated }
+                NOT = { has_variable = ffpa_sc_drive_debate_rest }
+                ffpa_sc_v2_drive_eligible = yes
+                currently_enacting_law ?= var:ffpa_sc_compliance_drive_active
+                enactment_phase < 2
+            }
+            set_variable = ffpa_sc_drive_debated
+            set_variable = { name = ffpa_sc_drive_debate_rest months = 24 }
+            currently_enacting_law = { save_scope_as = ffpa_sc_debate_law }
+            save_scope_value_as = { name = ffpa_sc_debate_epoch value = global_var:ffpa_sc_epoch }
+            trigger_event = ffpa_sc.132
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    global_var:ffpa_sc_regular_month = 12
+                    global_var:ffpa_sc_regular_month = 24
+                }
+                NOT = { has_variable = ffpa_sc_debate_topic }
+                NOT = { has_variable = ffpa_sc_compliance_drive_active }
+            }
+            ffpa_sc_v2_invite_debate = { AXIS = market N = 1 STATUS = -1 }
+            ffpa_sc_v2_invite_debate = { AXIS = welfare N = 2 STATUS = -1 }
+            ffpa_sc_v2_invite_debate = { AXIS = migration N = 3 STATUS = -1 }
+            ffpa_sc_v2_invite_debate = { AXIS = market N = 1 STATUS = 1 }
+            ffpa_sc_v2_invite_debate = { AXIS = welfare N = 2 STATUS = 1 }
+            ffpa_sc_v2_invite_debate = { AXIS = migration N = 3 STATUS = 1 }
+            ffpa_sc_v2_invite_debate = { AXIS = security N = 4 STATUS = 1 }
+        }
+    }
+}
+
+ffpa_sc_v2_invite_debate = {
+    if = {
+        limit = {
+            NOT = { has_variable = ffpa_sc_debate_topic }
+            var:ffpa_sc_charter_$AXIS$_status = $STATUS$
+        }
+        set_variable = { name = ffpa_sc_debate_topic value = $N$ months = 48 }
+        save_scope_value_as = { name = ffpa_sc_debate_epoch value = global_var:ffpa_sc_epoch }
+        save_scope_value_as = { name = ffpa_sc_debate_axis value = $N$ }
+        save_scope_value_as = { name = ffpa_sc_debate_direction value = global_var:ffpa_sc_charter_$AXIS$ }
+        if = {
+            limit = { var:ffpa_sc_charter_$AXIS$_status = -1 }
+            trigger_event = ffpa_sc.130
+        }
+        else = { trigger_event = ffpa_sc.131 }
+    }
 }

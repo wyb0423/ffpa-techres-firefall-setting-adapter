@@ -1,0 +1,42 @@
+ffpa_sc_v2_chair_secretariat_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_influence_add = -100
+}
+
+ffpa_sc_v2_chair_high_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_prestige_mult = 0.20
+    country_influence_mult = 0.20
+    state_trade_capacity_mult = 0.10
+}
+
+ffpa_sc_v2_chair_middle_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_prestige_mult = 0.10
+    country_influence_mult = 0.10
+    state_trade_capacity_mult = 0.05
+}
+
+ffpa_sc_v2_chair_disgrace_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_prestige_mult = -0.40
+    country_legitimacy_base_add = -20
+}
+
+ffpa_sc_v2_chair_priority_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_influence_mult = -0.30
+    country_legitimacy_base_add = -12
+}
+
+ffpa_sc_v2_chair_summit_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds
+    country_influence_mult = -0.25
+    country_legitimacy_base_add = -10
+}
+
+ffpa_sc_v2_chair_intervention_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_influence_mult = -0.35
+    country_prestige_mult = -0.15
+}

@@ -179,7 +179,22 @@ def check_history(layers, flavor):
             leftovers = sorted((root / 'events').glob('zzzz_ffpa_global_ig_compat_*.txt'))
             assert not leftovers, f'Obsolete event overlays: {leftovers}'
     retired = set()
+    # Only new Compact events can skip comparison with historical originals.
+    # Check their paths and allocated IDs so a history overlay cannot hide here.
+    compact_domains = {
+        Path('events/ffpa_sc_v2_charters_notify.txt'): range(120, 140),
+        Path('events/ffpa_sc_v2_bid.txt'): range(140, 160),
+        Path('events/ffpa_sc_v2_chair.txt'): range(160, 180),
+        Path('events/ffpa_sc_v2_crises.txt'): range(180, 200),
+    }
+    assert compact_domains.keys() <= local.keys()
     for rel, patch in local.items():
+        if rel in compact_domains:
+            assert rel not in upstream, rel
+            entries = script(patch)
+            assert entries.pop('namespace').value == 'ffpa_sc' and entries, rel
+            assert entries.keys() <= {f'ffpa_sc.{i}' for i in compact_domains[rel]}, rel
+            continue
         if rel.parts[1] in ('decolonization', 'international_organizations') or rel.name in (
                 'ffpa_survivor_compact.txt', 'ffpa_reconstruction.txt'):
             continue

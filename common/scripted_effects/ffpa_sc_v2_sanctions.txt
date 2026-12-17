@@ -11,6 +11,7 @@ ffpa_sc_v2_start_emergency = {
         set_variable = { name = ffpa_sc_emergency_cooldown value = 48 }
         every_country = {
             limit = { ffpa_sc_member = yes }
+            ffpa_sc_v2_clear_voter = { TRACK=emergency }
             set_variable = ffpa_sc_emergency_eligible
             set_variable = { name = ffpa_sc_emergency_round value = global_var:ffpa_sc_emergency_round }
             ffpa_sc_v2_refresh_ballot = yes
@@ -18,6 +19,18 @@ ffpa_sc_v2_start_emergency = {
         ffpa_sc_v2_ai_vote_emergency = yes
         set_variable = { name = ffpa_sc_emergency_vote value = 1 }
         ffpa_sc_v2_tally = { TRACK = emergency }
+        hidden_effect = {
+            global_var:ffpa_sc_emergency_proposer = { save_scope_as = ffpa_sc_sponsor }
+            global_var:ffpa_sc_emergency_target = { save_scope_as = ffpa_sc_respondent }
+            every_country = {
+                limit = { ffpa_sc_member = yes is_ai = no }
+                if = {
+                    limit = { global_var:ffpa_sc_emergency_kind = 1 }
+                    trigger_event = ffpa_sc.121
+                }
+                else = { trigger_event = ffpa_sc.122 }
+            }
+        }
     }
 }
 
@@ -39,6 +52,7 @@ ffpa_sc_v2_emergency_tick = {
     else_if = {
         limit = { global_var:ffpa_sc_emergency_months_left <= 0 }
         ffpa_sc_v2_tally = { TRACK = emergency }
+        ffpa_sc_v2_save_tally = { TRACK = emergency }
         set_global_variable = { name = ffpa_sc_last_emergency_kind value = global_var:ffpa_sc_emergency_kind }
         set_global_variable = { name = ffpa_sc_last_emergency_result value = -1 }
         if = {
@@ -55,6 +69,7 @@ ffpa_sc_v2_emergency_tick = {
                     change_global_variable = { name = ffpa_sc_credibility add = 15 }
                 }
                 else = {
+                    set_variable = { name = ffpa_sc_notice_release value = 2 }
                     ffpa_sc_v2_reset_sanction = yes
                 }
                 ffpa_sc_v2_apply_sanction = yes
@@ -63,15 +78,14 @@ ffpa_sc_v2_emergency_tick = {
                 limit = { global_var:ffpa_sc_emergency_kind = 1 }
                 every_country = {
                     limit = {
+                        ffpa_sc_member = yes
+                        has_variable = ffpa_sc_emergency_eligible
+                        var:ffpa_sc_emergency_round ?= global_var:ffpa_sc_emergency_round
                         var:ffpa_sc_emergency_effective_vote = 1
                         ffpa_sc_v2_major = yes
                         NOT = { this = scope:ffpa_sc_event_target }
                     }
                     change_relations = { country = scope:ffpa_sc_event_target value = -30 }
-                }
-                scope:ffpa_sc_event_target = {
-                    save_scope_value_as = { name = ffpa_sc_event_round value = global_var:ffpa_sc_emergency_round }
-                    trigger_event = ffpa_sc.111
                 }
             }
         }
@@ -89,8 +103,42 @@ ffpa_sc_v2_emergency_tick = {
             }
             ffpa_sc_v2_update_crisis_bar = { CRISIS = hegemony }
         }
+        # .111 already gives the sanctioned target its own response.
+        global_var:ffpa_sc_emergency_target = { save_scope_as = ffpa_sc_respondent }
+        every_country = {
+            limit = { ffpa_sc_member = yes is_ai = no }
+            if = {
+                limit = { global_var:ffpa_sc_last_emergency_result = 1 }
+                if = {
+                    limit = { global_var:ffpa_sc_emergency_kind = 2 }
+                    trigger_event = ffpa_sc.127
+                }
+                else_if = {
+                    limit = { NOT = { this = scope:ffpa_sc_respondent } }
+                    trigger_event = ffpa_sc.123
+                }
+            }
+            else_if = {
+                limit = { global_var:ffpa_sc_emergency_kind = 1 }
+                trigger_event = ffpa_sc.124
+            }
+            else = { trigger_event = ffpa_sc.128 }
+        }
         ffpa_sc_v2_close_emergency = yes
         ffpa_sc_v2_membership_changed = yes
+        # A defiant AI may exit immediately in .111. It must not cancel a
+        # motion already settled, or erase the target before the roll is sent.
+        if = {
+            limit = {
+                global_var:ffpa_sc_last_emergency_kind = 1
+                global_var:ffpa_sc_last_emergency_result = 1
+            }
+            scope:ffpa_sc_respondent ?= {
+                save_scope_as = ffpa_sc_event_target
+                save_scope_value_as = { name = ffpa_sc_event_round value = global_var:ffpa_sc_emergency_round }
+                trigger_event = ffpa_sc.111
+            }
+        }
     }
 }
 
@@ -113,6 +161,15 @@ ffpa_sc_v2_close_emergency = {
 ffpa_sc_v2_cancel_emergency = {
     set_global_variable = { name = ffpa_sc_last_emergency_kind value = global_var:ffpa_sc_emergency_kind }
     set_global_variable = { name = ffpa_sc_last_emergency_result value = 2 }
+    every_country = {
+        limit = { ffpa_sc_member = yes is_ai = no }
+        if = {
+            limit = { exists = global_var:ffpa_sc_emergency_target }
+            global_var:ffpa_sc_emergency_target = { save_scope_as = ffpa_sc_respondent }
+            trigger_event = ffpa_sc.125
+        }
+        else = { trigger_event = ffpa_sc.126 }
+    }
     ffpa_sc_v2_close_emergency = yes
 }
 
@@ -179,6 +236,7 @@ ffpa_sc_v2_tick_sanction = {
                 change_variable = { name = ffpa_sc_sanction_clean_months add = 1 }
                 if = {
                     limit = { var:ffpa_sc_sanction_clean_months >= 6 }
+                    set_variable = { name = ffpa_sc_notice_release value = 1 }
                     set_variable = { name = ffpa_sc_sanction_months value = 0 }
                 }
             }
@@ -189,6 +247,10 @@ ffpa_sc_v2_tick_sanction = {
                     ffpa_sc_v2_sanction_clear = yes
                     ffpa_sc_member = no
                 }
+            }
+            if = {
+                limit = { NOT = { var:ffpa_sc_notice_release ?= 1 } }
+                set_variable = { name = ffpa_sc_notice_release value = 3 }
             }
             ffpa_sc_v2_cancel_target_motion = yes
             ffpa_sc_v2_reset_sanction = yes

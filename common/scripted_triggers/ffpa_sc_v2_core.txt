@@ -1,7 +1,12 @@
 ffpa_sc_v2_qualified = {
     custom_tooltip = {
         text = ffpa_sc_tt_v2_found_eligible
-        hidden_trigger = { ffpa_sc_eligible = yes }
+        hidden_trigger = {
+            ffpa_sc_eligible = yes
+            is_revolutionary = no
+            is_secessionist = no
+            exists = capital
+        }
     }
     has_technology_researched = international_organizations
 }
@@ -42,13 +47,51 @@ ffpa_sc_v2_can_join = {
         scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
     }
     has_global_variable = ffpa_sc_founded
-    ffpa_sc_v2_qualified = yes
+    ffpa_sc_eligible = yes
     NOT = { has_variable = ffpa_sc_membership }
     NOT = { has_variable = ffpa_sc_hegemony_active }
-    var:ffpa_sc_hegemony_months <= 0
+    trigger_if = {
+        limit = { has_variable = ffpa_sc_hegemony_months }
+        var:ffpa_sc_hegemony_months <= 0
+    }
     OR = {
         NOT = { has_variable = ffpa_sc_leave_cooldown_months }
         var:ffpa_sc_leave_cooldown_months ?= 0
+    }
+}
+
+ffpa_sc_v2_is_chair = {
+    exists = global_var:ffpa_sc_chair_country
+    this = global_var:ffpa_sc_chair_country
+    ffpa_sc_member = yes
+}
+
+ffpa_sc_v2_ai_vote_worth_buying = { var:ffpa_sc_diplo_weight >= 16 }
+
+ffpa_sc_v2_council_eligible = {
+    ffpa_sc_member = yes
+    ffpa_sc_v2_qualified = yes
+    ffpa_sc_v2_sanctioned = no
+}
+
+ffpa_sc_v2_invalid_seat = {
+    OR = {
+        AND = {
+            global_var:ffpa_sc_seats_due >= $SLOT$
+            OR = {
+                NOT = { exists = global_var:ffpa_sc_council_$SLOT$ }
+                NOT = {
+                    global_var:ffpa_sc_council_$SLOT$ ?= {
+                        ffpa_sc_v2_council_eligible = yes
+                        has_variable = ffpa_sc_council_member
+                    }
+                }
+            }
+        }
+        AND = {
+            global_var:ffpa_sc_seats_due < $SLOT$
+            has_global_variable = ffpa_sc_council_$SLOT$
+        }
     }
 }
 

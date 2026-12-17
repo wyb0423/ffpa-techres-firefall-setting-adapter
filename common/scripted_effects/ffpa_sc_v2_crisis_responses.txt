@@ -1,0 +1,80 @@
+ffpa_sc_v2_response_guarantee = {
+    add_modifier = { name = ffpa_sc_v2_crisis_guarantees_modifier months = 36 }
+    add_loyalists = { value = medium_radicals pop_type = officers }
+}
+
+ffpa_sc_v2_response_summit = {
+    ffpa_sc_v2_crisis_relations = { CRISIS = hegemony TARGET = loser CHANGE = 15 }
+    add_radicals = { value = small_radicals pop_type = officers }
+}
+
+ffpa_sc_v2_response_concede = {
+    ffpa_sc_v2_crisis_relations = { CRISIS = hegemony TARGET = winner CHANGE = 20 }
+    add_modifier = { name = ffpa_sc_v2_crisis_reconciliation_modifier months = 24 }
+}
+
+ffpa_sc_v2_response_resist = {
+    ffpa_sc_v2_crisis_relations = { CRISIS = hegemony TARGET = winner CHANGE = -15 }
+    add_modifier = { name = ffpa_sc_v2_crisis_guarantees_modifier months = 24 }
+}
+
+ffpa_sc_v2_response_demobilize = {
+    add_treasury = { value = gdp multiply = -0.001 }
+    add_loyalists = { value = medium_radicals strata = lower }
+}
+
+ffpa_sc_v2_response_reserve = {
+    add_loyalists = { value = medium_radicals pop_type = officers }
+    add_radicals = { value = small_radicals strata = lower }
+}
+
+ffpa_sc_v2_response_mediate = {
+    add_treasury = { value = gdp multiply = -0.0005 }
+    ffpa_sc_v2_crisis_relations = { CRISIS = hegemony TARGET = winner CHANGE = 8 }
+    ffpa_sc_v2_crisis_relations = { CRISIS = hegemony TARGET = loser CHANGE = 8 }
+}
+
+ffpa_sc_v2_response_recognize = {
+    ffpa_sc_v2_crisis_relations = { CRISIS = hegemony TARGET = winner CHANGE = 10 }
+    ffpa_sc_v2_crisis_relations = { CRISIS = hegemony TARGET = loser CHANGE = -10 }
+}
+
+ffpa_sc_v2_response_schools = {
+    add_treasury = { value = gdp multiply = -0.001 }
+    add_modifier = { name = ffpa_sc_v2_crisis_reconstruction_modifier months = 36 }
+}
+
+ffpa_sc_v2_response_registry = {
+    add_modifier = { name = ffpa_sc_v2_crisis_registration_modifier months = 36 }
+    add_radicals = { value = small_radicals pop_type = academics }
+}
+
+ffpa_sc_v2_response_honor = {
+    add_treasury = { value = gdp multiply = -0.0015 }
+    add_loyalists = { value = medium_radicals strata = lower }
+}
+
+ffpa_sc_v2_response_appeal = {
+    ffpa_sc_v2_crisis_relations = { CRISIS = migration TARGET = winner CHANGE = -12 }
+    add_modifier = { name = ffpa_sc_v2_crisis_registration_modifier months = 18 }
+}
+
+ffpa_sc_v2_response_extend = {
+    add_modifier = { name = ffpa_sc_v2_crisis_reconstruction_modifier months = 24 }
+    add_loyalists = { value = small_radicals pop_type = academics }
+}
+
+ffpa_sc_v2_response_reassign = {
+    add_loyalists = { value = medium_radicals pop_type = farmers }
+    add_radicals = { value = small_radicals pop_type = laborers }
+}
+
+ffpa_sc_v2_response_transit = {
+    ffpa_sc_v2_crisis_relations = { CRISIS = migration TARGET = winner CHANGE = 8 }
+    add_modifier = { name = ffpa_sc_v2_crisis_expand_modifier months = 12 }
+}
+
+ffpa_sc_v2_response_permits = {
+    add_modifier = { name = ffpa_sc_v2_crisis_registration_modifier months = 12 }
+    add_loyalists = { value = small_radicals pop_type = shopkeepers }
+}

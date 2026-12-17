@@ -380,78 +380,57 @@ ffpa_sc_v2_nominate = {
     }
 }
 
+ffpa_sc_v2_consider_bid = {
+    if = {
+        limit = {
+            ffpa_sc_v2_slot_$N$ = yes
+            global_var:ffpa_sc_bid_weight_$N$ > 0
+            OR = {
+                global_var:ffpa_sc_bid_weight_$N$ > global_var:ffpa_sc_bid_winning_weight
+                AND = {
+                    global_var:ffpa_sc_bid_weight_$N$ = global_var:ffpa_sc_bid_winning_weight
+                    global_var:ffpa_sc_bid_candidate_$N$.prestige > global_var:ffpa_sc_bid_winning_prestige
+                }
+            }
+        }
+        set_global_variable = { name = ffpa_sc_bid_winner value = global_var:ffpa_sc_bid_candidate_$N$ }
+        set_global_variable = { name = ffpa_sc_bid_winning_weight value = global_var:ffpa_sc_bid_weight_$N$ }
+        set_global_variable = { name = ffpa_sc_bid_winning_prestige value = global_var:ffpa_sc_bid_candidate_$N$.prestige }
+    }
+}
+
 ffpa_sc_v2_award_bid = {
-    remove_global_variable = ffpa_sc_winner
-    set_global_variable = { name = ffpa_sc_winning_weight value = 0 }
-    set_global_variable = { name = ffpa_sc_winning_prestige value = -1 }
-    if = {
-        limit = {
-            ffpa_sc_v2_slot_1 = yes
-            global_var:ffpa_sc_bid_weight_1 > 0
-            OR = {
-                global_var:ffpa_sc_bid_weight_1 > global_var:ffpa_sc_winning_weight
-                AND = {
-                    global_var:ffpa_sc_bid_weight_1 = global_var:ffpa_sc_winning_weight
-                    global_var:ffpa_sc_bid_candidate_1.prestige > global_var:ffpa_sc_winning_prestige
-                }
-            }
-        }
-        set_global_variable = { name = ffpa_sc_winner value = global_var:ffpa_sc_bid_candidate_1 }
-        set_global_variable = { name = ffpa_sc_winning_weight value = global_var:ffpa_sc_bid_weight_1 }
-        set_global_variable = { name = ffpa_sc_winning_prestige value = global_var:ffpa_sc_bid_candidate_1.prestige }
-    }
-    if = {
-        limit = {
-            ffpa_sc_v2_slot_2 = yes
-            global_var:ffpa_sc_bid_weight_2 > 0
-            OR = {
-                global_var:ffpa_sc_bid_weight_2 > global_var:ffpa_sc_winning_weight
-                AND = {
-                    global_var:ffpa_sc_bid_weight_2 = global_var:ffpa_sc_winning_weight
-                    global_var:ffpa_sc_bid_candidate_2.prestige > global_var:ffpa_sc_winning_prestige
-                }
-            }
-        }
-        set_global_variable = { name = ffpa_sc_winner value = global_var:ffpa_sc_bid_candidate_2 }
-        set_global_variable = { name = ffpa_sc_winning_weight value = global_var:ffpa_sc_bid_weight_2 }
-        set_global_variable = { name = ffpa_sc_winning_prestige value = global_var:ffpa_sc_bid_candidate_2.prestige }
-    }
-    if = {
-        limit = {
-            ffpa_sc_v2_slot_3 = yes
-            global_var:ffpa_sc_bid_weight_3 > 0
-            OR = {
-                global_var:ffpa_sc_bid_weight_3 > global_var:ffpa_sc_winning_weight
-                AND = {
-                    global_var:ffpa_sc_bid_weight_3 = global_var:ffpa_sc_winning_weight
-                    global_var:ffpa_sc_bid_candidate_3.prestige > global_var:ffpa_sc_winning_prestige
-                }
-            }
-        }
-        set_global_variable = { name = ffpa_sc_winner value = global_var:ffpa_sc_bid_candidate_3 }
-        set_global_variable = { name = ffpa_sc_winning_weight value = global_var:ffpa_sc_bid_weight_3 }
-        set_global_variable = { name = ffpa_sc_winning_prestige value = global_var:ffpa_sc_bid_candidate_3.prestige }
-    }
-    global_var:ffpa_sc_winner ?= {
+    remove_global_variable = ffpa_sc_bid_winner
+    set_global_variable = { name = ffpa_sc_bid_winning_weight value = 0 }
+    set_global_variable = { name = ffpa_sc_bid_winning_prestige value = -1 }
+    ffpa_sc_v2_consider_bid = { N = 1 }
+    ffpa_sc_v2_consider_bid = { N = 2 }
+    ffpa_sc_v2_consider_bid = { N = 3 }
+    global_var:ffpa_sc_bid_winner ?= {
         if = {
-            limit = { global_var:ffpa_sc_regular_hq = 1 }
+            limit = { has_variable = ffpa_sc_bid_concession }
+            add_modifier = { name = ffpa_sc_v2_bid_concession_modifier months = 24 }
+        }
+        if = {
+            limit = { global_var:ffpa_sc_bid_hq = 1 }
             ffpa_sc_v2_build_hq = { HQ = 1 K = recon_bank }
         }
         else_if = {
-            limit = { global_var:ffpa_sc_regular_hq = 2 }
+            limit = { global_var:ffpa_sc_bid_hq = 2 }
             ffpa_sc_v2_build_hq = { HQ = 2 K = academy }
         }
         else_if = {
-            limit = { global_var:ffpa_sc_regular_hq = 3 }
+            limit = { global_var:ffpa_sc_bid_hq = 3 }
             ffpa_sc_v2_build_hq = { HQ = 3 K = health }
         }
         else_if = {
-            limit = { global_var:ffpa_sc_regular_hq = 4 }
+            limit = { global_var:ffpa_sc_bid_hq = 4 }
             ffpa_sc_v2_build_hq = { HQ = 4 K = maritime }
         }
-        set_global_variable = { name = ffpa_sc_last_regular_result value = 1 }
     }
-    remove_global_variable = ffpa_sc_winner
+    remove_global_variable = ffpa_sc_bid_winner
+    remove_global_variable = ffpa_sc_bid_winning_weight
+    remove_global_variable = ffpa_sc_bid_winning_prestige
 }
 
 ffpa_sc_v2_build_hq = {
@@ -468,7 +447,7 @@ ffpa_sc_v2_build_hq = {
         limit = { var:ffpa_sc_hq_kind = 1 }
         ffpa_sc_v2_prepare_bank = yes
     }
-    set_variable = { name = ffpa_sc_hq_awarded_round value = global_var:ffpa_sc_regular_round }
+    set_variable = { name = ffpa_sc_hq_awarded_round value = global_var:ffpa_sc_bid_round }
     set_variable = { name = ffpa_sc_hq_construction_months value = 24 }
     remove_variable = ffpa_sc_hq_opening_handled
     if = {
@@ -497,26 +476,9 @@ ffpa_sc_v2_build_hq = {
     }
     ffpa_sc_v2_read_pm_$K$ = yes
     save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
-    save_scope_value_as = { name = ffpa_sc_event_round value = global_var:ffpa_sc_regular_round }
+    save_scope_value_as = { name = ffpa_sc_event_round value = global_var:ffpa_sc_bid_round }
     save_scope_value_as = { name = ffpa_sc_event_hq value = $HQ$ }
     trigger_event = ffpa_sc.109
-}
-
-ffpa_sc_v2_bid_commit = {
-    if = {
-        limit = { ffpa_sc_v2_can_bid_commit = { MODE = $MODE$ } }
-        set_variable = { name = ffpa_sc_bid_committed_round value = global_var:ffpa_sc_regular_round }
-        if = {
-            limit = { ffpa_sc_v2_const_1 = $MODE$ }
-            add_treasury = { value = gdp multiply = -0.001 }
-            add_modifier = { name = ffpa_sc_v2_bid_campaign_modifier months = 6 }
-        }
-        if = {
-            limit = { ffpa_sc_v2_const_2 = $MODE$ }
-            add_modifier = { name = ffpa_sc_v2_bid_diplomacy_modifier months = 6 }
-        }
-        ffpa_sc_v2_ai_vote_regular = yes
-    }
 }
 
 ffpa_sc_v2_hq_choice = {
@@ -541,39 +503,5 @@ ffpa_sc_v2_hq_choice = {
             add_modifier = { name = ffpa_sc_v2_hq_relief_modifier months = 24 }
         }
         else = { ffpa_sc_v2_relinquish_hq = yes }
-    }
-}
-
-ffpa_sc_v2_refresh_candidates = {
-    if = {
-        limit = {
-            has_global_variable = ffpa_sc_ballot_open
-            global_var:ffpa_sc_regular_hq > 0
-        }
-        set_global_variable = { name = ffpa_sc_bid_candidate_count value = 0 }
-        if = {
-            limit = { ffpa_sc_v2_slot_1 = yes }
-            change_global_variable = { name = ffpa_sc_bid_candidate_count add = 1 }
-        }
-        else = {
-            global_var:ffpa_sc_bid_candidate_1 ?= { set_variable = { name = ffpa_sc_hq_bid_rank value = 0 } }
-            remove_global_variable = ffpa_sc_bid_candidate_1
-        }
-        if = {
-            limit = { ffpa_sc_v2_slot_2 = yes }
-            change_global_variable = { name = ffpa_sc_bid_candidate_count add = 1 }
-        }
-        else = {
-            global_var:ffpa_sc_bid_candidate_2 ?= { set_variable = { name = ffpa_sc_hq_bid_rank value = 0 } }
-            remove_global_variable = ffpa_sc_bid_candidate_2
-        }
-        if = {
-            limit = { ffpa_sc_v2_slot_3 = yes }
-            change_global_variable = { name = ffpa_sc_bid_candidate_count add = 1 }
-        }
-        else = {
-            global_var:ffpa_sc_bid_candidate_3 ?= { set_variable = { name = ffpa_sc_hq_bid_rank value = 0 } }
-            remove_global_variable = ffpa_sc_bid_candidate_3
-        }
     }
 }

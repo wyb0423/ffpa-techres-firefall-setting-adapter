@@ -1,0 +1,381 @@
+# Country scope. Snapshots survive a reload and never advance any of the clocks.
+ffpa_sc_v2_notify = {
+    hidden_effect = {
+        if = {
+            limit = { is_ai = no }
+            post_notification = ffpa_sc_$KIND$
+        }
+    }
+}
+
+# Call before assigning membership on founding and accession. This distinguishes
+# a new accession from first observation of an existing member on load.
+ffpa_sc_v2_prepare_join = {
+    hidden_effect = {
+        if = {
+            limit = { is_ai = no }
+            set_variable = ffpa_sc_notice_ready
+        }
+    }
+}
+
+ffpa_sc_v2_notify_changes = {
+    hidden_effect = {
+        if = {
+            limit = { is_ai = no }
+            if = {
+                limit = { ffpa_sc_member = yes }
+                if = {
+                    limit = {
+                        has_variable = ffpa_sc_notice_ready
+                        NOT = { has_variable = ffpa_sc_notice_member }
+                    }
+                    ffpa_sc_v2_notify = { KIND = member_joined }
+                    set_variable = ffpa_sc_notice_accession
+                }
+                if = {
+                    limit = { has_variable = ffpa_sc_notice_member }
+                    ffpa_sc_v2_crossing = { LINE = 70 }
+                    ffpa_sc_v2_crossing = { LINE = 35 }
+                    ffpa_sc_v2_crossing = { LINE = 15 }
+                }
+                set_variable = { name = ffpa_sc_notice_score value = global_var:ffpa_sc_credibility }
+                ffpa_sc_v2_notice_offices = yes
+                ffpa_sc_v2_notice_sanction = yes
+                ffpa_sc_v2_notice_charters = yes
+                ffpa_sc_v2_notice_host = { K = recon_bank }
+                ffpa_sc_v2_notice_host = { K = academy }
+                ffpa_sc_v2_notice_host = { K = health }
+                ffpa_sc_v2_notice_host = { K = maritime }
+                ffpa_sc_v2_notice_services = yes
+                set_variable = ffpa_sc_notice_member
+                remove_variable = ffpa_sc_notice_accession
+            }
+            else_if = {
+                limit = { has_variable = ffpa_sc_notice_member }
+                if = {
+                    limit = { NOT = { has_global_variable = ffpa_sc_founded } }
+                    ffpa_sc_v2_notify = { KIND = dissolved }
+                }
+                else_if = {
+                    limit = { has_variable = ffpa_sc_leave_cooldown_months var:ffpa_sc_leave_cooldown_months > 0 }
+                    ffpa_sc_v2_notify = { KIND = withdrew }
+                }
+                else = { ffpa_sc_v2_notify = { KIND = disqualified } }
+                if = {
+                    limit = { has_variable = ffpa_sc_notice_sanction }
+                    ffpa_sc_v2_notify = { KIND = sanction_exit }
+                }
+                if = {
+                    limit = { has_variable = ffpa_sc_notice_chair }
+                    ffpa_sc_v2_notify = { KIND = chair_lost }
+                }
+                if = {
+                    limit = { has_variable = ffpa_sc_notice_council }
+                    ffpa_sc_v2_notify = { KIND = council_lost }
+                }
+                remove_variable = ffpa_sc_notice_market
+                remove_variable = ffpa_sc_notice_welfare
+                remove_variable = ffpa_sc_notice_migration
+                remove_variable = ffpa_sc_notice_security
+                remove_variable = ffpa_sc_notice_member
+                remove_variable = ffpa_sc_notice_chair
+                remove_variable = ffpa_sc_notice_president
+                remove_variable = ffpa_sc_notice_council
+                remove_variable = ffpa_sc_notice_sanction
+                remove_variable = ffpa_sc_notice_enforcement
+                remove_variable = ffpa_sc_notice_recon_bank_host
+                remove_variable = ffpa_sc_notice_academy_host
+                remove_variable = ffpa_sc_notice_health_host
+                remove_variable = ffpa_sc_notice_maritime_host
+            }
+            ffpa_sc_v2_notice_finance = yes
+            set_variable = ffpa_sc_notice_ready
+        }
+        remove_variable = ffpa_sc_notice_release
+    }
+}
+
+ffpa_sc_v2_crossing = {
+    if = {
+        limit = { var:ffpa_sc_notice_score < $LINE$ global_var:ffpa_sc_credibility >= $LINE$ }
+        ffpa_sc_v2_notify = { KIND = up_$LINE$ }
+    }
+    else_if = {
+        limit = { var:ffpa_sc_notice_score >= $LINE$ global_var:ffpa_sc_credibility < $LINE$ }
+        ffpa_sc_v2_notify = { KIND = down_$LINE$ }
+    }
+}
+
+ffpa_sc_v2_notice_offices = {
+    if = {
+        limit = { has_variable = ffpa_sc_council_member }
+        if = {
+            limit = {
+                has_variable = ffpa_sc_notice_ready
+                NOT = { has_variable = ffpa_sc_notice_council }
+            }
+            ffpa_sc_v2_notify = { KIND = council_seated }
+        }
+        set_variable = ffpa_sc_notice_council
+    }
+    else_if = {
+        limit = { has_variable = ffpa_sc_notice_council }
+        ffpa_sc_v2_notify = { KIND = council_lost }
+        remove_variable = ffpa_sc_notice_council
+    }
+    if = {
+        limit = { ffpa_sc_v2_is_chair = yes }
+        if = {
+            limit = {
+                has_variable = ffpa_sc_notice_ready
+                NOT = { has_variable = ffpa_sc_notice_chair }
+            }
+            ffpa_sc_v2_notify = { KIND = chair_seated }
+        }
+        set_variable = ffpa_sc_notice_chair
+    }
+    else_if = {
+        limit = { has_variable = ffpa_sc_notice_chair }
+        ffpa_sc_v2_notify = { KIND = chair_lost }
+        remove_variable = ffpa_sc_notice_chair
+    }
+    if = {
+        limit = { exists = global_var:ffpa_sc_chair_country }
+        if = {
+            limit = {
+                has_variable = ffpa_sc_notice_member
+                ffpa_sc_v2_is_chair = no
+                NOT = { var:ffpa_sc_notice_president ?= global_var:ffpa_sc_chair_country }
+            }
+            global_var:ffpa_sc_chair_country = { save_scope_as = ffpa_sc_next_chair }
+            ffpa_sc_v2_notify = { KIND = chair_changed }
+        }
+        set_variable = { name = ffpa_sc_notice_president value = global_var:ffpa_sc_chair_country }
+    }
+    else_if = {
+        limit = { has_variable = ffpa_sc_notice_president }
+        if = {
+            limit = { NOT = { var:ffpa_sc_notice_president ?= this } }
+            ffpa_sc_v2_notify = { KIND = chair_vacant }
+        }
+        remove_variable = ffpa_sc_notice_president
+    }
+}
+
+# Read the previous host before clearing a vacancy. Never dereference a
+# dissolved country. A transfer within one refresh produces a single report.
+ffpa_sc_v2_notice_host = {
+    if = {
+        limit = { exists = global_var:ffpa_sc_hq_$K$_host }
+        if = {
+            limit = {
+                has_variable = ffpa_sc_notice_member
+                NOT = { var:ffpa_sc_notice_$K$_host ?= global_var:ffpa_sc_hq_$K$_host }
+            }
+            global_var:ffpa_sc_hq_$K$_host = { save_scope_as = ffpa_sc_new_host }
+            if = {
+                limit = { exists = var:ffpa_sc_notice_$K$_host }
+                var:ffpa_sc_notice_$K$_host = { save_scope_as = ffpa_sc_old_host }
+                ffpa_sc_v2_notify = { KIND = $K$_transfer }
+            }
+            else = { ffpa_sc_v2_notify = { KIND = $K$_opened } }
+        }
+        set_variable = { name = ffpa_sc_notice_$K$_host value = global_var:ffpa_sc_hq_$K$_host }
+    }
+    else_if = {
+        limit = { has_variable = ffpa_sc_notice_$K$_host }
+        if = {
+            limit = { exists = var:ffpa_sc_notice_$K$_host }
+            var:ffpa_sc_notice_$K$_host = { save_scope_as = ffpa_sc_old_host }
+            ffpa_sc_v2_notify = { KIND = $K$_lost }
+        }
+        else = { ffpa_sc_v2_notify = { KIND = $K$_vacant } }
+        remove_variable = ffpa_sc_notice_$K$_host
+    }
+}
+
+ffpa_sc_v2_notice_charters = {
+    ffpa_sc_v2_notice_axis = { AXIS = market }
+    ffpa_sc_v2_notice_axis = { AXIS = welfare }
+    ffpa_sc_v2_notice_axis = { AXIS = migration }
+    ffpa_sc_v2_notice_axis = { AXIS = security }
+}
+
+ffpa_sc_v2_notice_axis = {
+    if = {
+        limit = {
+            OR = {
+                AND = {
+                    has_variable = ffpa_sc_notice_accession
+                    var:ffpa_sc_charter_$AXIS$_status != 0
+                }
+                AND = {
+                    has_variable = ffpa_sc_notice_member
+                    NOT = { var:ffpa_sc_notice_$AXIS$ ?= var:ffpa_sc_charter_$AXIS$_status }
+                }
+            }
+        }
+        if = {
+            limit = { var:ffpa_sc_charter_$AXIS$_status = 1 }
+            ffpa_sc_v2_notify = { KIND = $AXIS$_aligned }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_charter_$AXIS$_status = -1 }
+            ffpa_sc_v2_notify = { KIND = $AXIS$_opposed }
+        }
+        else_if = {
+            limit = { var:ffpa_sc_charter_$AXIS$_status = 2 }
+            ffpa_sc_v2_notice_waiver = yes
+        }
+        else_if = {
+            limit = { var:ffpa_sc_notice_$AXIS$ ?= 1 }
+            ffpa_sc_v2_notify = { KIND = $AXIS$_lost }
+        }
+        else = { ffpa_sc_v2_notify = { KIND = $AXIS$_clear } }
+    }
+    set_variable = { name = ffpa_sc_notice_$AXIS$ value = var:ffpa_sc_charter_$AXIS$_status }
+}
+
+# Security is never a waiver. Match the current bill to the law axis.
+ffpa_sc_v2_notice_waiver = {
+    if = {
+        limit = { var:ffpa_sc_charter_market_status = 2 NOT = { var:ffpa_sc_notice_market ?= 2 } }
+        ffpa_sc_v2_notify = { KIND = market_waived }
+    }
+    else_if = {
+        limit = { var:ffpa_sc_charter_welfare_status = 2 NOT = { var:ffpa_sc_notice_welfare ?= 2 } }
+        ffpa_sc_v2_notify = { KIND = welfare_waived }
+    }
+    else_if = {
+        limit = { var:ffpa_sc_charter_migration_status = 2 NOT = { var:ffpa_sc_notice_migration ?= 2 } }
+        ffpa_sc_v2_notify = { KIND = migration_waived }
+    }
+}
+
+ffpa_sc_v2_notice_sanction = {
+    if = {
+        limit = { ffpa_sc_v2_member_sanctioned = yes }
+        if = {
+            limit = { has_variable = ffpa_sc_severe_sanction }
+            if = {
+                limit = { has_variable = ffpa_sc_notice_member NOT = { var:ffpa_sc_notice_sanction ?= 2 } }
+                ffpa_sc_v2_notify = { KIND = containment }
+            }
+            set_variable = { name = ffpa_sc_notice_sanction value = 2 }
+        }
+        else = {
+            if = {
+                limit = { has_variable = ffpa_sc_notice_member NOT = { has_variable = ffpa_sc_notice_sanction } }
+                ffpa_sc_v2_notify = { KIND = sanctioned }
+            }
+            set_variable = { name = ffpa_sc_notice_sanction value = 1 }
+        }
+        if = {
+            limit = {
+                has_variable = ffpa_sc_notice_member
+                has_variable = ffpa_sc_notice_enforcement
+                NOT = { var:ffpa_sc_notice_enforcement ?= global_var:ffpa_sc_hq_maritime_pm }
+                OR = { var:ffpa_sc_notice_enforcement ?= 3 global_var:ffpa_sc_hq_maritime_pm = 3 }
+                global_var:ffpa_sc_credibility_tier > 0
+            }
+            ffpa_sc_v2_notify = { KIND = enforcement }
+        }
+        set_variable = { name = ffpa_sc_notice_enforcement value = global_var:ffpa_sc_hq_maritime_pm }
+    }
+    else = {
+        if = {
+            limit = { has_variable = ffpa_sc_notice_sanction }
+            if = {
+                limit = { var:ffpa_sc_notice_release ?= 1 }
+                ffpa_sc_v2_notify = { KIND = clean_release }
+            }
+            else_if = {
+                limit = { var:ffpa_sc_notice_release ?= 2 }
+                ffpa_sc_v2_notify = { KIND = voted_release }
+            }
+            else_if = {
+                limit = { var:ffpa_sc_notice_release ?= 3 }
+                ffpa_sc_v2_notify = { KIND = expired }
+            }
+            else = { ffpa_sc_v2_notify = { KIND = crisis_release } }
+        }
+        remove_variable = ffpa_sc_notice_sanction
+        remove_variable = ffpa_sc_notice_enforcement
+    }
+}
+
+# Service durations are engine modifiers. The cooldown is a different clock.
+ffpa_sc_v2_notice_services = {
+    ffpa_sc_v2_service_clock = { K = bank }
+    ffpa_sc_v2_service_clock = { K = academy }
+    ffpa_sc_v2_service_clock = { K = health }
+    ffpa_sc_v2_service_clock = { K = maritime }
+    ffpa_sc_v2_service_term = { ID = certify_production }
+    ffpa_sc_v2_service_term = { ID = certify_society }
+    ffpa_sc_v2_service_term = { ID = certify_military }
+    ffpa_sc_v2_service_term = { ID = recovery }
+    ffpa_sc_v2_service_term = { ID = escort }
+}
+
+ffpa_sc_v2_service_clock = {
+    if = {
+        limit = { var:ffpa_sc_$K$_action_cooldown > 0 }
+        set_variable = ffpa_sc_notice_$K$_cooling
+    }
+    else_if = {
+        limit = { has_variable = ffpa_sc_notice_$K$_cooling }
+        if = {
+            limit = { has_variable = ffpa_sc_notice_member }
+            ffpa_sc_v2_notify = { KIND = $K$_ready }
+        }
+        remove_variable = ffpa_sc_notice_$K$_cooling
+    }
+}
+
+ffpa_sc_v2_service_term = {
+    if = {
+        limit = { has_modifier = ffpa_sc_v2_$ID$_modifier }
+        if = {
+            limit = {
+                has_variable = ffpa_sc_notice_member
+                NOT = { has_variable = ffpa_sc_notice_$ID$ }
+            }
+            ffpa_sc_v2_notify = { KIND = $ID$_begun }
+        }
+        set_variable = ffpa_sc_notice_$ID$
+    }
+    else_if = {
+        limit = { has_variable = ffpa_sc_notice_$ID$ }
+        if = {
+            limit = { has_variable = ffpa_sc_notice_member }
+            ffpa_sc_v2_notify = { KIND = $ID$_ended }
+        }
+        remove_variable = ffpa_sc_notice_$ID$
+    }
+}
+
+# Loans outlive both the institution and membership. Compare the signed
+# ledger only after all six tranches have been reconciled.
+ffpa_sc_v2_notice_finance = {
+    hidden_effect = {
+        if = {
+            limit = { is_ai = no has_variable = ffpa_sc_lender }
+            if = {
+                limit = {
+                    has_variable = ffpa_sc_notice_income
+                    OR = {
+                        var:ffpa_sc_notice_income != ffpa_sc_v2_weekly_receipts
+                        NOT = { var:ffpa_sc_notice_contracts ?= ffpa_sc_v2_contract_count }
+                    }
+                }
+                save_scope_value_as = { name = ffpa_sc_old_income value = var:ffpa_sc_notice_income }
+                save_scope_value_as = { name = ffpa_sc_income value = ffpa_sc_v2_weekly_receipts }
+                save_scope_value_as = { name = ffpa_sc_contracts value = ffpa_sc_v2_contract_count }
+                ffpa_sc_v2_notify = { KIND = interest }
+            }
+            set_variable = { name = ffpa_sc_notice_income value = ffpa_sc_v2_weekly_receipts }
+            set_variable = { name = ffpa_sc_notice_contracts value = ffpa_sc_v2_contract_count }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+namespace = ffpa_sc
+
+# The ballot journal is the sole interactive voting surface for this track.
+ffpa_sc.140 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.140.t
+    desc = ffpa_sc.140.d
+    flavor = ffpa_sc.140.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    option = {
+        name = ffpa_sc.140.a
+        default_option = yes
+    }
+}

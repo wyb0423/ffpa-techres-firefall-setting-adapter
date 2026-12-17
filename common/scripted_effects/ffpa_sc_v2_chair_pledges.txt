@@ -1,0 +1,59 @@
+# One seller list per election. Lifetime purchase cap for AI is not refunded on exit.
+ffpa_sc_v2_register_chair_pledge = {
+    if = {
+        limit = {
+            $ROUND$ ?= global_var:ffpa_sc_chair_round
+            ffpa_sc_v2_chair_can_pledge = { BUYER = $BUYER$ }
+        }
+        add_to_variable_list = { name = ffpa_sc_chair_buyers target = $BUYER$ }
+        $BUYER$ = { change_variable = { name = ffpa_sc_chair_purchases add = 1 } }
+        ffpa_sc_v2_tally_chair = yes
+    }
+}
+
+ffpa_sc_v2_unregister_chair_pledge = {
+    if = {
+        limit = {
+            $ROUND$ ?= global_var:ffpa_sc_chair_round
+            has_global_variable = ffpa_sc_chair_ballot_open
+            is_target_in_variable_list = { name = ffpa_sc_chair_buyers target = $BUYER$ }
+        }
+        remove_list_variable = { name = ffpa_sc_chair_buyers target = $BUYER$ }
+        ffpa_sc_v2_tally_chair = yes
+    }
+}
+
+# Verify source and target, including when a treaty lapses without on_withdrawal.
+ffpa_sc_v2_verify_chair_articles = {
+    every_country = {
+        limit = { ffpa_sc_v2_chair_voter = yes has_variable_list = ffpa_sc_chair_buyers }
+        save_scope_as = ffpa_sc_chair_seller
+        clear_variable_list = ffpa_sc_chair_expired
+        every_in_list = {
+            variable = ffpa_sc_chair_buyers
+            limit = {
+                save_temporary_scope_as = ffpa_sc_chair_buyer
+                OR = {
+                    ffpa_sc_v2_chair_candidate = no
+                    NOT = {
+                        any_scope_treaty = {
+                            binds = scope:ffpa_sc_chair_seller
+                            any_scope_article = {
+                                has_type = ffpa_sc_pledge_chair
+                                input_quantity ?= global_var:ffpa_sc_chair_round
+                                source_country = scope:ffpa_sc_chair_seller
+                                target_country = scope:ffpa_sc_chair_buyer
+                            }
+                        }
+                    }
+                }
+            }
+            scope:ffpa_sc_chair_seller = { add_to_variable_list = { name = ffpa_sc_chair_expired target = prev } }
+        }
+        every_in_list = {
+            variable = ffpa_sc_chair_expired
+            scope:ffpa_sc_chair_seller = { remove_list_variable = { name = ffpa_sc_chair_buyers target = prev } }
+        }
+        clear_variable_list = ffpa_sc_chair_expired
+    }
+}

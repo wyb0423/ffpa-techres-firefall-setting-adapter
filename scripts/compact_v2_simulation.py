@@ -27,11 +27,15 @@ class World:
         self.facts = defaultdict(dict)
         self.mods = defaultdict(dict)
         self.lists = defaultdict(set)
+        self.global_lists = defaultdict(list)
+        self.involved = defaultdict(set)
         self.buildings = defaultdict(set)
         self.countries = []
         self.states = []
         self.callbacks = set()
         self.events = []
+        self.notifications = []
+        self.prev = None
         self.calls = []
         self.scopes = {}
         self.date = 1
@@ -62,11 +66,13 @@ class World:
             target = self.scopes[value[len('"relations(scope:'):-2]]
             return self.facts[country]["relations"][target]
         if value == "this": return country
+        if value == "prev": return self.facts[country].get("prev", self.prev)
         if value.startswith("je:"): return value[3:]
         if value == "game_date": return self.date
         if value.startswith("global_var:"): return self.g.get(value[11:], 0)
         if value.startswith("var:"): return self.vars[country].get(value[4:], 0)
         if value.startswith("scope:"): return self.scopes.get(value[6:], 0)
+        if value == "input_quantity": return self.facts[country].get(value, 0)
         if value in self.facts[country]: return self.facts[country][value]
         if value in definitions("script_values"): return self.number(body("script_values", value), country)
         if value in self.countries or value.startswith(("law_type:", "rank_value:")): return value
@@ -98,9 +104,13 @@ class World:
         if k == "binds": return self.number(v, c) in self.facts[c]["parties"]
         if k == "always": return v == "yes"
         if k == "exists": return self.exists(v, c)
+        if k == "has_variable_list": return bool(self.lists[c, v])
         if k == "has_variable": return v in self.vars[c]
         if k == "has_global_variable": return v in self.g
         if k == "has_modifier": return v in self.mods[c]
+        if k == "is_involved_in_journal_entry": return c in self.involved[v]
+        if k == "is_target_in_global_variable_list":
+            return child(n, "target").value in self.global_lists[child(n, "name").value]
         if k in ("has_journal_entry", "has_inactive_journal_entry") and k not in self.facts[c]:
             return v in self.facts[c].get("journals" if k == "has_journal_entry" else "inactive", ())
         if k == "has_building": return v in self.buildings[c]
@@ -158,6 +168,8 @@ class World:
             elif k == "remove_modifier": self.mods[c].pop(v, None)
             elif k == "hidden_effect": self.execute(v, c)
             elif k == "custom_tooltip": continue
+            elif k == "set_bar_progress":
+                self.vars[c][fields["name"]] = self.number(fields["value"], c)
             elif k == "add_journal_entry":
                 journal = fields["type"]
                 active = self.facts[c].setdefault("journals", set())
@@ -171,10 +183,29 @@ class World:
             elif k == "add_treasury": self.vars[c]["cash"] = self.vars[c].get("cash", 0) + self.number(v, c)
             elif k == "save_scope_as": self.scopes[v] = c
             elif k == "save_scope_value_as": self.scopes[fields["name"]] = self.number(fields["value"], c)
-            elif k == "trigger_event": self.events.append((v, c))
+            elif k == "trigger_event": self.events.append((fields.get("id", v), c))
+            elif k in ("add_involved_country", "remove_involved_country"):
+                actor = self.number(v, c)
+                assert actor in self.countries and c in definitions("journal_entries"), (k, c, actor)
+                if k == "add_involved_country":
+                    assert actor not in self.involved[c], ("duplicate addition", c, actor)
+                    self.involved[c].add(actor)
+                else:
+                    self.involved[c].remove(actor)
             elif k == "create_building": self.buildings[c].add(fields["building"])
             elif k == "remove_building": self.buildings[c].remove(v)
+            elif k == "post_notification":
+                assert v in definitions("messages") and not self.facts[c]["is_ai"]
+                self.notifications.append((v, c))
+            elif k == "every_in_list":
+                members = tuple(self.lists[c, fields["variable"]])
+                for actor in members:
+                    if self.test(fields.get("limit", []), actor):
+                        self.execute([x for x in v if x.key not in ("limit", "variable")], actor)
             elif k == "clear_variable_list": self.lists[c, v].clear()
+            elif k == "clear_global_variable_list": self.global_lists[v].clear()
+            elif k == "add_to_global_variable_list":
+                self.global_lists[fields["name"]].append(self.number(fields["target"], c))
             elif k in ("add_to_variable_list", "remove_list_variable"):
                 members = self.lists[c, fields["name"]]
                 target = self.number(fields["target"], c)
@@ -195,9 +226,14 @@ class World:
                     self.execute([x for x in v if x.key != "chance"], c)
             elif k == "every_interest_group":
                 for group in self.facts[c]["interest_groups"]: self.execute(v, group)
+            elif k == "every_scope_state":
+                for state in self.facts[c]["states"]: self.execute(v, state)
             elif k == "add_contextless_journal_entry": self.events.append(("JE", v))
             elif k in definitions("scripted_effects"): self.run(k, c, **fields)
             elif k in self.countries or k == "capital" or k.startswith(("var:", "global_var:", "scope:")):
                 if n.op != "?=" or self.exists(k, c):
-                    self.execute(v, self.number(k, c))
+                    target = self.number(k, c)
+                    previous, self.prev = self.prev, c
+                    self.execute(v, target)
+                    self.prev = previous
             else: raise ValueError(("unsupported effect", k, c))

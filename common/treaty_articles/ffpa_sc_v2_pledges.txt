@@ -4,6 +4,9 @@ ffpa_sc_pledge_support = {
     maintenance_paid_by = target_country
     usage_limit = once_per_side
     icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_support.dds"
+    required_inputs = { quantity }
+    quantity_min_value = { value = ffpa_sc_v2_regular_serial }
+    quantity_max_value = { value = ffpa_sc_v2_regular_serial }
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_pledge
@@ -26,6 +29,10 @@ ffpa_sc_pledge_support = {
             custom_tooltip = {
                 text = ffpa_sc_tt_v2_pledge_maintenance
                 hidden_trigger = {
+                    trigger_if = {
+                        limit = { exists = scope:article.input_quantity }
+                        scope:article.input_quantity = global_var:ffpa_sc_regular_round
+                    }
                     ffpa_sc_v2_pledge_window_regular_support = yes
                     scope:source_country = {
                         ffpa_sc_member = yes
@@ -49,17 +56,18 @@ ffpa_sc_pledge_support = {
     }
     on_entry_into_force = {
         scope:article_options.source_country = {
-            ffpa_sc_v2_register_pledge = { TRACK = regular CHOICE = support BUYER = scope:article_options.target_country }
+            ffpa_sc_v2_register_pledge = { TRACK = regular CHOICE = support BUYER = scope:article_options.target_country ROUND = scope:article_options.input_quantity }
         }
     }
     on_withdrawal = {
         scope:article.source_country = {
-            ffpa_sc_v2_unregister_pledge = { TRACK = regular CHOICE = support BUYER = scope:article.target_country }
+            ffpa_sc_v2_unregister_pledge = { TRACK = regular CHOICE = support BUYER = scope:article.target_country ROUND = scope:article.input_quantity }
         }
     }
     ai = {
         treaty_categories = { other }
         article_ai_usage = { request }
+        quantity_input_value = { value = ffpa_sc_v2_regular_serial }
         evaluation_chance = {
             value = 0
             if = {
@@ -88,6 +96,9 @@ ffpa_sc_pledge_against = {
     maintenance_paid_by = target_country
     usage_limit = once_per_side
     icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_against.dds"
+    required_inputs = { quantity }
+    quantity_min_value = { value = ffpa_sc_v2_regular_serial }
+    quantity_max_value = { value = ffpa_sc_v2_regular_serial }
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_pledge
@@ -110,6 +121,10 @@ ffpa_sc_pledge_against = {
             custom_tooltip = {
                 text = ffpa_sc_tt_v2_pledge_maintenance
                 hidden_trigger = {
+                    trigger_if = {
+                        limit = { exists = scope:article.input_quantity }
+                        scope:article.input_quantity = global_var:ffpa_sc_regular_round
+                    }
                     ffpa_sc_v2_pledge_window_regular_against = yes
                     scope:source_country = {
                         ffpa_sc_member = yes
@@ -133,17 +148,18 @@ ffpa_sc_pledge_against = {
     }
     on_entry_into_force = {
         scope:article_options.source_country = {
-            ffpa_sc_v2_register_pledge = { TRACK = regular CHOICE = against BUYER = scope:article_options.target_country }
+            ffpa_sc_v2_register_pledge = { TRACK = regular CHOICE = against BUYER = scope:article_options.target_country ROUND = scope:article_options.input_quantity }
         }
     }
     on_withdrawal = {
         scope:article.source_country = {
-            ffpa_sc_v2_unregister_pledge = { TRACK = regular CHOICE = against BUYER = scope:article.target_country }
+            ffpa_sc_v2_unregister_pledge = { TRACK = regular CHOICE = against BUYER = scope:article.target_country ROUND = scope:article.input_quantity }
         }
     }
     ai = {
         treaty_categories = { other }
         article_ai_usage = { request }
+        quantity_input_value = { value = ffpa_sc_v2_regular_serial }
         evaluation_chance = {
             value = 0
             if = {
@@ -172,46 +188,37 @@ ffpa_sc_pledge_bid = {
     maintenance_paid_by = target_country
     usage_limit = once_per_side
     icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_support.dds"
+    # Lock the only allowed quantity to the ballot serial, including in draft
+    # and withdrawal callbacks. It never denotes a number of votes.
+    required_inputs = { quantity }
+    quantity_min_value = { value = ffpa_sc_v2_bid_serial }
+    quantity_max_value = { value = ffpa_sc_v2_bid_serial }
     visible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_pledge
-            hidden_trigger = {
-                ffpa_sc_v2_pledge_window_regular_bid = yes
-                ffpa_sc_member = yes
-                has_variable = ffpa_sc_regular_eligible
-                var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
-            }
+            text = ffpa_sc_tt_v2_bid_seller
+            hidden_trigger = { ffpa_sc_v2_bid_voter = yes }
         }
     }
     possible = {
         custom_tooltip = {
-            text = ffpa_sc_tt_v2_pledge
-            hidden_trigger = { ffpa_sc_v2_can_pledge = { TRACK = regular CHOICE = bid BUYER = scope:other_country } }
+            text = ffpa_sc_tt_v2_bid_pair
+            hidden_trigger = { ffpa_sc_v2_can_pledge_bid = { BUYER = scope:other_country } }
         }
     }
     requirement_to_maintain = {
         trigger = {
             custom_tooltip = {
-                text = ffpa_sc_tt_v2_pledge_maintenance
+                text = ffpa_sc_tt_v2_bid_term
                 hidden_trigger = {
-                    ffpa_sc_v2_pledge_window_regular_bid = yes
-                    scope:source_country = {
-                        ffpa_sc_member = yes
-                        has_variable = ffpa_sc_regular_eligible
-                        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
-                    }
-                    scope:target_country = {
-                        ffpa_sc_member = yes
-                        has_variable = ffpa_sc_regular_eligible
-                        var:ffpa_sc_regular_round = global_var:ffpa_sc_regular_round
-                        ffpa_sc_v2_bid_eligible_now = yes
-                        var:ffpa_sc_hq_bid_rank > 0
+                    scope:source_country = { ffpa_sc_v2_bid_voter = yes }
+                    scope:target_country = { ffpa_sc_v2_bid_nominee = yes }
+                    trigger_if = {
+                        limit = { exists = scope:article.input_quantity }
+                        scope:article.input_quantity = global_var:ffpa_sc_bid_round
                     }
                     trigger_if = {
                         limit = { exists = scope:is_treaty_active }
-                        scope:source_country = {
-                            is_target_in_variable_list = { name = ffpa_sc_regular_buyers_bid target = scope:target_country }
-                        }
+                        scope:source_country = { ffpa_sc_v2_bid_promised_to = { BUYER = scope:target_country } }
                     }
                 }
             }
@@ -219,35 +226,40 @@ ffpa_sc_pledge_bid = {
     }
     on_entry_into_force = {
         scope:article_options.source_country = {
-            ffpa_sc_v2_register_pledge = { TRACK = regular CHOICE = bid BUYER = scope:article_options.target_country }
+            ffpa_sc_v2_register_bid_pledge = {
+                BUYER = scope:article_options.target_country
+                ROUND = scope:article_options.input_quantity
+            }
         }
     }
     on_withdrawal = {
         scope:article.source_country = {
-            ffpa_sc_v2_unregister_pledge = { TRACK = regular CHOICE = bid BUYER = scope:article.target_country }
+            ffpa_sc_v2_unregister_bid_pledge = { BUYER = scope:article.target_country ROUND = scope:article.input_quantity }
         }
     }
     ai = {
         treaty_categories = { other }
         article_ai_usage = { request }
+        quantity_input_value = { value = ffpa_sc_v2_bid_serial }
         evaluation_chance = {
             value = 0
             if = {
-                limit = { ffpa_sc_v2_ai_buy_regular_bid = yes }
-                value = 0.12
+                limit = { ffpa_sc_v2_ai_buy_bid = yes }
+                value = 0.4
             }
         }
-        proposal_weight = { value = 2 }
+        proposal_weight = { value = 3 }
         inherent_accept_score = {
-            value = -20
+            value = 0
             if = {
-                limit = { "relations(scope:other_country)" >= relations_threshold:amicable }
-                add = 30
+                limit = { this = scope:source_country }
+                add = -20
+                if = { limit = { var:ffpa_sc_bid_effective_choice ?= 0 } add = 10 }
+                if = { limit = { "relations(scope:target_country)" >= relations_threshold:cordial } add = 20 }
+                if = { limit = { is_in_same_power_bloc = scope:target_country } add = 20 }
+                if = { limit = { ffpa_sc_v2_bid_hostile = { TARGET = scope:target_country } } add = -80 }
             }
-            if = {
-                limit = { is_in_same_power_bloc = scope:other_country }
-                add = 20
-            }
+            else = { add = 30 }
         }
     }
 }
@@ -258,6 +270,9 @@ ffpa_sc_pledge_emergency_support = {
     maintenance_paid_by = target_country
     usage_limit = once_per_side
     icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_support.dds"
+    required_inputs = { quantity }
+    quantity_min_value = { value = ffpa_sc_v2_emergency_serial }
+    quantity_max_value = { value = ffpa_sc_v2_emergency_serial }
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_pledge
@@ -280,6 +295,10 @@ ffpa_sc_pledge_emergency_support = {
             custom_tooltip = {
                 text = ffpa_sc_tt_v2_pledge_maintenance
                 hidden_trigger = {
+                    trigger_if = {
+                        limit = { exists = scope:article.input_quantity }
+                        scope:article.input_quantity = global_var:ffpa_sc_emergency_round
+                    }
                     ffpa_sc_v2_pledge_window_emergency_support = yes
                     scope:source_country = {
                         ffpa_sc_member = yes
@@ -303,17 +322,18 @@ ffpa_sc_pledge_emergency_support = {
     }
     on_entry_into_force = {
         scope:article_options.source_country = {
-            ffpa_sc_v2_register_pledge = { TRACK = emergency CHOICE = support BUYER = scope:article_options.target_country }
+            ffpa_sc_v2_register_pledge = { TRACK = emergency CHOICE = support BUYER = scope:article_options.target_country ROUND = scope:article_options.input_quantity }
         }
     }
     on_withdrawal = {
         scope:article.source_country = {
-            ffpa_sc_v2_unregister_pledge = { TRACK = emergency CHOICE = support BUYER = scope:article.target_country }
+            ffpa_sc_v2_unregister_pledge = { TRACK = emergency CHOICE = support BUYER = scope:article.target_country ROUND = scope:article.input_quantity }
         }
     }
     ai = {
         treaty_categories = { other }
         article_ai_usage = { request }
+        quantity_input_value = { value = ffpa_sc_v2_emergency_serial }
         evaluation_chance = {
             value = 0
             if = {
@@ -342,6 +362,9 @@ ffpa_sc_pledge_emergency_against = {
     maintenance_paid_by = target_country
     usage_limit = once_per_side
     icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_un_vote_commitment_against.dds"
+    required_inputs = { quantity }
+    quantity_min_value = { value = ffpa_sc_v2_emergency_serial }
+    quantity_max_value = { value = ffpa_sc_v2_emergency_serial }
     visible = {
         custom_tooltip = {
             text = ffpa_sc_tt_v2_pledge
@@ -364,6 +387,10 @@ ffpa_sc_pledge_emergency_against = {
             custom_tooltip = {
                 text = ffpa_sc_tt_v2_pledge_maintenance
                 hidden_trigger = {
+                    trigger_if = {
+                        limit = { exists = scope:article.input_quantity }
+                        scope:article.input_quantity = global_var:ffpa_sc_emergency_round
+                    }
                     ffpa_sc_v2_pledge_window_emergency_against = yes
                     scope:source_country = {
                         ffpa_sc_member = yes
@@ -387,17 +414,18 @@ ffpa_sc_pledge_emergency_against = {
     }
     on_entry_into_force = {
         scope:article_options.source_country = {
-            ffpa_sc_v2_register_pledge = { TRACK = emergency CHOICE = against BUYER = scope:article_options.target_country }
+            ffpa_sc_v2_register_pledge = { TRACK = emergency CHOICE = against BUYER = scope:article_options.target_country ROUND = scope:article_options.input_quantity }
         }
     }
     on_withdrawal = {
         scope:article.source_country = {
-            ffpa_sc_v2_unregister_pledge = { TRACK = emergency CHOICE = against BUYER = scope:article.target_country }
+            ffpa_sc_v2_unregister_pledge = { TRACK = emergency CHOICE = against BUYER = scope:article.target_country ROUND = scope:article.input_quantity }
         }
     }
     ai = {
         treaty_categories = { other }
         article_ai_usage = { request }
+        quantity_input_value = { value = ffpa_sc_v2_emergency_serial }
         evaluation_chance = {
             value = 0
             if = {

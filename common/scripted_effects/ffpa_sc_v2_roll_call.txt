@@ -1,0 +1,58 @@
+# Country lists are projections of a completed tally. Never recompute votes in the GUI.
+ffpa_sc_v2_roll_call = {
+    hidden_effect = {
+        clear_global_variable_list = ffpa_sc_$TRACK$_undecided
+        clear_global_variable_list = ffpa_sc_$TRACK$_supporters_1
+        clear_global_variable_list = ffpa_sc_$TRACK$_supporters_2
+        clear_global_variable_list = ffpa_sc_$TRACK$_supporters_3
+        clear_global_variable_list = ffpa_sc_$TRACK$_supporters_4
+        clear_global_variable_list = ffpa_sc_$TRACK$_supporters_5
+        if = {
+            limit = { has_global_variable = ffpa_sc_$TRACK$_ballot_open }
+            ordered_country = {
+                limit = {
+                    ffpa_sc_member = yes
+                    has_variable = ffpa_sc_$TRACK$_eligible
+                    var:ffpa_sc_$TRACK$_round ?= global_var:ffpa_sc_$TRACK$_round
+                }
+                order_by = ffpa_sc_v2_rank_order
+                if = {
+                    limit = {
+                        var:ffpa_sc_$TRACK$_effective_choice ?= 1
+                        exists = global_var:ffpa_sc_$TRACK$_candidate_1
+                    }
+                    add_to_global_variable_list = { name = ffpa_sc_$TRACK$_supporters_1 target = this }
+                }
+                else_if = {
+                    limit = {
+                        var:ffpa_sc_$TRACK$_effective_choice ?= 2
+                        exists = global_var:ffpa_sc_$TRACK$_candidate_2
+                    }
+                    add_to_global_variable_list = { name = ffpa_sc_$TRACK$_supporters_2 target = this }
+                }
+                else_if = {
+                    limit = {
+                        var:ffpa_sc_$TRACK$_effective_choice ?= 3
+                        exists = global_var:ffpa_sc_$TRACK$_candidate_3
+                    }
+                    add_to_global_variable_list = { name = ffpa_sc_$TRACK$_supporters_3 target = this }
+                }
+                else_if = {
+                    limit = {
+                        var:ffpa_sc_$TRACK$_effective_choice ?= 4
+                        exists = global_var:ffpa_sc_$TRACK$_candidate_4
+                    }
+                    add_to_global_variable_list = { name = ffpa_sc_$TRACK$_supporters_4 target = this }
+                }
+                else_if = {
+                    limit = {
+                        var:ffpa_sc_$TRACK$_effective_choice ?= 5
+                        exists = global_var:ffpa_sc_$TRACK$_candidate_5
+                    }
+                    add_to_global_variable_list = { name = ffpa_sc_$TRACK$_supporters_5 target = this }
+                }
+                else = { add_to_global_variable_list = { name = ffpa_sc_$TRACK$_undecided target = this } }
+            }
+        }
+    }
+}

@@ -1,0 +1,55 @@
+# Evaluate current law, not last month's diagnostic badge. An exempt axis never counts.
+ffpa_sc_v2_chair_opposed = {
+    OR = {
+        AND = {
+            global_var:ffpa_sc_charter_$AXIS$ = -1
+            ffpa_sc_v2_$AXIS$_left_opposed = yes
+            ffpa_sc_v2_$AXIS$_left_reforming = no
+        }
+        AND = {
+            global_var:ffpa_sc_charter_$AXIS$ = 1
+            ffpa_sc_v2_$AXIS$_right_opposed = yes
+            ffpa_sc_v2_$AXIS$_right_reforming = no
+        }
+    }
+}
+
+# Deliberately independent of emergency sanctions and their grounds.
+ffpa_sc_v2_chair_breach = {
+    OR = {
+        infamy >= 60
+        ffpa_sc_v2_chair_conflicts >= 2
+    }
+}
+
+ffpa_sc_v2_recall_proposer = {
+    has_variable = ffpa_sc_council_member
+    ffpa_sc_v2_council_eligible = yes
+    ffpa_sc_v2_is_chair = no
+    exists = global_var:ffpa_sc_chair_country
+}
+
+ffpa_sc_v2_can_recall = {
+    ffpa_sc_v2_recall_proposer = yes
+    NOT = { has_global_variable = ffpa_sc_recall_ballot_open }
+    global_var:ffpa_sc_recall_rest ?= 0
+    global_var:ffpa_sc_chair_country ?= {
+        ffpa_sc_v2_chair_authority = yes
+        ffpa_sc_v2_chair_breach = yes
+    }
+}
+
+ffpa_sc_v2_valid_recall = {
+    has_global_variable = ffpa_sc_recall_ballot_open
+    global_var:ffpa_sc_recall_target ?= {
+        ffpa_sc_v2_chair_authority = yes
+        ffpa_sc_v2_chair_breach = yes
+    }
+}
+
+ffpa_sc_v2_recall_voter = {
+    has_global_variable = ffpa_sc_recall_ballot_open
+    ffpa_sc_member = yes
+    has_variable = ffpa_sc_recall_eligible
+    var:ffpa_sc_recall_round ?= global_var:ffpa_sc_recall_round
+}

@@ -14,30 +14,6 @@ ffpa_sc_v2_motion_7 = { global_var:ffpa_sc_charter_security > -1 }
 
 ffpa_sc_v2_motion_8 = { global_var:ffpa_sc_charter_security < 1 }
 
-ffpa_sc_v2_motion_9 = {
-    global_var:ffpa_sc_age_months >= 12
-    global_var:ffpa_sc_hq_recon_bank_term_months <= 0
-    any_country = { ffpa_sc_v2_can_bid = { HQ = 1 } }
-}
-
-ffpa_sc_v2_motion_10 = {
-    global_var:ffpa_sc_age_months >= 12
-    global_var:ffpa_sc_hq_academy_term_months <= 0
-    any_country = { ffpa_sc_v2_can_bid = { HQ = 2 } }
-}
-
-ffpa_sc_v2_motion_11 = {
-    global_var:ffpa_sc_age_months >= 12
-    global_var:ffpa_sc_hq_health_term_months <= 0
-    any_country = { ffpa_sc_v2_can_bid = { HQ = 3 } }
-}
-
-ffpa_sc_v2_motion_12 = {
-    global_var:ffpa_sc_age_months >= 12
-    global_var:ffpa_sc_hq_maritime_term_months <= 0
-    any_country = { ffpa_sc_v2_can_bid = { HQ = 4 } }
-}
-
 ffpa_sc_v2_can_endorse = {
     ffpa_sc_member = yes
     ffpa_sc_operational = yes
@@ -56,6 +32,9 @@ ffpa_sc_v2_has_ballot = {
     ffpa_sc_member = yes
     OR = {
         ffpa_sc_v2_open_regular = yes
+        has_global_variable = ffpa_sc_bid_ballot_open
+        has_global_variable = ffpa_sc_chair_ballot_open
+        has_global_variable = ffpa_sc_recall_ballot_open
         ffpa_sc_v2_open_emergency = yes
     }
 }
@@ -64,6 +43,7 @@ ffpa_sc_v2_open_regular = { has_global_variable = ffpa_sc_ballot_open }
 
 ffpa_sc_v2_binary_regular = {
     has_global_variable = ffpa_sc_ballot_open
+    global_var:ffpa_sc_regular_motion >= 1
     global_var:ffpa_sc_regular_motion <= 8
 }
 
@@ -71,69 +51,32 @@ ffpa_sc_v2_open_emergency = { has_global_variable = ffpa_sc_emergency_ballot_ope
 
 ffpa_sc_v2_binary_emergency = { has_global_variable = ffpa_sc_emergency_ballot_open }
 
-ffpa_sc_v2_can_vote = {
+ffpa_sc_v2_binary_voter = {
     ffpa_sc_member = yes
+    ffpa_sc_v2_binary_$TRACK$ = yes
     has_variable = ffpa_sc_$TRACK$_eligible
+    var:ffpa_sc_$TRACK$_round ?= global_var:ffpa_sc_$TRACK$_round
+}
+
+ffpa_sc_v2_binary_unlocked = {
+    NOT = { has_variable = ffpa_sc_$TRACK$_pledge_support }
+    NOT = { has_variable = ffpa_sc_$TRACK$_pledge_against }
+    NOT = { has_variable = ffpa_sc_$TRACK$_forced_neutral }
+}
+
+ffpa_sc_v2_can_vote = {
+    ffpa_sc_v2_binary_voter = { TRACK = $TRACK$ }
+    ffpa_sc_v2_binary_unlocked = { TRACK = $TRACK$ }
     trigger_if = {
-        limit = {
-            is_ai = yes
-            exists = scope:ffpa_sc_event_motion
-        }
-        var:ffpa_sc_$TRACK$_vote = $CHOICE$
+        limit = { exists = scope:ffpa_sc_event_epoch }
+        scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
     }
     trigger_if = {
         limit = { exists = scope:ffpa_sc_event_round }
         scope:ffpa_sc_event_round = global_var:ffpa_sc_$TRACK$_round
     }
-    var:ffpa_sc_$TRACK$_round = global_var:ffpa_sc_$TRACK$_round
-    ffpa_sc_v2_binary_$TRACK$ = yes
     ffpa_sc_v2_const_1 >= $CHOICE$
     ffpa_sc_v2_zero <= { value = $CHOICE$ add = 1 }
-}
-
-ffpa_sc_v2_can_vote_bid = {
-    ffpa_sc_member = yes
-    trigger_if = {
-        limit = {
-            is_ai = yes
-            exists = scope:ffpa_sc_event_motion
-        }
-        var:ffpa_sc_bid_choice = $CANDIDATE$
-    }
-    trigger_if = {
-        limit = { exists = scope:ffpa_sc_event_round }
-        scope:ffpa_sc_event_round = global_var:ffpa_sc_regular_round
-    }
-    has_global_variable = ffpa_sc_ballot_open
-    global_var:ffpa_sc_regular_motion >= 9
-    has_variable = ffpa_sc_regular_eligible
-    ffpa_sc_v2_slot_$CANDIDATE$ = yes
-}
-
-ffpa_sc_v2_slot_0 = { always = yes }
-
-ffpa_sc_v2_slot_1 = {
-    exists = global_var:ffpa_sc_bid_candidate_1
-    global_var:ffpa_sc_bid_candidate_1 ?= {
-        var:ffpa_sc_hq_bid_rank = 1
-        ffpa_sc_v2_bid_eligible_now = yes
-    }
-}
-
-ffpa_sc_v2_slot_2 = {
-    exists = global_var:ffpa_sc_bid_candidate_2
-    global_var:ffpa_sc_bid_candidate_2 ?= {
-        var:ffpa_sc_hq_bid_rank = 2
-        ffpa_sc_v2_bid_eligible_now = yes
-    }
-}
-
-ffpa_sc_v2_slot_3 = {
-    exists = global_var:ffpa_sc_bid_candidate_3
-    global_var:ffpa_sc_bid_candidate_3 ?= {
-        var:ffpa_sc_hq_bid_rank = 3
-        ffpa_sc_v2_bid_eligible_now = yes
-    }
 }
 
 ffpa_sc_v2_passed = {

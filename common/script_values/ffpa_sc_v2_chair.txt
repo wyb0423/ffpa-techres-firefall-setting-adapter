@@ -1,0 +1,12 @@
+ffpa_sc_v2_chair_conflicts = {
+    value = 0
+    if = { limit = { ffpa_sc_v2_chair_opposed = { AXIS = market } } add = 1 }
+    if = { limit = { ffpa_sc_v2_chair_opposed = { AXIS = welfare } } add = 1 }
+    if = { limit = { ffpa_sc_v2_chair_opposed = { AXIS = migration } } add = 1 }
+    if = { limit = { ffpa_sc_v2_chair_opposed = { AXIS = security } } add = 1 }
+}
+
+ffpa_sc_v2_chair_disgrace_factor = {
+    value = 1
+    if = { limit = { has_modifier = ffpa_sc_v2_chair_disgrace_modifier } value = 0.65 }
+}

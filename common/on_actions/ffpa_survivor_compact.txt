@@ -140,25 +140,29 @@ ffpa_sc_v2_state_transferred = {
 
 on_battle_won = { on_actions = { ffpa_sc_v2_crisis_battle } }
 
+on_naval_battle_won = { on_actions = { ffpa_sc_v2_crisis_battle } }
+
+# Both hooks supply winner as root and the losing country as enemy_country.
+# Never count empty battles, losses a second time, or a former member's stale side.
 ffpa_sc_v2_crisis_battle = {
     trigger = {
         has_global_variable = ffpa_sc_crisis_hegemony_active
+        ffpa_sc_v2_crisis_participant_hegemony = yes
         var:ffpa_sc_crisis_hegemony_side > 0
+        exists = scope:enemy_country
+        scope:enemy_country = {
+            ffpa_sc_v2_crisis_participant_hegemony = yes
+            var:ffpa_sc_crisis_hegemony_side > 0
+            NOT = { var:ffpa_sc_crisis_hegemony_side = root.var:ffpa_sc_crisis_hegemony_side }
+        }
     }
     effect = {
         if = {
-            limit = {
-                var:ffpa_sc_crisis_hegemony_side = 1
-                scope:enemy_country ?= { var:ffpa_sc_crisis_hegemony_side = 2 }
-            }
-            change_global_variable = { name = ffpa_sc_crisis_hegemony_score add = 1 }
+            limit = { var:ffpa_sc_crisis_hegemony_side = 1 }
+            change_global_variable = { name = ffpa_sc_crisis_hegemony_battles add = 3 }
         }
-        else_if = {
-            limit = {
-                var:ffpa_sc_crisis_hegemony_side = 2
-                scope:enemy_country ?= { var:ffpa_sc_crisis_hegemony_side = 1 }
-            }
-            change_global_variable = { name = ffpa_sc_crisis_hegemony_score add = -1 }
-        }
+        else = { change_global_variable = { name = ffpa_sc_crisis_hegemony_battles add = -3 } }
+        change_variable = { name = ffpa_sc_crisis_hegemony_contribution add = 1 }
+        ffpa_sc_v2_crisis_forecast = { CRISIS = hegemony }
     }
 }

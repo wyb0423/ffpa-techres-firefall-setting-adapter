@@ -1,0 +1,74 @@
+ffpa_sc_v2_active_academy = {
+    scope = country
+    is_shown = { OR = { has_modifier = ffpa_sc_v2_certify_production_modifier has_modifier = ffpa_sc_v2_certify_society_modifier has_modifier = ffpa_sc_v2_certify_military_modifier } }
+}
+
+ffpa_sc_v2_active_health = {
+    scope = country
+    is_shown = { OR = { has_modifier = ffpa_sc_v2_recovery_modifier } }
+}
+
+ffpa_sc_v2_active_maritime = {
+    scope = country
+    is_shown = { OR = { has_modifier = ffpa_sc_v2_escort_modifier } }
+}
+
+ffpa_sc_v2_active_bank = {
+    scope = country
+    is_shown = { has_variable = ffpa_sc_loan_months var:ffpa_sc_loan_months > 0 }
+}
+
+ffpa_sc_v2_bank_book = {
+    scope = country
+    is_shown = { OR = { global_var:ffpa_sc_hq_recon_bank_host ?= this ffpa_sc_v2_receives_dividends = yes } }
+}
+
+ffpa_sc_v2_ui_member = {
+    scope = country
+    is_shown = { ffpa_sc_member = yes }
+}
+
+ffpa_sc_v2_endorsement_phase = {
+    scope = country
+    is_shown = { global_var:ffpa_sc_regular_month < 36 }
+}
+
+ffpa_sc_v2_queued_1 = {
+    scope = country
+    is_shown = { global_var:ffpa_sc_regular_month < 36 global_var:ffpa_sc_agenda_count_1 > 0 }
+}
+
+ffpa_sc_v2_queued_2 = {
+    scope = country
+    is_shown = { global_var:ffpa_sc_regular_month < 36 global_var:ffpa_sc_agenda_count_2 > 0 }
+}
+
+ffpa_sc_v2_queued_3 = {
+    scope = country
+    is_shown = { global_var:ffpa_sc_regular_month < 36 global_var:ffpa_sc_agenda_count_3 > 0 }
+}
+
+ffpa_sc_v2_queued_4 = {
+    scope = country
+    is_shown = { global_var:ffpa_sc_regular_month < 36 global_var:ffpa_sc_agenda_count_4 > 0 }
+}
+
+ffpa_sc_v2_queued_5 = {
+    scope = country
+    is_shown = { global_var:ffpa_sc_regular_month < 36 global_var:ffpa_sc_agenda_count_5 > 0 }
+}
+
+ffpa_sc_v2_queued_6 = {
+    scope = country
+    is_shown = { global_var:ffpa_sc_regular_month < 36 global_var:ffpa_sc_agenda_count_6 > 0 }
+}
+
+ffpa_sc_v2_queued_7 = {
+    scope = country
+    is_shown = { global_var:ffpa_sc_regular_month < 36 global_var:ffpa_sc_agenda_count_7 > 0 }
+}
+
+ffpa_sc_v2_queued_8 = {
+    scope = country
+    is_shown = { global_var:ffpa_sc_regular_month < 36 global_var:ffpa_sc_agenda_count_8 > 0 }
+}

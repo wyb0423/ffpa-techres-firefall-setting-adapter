@@ -1,0 +1,71 @@
+ffpa_sc_v2_crisis_lobby_button = {
+    name = ffpa_sc_v2_crisis_lobby_button
+    desc = ffpa_sc_v2_crisis_lobby_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_crisis_aligned
+            hidden_trigger = {
+                has_global_variable = ffpa_sc_crisis_hegemony_active
+                ffpa_sc_v2_crisis_participant_hegemony = yes
+                var:ffpa_sc_crisis_hegemony_side > 0
+            }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_crisis_hegemony_ready
+            hidden_trigger = { var:ffpa_sc_crisis_hegemony_action_cooldown <= 0 }
+        }
+        custom_tooltip = { text = ffpa_sc_tt_solvent hidden_trigger = { in_default = no } }
+    }
+    effect = { ffpa_sc_v2_crisis_lobby = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_crisis_deterrence_button = {
+    name = ffpa_sc_v2_crisis_deterrence_button
+    desc = ffpa_sc_v2_crisis_deterrence_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_crisis_aligned
+            hidden_trigger = {
+                has_global_variable = ffpa_sc_crisis_hegemony_active
+                ffpa_sc_v2_crisis_participant_hegemony = yes
+                var:ffpa_sc_crisis_hegemony_side > 0
+            }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_crisis_hegemony_ready
+            hidden_trigger = { var:ffpa_sc_crisis_hegemony_action_cooldown <= 0 }
+        }
+        custom_tooltip = { text = ffpa_sc_tt_solvent hidden_trigger = { in_default = no } }
+    }
+    effect = { ffpa_sc_v2_crisis_deterrence = yes }
+    ai_chance = { value = 0 }
+}
+
+ffpa_sc_v2_crisis_quota_button = {
+    name = ffpa_sc_v2_crisis_quota_button
+    desc = ffpa_sc_v2_crisis_quota_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_crisis_aligned
+            hidden_trigger = {
+                has_global_variable = ffpa_sc_crisis_migration_active
+                ffpa_sc_v2_crisis_participant_migration = yes
+                var:ffpa_sc_crisis_migration_side > 0
+            }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_crisis_migration_ready
+            hidden_trigger = { var:ffpa_sc_crisis_migration_action_cooldown <= 0 }
+        }
+        custom_tooltip = { text = ffpa_sc_tt_solvent hidden_trigger = { in_default = no } }
+    }
+    effect = { ffpa_sc_v2_crisis_quota = yes }
+    ai_chance = { value = 0 }
+}

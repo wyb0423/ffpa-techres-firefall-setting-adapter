@@ -1,3 +1,10 @@
+ffpa_sc_v2_crisis_weight = {
+    value = 0
+    if = { limit = { ffpa_sc_member = yes } add = var:ffpa_sc_diplo_weight }
+    # An independent challenger outside the Compact has no cached ballot weight.
+    else = { add = ffpa_sc_v2_weight }
+}
+
 ffpa_sc_v2_corridor_score = {
     value = average_sol
     if = {
@@ -20,5 +27,29 @@ ffpa_sc_v2_border_score = {
     if = {
         limit = { ffpa_sc_v2_major = yes }
         add = 10
+    }
+}
+
+# Cooldowns run on the global monthly pulse even after dissolution. Derive
+# remaining duration from them without advancing another timer on UI refresh.
+ffpa_sc_v2_legacy_hegemony_months = {
+    value = 0
+    if = {
+        limit = { has_global_variable = ffpa_sc_crisis_hegemony_legacy }
+        add = global_var:ffpa_sc_crisis_hegemony_cooldown
+        subtract = 120
+        min = 0
+        max = 120
+    }
+}
+
+ffpa_sc_v2_legacy_migration_months = {
+    value = 0
+    if = {
+        limit = { has_global_variable = ffpa_sc_crisis_migration_legacy }
+        add = global_var:ffpa_sc_crisis_migration_cooldown
+        subtract = 96
+        min = 0
+        max = 120
     }
 }

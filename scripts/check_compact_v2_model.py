@@ -29,6 +29,7 @@ def founding():
         c = f"country{i}"
         w.countries.append(c)
         w.facts[c].update(ffpa_sc_eligible=True, has_technology_researched=i < 14,
+                          is_revolutionary=False, is_secessionist=False, capital=c,
                           ffpa_sc_v2_major=i < 3, prestige=i, is_ai=True)
     run(w, "count_founders")
     assert w.g["ffpa_sc_eligible_tech_count"] == 14 and w.g["ffpa_sc_eligible_major_count"] == 3
@@ -72,16 +73,123 @@ def founding():
     assert w.number(weight, "country0") == 1
 
 
+def accession():
+    w = World()
+    w.countries = [f"state{i}" for i in range(15)] + ["new", "dependent", "decentralized"]
+    for i, c in enumerate(w.countries):
+        w.facts[c].update(is_subject=c == "dependent", is_country_type=c == "decentralized",
+                          capital=c, states=[], is_revolutionary=False, is_secessionist=False,
+                          has_technology_researched=i < 15, ffpa_sc_v2_major=i < 3, is_ai=c not in ("new", "state0"),
+                          infamy=0, in_default=False)
+        run(w, "init_country", c)
+    w.vars["state3"]["ffpa_sc_legacy_invitee"] = 1
+    public = "ffpa_sc_cmf_organization"
+    hegemony, migration = ("ffpa_sc_cmf_crisis_" + k for k in ("hegemony", "migration"))
+    # Fixture the engine's initial roster and CMF registrations, then run the real sync.
+    w.g.update(ffpa_sc_epoch=0, ffpa_sc_v2_public_ref=public, com_international_organization_panel_active=1)
+    w.involved[public].add("state0")
+    w.global_lists["custom_button_list_flag"].append("flag:com_international_organizations_sgui")
+    w.global_lists["com_international_organization_journal_groups"].append("flag:je_group_ffpa_sc_cmf")
+    stub(w, "rebuild_ranks", "seat_council", "inspect_hqs", "fill_vacancies", "refresh_candidates",
+         "recount_agenda", "tally", "refresh_subject")
+    run(w, "count_founders")
+    assert w.g["ffpa_sc_eligible_tech_count"] == 15
+    run(w, "found", "state0")
+    assert w.events == [("ffpa_sc.101", c) for c in w.countries[:16]]
+    assert w.involved[public] == {"state0"}
+    events = {e.key: e for e in parse((ROOT / "events/ffpa_survivor_compact.txt").read_text())}
+    invitation = events["ffpa_sc.101"]
+    for c in ("state0", "new"):
+        assert w.test(child(invitation, "trigger").value, c)
+        options = {child(opt, "name").value for opt in invitation.value if opt.key == "option"
+                   and w.test(child(opt, "trigger").value, c)}
+        assert options == ({"ffpa_sc.101.declare"} if c == "state0" else {"ffpa_sc.101.a", "ffpa_sc.101.c"})
+    assert not test(w, "qualified", "new") and test(w, "can_join", "new")
+    for c in ("dependent", "decentralized"):
+        assert not test(w, "can_join", c)
+    w.g.update(ffpa_sc_crisis_hegemony_active=1, ffpa_sc_crisis_hegemony_ref=hegemony,
+               ffpa_sc_crisis_hegemony_right="state4", ffpa_sc_crisis_migration_active=1,
+               ffpa_sc_crisis_migration_ref=migration)
+
+    def rosters(*members):
+        assert w.involved[public] == w.involved[migration] == set(members)
+        assert w.involved[hegemony] == set(members) | {"state4"}
+
+    run(w, "join", "new")
+    rosters("state0", "new")
+    assert w.test(body("scripted_triggers", "ztr_is_un_member"), "new")
+    assert not test(w, "can_bid", "new", HQ="1")
+    w.involved[public].remove("new")
+    w.involved[migration].add("dependent")
+    w = deepcopy(w)
+    for _ in range(2):
+        run(w, "refresh_public")
+        rosters("state0", "new")
+    for c in ("state0", "new"):
+        assert w.notifications.count(("ffpa_sc_member_joined", c)) == 1
+    run(w, "leave", "new")
+    rosters("state0")
+    assert not test(w, "can_join", "new")
+    w.vars["new"]["ffpa_sc_leave_cooldown_months"] = 0
+    run(w, "join", "new")
+    rosters("state0", "new")
+    assert w.notifications.count(("ffpa_sc_member_joined", "new")) == 2
+    w.facts["new"]["is_subject"] = True
+    run(w, "country_tick", "new")
+    assert w.g.pop("ffpa_sc_roster_dirty")
+    run(w, "membership_changed")
+    rosters("state0")
+    w.facts["new"]["is_subject"] = False
+    w.facts["dependent"]["is_subject"] = False
+    w.countries.append("released")
+    w.facts["released"] = w.facts["dependent"].copy()
+    for _ in range(2):
+        for c in ("new", "dependent", "released", "decentralized", "state3"):
+            run(w, "init_country", c)
+            run(w, "country_tick", c)
+    assert w.events[16:] == [("ffpa_sc.117", "dependent"), ("ffpa_sc.117", "released")]
+    assert w.test(child(events["ffpa_sc.117"], "trigger").value, "released")
+    w.g["ffpa_sc_epoch"] += 1
+    run(w, "join", "released")
+    assert "ffpa_sc_membership" not in w.vars["released"]
+
+
+def roll_calls():
+    w = World()
+    w.countries = ["small", "large", "neutral", "outside", "old", "late"]
+    for track, slot in (("bid", 3), ("chair", 5)):
+        prefix = "ffpa_sc_" + track + "_"
+        w.g.update({prefix + "round": 8, prefix + "ballot_open": 1, prefix + f"candidate_{slot}": "large"})
+        for i, c in enumerate(w.countries):
+            w.facts[c]["ffpa_sc_member"] = c != "outside"
+            w.vars[c].update({prefix + "round": 7 if c == "old" else 8, "ffpa_sc_diplo_weight": i + 1,
+                              prefix + "effective_choice": 0 if c == "neutral" else slot})
+            if c != "late":
+                w.vars[c][prefix + "eligible"] = 1
+        for _ in range(2):
+            run(w, "roll_call", TRACK=track)
+            assert w.global_lists[prefix + f"supporters_{slot}"] == ["large", "small"]
+            assert w.global_lists[prefix + "undecided"] == ["neutral"]
+            assert test(w, "has_ballot", "small") and not test(w, "has_ballot", "outside")
+    del w.g["ffpa_sc_bid_ballot_open"]
+    run(w, "roll_call", TRACK="bid")
+    assert not w.global_lists["ffpa_sc_bid_supporters_3"] and not w.global_lists["ffpa_sc_bid_undecided"]
+    assert w.global_lists["ffpa_sc_chair_supporters_5"] == ["large", "small"]
+    assert test(w, "has_ballot", "small")
+    del w.g["ffpa_sc_chair_ballot_open"]
+    assert not test(w, "has_ballot", "small")
+
+
 def ballots():
     w = World()
     w.g.update(ffpa_sc_founded=1, ffpa_sc_member_count=3, ffpa_sc_agenda_leader=1)
     w.countries = ["seller", "pro", "con"]
     for c in w.countries:
-        w.facts[c].update(ffpa_sc_member=True, is_ai=False)
+        w.facts[c].update(ffpa_sc_member=True, ffpa_sc_v2_qualified=False, is_ai=False)
         w.vars[c]["ffpa_sc_diplo_weight"] = 10
     stub(w, "inspect_hqs", "rebuild_ranks", "fill_vacancies", "ai_quarter", "annual_credibility",
          "crisis_tick", "refresh_public", "collapse_tick", "recount_agenda", "ai_vote_regular",
-         "ai_vote_emergency", "verify_regular_articles", "verify_emergency_articles", "seat_council",
+         "ai_vote_emergency", "seat_council",
          "membership_changed", "diagnose_market")
     w.facts["con"].update(infamy=60, ffpa_sc_v2_major=False)
     w.facts["pro"]["ffpa_sc_v2_can_emergency"] = True
@@ -109,8 +217,16 @@ def ballots():
                     scope = "article" if withdraw else "article_options"
                     w.scopes[scope + ".source_country"] = "seller"
                     w.scopes[scope + ".target_country"] = buyer
+                    w.scopes[scope + ".input_quantity"] = w.g[f"ffpa_sc_{track}_round"]
                     callback = "on_withdrawal" if withdraw else "on_entry_into_force"
                     w.execute(child(article, callback).value, None)
+                    treaty = buyer + "_treaty"
+                    w.facts[buyer]["any_scope_treaty"] = [treaty]
+                    w.facts[treaty]["parties"] = {"seller", buyer}
+                    articles = w.facts[treaty].setdefault("any_scope_article", set())
+                    w.facts[article_id].update(has_type=article_id, source_country="seller", target_country=buyer,
+                                               input_quantity=w.g[f"ffpa_sc_{track}_round"])
+                    (articles.discard if withdraw else articles.add)(article_id)
                 pledge("support", "pro")
                 pledge("support", "pro")
                 assert w.vars["pro"][f"ffpa_sc_{track}_purchases"] == 1
@@ -137,19 +253,12 @@ def ballots():
         w.g.update(ffpa_sc_regular_total_weight=100, ffpa_sc_regular_support_weight=support,
                    ffpa_sc_regular_against_weight=against)
         assert test(w, "passed", TRACK="regular") == expected
-    # Two different candidate buyers cannot both receive the seller's headquarters vote.
-    w.g.update(ffpa_sc_regular_motion=9, ffpa_sc_bid_candidate_1="pro", ffpa_sc_bid_candidate_2="con")
-    for i in (1, 2): w.facts["seller"][V2 + f"slot_{i}"] = True
-    w.lists["seller", "ffpa_sc_regular_buyers_bid"].update(("pro", "con"))
-    run(w, "refresh_regular_bid", "seller")
-    assert w.vars["seller"]["ffpa_sc_bid_effective_choice"] == 0
-    assert w.vars["seller"]["ffpa_sc_bid_forced_neutral"]
 
 
 def ballot_journal():
     journal = definitions("journal_entries")["ffpa_sc_ballot"]
     outcome = child(journal, "outcome")
-    for motion in (1, 9):
+    for motion in (1, 8):
         world = World()
         world.g.update(ffpa_sc_regular_motion=motion, ffpa_sc_ballot_open=1)
         player = world.facts["player"]
@@ -188,19 +297,22 @@ def treaty_buyers():
     for buyer in ("current", "expired"):
         w.facts[buyer]["any_scope_treaty"] = ["treaty"]
     for track in ("regular", "emergency"):
+        w.g[f"ffpa_sc_{track}_round"] = 2
         verify = body("scripted_effects", V2 + "verify_" + track + "_articles")
         loops = [n for n in walk(verify) if n.key == "every_in_list" and
                  child(n, "variable").value.startswith(f"ffpa_sc_{track}_buyers_")]
-        assert len(loops) == (3 if track == "regular" else 2)
+        assert len(loops) == 2
         for loop in loops:
             kind = child(loop, "variable").value.split("_")[-1]
             article = "ffpa_sc_pledge_" + ("emergency_" if track == "emergency" else "") + kind
             w.facts["treaty"]["any_scope_article"] = ["active", "reverse"]
             for obj, source, target in [("active", "seller", "current"), ("reverse", "expired", "seller")]:
-                w.facts[obj].update(has_type=article, source_country=source, target_country=target)
+                w.facts[obj].update(has_type=article, source_country=source, target_country=target, input_quantity=2)
             predicate = child(loop, "limit").value
             assert [b for b in ("current", "expired") if w.test(predicate, b)] == ["expired"]
             assert [b for b in ("expired", "current") if w.test(predicate, b)] == ["expired"]
+            w.facts["active"]["input_quantity"] = 1
+            assert w.test(predicate, "current")
             article_body = definitions("treaty_articles")[article].value
             score, = (n.value for n in walk(article_body) if n.key == "inherent_accept_score"
                       and any(x.key == '"relations(scope:other_country)"' for x in walk(n.value)))
@@ -218,10 +330,8 @@ def ai_relations():
     w.vars["partner"].update(ffpa_sc_regular_eligible=1, ffpa_sc_emergency_eligible=1)
     w.facts["partner"]["relations_threshold:amicable"] = 50
     w.g["ffpa_sc_emergency_target"] = "partner"
-    for slot in range(1, 4):
-        w.g[f"ffpa_sc_bid_candidate_{slot}"] = "partner"
     for effect, actor, expected in [("align_regular", "partner", 2), ("align_emergency", "partner", 2),
-                                    ("ai_vote_regular", "voter", 3), ("ai_vote_emergency", "voter", 1)]:
+                                    ("ai_vote_emergency", "voter", 1)]:
         script = body("scripted_effects", V2 + effect)
         assert any(n.key == "save_scope_as" and n.value == "ffpa_sc_voter" for n in walk(script))
         limits = [n.value for n in walk(script) if n.key == "limit"
@@ -235,15 +345,15 @@ def ai_relations():
 def headquarters():
     w = World()
     w.countries = ["host"]
-    calls = [n for n in walk(body("scripted_effects", V2 + "regular_tick")) if n.key == V2 + "nominate"]
-    assert [[(arg.key, arg.value) for arg in call.value] for call in calls] == [
-        [("HQ", str(i))] for i in range(1, 5)]
+    calls = [n for n in walk(body("scripted_effects", V2 + "schedule_bid")) if n.key == V2 + "try_bid"]
+    assert [child(n, "HQ").value for n in calls[:4]] == ["1", "2", "3", "4"]
     for i, kind in enumerate(HQ, 1):
-        w.facts["host"].update(capital="old_state", ffpa_sc_member=True, gdp=10000, in_default=False, laws=set())
+        w.facts["host"].update(is_ai=True, capital="old_state", ffpa_sc_member=True, ffpa_sc_v2_qualified=True,
+                               gdp=10000, in_default=False, laws=set())
         w.facts["host"][V2 + f"qualification_{i}"] = True
         stub(w, "read_pm_" + kind)
         assert test(w, "can_bid", "host", HQ=str(i))
-        w.execute([calls[i - 1]], None)
+        run(w, "nominate", HQ=str(i))
         assert w.g["ffpa_sc_bid_candidate_count"] == 1 and w.g["ffpa_sc_bid_candidate_1"] == "host"
         run(w, "build_hq", "host", HQ=str(i), K=kind)
         assert w.g[f"ffpa_sc_hq_{kind}_term_months"] == 96
@@ -272,6 +382,8 @@ def bank_capacity():
     for tier, gdp in enumerate((1, 2000000, 10000000, 40000000, 120000000, 400000000), 1):
         w = World()
         w.countries = ["bank", "borrower", "next"]
+        for c in w.countries:
+            w.facts[c]["is_ai"] = True
         w.facts["borrower"].update(gdp=gdp, ffpa_sc_v2_service=True, in_default=False, scaled_debt=0)
         w.vars["borrower"]["ffpa_sc_loan_months"] = 0
         assert not test(w, "can_borrow", "borrower")
@@ -317,7 +429,7 @@ def finance():
         w.countries = ["bank", "a", "b", "c"]
         w.g["ffpa_sc_hq_recon_bank_host"] = "bank"
         for c in w.countries:
-            w.facts[c].update(gdp=gdp, ffpa_sc_v2_service=True, in_default=False, scaled_debt=0)
+            w.facts[c].update(is_ai=True, gdp=gdp, ffpa_sc_v2_service=True, in_default=False, scaled_debt=0)
         if tier > 1:
             w.facts["a"]["gdp"] -= 1
             assert w.number(V2 + "gdp_tier", "a") == tier - 1
@@ -394,7 +506,7 @@ def charter():
         ("migration_left", ("closed_borders", "ethnostate"), "national_supremacy", False),
         ("migration_right", ("no_migration_controls", "multicultural"), "closed_borders", True),
         ("welfare_right", ("worker_protections", "old_age_pension"), "poor_laws", True),
-        ("security_right", (), "professional_army", True),
+        ("security_right", (), "professional_army", False),
         ("security_left", (), "professional_army", False),
     ):
         w.facts[c]["laws"] = {"law_type:law_" + name for name in current}
@@ -479,7 +591,7 @@ def withdrawal():
                 world.g.update(ffpa_sc_founded=1, ffpa_sc_credibility=70, ffpa_sc_epoch=2)
                 world.scopes.update(ffpa_sc_event_hq=seat, ffpa_sc_event_epoch=2)
                 for country in world.countries:
-                    world.facts[country].update(ffpa_sc_eligible=True, is_at_war=False, in_default=False, infamy=0,
+                    world.facts[country].update(is_ai=True, ffpa_sc_eligible=True, is_at_war=False, in_default=False, infamy=0,
                                                 ffpa_sc_v2_qualified=True, ffpa_sc_v2_major=country in ("council", "major"))
                     if country != "outsider":
                         world.vars[country]["ffpa_sc_membership"] = 1
@@ -562,7 +674,7 @@ def emergency_review():
                               is_ai=False, is_at_war=False)
             w.vars[c].update(ffpa_sc_membership=1, ffpa_sc_diplo_weight=10)
         w.vars["pro"].update(ffpa_sc_council_member=1, ffpa_sc_emergency_cooldown=0)
-        stub(w, "ai_vote_emergency", "membership_changed", "verify_emergency_articles", "refresh_country")
+        stub(w, "ai_vote_emergency", "membership_changed", "refresh_country")
         target = w.vars["target"]
         lift = case in ("lift", "expired_lift")
         if lift:
@@ -598,7 +710,13 @@ def emergency_review():
         assert target.get("ffpa_sc_sanction_months", 0) == {"passed": 60, "superseded": 91}.get(case, 0)
         assert w.g["ffpa_sc_credibility"] == (85 if case == "passed" else 70)
         assert w.g["ffpa_sc_crisis_hegemony_score"] == {"passed": 54, "lift": 46, "rejected": 46}.get(case, 50)
-        assert w.events == ([("ffpa_sc.111", "target")] if case == "passed" else [])
+        opening = "ffpa_sc.122" if lift else "ffpa_sc.121"
+        result = {"passed": 123, "lift": 127, "rejected": 124, "missing": 126}.get(case, 125)
+        expected = [(opening, c) for c in w.countries]
+        expected.append((f"ffpa_sc.{result}", "pro"))
+        if case != "ineligible":
+            expected.append(("ffpa_sc.111" if case == "passed" else f"ffpa_sc.{result}", "target"))
+        assert w.events == expected, (case, w.events)
         assert w.facts["pro"].get("relations", {}) == ({"target": -30} if case == "passed" else {})
 
 
@@ -638,7 +756,7 @@ def sanction_vote_weight():
     w.countries = ["voter", "target"]
     w.g.update(ffpa_sc_emergency_target="target", ffpa_sc_charter_security=-1, ffpa_sc_emergency_round=1)
     w.facts["voter"].update(ffpa_sc_member=True, is_ai=True)
-    w.vars["voter"]["ffpa_sc_emergency_eligible"] = 1
+    w.vars["voter"].update(ffpa_sc_emergency_eligible=1, ffpa_sc_emergency_round=1)
     w.facts["target"].update(ffpa_sc_member=True, is_ai=False, is_at_war=False,
                              is_in_same_power_bloc=False, relations={"voter": 50})
     w.facts["target"]["relations_threshold:amicable"] = 50
@@ -738,7 +856,7 @@ def sanction_expiry():
                ffpa_sc_emergency_round=3, ffpa_sc_charter_security=-1)
     state, facts = w.vars[c], w.facts[c]
     state["ffpa_sc_membership"] = 1
-    facts.update(ffpa_sc_eligible=True, is_at_war=False, infamy=45, ffpa_sc_v2_major=False)
+    facts.update(is_ai=True, ffpa_sc_eligible=True, is_at_war=False, infamy=45, ffpa_sc_v2_major=False)
     run(w, "begin_sanction", c)
     run(w, "apply_sanction", c)
     state["ffpa_sc_sanction_answered"] = 1
@@ -782,32 +900,90 @@ def sanction_expiry():
     assert not w.mods[c] and state["ffpa_sc_sanction_months"] == 0 and "ffpa_sc_severe_sanction" not in state
 
 
+def weight_tiers():
+    w = World()
+    w.g.update(ffpa_sc_founded=1, ffpa_sc_credibility_tier=2)
+    # Synthetic mid/late-game inputs: GDP in millions, prestige, army and naval projection.
+    for c, rank, gdp, prestige, army, navy in (
+        ("top", "great_power", 2400, 6000, 7000, 3600),
+        ("last", "great_power", 950, 2800, 3200, 1200),
+        ("major", "major_power", 260, 800, 900, 250),
+        ("minor", "minor_power", 65, 200, 180, 30),
+        ("micro", "insignificant_power", 12, 50, 35, 5),
+    ):
+        w.countries.append(c)
+        w.facts[c].update(country_rank="rank_value:" + rank, gdp=gdp * 10**6, prestige=prestige,
+                          army_power_projection=army, naval_power_projection=navy, subjects=[],
+                          ffpa_sc_member=True, techs_researched=40, is_power_bloc_leader=False)
+        run(w, "init_country", c)
+    w.facts["subject"].update(prestige=1200, gdp=400000000)
+    w.facts["top"].update(subjects=["subject"], is_power_bloc_leader=True,
+                         **{"power_bloc.num_power_bloc_members": 7})
+    assert w.number(V2 + "weight_gdp_millions", "top") == 2600
+    assert w.number(V2 + "weight_combined_prestige", "top") == 6600
+    assert w.number(V2 + "weight_bloc", "top") == 24
+    order = w.number(V2 + "council_order", "top")
+    for tier in (None, 0, 1, 2):
+        if tier is not None:
+            w.g.update(ffpa_sc_chair_country="top", ffpa_sc_credibility_tier=tier)
+            for c in ("top", "last"):
+                w.vars[c]["ffpa_sc_council_member"] = 1
+            assert abs(w.number(V2 + "weight_institution", "top") - 1.08 * (1 + .05 * tier)) < 1e-6
+        run(w, "rebuild_ranks")
+        weights = [w.vars[c]["ffpa_sc_diplo_weight"] for c in w.countries]
+        assert w.g["ffpa_sc_total_weight"] == sum(weights)
+        assert [w.g[f"ffpa_sc_weight_rank_{i}"] for i in range(1, 6)] == w.countries
+        for other, (lo, hi) in zip(weights[1:], ((2, 3), (6, 10), (25, 50), (80, 150))):
+            assert lo <= weights[0] / other <= hi, (tier, weights)
+        print("  tier", tier, weights)
+        assert w.number(V2 + "council_order", "top") + 1 == order
+    for value in (9, 15, 16, 34):
+        w.vars["minor"]["ffpa_sc_diplo_weight"] = value
+        assert test(w, "ai_vote_worth_buying", "minor") == (value >= 16)
+    w.vars["major"]["ffpa_sc_sanction_months"] = 1
+    assert w.number(V2 + "weight", "major") == round(w.number(V2 + "weight_base", "major") / 2)
+    w.facts["major"]["ffpa_sc_member"] = False
+    w.vars["major"]["ffpa_sc_diplo_weight"] = 0
+    assert w.number(V2 + "crisis_weight", "major") == weights[2]
+    for field, suffix, half in (("gdp", "gdp", 8e9), ("prestige", "prestige", 24000),
+                                ("army_power_projection", "army", 15000), ("naval_power_projection", "navy", 12000)):
+        points = []
+        for factor in (0, 1, 2, 3):
+            w.facts["last"][field] = factor * half
+            points.append(w.number(V2 + "weight_" + suffix, "last"))
+        assert points[0] == 0 and points[1] > points[2] - points[1] > points[3] - points[2] > 0
+
+
 def council():
     w = World()
-    w.countries = ["overlord", "subject", "peer"]
-    w.facts["overlord"].update(country_rank="rank_value:major_power", prestige=200, gdp=50000000,
-                               subjects=["subject"], is_power_bloc_leader=False)
-    w.facts["subject"].update(prestige=80, gdp=20000000)
-    assert w.number(V2 + "weight", "overlord") == 10 + 20 + 12 + 12 + 4
-    w.facts["overlord"].update(prestige=1e9, gdp=1e12, is_power_bloc_leader=True,
-                               **{"power_bloc.num_power_bloc_members": 20})
-    assert w.number(V2 + "weight", "overlord") == 10 + 20 + 120 + 120 + 4 + 20 + 18
+    w.countries = ["overlord", "subject", "peer", "untrained"]
     for c in w.countries:
-        w.facts[c]["ffpa_sc_member"] = c != "subject"
-        w.vars[c]["ffpa_sc_diplo_weight"] = 100 if c == "overlord" else 50
+        w.facts[c].update(ffpa_sc_member=c != "subject", ffpa_sc_v2_qualified=c != "untrained",
+                          techs_researched=5, gdp=50000000, prestige=100 if c == "overlord" else 50,
+                          ffpa_sc_v2_weight_standing={"overlord": 100, "untrained": 200}.get(c, 50))
     run(w, "seat_council")
-    assert w.g["ffpa_sc_chair_country"] == "overlord" and w.g["ffpa_sc_council_2"] == "peer"
+    assert "ffpa_sc_chair_country" not in w.g and w.g["ffpa_sc_council_1"] == "overlord" and w.g["ffpa_sc_council_2"] == "peer"
     assert "ffpa_sc_council_3" not in w.g
+    assert w.vars["untrained"]["ffpa_sc_diplo_weight"] == 200
+    assert w.vars["peer"]["ffpa_sc_diplo_weight"] == 54
     w.vars["overlord"]["ffpa_sc_sanction_months"] = 60
-    run(w, "seat_council")
-    assert w.g["ffpa_sc_chair_country"] == "peer" and "ffpa_sc_council_2" not in w.g
+    run(w, "fill_vacancies")
+    assert "ffpa_sc_chair_country" not in w.g and w.g["ffpa_sc_council_1"] == "peer" and "ffpa_sc_council_2" not in w.g
+    # remove_member has already cleared the last incumbent's country flag.
+    w.facts["peer"]["ffpa_sc_member"] = False
+    del w.vars["peer"]["ffpa_sc_council_member"]
+    run(w, "fill_vacancies")
+    assert "ffpa_sc_council_1" not in w.g and "ffpa_sc_chair_country" not in w.g
+    seats = w.calls.count((V2 + "seat_council", None))
+    run(w, "fill_vacancies")
+    assert w.calls.count((V2 + "seat_council", None)) == seats
 
 
 def collapse():
     for outcome in ("rescue", "dissolve", "timeout"):
         w = World()
         w.g.update(ffpa_sc_founded=1, ffpa_sc_credibility=14, ffpa_sc_chair_country="chair", ffpa_sc_epoch=3)
-        w.vars["chair"]["ffpa_sc_council_member"] = 1
+        w.facts["chair"]["ffpa_sc_member"] = True  # An elected chair can lose its council seat.
         w.facts["chair"].update(gdp=1000000, in_default=False, scaled_debt=0)
         stub(w, "refresh_public", "rebuild_ranks", "seat_council")
         for _ in range(59): run(w, "collapse_tick")
@@ -859,7 +1035,7 @@ def situations():
             w.g.update(ffpa_sc_member_count=10, ffpa_sc_chair_country="L", ffpa_sc_credibility_tier=1)
             w.facts[None]["roll"] = 0
             for c in w.countries:
-                w.facts[c].update(ffpa_sc_member=True, is_ai=False, prestige=10, average_sol=12,
+                w.facts[c].update(ffpa_sc_member=True, is_ai=False, prestige=10, average_sol=12, interest_groups=[c + "_ig"],
                                   ffpa_sc_v2_revisionist=c == "R", ffpa_sc_v2_corridor_score=int(c == "L"),
                                   ffpa_sc_v2_border_score=int(c == "R"), laws=set())
             w.vars["L"]["ffpa_sc_council_member"] = 1
@@ -890,9 +1066,10 @@ def situations():
                 w.g["ffpa_sc_member_count"] = 10
             run(w, "crisis_tick")
             assert w.g[prefix + "_active"] and w.g[prefix + "_months"] == 36 and w.g[prefix + "_score"] == 50
-            for c, side, weight in (("L", 1, 45), ("R", 2, 20)):
+            for c, side, weight in (("L", 1, 45), ("R", 2, 35)):
                 w.vars[c].update({prefix + "_side": side, "ffpa_sc_diplo_weight": weight})
             run(w, "advance_crisis", CRISIS=kind)
+            assert (w.g[prefix + "_left_power"], w.g[prefix + "_right_power"]) == (45, 35)
             assert w.g[prefix + "_score"] == 51
             w.g.update({prefix + "_months": 1, prefix + "_score": final_score})
             w.vars["R"]["ffpa_sc_diplo_weight"] = 45
@@ -913,6 +1090,7 @@ def repeated_initialization():
         w.countries = [f"country{i}" for i in range(count)]
         for i, country in enumerate(w.countries):
             w.facts[country].update(ffpa_sc_eligible=True, has_technology_researched=True,
+                                    is_revolutionary=False, is_secessionist=False, capital=country,
                                     ffpa_sc_v2_major=i < 3, interest_groups=[])
         run(w, "initialize")
         assert w.g["ffpa_sc_v2_state_ready"] and w.g["ffpa_sc_v2_schema"]
@@ -939,6 +1117,183 @@ def repeated_initialization():
         assert w.calls.count((V2 + "count_founders", None)) == 1
 
 
+def concurrent_tracks():
+    from check_compact_v2_bid import Ballot
+    w = Ballot()
+    w.g.clear()
+    run(w, "reset_session")
+    run(w, "init_bid")
+    run(w, "init_chair")
+    w.g.update(ffpa_sc_epoch=1, ffpa_sc_founded=1, ffpa_sc_member_count=len(w.countries),
+               ffpa_sc_age_months=11, ffpa_sc_regular_month=35, ffpa_sc_regular_months_left=1,
+               ffpa_sc_regular_round=3, ffpa_sc_emergency_round=1, ffpa_sc_credibility=70,
+               ffpa_sc_credibility_tier=2, ffpa_sc_chair_country="A", ffpa_sc_chair_term_months=7,
+               ffpa_sc_chair_terms=1)
+    for c in w.countries:
+        w.facts[c].update(is_ai=False, is_subject=False, infamy=60 if c in ("A", "D") else 0,
+                          is_at_war=False, enacting_any_law=False, states=[])
+        before = w.vars[c].copy()
+        run(w, "init_country", c)
+        for key in ("ffpa_sc_diplo_weight", "ffpa_sc_prestige_rank", "ffpa_sc_tech_rank"):
+            w.vars[c][key] = before[key]
+        if c in ("A", "B", "C"):
+            w.vars[c]["ffpa_sc_council_member"] = 1
+            w.vars[c]["ffpa_sc_endorsement"] = 1 if c == "A" else 2
+    stub(w, "refresh_cmf")  # CMF roster and journal registration run in accession().
+    run(w, "chair_prioritize", "A")
+    run(w, "start_emergency", "B", KIND="1", TARGET="D")
+    run(w, "start_recall", "B")
+    run(w, "session_tick")
+    assert w.g["ffpa_sc_agenda_leader"] == 2 and w.g["ffpa_sc_regular_motion"] == 1
+    tracks = ("regular", "bid", "chair", "emergency", "recall")
+    for track, left in zip(tracks, (6, 6, 6, 3, 3)):
+        assert w.g[f"ffpa_sc_{track}_months_left"] == left
+        assert w.g[f"ffpa_sc_{track}_total_weight"] == 585
+    assert test(w, "has_ballot", "player")
+    assert w.vars["player"][V2 + "ballot_ref"] == "ffpa_sc_ballot"
+
+    def callback(track, buyer, delta=0, withdraw=False):
+        direction = "support" if buyer == "A" else "against"
+        suffix = {"regular": direction, "emergency": "emergency_" + direction}.get(track, track)
+        article = definitions("treaty_articles")["ffpa_sc_pledge_" + suffix]
+        scope = "article" if withdraw else "article_options"
+        w.scopes.clear()
+        w.scopes[scope + ".source_country"] = "player"
+        w.scopes[scope + ".target_country"] = buyer
+        w.scopes[scope + ".input_quantity"] = w.g[f"ffpa_sc_{track}_round"] + delta
+        w.execute(child(article, "on_withdrawal" if withdraw else "on_entry_into_force").value, None)
+
+    for track in tracks[:-1]:
+        prefix = "ffpa_sc_" + track + "_"
+        choice = prefix + ("effective_choice" if track in ("bid", "chair") else "effective_vote")
+        button = None
+        if track in ("regular", "emergency"):
+            button = definitions("scripted_buttons")[V2 + "vote_" + track + "_button_support"]
+            assert w.test(child(button, "possible").value, "player")
+        callback(track, "A", delta=-1)
+        assert w.vars["A"][prefix + "purchases"] == 0
+        callback(track, "A")
+        assert w.vars["player"][choice] == 1
+        if button:
+            assert not w.test(child(button, "possible").value, "player")
+            w.execute(child(button, "effect").value, "player")
+            assert w.vars["player"][prefix + "vote"] == 0
+        callback(track, "A", delta=-1, withdraw=True)
+        assert w.vars["player"][choice] == 1
+        callback(track, "B")
+        assert w.vars["player"][prefix + "forced_neutral"]
+        assert w.vars["player"][choice] == 0
+        assert w.g[prefix + "neutral_weight"] >= 150 and w.g[prefix + "total_weight"] == 585
+    w.roll()
+    w.scopes.clear()
+    w = deepcopy(w)
+    before = deepcopy((w.g, w.notifications, w.global_lists))
+    for _ in range(2):
+        run(w, "refresh_public")
+        assert before == (w.g, w.notifications, w.global_lists)
+    callback("chair", "B", withdraw=True)
+    assert "player" in w.global_lists["ffpa_sc_chair_supporters_1"]
+    assert "player" in w.global_lists["ffpa_sc_bid_undecided"]
+    live = deepcopy(w)
+    run(live, "wind_up")
+    assert not any(k.endswith("_ballot_open") for k in live.g)
+    assert all(live.g[f"ffpa_sc_{track}_total_weight"] == 0 for track in tracks)
+    assert not any(group for key, group in live.global_lists.items()
+                   if key.startswith(("ffpa_sc_bid_", "ffpa_sc_chair_")))
+    for name in ("close_bid", "close_recall", "close_emergency", "close_chair_ballot"):
+        run(w, name)
+        assert test(w, "has_ballot", "player")
+        assert w.vars["player"]["ffpa_sc_regular_forced_neutral"]
+    run(w, "remove_member", "player")
+    assert not test(w, "has_ballot", "player")
+    run(w, "wind_up")
+    assert w.notifications.count(("ffpa_sc_disqualified", "player")) == 1
+    assert w.g["ffpa_sc_rebuild_cooldown"] == 120
+
+
+def dashboard():
+    w = World()
+    w.countries = ["member", "lender", "major", "chair"]
+    run(w, "reset_session")
+    w.g.update(ffpa_sc_founded=1, ffpa_sc_credibility=74, ffpa_sc_credibility_tier=2,
+               ffpa_sc_chair_country="chair", ffpa_sc_charter_security=1)
+    for c in w.countries:
+        run(w, "init_country", c)
+        w.vars[c]["ffpa_sc_membership"] = 1
+        w.facts[c].update(ffpa_sc_eligible=True, ffpa_sc_v2_major=c in ("chair", "major"),
+                          is_ai=False, is_revolutionary=False, is_secessionist=False,
+                          has_technology_researched=True, capital=c, in_default=False,
+                          infamy=60 if c in ("major", "chair") else 0, scaled_debt=0.1, gdp=10**8)
+    v = w.vars["member"]
+
+    def selected(key):
+        entries = definitions("customizable_localization")[V2 + key].value
+        return next(child(item, "localization_key").value for item in entries
+                    if item.key == "text" and w.test(child(item, "trigger").value, "member"))
+
+    for hq, service, modifier in zip(HQ, ("bank", "academy", "health", "maritime"),
+                                     (None, "certify_production", "recovery", "escort")):
+        selector = "availability_" + service
+        button = {"bank": "borrow_button", "academy": "certify_button_1",
+                  "health": "recover_button", "maritime": "escort_button"}[service]
+        possible = child(definitions("scripted_buttons")[V2 + button], "possible").value
+
+        def check_service(label):
+            assert selected(selector) == V2 + label
+            assert w.test(possible, "member") == (label == "service_ready"), (button, label)
+
+        check_service("service_vacant")
+        w.g[f"ffpa_sc_hq_{hq}_host"] = "lender"
+        w.facts["lender"][V2 + "retain_" + hq] = True
+        v["ffpa_sc_sanction_months"] = 2
+        check_service("service_banned")
+        v["ffpa_sc_sanction_months"] = 0
+        w.g["ffpa_sc_credibility_tier"] = 0
+        check_service("service_suspended")
+        w.g["ffpa_sc_credibility_tier"] = 2
+        w.facts["member"]["in_default"] = True
+        check_service("service_default")
+        w.facts["member"]["in_default"] = False
+        check_service("service_ready")
+        cd = f"ffpa_sc_{service}_action_cooldown"
+        v[cd] = 24
+        check_service("cooling_" + service)
+        shown = child(definitions("scripted_guis")[V2 + "active_" + service], "is_shown").value
+        assert not w.test(shown, "member")
+        if modifier:
+            w.mods["member"][V2 + modifier + "_modifier"] = 12
+            assert w.number(V2 + "remaining_" + service, "member") == 12
+        else:
+            v.update(ffpa_sc_loan_months=24, ffpa_sc_loan_bank="major")
+            check_service("service_paying")
+            assert selected("loan_payee") == V2 + "payee"
+        assert w.test(shown, "member")
+    for c in ("major", "chair"):
+        w.vars[c]["ffpa_sc_hegemony_active"] = 1
+    w.vars["chair"]["ffpa_sc_council_member"] = 1
+    run(w, "annual_credibility")
+    assert w.g["ffpa_sc_annual_hq"] == 1 and w.g["ffpa_sc_annual_infamy"] == -9
+    assert w.g["ffpa_sc_annual_hegemony"] == -4 and w.g["ffpa_sc_chair_annual_delta"] == -10
+    assert w.g["ffpa_sc_credibility"] == 52
+    for c, weight, motion in zip(w.countries, (50, 40, 20, 5), (1, 2, 3, 2)):
+        w.vars[c].update(ffpa_sc_diplo_weight=weight, ffpa_sc_endorsement=motion)
+    run(w, "recount_agenda")
+    assert w.g["ffpa_sc_agenda_leader"] == 2 and selected("admission_2") == V2 + "sponsored"
+    assert w.number(V2 + "queue_rank_2", "member") == 2 and w.number(V2 + "gap_2", "member") == 5
+    assert w.number(V2 + "queue_rank_1", "member") == 1 and w.number(V2 + "gap_1", "member") == 0
+
+    for crisis, index, offset in (("hegemony", 1, 120), ("migration", 3, 96)):
+        assert selected(crisis + "_record") == V2 + crisis + "_unsettled"
+        key = f"ffpa_sc_crisis_{crisis}_"
+        for winner in (index, index + 1):
+            w.g[key + "legacy"] = winner
+            w.g[key + "cooldown"] = offset + 1
+            assert selected(crisis + "_period") == V2 + crisis + "_remaining"
+            w.g[key + "cooldown"] = offset
+            assert selected(crisis + "_period") == V2 + "period_ended"
+            assert selected(crisis + "_record") == V2 + f"record_{winner}"
+
+
 def compatibility():
     w = World()
     w.countries = ["survivor"]
@@ -961,9 +1316,9 @@ def compatibility():
 
 
 if __name__ == "__main__":
-    for scenario in (founding, emergency_review, sanction_targets, sanction_vote_weight,
+    for scenario in (founding, accession, dashboard, concurrent_tracks, roll_calls, emergency_review, sanction_targets, sanction_vote_weight,
                      sanctions, sanction_wars, sanction_expiry,
-                     council, ballots, ballot_journal, treaty_buyers, ai_relations,
+                     weight_tiers, council, ballots, ballot_journal, treaty_buyers, ai_relations,
                      headquarters, bank_capacity, finance, charter, compliance_drive, withdrawal, hegemony,
                      collapse, situations, repeated_initialization, compatibility):
         scenario()

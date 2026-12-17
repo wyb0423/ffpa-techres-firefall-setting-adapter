@@ -1,0 +1,134 @@
+namespace = ffpa_sc
+
+# Informational only. A delayed acknowledgement must never act on the next mandate.
+ffpa_sc.160 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.160.t
+    desc = ffpa_sc.160.d
+    flavor = ffpa_sc.160.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+    trigger = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+    }
+    option = {
+        name = ffpa_sc.160.a
+        default_option = yes
+    }
+}
+
+ffpa_sc.161 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.161.t
+    desc = ffpa_sc.161.d
+    flavor = ffpa_sc.161.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+    trigger = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+    }
+    option = {
+        name = ffpa_sc.161.a
+        default_option = yes
+    }
+}
+
+ffpa_sc.162 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.162.t
+    desc = ffpa_sc.162.d
+    flavor = ffpa_sc.162.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+    trigger = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+    }
+    option = {
+        name = ffpa_sc.162.a
+        default_option = yes
+    }
+}
+
+ffpa_sc.163 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.163.t
+    desc = ffpa_sc.163.d
+    flavor = ffpa_sc.163.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+    trigger = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+    }
+    option = {
+        name = ffpa_sc.163.a
+        default_option = yes
+    }
+}
+
+ffpa_sc.164 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.164.t
+    desc = ffpa_sc.164.d
+    flavor = ffpa_sc.164.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+    trigger = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+    }
+    option = {
+        name = ffpa_sc.164.a
+        default_option = yes
+    }
+}
+
+ffpa_sc.165 = {
+    type = country_event
+    placement = root
+    title = ffpa_sc.165.t
+    desc = ffpa_sc.165.d
+    flavor = ffpa_sc.165.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+    trigger = {
+        custom_tooltip = {
+            text = ffpa_sc_tt_v2_member
+            hidden_trigger = { ffpa_sc_member = yes }
+        }
+    }
+    option = {
+        name = ffpa_sc.165.a
+        default_option = yes
+    }
+}

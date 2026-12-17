@@ -53,8 +53,20 @@ def locale(language, path=None):
     return rows
 
 
+def compact_locale(language):
+    """Load all Compact bundles, rejecting shadowed keys between domains."""
+    rows = {}
+    base = ROOT / "localization" / language
+    for path in [base / f"ffpa_survivor_compact_l_{language}.yml",
+                 *sorted(base.glob(f"ffpa_sc_v2_*_l_{language}.yml"))]:
+        bundle = locale(language, path)
+        assert not bundle.keys() & rows.keys(), (path, bundle.keys() & rows.keys())
+        rows.update(bundle)
+    return rows
+
+
 def check_text():
-    en, zh = (locale(lang) for lang in LANGUAGES)
+    en, zh = (compact_locale(lang) for lang in LANGUAGES)
     assert en.keys() == zh.keys(), en.keys() ^ zh.keys()
     for key in en:
         tokens = r"\[[^\[\]]+\]|\$[^$]+\$"
@@ -71,7 +83,7 @@ def check_text():
 
 
 def inventory():
-    locales = {lang: locale(lang) for lang in LANGUAGES}
+    locales = {lang: compact_locale(lang) for lang in LANGUAGES}
     existing = set().union(*(set(rows) for rows in locales.values()))
     sources = defaultdict(set)
     categories = {}
@@ -100,6 +112,9 @@ def inventory():
                     for suffix in OBJECT_SUFFIXES.get(category, ()):
                         require(key + suffix, category, location)
                         categories[key + suffix] = category
+                    if category == "messages":
+                        for suffix in ("_name", "_desc"):
+                            require("notification_" + key + suffix, category, location)
                     if category == "buildings":
                         optional.add(key + "_lens_option")
                 labels = [e for e in walk(obj.value) if e.key in TEXT_FIELDS]

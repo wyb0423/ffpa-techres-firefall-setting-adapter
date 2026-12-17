@@ -1,0 +1,467 @@
+ffpa_sc_member_joined = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_withdrew = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_disqualified = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_dissolved = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_up_70 = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_down_70 = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_up_35 = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_down_35 = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_up_15 = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_down_15 = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_council_seated = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_council_lost = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_chair_seated = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_chair_lost = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_chair_changed = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_chair_vacant = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_market_aligned = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds"
+    notification_type = toast
+}
+
+ffpa_sc_market_opposed = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds"
+    notification_type = toast
+}
+
+ffpa_sc_market_waived = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds"
+    notification_type = toast
+}
+
+ffpa_sc_market_lost = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds"
+    notification_type = toast
+}
+
+ffpa_sc_market_clear = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds"
+    notification_type = toast
+}
+
+ffpa_sc_welfare_aligned = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds"
+    notification_type = toast
+}
+
+ffpa_sc_welfare_opposed = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds"
+    notification_type = toast
+}
+
+ffpa_sc_welfare_waived = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds"
+    notification_type = toast
+}
+
+ffpa_sc_welfare_lost = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds"
+    notification_type = toast
+}
+
+ffpa_sc_welfare_clear = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds"
+    notification_type = toast
+}
+
+ffpa_sc_migration_aligned = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds"
+    notification_type = toast
+}
+
+ffpa_sc_migration_opposed = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds"
+    notification_type = toast
+}
+
+ffpa_sc_migration_waived = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds"
+    notification_type = toast
+}
+
+ffpa_sc_migration_lost = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds"
+    notification_type = toast
+}
+
+ffpa_sc_migration_clear = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds"
+    notification_type = toast
+}
+
+ffpa_sc_security_aligned = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    notification_type = toast
+}
+
+ffpa_sc_security_opposed = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    notification_type = toast
+}
+
+ffpa_sc_security_lost = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    notification_type = toast
+}
+
+ffpa_sc_security_clear = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
+    notification_type = toast
+}
+
+ffpa_sc_recon_bank_transfer = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_recon_bank_opened = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_recon_bank_lost = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_recon_bank_vacant = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_academy_transfer = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_academy_opened = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_academy_lost = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_academy_vacant = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_health_transfer = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_health_opened = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_health_lost = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_health_vacant = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_maritime_transfer = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_maritime_opened = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_maritime_lost = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_maritime_vacant = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_sanctioned = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_containment = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_enforcement = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_sanction_exit = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_clean_release = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_voted_release = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_expired = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_crisis_release = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_drive_ended = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_interest = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_borrowed = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_repaid = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_repaid_no_bank = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_bank_ready = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_academy_ready = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_health_ready = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_maritime_ready = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_certify_production_begun = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_certify_production_ended = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_certify_society_begun = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_certify_society_ended = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_certify_military_begun = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_certify_military_ended = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_recovery_begun = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_recovery_ended = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_escort_begun = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_escort_ended = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}

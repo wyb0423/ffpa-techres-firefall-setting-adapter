@@ -1,12 +1,12 @@
 namespace = ffpa_sc
 
 # =============================================================================
-# Survivor Compact 2.0 - decision events (Wave 1B)
+# Survivor Compact 2.0 - milestones and charter events
 # - Legacy ffpa_sc.1-.6 are silently retired: hidden, never-firing stubs so that
 #   events still pending in old saves resolve quietly. Their IDs are never reused.
-# - 2.0 events are ffpa_sc.101-.116 (E01-E16), fired by 1A at the real state change.
+# - .101-.116 cover the original milestones. .117 is the later accession letter.
 # - Exactly four superevents: .101 .112 .114 .116 (milestone DDS + FMOD audio hook).
-# - Options only call frozen 1A interfaces (contracts sections 2 and 5). Round,
+# - Event options call the shared effects. Round,
 #   motion, HQ, crisis and target context is read by those interfaces from the
 #   saved scope:ffpa_sc_event_* scopes. No bare variables are read or written here.
 # - Option keys: .a .b .c .d_option .e .f_option (d/f carry _option so they never
@@ -53,14 +53,25 @@ ffpa_sc.6 = {
 	trigger = { always = no }
 }
 
-# --- E01 Founding invitation to an eligible non-member (SUPEREVENT) ---------
+# --- E01 Founding declaration or invitation (SUPEREVENT) --------------------
 
 ffpa_sc.101 = {
 	type = country_event
 	placement = root
 	gui_window = event_window_superevent_modern
 	title = ffpa_sc.101.t
-	desc = ffpa_sc.101.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { this = scope:ffpa_sc_founder }
+				desc = ffpa_sc.101.founder
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = ffpa_sc.101.d
+			}
+		}
+	}
 	flavor = ffpa_sc.101.f
 	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds" }
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
@@ -73,16 +84,23 @@ ffpa_sc.101 = {
 			text = ffpa_sc_tt_v2_invitee
 			hidden_trigger = {
 				has_global_variable = ffpa_sc_founded
-				ffpa_sc_v2_qualified = yes
-				ffpa_sc_member = no
+				scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
+				ffpa_sc_eligible = yes
 			}
 		}
+	}
+
+	option = {
+		name = ffpa_sc.101.declare
+		trigger = { this = scope:ffpa_sc_founder }
+		ai_chance = { base = 100 }
 	}
 
 	# Join the Compact
 	option = {
 		name = ffpa_sc.101.a
 		trigger = {
+			NOT = { this = scope:ffpa_sc_founder }
 			custom_tooltip = {
 				text = ffpa_sc_tt_v2_join
 				hidden_trigger = { ffpa_sc_v2_can_join = yes }
@@ -91,6 +109,7 @@ ffpa_sc.101 = {
 		ffpa_sc_v2_join = yes
 		ai_chance = {
 			base = 60
+			modifier = { trigger = { scope:ffpa_sc_event_legacy = 1 } add = 100 }
 			modifier = { trigger = { ffpa_sc_v2_major = yes } add = 15 }
 		}
 	}
@@ -99,6 +118,7 @@ ffpa_sc.101 = {
 	option = {
 		name = ffpa_sc.101.b
 		trigger = {
+			NOT = { this = scope:ffpa_sc_founder }
 			custom_tooltip = {
 				text = ffpa_sc_tt_v2_declare_hegemony
 				hidden_trigger = { ffpa_sc_v2_can_hegemony = yes }
@@ -112,6 +132,41 @@ ffpa_sc.101 = {
 	}
 
 	# Observe for now (native decisions stay available)
+	option = {
+		name = ffpa_sc.101.c
+		trigger = { NOT = { this = scope:ffpa_sc_founder } }
+		default_option = yes
+		ai_chance = { base = 25 }
+	}
+}
+
+# First eligible month of a new or newly independent country, once per Compact.
+ffpa_sc.117 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.117.t
+	desc = ffpa_sc.117.d
+	flavor = ffpa_sc.117.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+	duration = 3
+	trigger = {
+		custom_tooltip = {
+			text = ffpa_sc_tt_v2_join
+			hidden_trigger = { ffpa_sc_v2_can_join = yes }
+		}
+	}
+	option = {
+		name = ffpa_sc.101.a
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_join
+				hidden_trigger = { ffpa_sc_v2_can_join = yes }
+			}
+		}
+		ffpa_sc_v2_join = yes
+		ai_chance = { base = 60 }
+	}
 	option = {
 		name = ffpa_sc.101.c
 		default_option = yes
@@ -141,72 +196,7 @@ ffpa_sc.102 = {
 		}
 	}
 
-	# Vote yes on the binary motion
-	option = {
-		name = ffpa_sc.102.a
-		trigger = {
-			custom_tooltip = {
-				text = ffpa_sc_tt_v2_vote
-				hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = 1 } }
-			}
-		}
-		ffpa_sc_v2_vote = { TRACK = regular CHOICE = 1 }
-		ai_chance = { base = 0 }
-	}
-
-	# Vote no on the binary motion
-	option = {
-		name = ffpa_sc.102.b
-		trigger = {
-			custom_tooltip = {
-				text = ffpa_sc_tt_v2_vote
-				hidden_trigger = { ffpa_sc_v2_can_vote = { TRACK = regular CHOICE = -1 } }
-			}
-		}
-		ffpa_sc_v2_vote = { TRACK = regular CHOICE = -1 }
-		ai_chance = { base = 0 }
-	}
-
-	# HQ bid: back shortlisted slot 1
-	option = {
-		name = ffpa_sc.102.c
-		trigger = {
-			custom_tooltip = {
-				text = ffpa_sc_tt_v2_vote_bid
-				hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 1 } }
-			}
-		}
-		ffpa_sc_v2_vote_bid = { CANDIDATE = 1 }
-		ai_chance = { base = 0 }
-	}
-
-	# HQ bid: back shortlisted slot 2
-	option = {
-		name = ffpa_sc.102.d_option
-		trigger = {
-			custom_tooltip = {
-				text = ffpa_sc_tt_v2_vote_bid
-				hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 2 } }
-			}
-		}
-		ffpa_sc_v2_vote_bid = { CANDIDATE = 2 }
-		ai_chance = { base = 0 }
-	}
-
-	# HQ bid: back shortlisted slot 3
-	option = {
-		name = ffpa_sc.102.e
-		trigger = {
-			custom_tooltip = {
-				text = ffpa_sc_tt_v2_vote_bid
-				hidden_trigger = { ffpa_sc_v2_can_vote_bid = { CANDIDATE = 3 } }
-			}
-		}
-		ffpa_sc_v2_vote_bid = { CANDIDATE = 3 }
-		ai_chance = { base = 0 }
-	}
-
-	# Hold the ballot for now (vote later via the native button)
+	# Voting stays in the live ballot journal, including after a reload.
 	option = {
 		name = ffpa_sc.102.f_option
 		default_option = yes
@@ -214,7 +204,7 @@ ffpa_sc.102 = {
 	}
 }
 
-# --- E03 Charter result: directly benefited / harmed members -----------------
+# --- E03 Charter result: affected members (others receive .120) -----------------
 
 ffpa_sc.103 = {
 	type = country_event
@@ -460,35 +450,37 @@ ffpa_sc.108 = {
 	type = country_event
 	placement = root
 	title = ffpa_sc.108.t
-	desc = ffpa_sc.108.d
+	desc = ffpa_sc.108.outreach
 	flavor = ffpa_sc.108.f
 	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_assembly.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
-	# Raise the stakes
+	# The concession is due only on winning.
 	option = {
-		name = ffpa_sc.108.a
+		name = ffpa_sc.108.concession
 		trigger = {
 			custom_tooltip = {
-				text = ffpa_sc_tt_v2_bid_commit
+				text = ffpa_sc_tt_v2_bid_contact
 				hidden_trigger = { ffpa_sc_v2_can_bid_commit = { MODE = 1 } }
 			}
 		}
+		custom_tooltip = ffpa_sc_tt_v2_bid_concession
 		ffpa_sc_v2_bid_commit = { MODE = 1 }
 		ai_chance = { base = 30 }
 	}
 
-	# Offer a treaty package
+	# Dispatch the envoy now.
 	option = {
-		name = ffpa_sc.108.b
+		name = ffpa_sc.108.envoy
 		trigger = {
 			custom_tooltip = {
-				text = ffpa_sc_tt_v2_bid_commit
+				text = ffpa_sc_tt_v2_bid_contact
 				hidden_trigger = { ffpa_sc_v2_can_bid_commit = { MODE = 2 } }
 			}
 		}
+		custom_tooltip = ffpa_sc_tt_v2_bid_envoy
 		ffpa_sc_v2_bid_commit = { MODE = 2 }
 		ai_chance = { base = 30 }
 	}
@@ -504,6 +496,7 @@ ffpa_sc.108 = {
 					hidden_trigger = { ffpa_sc_v2_can_bid_commit = { MODE = 0 } }
 				}
 			}
+			custom_tooltip = ffpa_sc_tt_v2_bid_hold
 			ffpa_sc_v2_bid_commit = { MODE = 0 }
 		}
 		ai_chance = { base = 40 }

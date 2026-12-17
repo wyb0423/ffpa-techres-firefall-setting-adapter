@@ -66,6 +66,8 @@ ffpa_sc_cmf_crisis_hegemony = {
     scripted_button = ffpa_sc_v2_contribute_button_hegemony_1
     scripted_button = ffpa_sc_v2_choose_side_button_hegemony_2
     scripted_button = ffpa_sc_v2_contribute_button_hegemony_2
+    scripted_button = ffpa_sc_v2_crisis_lobby_button
+    scripted_button = ffpa_sc_v2_crisis_deterrence_button
 }
 
 ffpa_sc_cmf_crisis_migration = {
@@ -136,4 +138,5 @@ ffpa_sc_cmf_crisis_migration = {
     scripted_button = ffpa_sc_v2_contribute_button_migration_1
     scripted_button = ffpa_sc_v2_choose_side_button_migration_2
     scripted_button = ffpa_sc_v2_contribute_button_migration_2
+    scripted_button = ffpa_sc_v2_crisis_quota_button
 }

@@ -1,0 +1,24 @@
+# The fixed quantity is the ballot serial. A delayed callback cannot cross rounds.
+ffpa_sc_v2_regular_serial = {
+    value = 1
+    if = {
+        limit = { has_global_variable = ffpa_sc_ballot_open }
+        value = global_var:ffpa_sc_regular_round
+    }
+}
+
+ffpa_sc_v2_emergency_serial = {
+    value = 1
+    if = {
+        limit = { has_global_variable = ffpa_sc_emergency_ballot_open }
+        value = global_var:ffpa_sc_emergency_round
+    }
+}
+
+ffpa_sc_v2_chair_serial = {
+    value = 1
+    if = {
+        limit = { has_global_variable = ffpa_sc_chair_ballot_open }
+        value = global_var:ffpa_sc_chair_round
+    }
+}
