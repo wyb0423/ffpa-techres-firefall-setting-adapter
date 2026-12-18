@@ -119,3 +119,26 @@ ffpa_sc_v2_chair_ai_intervene = {
         }
     }
 }
+
+# Journal buttons share the same ordered failure messages for every slot.
+ffpa_sc_v2_vote_chair_option_visible = {
+    custom_tooltip = {
+        text = ffpa_sc_tt_chair_slot
+        hidden_trigger = { ffpa_sc_v2_chair_voter = yes ffpa_sc_v2_chair_slot = { N = $N$ } }
+    }
+}
+
+ffpa_sc_v2_vote_chair_option_possible = {
+    custom_tooltip = {
+        text = ffpa_sc_tt_chair_voter
+        hidden_trigger = { ffpa_sc_v2_chair_voter = yes }
+    }
+    custom_tooltip = {
+        text = ffpa_sc_tt_chair_unlocked
+        hidden_trigger = { ffpa_sc_v2_chair_unlocked = yes }
+    }
+    custom_tooltip = {
+        text = ffpa_sc_tt_chair_slot
+        hidden_trigger = { ffpa_sc_v2_chair_slot = { N = $N$ } }
+    }
+}

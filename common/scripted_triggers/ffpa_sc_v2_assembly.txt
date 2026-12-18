@@ -84,3 +84,34 @@ ffpa_sc_v2_passed = {
     global_var:ffpa_sc_$TRACK$_total_weight > 0
     global_var:ffpa_sc_$TRACK$_support_weight >= { value = global_var:ffpa_sc_$TRACK$_total_weight multiply = 0.35 }
 }
+
+# Journal buttons share the same ordered failure messages for every slot.
+ffpa_sc_v2_endorse_option_visible = {
+    custom_tooltip = {
+        text = ffpa_sc_tt_in_session
+        hidden_trigger = { has_variable = ffpa_sc_agenda_menu global_var:ffpa_sc_regular_month < 36 }
+    }
+}
+
+ffpa_sc_v2_endorse_option_possible = {
+    custom_tooltip = {
+        text = ffpa_sc_tt_v2_member
+        hidden_trigger = { ffpa_sc_member = yes }
+    }
+    custom_tooltip = {
+        text = ffpa_sc_tt_quorum
+        hidden_trigger = { ffpa_sc_operational = yes }
+    }
+    custom_tooltip = {
+        text = ffpa_sc_tt_in_session
+        hidden_trigger = { global_var:ffpa_sc_regular_month < 36 }
+    }
+    custom_tooltip = {
+        text = ffpa_sc_tt_can_shift
+        hidden_trigger = { ffpa_sc_v2_motion_$MOTION$ = yes }
+    }
+    custom_tooltip = {
+        text = ffpa_sc_tt_not_signed
+        hidden_trigger = { var:ffpa_sc_endorsement != $MOTION$ }
+    }
+}

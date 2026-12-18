@@ -4,7 +4,7 @@ import re
 
 from compact_script import ROOT, child, definitions, parse, walk
 from compact_v2_loc_manifest import LANGUAGES, inventory, locale
-from compact_v2_simulation import World, body
+from compact_v2_simulation import World, arguments, body
 
 V = "ffpa_sc_v2_"
 F = "ffpa_sc_"
@@ -330,6 +330,63 @@ def buttons_and_overlap():
     assert not any(w.global_lists.values()) and w.g[F + "chair_round"] == 3
 
 
+def numbered_buttons():
+    buttons = definitions("scripted_buttons")
+
+    def check_option(name, index, labels):
+        button = buttons[f"{V}{name}_button_{index}"]
+        assert child(child(button, "ai_chance"), "value").value == "0"
+        for field, expected in zip(("visible", "possible"), labels):
+            call, = child(button, field).value
+            rows = body("scripted_triggers", call.key, arguments(call.value))
+            assert [child(row, "text").value for row in rows] == [F + "tt_" + label for label in expected]
+            assert all(row.key == "custom_tooltip" and child(row, "hidden_trigger").value for row in rows)
+        return (child(button, field).value for field in ("visible", "possible", "effect"))
+
+    for i in range(1, 9):
+        visible, possible, effect = check_option("endorse", i, (
+            ["in_session"], ["v2_member", "quorum", "in_session", "can_shift", "not_signed"]))
+        w = Chamber()
+        state = w.vars["G"]
+        state[F + "endorsement"] = i % 8 + 1
+        assert not w.test(visible, "G")
+        state[F + "agenda_menu"] = 1
+        w.g[F + "regular_month"] = 36
+        assert not w.test(visible, "G") and not w.test(possible, "G")
+        w.g[F + "regular_month"] = 35
+        assert w.test(visible, "G") and w.test(possible, "G")
+        axis = F + "charter_" + ("market", "welfare", "migration", "security")[(i-1)//2]
+        w.g[axis] = -1 if i % 2 else 1
+        assert not w.test(possible, "G")
+        w.g[axis] = 0
+        w.g[F + "member_count"] = 1
+        assert not w.test(possible, "G")
+        w.g[F + "member_count"] = 7
+        del state[F + "membership"]
+        assert not w.test(possible, "G")
+        state[F + "membership"] = 1
+        w.execute(effect, "G")
+        assert state[F + "endorsement"] == i and F + "agenda_menu" not in state
+        assert not w.test(possible, "G") and not w.test(visible, "G")
+
+    for i in range(1, 6):
+        visible, possible, effect = check_option("vote_chair", i, (
+            ["chair_slot"], ["chair_voter", "chair_unlocked", "chair_slot"]))
+        w = Chamber()
+        assert not w.test(visible, "G")
+        w.tick()
+        assert w.test(visible, "G") and w.test(possible, "G")
+        state = w.vars["G"]
+        for lock in ("chair_pledge_locked", "chair_forced_neutral"):
+            state[F + lock] = 1
+            assert w.test(visible, "G") and not w.test(possible, "G")
+            del state[F + lock]
+        w.execute(effect, "G")
+        assert state[F + "chair_choice"] == i
+        del w.g[F + f"chair_candidate_{i}"]
+        assert not w.test(visible, "G") and not w.test(possible, "G")
+
+
 def boundaries():
     # Fail if either red line ever gains a path to war, liability or aggression.
     seen = set()
@@ -377,6 +434,6 @@ def boundaries():
 
 if __name__ == "__main__":
     for scenario in (nominations_and_clock, succession, pledges_and_roll, ai, breach_and_recall,
-                     vacancies, powers_and_costs, buttons_and_overlap, boundaries):
+                     vacancies, powers_and_costs, buttons_and_overlap, numbered_buttons, boundaries):
         scenario()
         print("PASS", scenario.__name__)
