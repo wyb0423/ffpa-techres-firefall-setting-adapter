@@ -20,7 +20,7 @@ ffpa_sc_v2_founding_ready = {
     }
     custom_tooltip = {
         text = ffpa_sc_tt_v2_found_countries
-        hidden_trigger = { global_var:ffpa_sc_eligible_tech_count >= 15 }
+        hidden_trigger = { global_var:ffpa_sc_eligible_tech_count >= 8 }
     }
     custom_tooltip = {
         text = ffpa_sc_tt_v2_found_majors

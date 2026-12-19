@@ -1,0 +1,482 @@
+# INJECT replaces the weight field. Preserve the Compact's UN-free expansion
+# weights, 1.15 diplomatic weights and Firefall industrial weight before scaling.
+INJECT:ai_strategy_territorial_expansion = {
+	weight = {
+		value = 10
+
+		if = {
+			limit = {
+				exists = c:FRA
+				c:FRA = this
+				ruler = {
+					has_variable = house_bonaparte
+				}
+			}
+			add = 5
+		}
+
+		if = {
+			limit = {
+				power_bloc ?= {
+					has_principle_group = principle_group:principle_group_aggressive_coordination
+				}
+			}
+			add = 5
+		}
+
+		if = {
+			limit = {
+				country_fervor_primary_culture > 10
+			}
+			add = {
+				value = country_fervor_primary_culture
+				divide = 2
+			}
+		}
+
+		if = {
+			limit = { ig:ig_armed_forces ?= { is_powerful = yes } }
+			multiply = 1.5
+		}
+
+		if = {
+			limit = { is_in_geographic_region = geographic_region_europe }
+			multiply = 0.25
+		}
+
+		if = {
+			limit = { has_radical_leftist_government = yes }
+			multiply = 0.5
+		}
+
+		if = {
+			limit = {
+				has_variable = ffpa_cp_membership
+				global_var:ffpa_cp_phase ?= 1
+			}
+			multiply = 0.01
+		}
+		else_if = {
+			limit = {
+				has_variable = ffpa_cp_membership
+				global_var:ffpa_cp_phase ?= 3
+				global_var:ffpa_cp_route ?= 1
+			}
+			multiply = 2.5
+		}
+	}
+}
+
+INJECT:ai_strategy_colonial_expansion = {
+	weight = {
+		value = 10
+
+		if = {
+			limit = {
+				exists = c:FRA
+				c:FRA = this
+				ruler = {
+					has_variable = house_bonaparte
+				}
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_scramble_for_africa
+			}
+			add = 20
+		}
+
+		if = {
+			limit = { country_rank = rank_value:major_power }
+			add = 5
+		}
+
+		if = {
+			limit = { country_rank = rank_value:great_power }
+			add = 5
+		}
+
+		if = {
+			limit = {
+				power_bloc ?= {
+					has_principle_group = principle_group:principle_group_colonial_offices
+				}
+			}
+			add = 5
+		}
+
+		if = {
+			limit = { navy_size < 50 }
+			multiply = 0.5
+		}
+
+		if = {
+			limit = { navy_size >= 75 }
+			multiply = 1.5
+		}
+
+		if = {
+			limit = { has_technology_researched = civilizing_mission }
+			multiply = 1.5
+		}
+
+		if = {
+			limit = {
+				power_bloc ?= { has_principle_group = principle_group:principle_group_colonial_offices }
+			}
+			multiply = 1.5
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_hispanoamerica
+			}
+			multiply = 0.5
+		}
+
+		if = {
+			limit = { has_radical_leftist_government = yes }
+			multiply = 0.01
+		}
+
+		if = {
+			limit = {
+				has_variable = ffpa_cp_membership
+				global_var:ffpa_cp_phase ?= 1
+			}
+			multiply = 0.01
+		}
+		else_if = {
+			limit = {
+				has_variable = ffpa_cp_membership
+				global_var:ffpa_cp_phase ?= 3
+				global_var:ffpa_cp_route ?= 1
+			}
+			multiply = 2.5
+		}
+	}
+}
+
+INJECT:ai_strategy_world_revolution = {
+	weight = {
+		value = 25
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_revolutionary_guard
+			}
+			add = 25
+		}
+
+		if = {
+			limit = { has_law_or_variant = law_type:law_isolationism }
+			add = -200
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_state_and_revolution
+			}
+			add = {
+				value = state_and_revolution_average_confrontation
+				subtract = 50
+				multiply = 5
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_variable = socialist_world_republic
+			}
+			add = 200
+		}
+
+		if = {
+			limit = { country_rank = rank_value:great_power }
+			multiply = 1.25
+		}
+
+		if = {
+			limit = { country_rank = rank_value:major_power }
+			multiply = 1.10
+		}
+
+		if = {
+			limit = {
+				any_country = {
+					NOT = {
+						THIS = ROOT
+					}
+					has_strategic_adjacency = ROOT
+					has_radical_leftist_government = yes
+					country_rank >= rank_value:great_power
+				}
+			}
+			multiply = {
+				value = 1
+				subtract = {
+					value = 1
+					subtract = 1.5
+					multiply = {
+						value = 1
+						add = modifier:country_other_country_socialist_government_hostility_impact_mult
+					}
+				}
+				min = 0
+			}
+		}
+		else_if = {
+			limit = {
+				any_country = {
+					NOT = {
+						THIS = ROOT
+					}
+					has_radical_leftist_government = yes
+					country_rank >= rank_value:great_power
+				}
+			}
+			multiply = 1.15
+		}
+
+		if = {
+			limit = {
+				has_variable = ffpa_cp_membership
+				global_var:ffpa_cp_phase ?= 1
+			}
+			multiply = 0.01
+		}
+		else_if = {
+			limit = {
+				has_variable = ffpa_cp_membership
+				global_var:ffpa_cp_phase ?= 3
+				global_var:ffpa_cp_route ?= 1
+			}
+			multiply = 2.5
+		}
+	}
+}
+
+INJECT:ai_strategy_industrial_expansion = {
+	weight = {
+		value = -50
+		if = {
+			limit = {
+				OR = {
+					c:GBR ?= this
+					c:SWI ?= this
+					c:USA ?= this
+					c:FRA ?= this
+					c:BEL ?= this
+					c:NET ?= this
+					c:SWE ?= this
+					c:NOR ?= this
+					c:DEN ?= this
+					c:CAN ?= this
+					c:AST ?= this
+				}
+			}
+			add = 150
+		}
+		if = {
+			limit = {
+				year > 1850
+				is_in_geographic_region = geographic_region_europe
+				NOT = {
+					c:TUR = this
+				}
+			}
+			add = 250
+		}
+		if = {
+			limit = {
+				year < 1870
+				OR = {
+					c:AUS ?= this
+					c:HUN ?= this
+					c:ITA ?= this
+				}
+			}
+			add = -150
+		}
+		if = {
+			limit = {
+				year < 1900
+				c:SIC ?= this
+			}
+			add = -150
+		}
+		if = {
+			limit = {
+				year < 1920
+				c:SPA ?= this
+			}
+			add = -250
+		}
+		if = {
+			limit = {
+				c:RUS ?= this
+				NOT = {
+					has_law_or_variant = law_type:law_council_republic
+				}
+			}
+			add = -250
+		}
+		if = {
+			limit = {
+				year > 1945
+				is_in_geographic_region = geographic_region_east_asia
+			}
+			add = 1000
+		}
+		if = {
+			limit = {
+				year > 1960
+				is_in_geographic_region = geographic_region_south_east_asia
+			}
+			add = 250
+		}
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_meiji_restoration
+					has_journal_entry = je_meiji_main
+				}
+			}
+			add = 1000
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				c:FRA = this
+				ruler = {
+					OR = {
+						has_variable = house_orleans
+						has_variable = house_bonaparte
+					}
+				}
+			}
+			add = 20
+		}
+		if = {
+			limit = {
+				has_journal_entry = je_grunderzeit
+			}
+			add = 100
+		}
+		if = {
+			limit = {
+				has_radical_leftist_government = yes
+				NOT = {
+					ig:ig_rural_folk ?= {
+						is_powerful = yes
+						is_in_government = yes
+					}
+				}
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				c:AUS ?= this
+				has_journal_entry = je_metternich
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_command_economy
+			}
+			multiply = 2
+		}
+		if = {
+			limit = {
+				exists = ig:ig_industrialists
+				ig:ig_industrialists = {
+					is_powerful = yes
+				}
+			}
+			multiply = 2
+		}
+		if = {
+			limit = {
+				literacy_rate < 0.2
+			}
+			multiply = 0.5
+		}
+		if = {
+			limit = {
+				literacy_rate < 0.4
+			}
+			multiply = 0.5
+		}
+		if = {
+			limit = {
+				literacy_rate >= 0.6
+			}
+			multiply = 1.5
+		}
+		if = {
+			limit = {
+				literacy_rate >= 0.8
+			}
+			multiply = 1.5
+		}
+
+		if = {
+			limit = {
+				has_variable = ffpa_cp_membership
+				global_var:ffpa_cp_phase ?= 1
+			}
+			# Firefall starts most non-European enclaves at -50.
+			min = 10
+			multiply = 2.0
+		}
+	}
+}
+
+INJECT:ai_strategy_maintain_power_balance = {
+	weight = {
+		value = 10
+
+		if = {
+			limit = { country_rank < rank_value:major_power }
+			add = 10
+		}
+
+		if = { # Metternich System
+			limit = {
+				c:AUS ?= this
+				has_journal_entry = je_metternich
+			}
+			add = 50
+		}
+
+		if = {
+			limit = {
+				exists = c:FRA
+				c:FRA = this
+				ruler = {
+					has_variable = legitimist_leader # strict adherence to the Congress of Vienna
+				}
+			}
+			add = 20
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_tp_tsar_unshakable_autocracy
+			}
+			add = 100
+		}
+
+		if = {
+			limit = {
+				has_variable = ffpa_cp_membership
+				global_var:ffpa_cp_phase ?= 1
+			}
+			multiply = 2.0
+		}
+	}
+}

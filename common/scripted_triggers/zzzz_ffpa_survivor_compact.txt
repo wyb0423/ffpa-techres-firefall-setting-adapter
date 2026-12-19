@@ -1,6 +1,7 @@
 ffpa_sc_eligible = {
     is_subject = no
     NOT = { is_country_type = decentralized }
+    NOT = { has_variable = ffpa_cp_membership }
 }
 ffpa_sc_member = {
     has_variable = ffpa_sc_membership
