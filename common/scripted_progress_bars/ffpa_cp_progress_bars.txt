@@ -1,0 +1,27 @@
+# Display only. The protocol pulse and action effects own all three values.
+ffpa_cp_integrity_bar = {
+    name = "ffpa_cp_integrity_bar"
+    desc = "ffpa_cp_integrity_bar_desc"
+    default_green = yes
+    start_value = 85
+    min_value = 0
+    max_value = 100
+}
+
+ffpa_cp_awakening_bar = {
+    name = "ffpa_cp_awakening_bar"
+    desc = "ffpa_cp_awakening_bar_desc"
+    default = yes
+    start_value = 0
+    min_value = 0
+    max_value = 100
+}
+
+ffpa_cp_convergence_bar = {
+    name = "ffpa_cp_convergence_bar"
+    desc = "ffpa_cp_convergence_bar_desc"
+    default_green = yes
+    start_value = 0
+    min_value = 0
+    max_value = 100
+}

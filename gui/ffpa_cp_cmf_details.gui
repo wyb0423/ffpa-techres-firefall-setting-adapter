@@ -1,0 +1,360 @@
+# CMF replaces its default bar stack when this widget is mounted. The
+# journal owns the values. Switching tabs changes only a UI-local key.
+flowcontainer = {
+    name = "ffpa_cp_cmf_details_widget"
+    direction = vertical
+    spacing = 8
+    ignoreinvisible = yes
+    parentanchor = hcenter
+
+    flowcontainer = {
+        spacing = 4
+        ffpa_cp_tab = {
+            onclick = "[GetVariableSystem.Set('ffpa_cp_public_tab', 'protocol')]"
+            blockoverride "caption" { text = "ffpa_cp_tab_protocol" }
+            blockoverride "selected" { visible = "[Not(GetVariableSystem.HasValue('ffpa_cp_public_tab', 'command'))]" }
+        }
+        ffpa_cp_tab = {
+            onclick = "[GetVariableSystem.Set('ffpa_cp_public_tab', 'command')]"
+            blockoverride "caption" { text = "ffpa_cp_tab_command" }
+            blockoverride "selected" { visible = "[GetVariableSystem.HasValue('ffpa_cp_public_tab', 'command')]" }
+        }
+    }
+
+    flowcontainer = {
+        name = "ffpa_cp_protocol_panel"
+        visible = "[Or(GetVariableSystem.HasValue('ffpa_cp_public_tab', 'protocol'), Not(GetVariableSystem.Exists('ffpa_cp_public_tab')))]"
+        direction = vertical
+        spacing = 6
+        ignoreinvisible = yes
+        flowcontainer = {
+            direction = vertical
+            spacing = 4
+            datamodel = "[DataModelFirst(JournalEntry.GetScriptedProgressBars, '(int32)2')]"
+            item = {
+                flowcontainer = {
+                    ignoreinvisible = yes
+                    ffpa_cp_green_bar = {
+                        visible = "[ScriptedProgressBar.IsDefaultGreen]"
+                        tooltip = "ffpa_cp_integrity_tt"
+                    }
+                    default_progressbar_horizontal = {
+                        visible = "[ScriptedProgressBar.IsDefault]"
+                        size = { 504 32 }
+                        tooltip = "ffpa_cp_awakening_tt"
+                        blockoverride "values" {
+                            value = "[JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)]"
+                            min = 0
+                            max = 1
+                        }
+                        ffpa_cp_caption = {}
+                    }
+                }
+            }
+        }
+        ffpa_cp_heading = { text = "[GetPlayer.GetCustom('ffpa_cp_vote_text')]" }
+        flowcontainer = {
+            spacing = 6
+            ffpa_cp_vote_card = {
+                blockoverride "emblem" { texture = "gfx/interface/icons/central_identity_pillars_icons/military_treaty_organization.dds" }
+                blockoverride "weight" { text = "[GetGlobalVariable('ffpa_cp_votes_1').GetValue|0]" }
+                blockoverride "route" { text = "ffpa_cp_route_1" }
+            }
+            ffpa_cp_vote_card = {
+                blockoverride "emblem" { texture = "gfx/interface/icons/central_identity_pillars_icons/ideological_union.dds" }
+                blockoverride "weight" { text = "[GetGlobalVariable('ffpa_cp_votes_2').GetValue|0]" }
+                blockoverride "route" { text = "ffpa_cp_route_2" }
+            }
+            ffpa_cp_vote_card = {
+                blockoverride "emblem" { texture = "gfx/interface/icons/principles_icons/advanced_research.dds" }
+                blockoverride "weight" { text = "[GetGlobalVariable('ffpa_cp_votes_3').GetValue|0]" }
+                blockoverride "route" { text = "ffpa_cp_route_3" }
+            }
+        }
+        ffpa_cp_heading = { text = "ffpa_cp_roster" }
+        flowcontainer = {
+            direction = vertical
+            spacing = 3
+            datamodel = "[GetGlobalList('ffpa_cp_ranked_members')]"
+            item = { ffpa_cp_node = {} }
+        }
+        flowcontainer = {
+            direction = vertical
+            spacing = 3
+            datamodel = "[GetGlobalList('ffpa_cp_exited_members')]"
+            item = { ffpa_cp_node = {} }
+        }
+        flowcontainer = {
+            direction = vertical
+            spacing = 3
+            datamodel = "[GetGlobalList('ffpa_cp_alumni')]"
+            item = { ffpa_cp_node = {} }
+        }
+        # Annexed countries have no living Country object. Localize the
+        # original country tag, captured before annexation, instead.
+        flowcontainer = {
+            direction = vertical
+            spacing = 3
+            datamodel = "[GetGlobalList('ffpa_cp_incorporated_tags')]"
+            item = {
+                flowcontainer = {
+                    margin = { 10 5 }
+                    spacing = 10
+                    background = { using = dark_area }
+                    icon = { size = { 32 32 } texture = "gfx/interface/icons/principles_icons/advanced_research.dds" }
+                    ffpa_cp_label = { min_width = 244 max_width = 244 text = "[Localize(Scope.GetFlagName)]" }
+                    ffpa_cp_label = { min_width = 188 max_width = 188 text = "ffpa_cp_incorporated" }
+                }
+            }
+        }
+    }
+
+    flowcontainer = {
+        name = "ffpa_cp_command_panel"
+        visible = "[GetVariableSystem.HasValue('ffpa_cp_public_tab', 'command')]"
+        direction = vertical
+        spacing = 6
+        ignoreinvisible = yes
+        flowcontainer = {
+            direction = vertical
+            spacing = 6
+            margin = { 10 8 }
+            background = { using = entry_bg_simple }
+            ignoreinvisible = yes
+            flowcontainer = {
+                spacing = 8
+                ignoreinvisible = yes
+                icon = {
+                    size = { 40 40 }
+                    parentanchor = vcenter
+                    texture = "gfx/interface/icons/principles_icons/fleet_unification.dds"
+                }
+                ffpa_cp_label = {
+                    visible = "[Not(GetScriptedGui('ffpa_cp_ui_alert').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+                    min_width = 436
+                    max_width = 436
+                    text = "ffpa_cp_alert_clear"
+                }
+                flowcontainer = {
+                    visible = "[GetScriptedGui('ffpa_cp_ui_alert').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    direction = vertical
+                    ffpa_cp_label = { min_width = 436 max_width = 436 text = "ffpa_cp_alert" }
+                    ffpa_cp_label = { max_width = 436 text = "[GetGlobalVariable('ffpa_cp_deterrence_target').GetCountry.GetName]" }
+                }
+            }
+            divider_clean = { size = { 484 2 } }
+            ffpa_cp_label = {
+                visible = "[Not(GetScriptedGui('ffpa_cp_ui_bloc').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+                max_width = 484
+                text = "ffpa_cp_bloc_none"
+            }
+            flowcontainer = {
+                visible = "[GetScriptedGui('ffpa_cp_ui_bloc').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                direction = vertical
+                spacing = 4
+                flowcontainer = {
+                    datacontext = "[GetGlobalVariable('ffpa_cp_bloc_leader').GetCountry]"
+                    direction = vertical
+                    spacing = 4
+                    ffpa_cp_label = { max_width = 484 text = "[Country.GetPowerBloc.GetName]" }
+                    flowcontainer = {
+                        spacing = 8
+                        widget = { size = { 60 30 } small_flag = {} }
+                        ffpa_cp_label = { max_width = 416 text = "[Country.GetName]" }
+                    }
+                    flowcontainer = {
+                        spacing = 8
+                        ffpa_cp_label = { max_width = 238 text = "ffpa_cp_bloc_duration" }
+                        ffpa_cp_label = { max_width = 156 text = "ffpa_cp_cohesion" }
+                        ffpa_cp_label = { text = "[Country.GetPowerBloc.GetCohesion|0]" }
+                    }
+                }
+            }
+            ffpa_cp_label = {
+                visible = "[GetScriptedGui('ffpa_cp_ui_integration').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                max_width = 484
+                text = "ffpa_cp_archive_progress"
+            }
+        }
+        flowcontainer = {
+            visible = "[GetScriptedGui('ffpa_cp_ui_convergence').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+            direction = vertical
+            spacing = 4
+            ignoreinvisible = yes
+            ffpa_cp_heading = { text = "[GetPlayer.GetCustom('ffpa_cp_mandate_text')]" }
+            flowcontainer = {
+                datamodel = "[DataModelLast(JournalEntry.GetScriptedProgressBars, '(int32)1')]"
+                item = { ffpa_cp_green_bar = { tooltip = "ffpa_cp_convergence_tt" } }
+            }
+            ffpa_cp_label = {
+                visible = "[And(GetScriptedGui('ffpa_cp_ui_federation').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetGlobalVariable('ffpa_cp_federation').IsSet)]"
+                text = "[GetGlobalVariable('ffpa_cp_federation').GetCountry.GetName]"
+                max_width = 484
+            }
+        }
+        ffpa_cp_heading = { text = "ffpa_cp_rank_title" }
+        ffpa_cp_label = {
+            visible = "[IsDataModelEmpty(GetGlobalList('ffpa_cp_ranked_members'))]"
+            text = "ffpa_cp_empty_rank"
+            max_width = 484
+        }
+        flowcontainer = {
+            direction = vertical
+            spacing = 3
+            datamodel = "[GetGlobalList('ffpa_cp_ranked_members')]"
+            item = { ffpa_cp_rank_row = {} }
+        }
+    }
+}
+
+types ffpa_cp_dashboard {
+    type ffpa_cp_tab = button {
+        using = default_button
+        size = { 250 48 }
+        textbox = {
+            parentanchor = center
+            align = hcenter|nobaseline
+            multiline = yes
+            autoresize = yes
+            fontsize = 16
+            max_width = 234
+            block "caption" {}
+        }
+        icon = { using = highlighted_square_selection block "selected" { visible = no } }
+    }
+
+    type ffpa_cp_label = textbox {
+        parentanchor = vcenter
+        autoresize = yes
+        multiline = yes
+        align = left|nobaseline
+        fontsize = 16
+    }
+
+    type ffpa_cp_heading = textbox {
+        min_width = 484
+        max_width = 484
+        margin = { 10 6 }
+        background = { using = default_header_bg }
+        align = left|nobaseline
+        multiline = yes
+        autoresize = yes
+        fontsize = 18
+    }
+
+    type ffpa_cp_caption = textbox {
+        text = "[ScriptedProgressBar.GetDesc]"
+        align = left|nobaseline
+        autoresize = yes
+        parentanchor = vcenter
+        margin_left = 10
+    }
+
+    type ffpa_cp_green_bar = green_progressbar_horizontal {
+        size = { 504 32 }
+        blockoverride "values" {
+            value = "[JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)]"
+            min = 0
+            max = 1
+        }
+        ffpa_cp_caption = {}
+    }
+
+    type ffpa_cp_vote_card = flowcontainer {
+        background = { using = entry_bg_simple }
+        margin = { 6 6 }
+        direction = vertical
+        spacing = 4
+        flowcontainer = {
+            parentanchor = hcenter
+            spacing = 10
+            icon = { size = { 42 42 } block "emblem" {} }
+            textbox = {
+                using = fontsize_large
+                parentanchor = vcenter
+                autoresize = yes
+                align = nobaseline
+                block "weight" {}
+            }
+        }
+        textbox = {
+            min_width = 152
+            max_width = 152
+            multiline = yes
+            align = hcenter|nobaseline
+            autoresize = yes
+            fontsize = 16
+            block "route" {}
+        }
+    }
+
+    type ffpa_cp_node = flowcontainer {
+        datacontext = "[Scope.GetCountry]"
+        visible = "[Country.IsValid]"
+        margin = { 10 5 }
+        background = { using = dark_area }
+        spacing = 8
+        widget = { parentanchor = vcenter size = { 60 30 } small_flag = {} }
+        flowcontainer = {
+            direction = vertical
+            spacing = 2
+            ffpa_cp_label = { min_width = 254 max_width = 254 text = "[Country.GetName]" }
+            ffpa_cp_label = { max_width = 254 text = "[Country.GetCustom('ffpa_cp_stance_text')]" }
+        }
+        flowcontainer = {
+            direction = vertical
+            spacing = 2
+            ignoreinvisible = yes
+            ffpa_cp_label = { min_width = 154 max_width = 154 text = "[Country.GetCustom('ffpa_cp_tier_text')]" }
+            flowcontainer = {
+                ignoreinvisible = yes
+                spacing = 4
+                background = {
+                    visible = "[GetScriptedGui('ffpa_cp_ui_breach').IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+                    using = entry_bg_simple_colored
+                    color = { 0.68 0.22 0.22 1 }
+                }
+                ffpa_cp_label = { max_width = 124 text = "[Country.GetCustom('ffpa_cp_state_text')]" }
+                ffpa_cp_label = {
+                    visible = "[GetScriptedGui('ffpa_cp_ui_breach').IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+                    text = "[Country.MakeScope.Var('ffpa_cp_breach_penalty_months').GetValue|0]"
+                }
+            }
+        }
+    }
+
+    type ffpa_cp_rank_row = flowcontainer {
+        datacontext = "[Scope.GetCountry]"
+        visible = "[Country.IsValid]"
+        margin = { 10 6 }
+        direction = vertical
+        spacing = 4
+        background = { using = dark_area }
+        background = {
+            visible = "[GetScriptedGui('ffpa_cp_ui_top_two').IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+            using = entry_bg_simple_colored
+            color = { 0.26 0.44 0.64 1 }
+        }
+        flowcontainer = {
+            spacing = 8
+            ffpa_cp_label = { min_width = 24 text = "[Country.MakeScope.Var('ffpa_cp_rank').GetValue|0]" }
+            widget = { parentanchor = vcenter size = { 60 30 } small_flag = {} }
+            ffpa_cp_label = { min_width = 224 max_width = 224 text = "[Country.GetName]" }
+            ffpa_cp_label = { min_width = 152 max_width = 152 text = "[Country.GetCustom('ffpa_cp_seat_text')]" }
+        }
+        flowcontainer = {
+            spacing = 6
+            ignoreinvisible = yes
+            ffpa_cp_label = { max_width = 100 text = "ffpa_cp_rank_score" }
+            ffpa_cp_label = { text = "[Country.MakeScope.Var('ffpa_cp_standing_cached').GetValue|1]" }
+            ffpa_cp_label = { max_width = 100 text = "ffpa_cp_contribution" }
+            ffpa_cp_label = { text = "[Country.MakeScope.Var('ffpa_cp_contribution_points').GetValue|0]" }
+            flowcontainer = {
+                visible = "[GetScriptedGui('ffpa_cp_ui_reclamation').IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+                spacing = 6
+                ffpa_cp_label = { max_width = 110 text = "ffpa_cp_overextension" }
+                ffpa_cp_label = { text = "[Country.MakeScope.Var('ffpa_cp_overextension').GetValue|1]" }
+            }
+        }
+    }
+}

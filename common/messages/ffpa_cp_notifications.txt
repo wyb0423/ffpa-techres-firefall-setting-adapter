@@ -1,0 +1,11 @@
+ffpa_cp_fracture = {
+    type = country
+    texture = "gfx/interface/icons/invention_icons/pan_nationalism.dds"
+    notification_type = toast
+}
+
+ffpa_cp_promoted = {
+    type = country
+    texture = "gfx/interface/icons/principles_icons/advanced_research.dds"
+    notification_type = toast
+}

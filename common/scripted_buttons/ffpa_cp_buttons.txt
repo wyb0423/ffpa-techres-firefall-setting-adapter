@@ -1,0 +1,324 @@
+# The AI acts through its monthly pulse. Buttons are human orders only.
+ffpa_cp_archive_button = {
+    name = ffpa_cp_archive_button
+    desc = ffpa_cp_archive_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_member
+            hidden_trigger = { ffpa_cp_member = yes NOT = { has_variable = ffpa_cp_strategy_menu } }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_archive
+            hidden_trigger = { ffpa_cp_can_archive_sync = yes }
+        }
+    }
+    effect = {
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_can_archive_sync = yes }
+                trigger_event = { id = ffpa_cp.114 popup = yes }
+            }
+        }
+    }
+    ai_chance = { value = 0 }
+}
+
+# While the strategy menu is open these two slots become explicit choices.
+# No stance change, payment or cooldown occurs on opening or cancelling it.
+ffpa_cp_stance_1_button = {
+    name = ffpa_cp_stance_1_button
+    desc = ffpa_cp_stance_1_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_sealed
+            hidden_trigger = { ffpa_cp_member = yes ffpa_cp_sealed = yes }
+        }
+    }
+    possible = {
+        trigger_if = {
+            limit = {
+                custom_tooltip = {
+                    text = ffpa_cp_tt_strategy
+                    hidden_trigger = { has_variable = ffpa_cp_strategy_menu }
+                }
+            }
+            custom_tooltip = {
+                text = ffpa_cp_tt_reinforce
+                hidden_trigger = { ffpa_cp_can_reinforce_quarantine = yes }
+            }
+        }
+        trigger_else = {
+            custom_tooltip = {
+                text = ffpa_cp_tt_stance_1
+                hidden_trigger = {
+                    ffpa_cp_can_set_stance = yes
+                    NOT = { var:ffpa_cp_stance ?= 1 }
+                }
+            }
+        }
+    }
+    effect = {
+        hidden_effect = {
+            if = {
+                limit = { has_variable = ffpa_cp_strategy_menu }
+                remove_variable = ffpa_cp_strategy_menu
+                ffpa_cp_reinforce_quarantine = yes
+            }
+            else = { ffpa_cp_set_stance = { ROUTE = 1 } }
+        }
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_cp_stance_2_button = {
+    name = ffpa_cp_stance_2_button
+    desc = ffpa_cp_stance_2_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_sealed
+            hidden_trigger = { ffpa_cp_member = yes ffpa_cp_sealed = yes }
+        }
+    }
+    possible = {
+        trigger_if = {
+            limit = {
+                custom_tooltip = {
+                    text = ffpa_cp_tt_strategy
+                    hidden_trigger = { has_variable = ffpa_cp_strategy_menu }
+                }
+            }
+            custom_tooltip = {
+                text = ffpa_cp_tt_catalyze
+                hidden_trigger = { ffpa_cp_can_catalyze_awakening = yes }
+            }
+        }
+        trigger_else = {
+            custom_tooltip = {
+                text = ffpa_cp_tt_stance_2
+                hidden_trigger = {
+                    ffpa_cp_can_set_stance = yes
+                    NOT = { var:ffpa_cp_stance ?= 2 }
+                }
+            }
+        }
+    }
+    effect = {
+        hidden_effect = {
+            if = {
+                limit = { has_variable = ffpa_cp_strategy_menu }
+                remove_variable = ffpa_cp_strategy_menu
+                ffpa_cp_catalyze_awakening = yes
+            }
+            else = { ffpa_cp_set_stance = { ROUTE = 2 } }
+        }
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_cp_stance_3_button = {
+    name = ffpa_cp_stance_3_button
+    desc = ffpa_cp_stance_3_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_sealed
+            hidden_trigger = {
+                ffpa_cp_member = yes
+                ffpa_cp_sealed = yes
+                NOT = { has_variable = ffpa_cp_strategy_menu }
+            }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_stance_3
+            hidden_trigger = {
+                ffpa_cp_can_set_stance = yes
+                NOT = { var:ffpa_cp_stance ?= 3 }
+            }
+        }
+    }
+    effect = { hidden_effect = { ffpa_cp_set_stance = { ROUTE = 3 } } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_cp_strategy_button = {
+    name = ffpa_cp_strategy_button
+    desc = ffpa_cp_strategy_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_sealed
+            hidden_trigger = { ffpa_cp_member = yes ffpa_cp_sealed = yes }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_strategy
+            hidden_trigger = {
+                ffpa_cp_member = yes
+                ffpa_cp_sealed = yes
+                OR = {
+                    has_variable = ffpa_cp_strategy_menu
+                    ffpa_cp_can_reinforce_quarantine = yes
+                    ffpa_cp_can_catalyze_awakening = yes
+                }
+            }
+        }
+    }
+    effect = {
+        hidden_effect = {
+            if = {
+                limit = { has_variable = ffpa_cp_strategy_menu }
+                remove_variable = ffpa_cp_strategy_menu
+            }
+            else = { set_variable = ffpa_cp_strategy_menu }
+        }
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_cp_lobby_button = {
+    name = ffpa_cp_lobby_button
+    desc = ffpa_cp_lobby_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_fracture
+            hidden_trigger = {
+                ffpa_cp_member = yes
+                global_var:ffpa_cp_phase ?= 2
+                NOT = { has_variable = ffpa_cp_strategy_menu }
+            }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_lobby
+            hidden_trigger = { ffpa_cp_can_lobby_node = yes }
+        }
+    }
+    effect = { hidden_effect = { ffpa_cp_lobby_node = yes } }
+    ai_chance = { value = 0 }
+}
+
+ffpa_cp_promote_button = {
+    name = ffpa_cp_promote_button
+    desc = ffpa_cp_promote_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_promote
+            hidden_trigger = {
+                ffpa_cp_can_promote_core = yes
+                NOT = { has_variable = ffpa_cp_strategy_menu }
+            }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_promote
+            hidden_trigger = { ffpa_cp_can_promote_core = yes }
+        }
+    }
+    effect = { hidden_effect = { ffpa_cp_promote_core_node = yes } }
+    ai_chance = { value = 0 }
+}
+
+# Before foundation the mandate follows the prime node (including the
+# directorate's delayed succession). Afterwards only its actual leader can act.
+ffpa_cp_mandate_button = {
+    name = ffpa_cp_mandate_button
+    desc = ffpa_cp_mandate_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_lead
+            hidden_trigger = {
+                global_var:ffpa_cp_phase ?= 3
+                global_var:ffpa_cp_unified ?= 0
+                OR = {
+                    ffpa_cp_can_form_bloc = yes
+                    AND = { global_var:ffpa_cp_route ?= 2 ffpa_cp_is_bloc_leader = yes }
+                }
+            }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_mandate
+            hidden_trigger = {
+                OR = {
+                    ffpa_cp_can_form_bloc = yes
+                    ffpa_cp_can_advance_convergence = yes
+                    ffpa_cp_can_launch_convergence = yes
+                }
+            }
+        }
+    }
+    effect = {
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_can_form_bloc = yes }
+                ffpa_cp_form_exclusive_bloc = yes
+            }
+            else_if = {
+                limit = { ffpa_cp_can_advance_convergence = yes }
+                ffpa_cp_advance_convergence = yes
+            }
+            else_if = {
+                limit = { ffpa_cp_can_launch_convergence = yes }
+                ffpa_cp_launch_grand_convergence = yes
+            }
+        }
+    }
+    ai_chance = { value = 0 }
+}
+
+ffpa_cp_exit_button = {
+    name = ffpa_cp_exit_button
+    desc = ffpa_cp_exit_button_desc
+    visible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_member
+            hidden_trigger = { ffpa_cp_member = yes NOT = { has_variable = ffpa_cp_strategy_menu } }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_exit_window
+            hidden_trigger = {
+                OR = {
+                    global_var:ffpa_cp_months_elapsed >= 120
+                    global_var:ffpa_cp_phase >= 2
+                    global_var:ffpa_cp_integrity < 50
+                }
+            }
+        }
+        custom_tooltip = {
+            text = ffpa_cp_tt_exit_peace
+            hidden_trigger = {
+                is_at_war = no
+                in_default = no
+                NOT = { has_modifier = declared_bankruptcy }
+            }
+        }
+        custom_tooltip = {
+            text = ffpa_cp_tt_exit_capacity
+            hidden_trigger = {
+                OR = {
+                    country_rank >= rank_value:major_power
+                    gdp >= 25000000
+                    any_scope_state = { count >= 2 is_split_state = no }
+                }
+            }
+        }
+        custom_tooltip = {
+            text = ffpa_cp_tt_exit_laws
+            hidden_trigger = { ffpa_cp_open_laws = yes }
+        }
+        custom_tooltip = {
+            text = ffpa_cp_tt_exit_ready
+            hidden_trigger = { ffpa_cp_can_voluntary_exit = yes }
+        }
+    }
+    effect = { hidden_effect = { ffpa_cp_execute_exit = yes } }
+    ai_chance = { value = 0 }
+}

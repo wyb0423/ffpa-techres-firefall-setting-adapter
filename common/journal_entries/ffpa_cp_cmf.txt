@@ -1,0 +1,74 @@
+# The third bar belongs only to the directorate on the second tab.
+# Keep the order in sync with the two slices of GetScriptedProgressBars.
+ffpa_cp_cmf_organization = {
+    group = je_group_ffpa_cp_cmf
+    icon = "gfx/interface/icons/invention_icons/pan_nationalism.dds"
+    weight = 100
+    can_deactivate = yes
+    transferable = no
+    progressbar = no
+    scripted_progress_bar = ffpa_cp_integrity_bar
+    scripted_progress_bar = ffpa_cp_awakening_bar
+    scripted_progress_bar = ffpa_cp_convergence_bar
+
+    should_be_involved = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_member
+            hidden_trigger = { ffpa_cp_member = yes }
+        }
+    }
+    should_show_when_not_involved = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_visible
+            hidden_trigger = {
+                has_global_variable = ffpa_cp_initialized
+                NOT = { global_var:ffpa_cp_phase ?= 4 }
+            }
+        }
+    }
+    immediate = {
+        hidden_effect = {
+            set_global_variable = { name = ffpa_cp_public_ref value = scope:journal_entry }
+            scope:journal_entry = {
+                com_hide_all_journal_elements_for_interorg_effect = yes
+                set_bar_progress = { name = ffpa_cp_integrity_bar value = global_var:ffpa_cp_integrity }
+                set_bar_progress = { name = ffpa_cp_awakening_bar value = global_var:ffpa_cp_awakening }
+                set_bar_progress = { name = ffpa_cp_convergence_bar value = global_var:ffpa_cp_convergence_progress }
+            }
+        }
+    }
+    outcome = {
+        flags = { hidden invalid_outcome }
+        conclusion_desc = je_standard_failure_conclusion_desc
+        trigger = {
+            custom_tooltip = {
+                text = ffpa_cp_tt_ended
+                hidden_trigger = {
+                    OR = {
+                        NOT = { has_global_variable = ffpa_cp_initialized }
+                        global_var:ffpa_cp_phase ?= 4
+                        NOT = { scope:journal_entry ?= global_var:ffpa_cp_public_ref }
+                    }
+                }
+            }
+        }
+        effect = {
+            hidden_effect = {
+                if = {
+                    limit = { scope:journal_entry ?= global_var:ffpa_cp_public_ref }
+                    remove_global_variable = ffpa_cp_public_ref
+                }
+            }
+        }
+    }
+    widget = {
+        gui = "gui/ffpa_cp_cmf.gui"
+        name = "ffpa_cp_cmf_organization_widget"
+        container = "custom_widget_container_je_icon"
+    }
+    widget = {
+        gui = "gui/ffpa_cp_cmf_details.gui"
+        name = "ffpa_cp_cmf_details_widget"
+        container = "com_custom_widget_container_scripted_progress_bars"
+    }
+}

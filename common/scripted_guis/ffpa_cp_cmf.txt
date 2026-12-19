@@ -1,0 +1,43 @@
+# Only a live, active national instance may be used for navigation.
+ffpa_cp_ui_national = {
+    scope = country
+    is_shown = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_member
+            hidden_trigger = {
+                ffpa_cp_member = yes
+                has_journal_entry = ffpa_cp_national
+                exists = var:ffpa_cp_national_ref
+            }
+        }
+    }
+}
+
+ffpa_cp_ui_alert = {
+    scope = country
+    is_shown = {
+        custom_tooltip = {
+            text = ffpa_cp_alert
+            hidden_trigger = {
+                ffpa_cp_sealed = yes
+                exists = global_var:ffpa_cp_deterrence_target
+                global_var:ffpa_cp_deterrence_months > 0
+                global_var:ffpa_cp_deterrence_target ?= { ffpa_cp_member = yes }
+            }
+        }
+    }
+}
+
+ffpa_cp_ui_bloc = {
+    scope = country
+    is_shown = {
+        custom_tooltip = {
+            text = ffpa_cp_bloc_duration
+            hidden_trigger = {
+                global_var:ffpa_cp_bloc_created ?= 1
+                exists = global_var:ffpa_cp_bloc_leader
+                global_var:ffpa_cp_bloc_leader ?= { ffpa_cp_is_bloc_leader = yes }
+            }
+        }
+    }
+}
