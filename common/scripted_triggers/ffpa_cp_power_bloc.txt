@@ -1,0 +1,45 @@
+# C5 owns the leadership rules, including route 2 succession after 24 months.
+# A zero-valued creation flag is present from the first day of the campaign.
+ffpa_cp_can_form_bloc = {
+    global_var:ffpa_cp_bloc_created ?= 0
+    ffpa_cp_can_lead_bloc = yes
+}
+
+# Country scope, before the global leader has been registered.
+ffpa_cp_heads_route_bloc = {
+    is_power_bloc_leader = yes
+    OR = {
+        AND = {
+            global_var:ffpa_cp_route ?= 1
+            power_bloc ?= { has_identity = identity:identity_ffpa_cp_hegemony }
+        }
+        AND = {
+            global_var:ffpa_cp_route ?= 2
+            power_bloc ?= { has_identity = identity:identity_ffpa_cp_directorate }
+        }
+    }
+}
+
+# Recheck the invitation at acceptance, before leaving any other bloc.
+ffpa_cp_can_join_exclusive_bloc = {
+    ffpa_cp_member = yes
+    global_var:ffpa_cp_bloc_created ?= 1
+    global_var:ffpa_cp_unified ?= 0
+    exists = global_var:ffpa_cp_bloc_leader
+    global_var:ffpa_cp_bloc_leader ?= { ffpa_cp_is_bloc_leader = yes }
+    NOT = { this ?= global_var:ffpa_cp_bloc_leader }
+    NOT = { is_in_same_power_bloc = global_var:ffpa_cp_bloc_leader }
+}
+
+# Country scope of the prospective entrant. An ordinary invitation alone
+# does not qualify an outsider for the hegemony.
+ffpa_cp_forced_bloc_entry = {
+    NOT = { is_country_type = decentralized }
+    exists = scope:power_bloc.power_bloc_leader
+    scope:power_bloc.power_bloc_leader ?= {
+        OR = {
+            play_participant_has_war_goal_of_type_against = { type = join_power_bloc target = prev }
+            war_participant_has_war_goal_of_type_against = { type = join_power_bloc target = prev }
+        }
+    }
+}

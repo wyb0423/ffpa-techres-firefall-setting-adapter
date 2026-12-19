@@ -1,0 +1,87 @@
+# Country scope. The first slot is available in the base game. Later slots
+# and upgrades remain under the native power bloc rules.
+ffpa_cp_form_exclusive_bloc = {
+    if = {
+        limit = { ffpa_cp_can_form_bloc = yes }
+        if = {
+            limit = { ffpa_cp_heads_route_bloc = no }
+            if = {
+                limit = { is_in_power_bloc = yes }
+                leave_power_bloc = yes
+            }
+            if = {
+                limit = {
+                    is_in_power_bloc = no
+                    global_var:ffpa_cp_route ?= 1
+                }
+                create_power_bloc = {
+                    name = identity_ffpa_cp_hegemony
+                    map_color = { 104 47 56 }
+                    identity = identity_ffpa_cp_hegemony
+                    principle = principle_ffpa_cp_reclamation_1
+                }
+            }
+            else_if = {
+                limit = {
+                    is_in_power_bloc = no
+                    global_var:ffpa_cp_route ?= 2
+                }
+                create_power_bloc = {
+                    name = identity_ffpa_cp_directorate
+                    map_color = { 34 62 98 }
+                    identity = identity_ffpa_cp_directorate
+                    principle = principle_ffpa_cp_convergence_1
+                }
+            }
+        }
+        ffpa_cp_register_exclusive_bloc = yes
+    }
+}
+
+# Also called by the identities' on_created hook for native UI founding.
+# Only a real, matching bloc can start the clock. Dispatch invitations once.
+ffpa_cp_register_exclusive_bloc = {
+    if = {
+        limit = {
+            ffpa_cp_can_form_bloc = yes
+            ffpa_cp_heads_route_bloc = yes
+        }
+        set_global_variable = { name = ffpa_cp_bloc_created value = 1 }
+        set_global_variable = { name = ffpa_cp_bloc_months value = 0 }
+        set_global_variable = { name = ffpa_cp_bloc_leader value = this }
+        every_country = {
+            limit = {
+                ffpa_cp_member = yes
+                NOT = { this = prev }
+                NOT = { is_in_same_power_bloc = prev }
+            }
+            if = {
+                limit = { is_ai = yes }
+                if = {
+                    limit = { is_in_power_bloc = yes }
+                    leave_power_bloc = yes
+                }
+                if = {
+                    limit = { is_in_power_bloc = no }
+                    join_power_bloc = prev
+                }
+            }
+            else = { trigger_event = { id = ffpa_cp.110 popup = yes } }
+        }
+    }
+}
+
+# Country scope of the signatory consenting in .110 or counterbidding in .112.
+ffpa_cp_join_exclusive_bloc = {
+    if = {
+        limit = { ffpa_cp_can_join_exclusive_bloc = yes }
+        if = {
+            limit = { is_in_power_bloc = yes }
+            leave_power_bloc = yes
+        }
+        if = {
+            limit = { is_in_power_bloc = no }
+            join_power_bloc = global_var:ffpa_cp_bloc_leader
+        }
+    }
+}

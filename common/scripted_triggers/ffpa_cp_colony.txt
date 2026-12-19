@@ -1,0 +1,18 @@
+# State scope. State instances can change on conquest or partition.
+ffpa_cp_is_starting_region = {
+    owner ?= {
+        has_variable_list = ffpa_cp_starting_state_regions
+        is_target_in_variable_list = {
+            name = ffpa_cp_starting_state_regions
+            target = prev.state_region
+        }
+    }
+}
+
+ffpa_cp_needs_colony_quarantine = {
+    is_under_colonization = yes
+    owner ?= { ffpa_cp_member = yes }
+    ffpa_cp_sealed = yes
+    has_global_variable = ffpa_cp_integrity
+    ffpa_cp_is_starting_region = no
+}
