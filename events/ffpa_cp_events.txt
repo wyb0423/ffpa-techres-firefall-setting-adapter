@@ -1,0 +1,1043 @@
+namespace = ffpa_cp
+
+# The summit has counted the ballots. Never change the tally or pre-empt the dissent window here.
+ffpa_cp.100 = {
+    type = country_event
+    placement = root
+    gui_window = event_window_superevent_modern
+    title = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { global_var:ffpa_cp_route ?= 1 }
+                desc = ffpa_cp.100.t_reclamation
+            }
+            triggered_desc = {
+                trigger = { global_var:ffpa_cp_route ?= 2 }
+                desc = ffpa_cp.100.t_convergence
+            }
+            triggered_desc = {
+                trigger = { always = yes }
+                desc = ffpa_cp.100.t_integration
+            }
+        }
+    }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { global_var:ffpa_cp_route ?= 1 }
+                desc = ffpa_cp.100.d_reclamation
+            }
+            triggered_desc = {
+                trigger = { global_var:ffpa_cp_route ?= 2 }
+                desc = ffpa_cp.100.d_convergence
+            }
+            triggered_desc = {
+                trigger = { always = yes }
+                desc = ffpa_cp.100.d_integration
+            }
+        }
+    }
+    flavor = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { var:ffpa_cp_tier ?= 2 }
+                desc = ffpa_cp.100.f_core
+            }
+            triggered_desc = {
+                trigger = { always = yes }
+                desc = ffpa_cp.100.f
+            }
+        }
+    }
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds" }
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    on_opened_soundeffect = "event:/MUSIC/Stingers/events/political"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            global_var:ffpa_cp_phase ?= 3
+            OR = { ffpa_cp_member = yes has_variable = ffpa_cp_alumni_integration }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.100.mobilize
+        trigger = {
+            hidden_trigger = {
+                global_var:ffpa_cp_route ?= 1
+            }
+        }
+        if = {
+            limit = { hidden_trigger = { var:ffpa_cp_tier ?= 2 } }
+            add_loyalists = { value = 0.08 interest_group = ig:ig_armed_forces }
+        }
+        else = {
+            add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
+        }
+        add_radicals = { value = 0.01 strata = lower }
+        ai_chance = {
+            base = 45
+            modifier = { trigger = { var:ffpa_cp_stance ?= 1 } add = 50 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.100.connect
+        trigger = {
+            hidden_trigger = {
+                global_var:ffpa_cp_route ?= 2
+            }
+        }
+        if = {
+            limit = { hidden_trigger = { var:ffpa_cp_tier ?= 2 } }
+            add_loyalists = { value = 0.08 interest_group = ig:ig_industrialists }
+        }
+        else = {
+            add_loyalists = { value = 0.05 interest_group = ig:ig_industrialists }
+        }
+        add_radicals = { value = 0.01 strata = lower }
+        ai_chance = {
+            base = 45
+            modifier = { trigger = { var:ffpa_cp_stance ?= 2 } add = 50 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.100.open
+        trigger = {
+            hidden_trigger = {
+                global_var:ffpa_cp_route ?= 3
+            }
+        }
+        if = {
+            limit = { hidden_trigger = { var:ffpa_cp_tier ?= 2 } }
+            add_loyalists = { value = 0.08 interest_group = ig:ig_intelligentsia }
+        }
+        else = {
+            add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
+        }
+        add_radicals = { value = 0.01 strata = lower }
+        ai_chance = {
+            base = 45
+            modifier = { trigger = { var:ffpa_cp_stance ?= 3 } add = 50 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.100.phase_in
+        default_option = yes
+        add_loyalists = { value = 0.02 strata = lower }
+        ai_chance = { base = 35 }
+    }
+}
+
+# Fracture decisions respect the twelve-month stance lock, including a successful lobby.
+ffpa_cp.101 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.101.t
+    desc = ffpa_cp.101.d
+    flavor = ffpa_cp.101.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_map.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            ffpa_cp_member = yes
+            global_var:ffpa_cp_phase ?= 2
+        }
+    }
+
+    option = {
+        name = ffpa_cp.101.a
+        default_option = yes
+        custom_tooltip = ffpa_cp.101.a_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                add_treasury = ffpa_cp_dispatch_cost
+                change_variable = { name = ffpa_cp_contribution_points add = 10 }
+                ffpa_cp_change_meters = { INTEGRITY = 1 AWAKENING = 0 }
+                ffpa_cp_sync_seals = yes
+                ffpa_cp_after_action = yes
+            }
+        }
+        ai_chance = {
+            base = 40
+            modifier = { trigger = { global_var:ffpa_cp_integrity < 35 } add = 30 }
+            modifier = { trigger = { in_default = yes } multiply = 0 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.101.b
+        custom_tooltip = ffpa_cp.101.b_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 1 }
+                if = {
+                    limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance ?= 1 } }
+                    ffpa_cp_set_stance = { ROUTE = 1 }
+                }
+                else = { ffpa_cp_after_action = yes }
+            }
+        }
+        ai_chance = {
+            base = 18
+            modifier = { trigger = { var:ffpa_cp_stance ?= 1 } add = 50 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.101.c
+        custom_tooltip = ffpa_cp.101.c_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 1 }
+                if = {
+                    limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance ?= 3 } }
+                    ffpa_cp_set_stance = { ROUTE = 3 }
+                }
+                else = { ffpa_cp_after_action = yes }
+            }
+        }
+        ai_chance = {
+            base = 18
+            modifier = { trigger = { var:ffpa_cp_stance ?= 3 } add = 50 }
+        }
+    }
+}
+
+ffpa_cp.102 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.102.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_global_variable = ffpa_sc_founded }
+                desc = ffpa_cp.102.d_compact
+            }
+            triggered_desc = {
+                trigger = { always = yes }
+                desc = ffpa_cp.102.d
+            }
+        }
+    }
+    flavor = ffpa_cp.102.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            ffpa_cp_member = yes
+            global_var:ffpa_cp_phase ?= 2
+        }
+    }
+
+    option = {
+        name = ffpa_cp.102.a
+        custom_tooltip = ffpa_cp.102.a_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                ffpa_cp_change_meters = { INTEGRITY = 1 AWAKENING = 0 }
+                ffpa_cp_sync_seals = yes
+                if = {
+                    limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance ?= 1 } }
+                    ffpa_cp_set_stance = { ROUTE = 1 }
+                }
+                else = { ffpa_cp_after_action = yes }
+            }
+        }
+        ai_chance = {
+            base = 15
+            modifier = { trigger = { var:ffpa_cp_stance ?= 1 } add = 50 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.102.b
+        default_option = yes
+        custom_tooltip = ffpa_cp.102.b_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                ffpa_cp_change_meters = { INTEGRITY = 1 AWAKENING = 0 }
+                ffpa_cp_sync_seals = yes
+                if = {
+                    limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance ?= 2 } }
+                    ffpa_cp_set_stance = { ROUTE = 2 }
+                }
+                else = { ffpa_cp_after_action = yes }
+            }
+        }
+        ai_chance = {
+            base = 15
+            modifier = { trigger = { var:ffpa_cp_stance ?= 2 } add = 50 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.102.c
+        custom_tooltip = ffpa_cp.102.c_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                ffpa_cp_change_meters = { INTEGRITY = -1 AWAKENING = 0 }
+                ffpa_cp_sync_seals = yes
+                if = {
+                    limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance ?= 3 } }
+                    ffpa_cp_set_stance = { ROUTE = 3 }
+                }
+                else = { ffpa_cp_after_action = yes }
+            }
+        }
+        ai_chance = {
+            base = 15
+            modifier = { trigger = { var:ffpa_cp_stance ?= 3 } add = 50 }
+        }
+    }
+}
+
+ffpa_cp.103 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.103.t
+    desc = ffpa_cp.103.d
+    flavor = ffpa_cp.103.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_industry.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            ffpa_cp_member = yes
+            global_var:ffpa_cp_phase ?= 2
+        }
+    }
+
+    option = {
+        name = ffpa_cp.103.a
+        custom_tooltip = ffpa_cp.103.a_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                add_modifier = { name = ffpa_cp_reinforce_cost months = 12 }
+                ffpa_cp_change_meters = { INTEGRITY = 1 AWAKENING = 0 }
+                ffpa_cp_sync_seals = yes
+                ffpa_cp_after_action = yes
+            }
+        }
+        ai_chance = {
+            base = 30
+            modifier = { trigger = { bureaucracy < 0 } multiply = 0.25 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.103.b
+        default_option = yes
+        custom_tooltip = ffpa_cp.103.b_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                add_treasury = { value = ffpa_cp_dispatch_cost multiply = -1 }
+                ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 1 }
+                ffpa_cp_after_action = yes
+            }
+        }
+        ai_chance = {
+            base = 30
+            modifier = { trigger = { var:ffpa_cp_stance ?= 3 } add = 50 }
+        }
+    }
+}
+
+ffpa_cp.104 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.104.t
+    desc = ffpa_cp.104.d
+    flavor = ffpa_cp.104.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_military.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            ffpa_cp_member = yes
+            global_var:ffpa_cp_phase ?= 2
+        }
+    }
+
+    option = {
+        name = ffpa_cp.104.a
+        custom_tooltip = ffpa_cp.104.a_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                add_loyalists = { value = 0.06 interest_group = ig:ig_armed_forces }
+                ffpa_cp_set_stance = { ROUTE = 1 }
+            }
+        }
+        ai_chance = {
+            base = 15
+            modifier = { trigger = { var:ffpa_cp_stance ?= 1 } add = 50 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.104.b
+        default_option = yes
+        custom_tooltip = ffpa_cp.104.b_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                add_loyalists = { value = 0.03 interest_group = ig:ig_industrialists }
+                add_loyalists = { value = 0.03 interest_group = ig:ig_intelligentsia }
+                ffpa_cp_set_stance = { ROUTE = 2 }
+            }
+        }
+        ai_chance = {
+            base = 15
+            modifier = { trigger = { var:ffpa_cp_stance ?= 2 } add = 50 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.104.c
+        custom_tooltip = ffpa_cp.104.c_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
+                add_loyalists = { value = 0.02 strata = middle }
+                ffpa_cp_set_stance = { ROUTE = 3 }
+            }
+        }
+        ai_chance = {
+            base = 15
+            modifier = { trigger = { var:ffpa_cp_stance ?= 3 } add = 50 }
+        }
+    }
+}
+
+# Breach penalties, including the relations loss, precede the offer. A receipt consumes only the offer.
+ffpa_cp.105 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.105.t
+    desc = ffpa_cp.105.d
+    flavor = ffpa_cp.105.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            ffpa_cp_member = yes
+            ffpa_cp_sealed = yes
+            has_variable = ffpa_cp_breach_offer
+        }
+    }
+
+    option = {
+        name = ffpa_cp.105.a
+        default_option = yes
+        custom_tooltip = ffpa_cp.105.a_tt
+        hidden_effect = {
+            remove_variable = ffpa_cp_breach_offer
+        }
+        ai_chance = { base = 100 }
+    }
+
+    option = {
+        name = ffpa_cp.105.b
+        trigger = {
+            hidden_trigger = {
+                is_ai = no
+                ffpa_cp_member = yes
+                ffpa_cp_sealed = yes
+                has_variable = ffpa_cp_breach_offer
+            }
+        }
+        custom_tooltip = ffpa_cp.105.b_tt
+        hidden_effect = {
+            ffpa_cp_breach_exit = yes
+        }
+        ai_chance = { base = 0 }
+    }
+}
+
+ffpa_cp.106 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.106.t
+    desc = ffpa_cp.106.d
+    flavor = ffpa_cp.106.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            has_variable = ffpa_cp_exited_forever
+            has_variable = ffpa_cp_reparations_offer
+        }
+    }
+
+    option = {
+        name = ffpa_cp.106.a
+        default_option = yes
+        custom_tooltip = ffpa_cp.106.a_tt
+        hidden_effect = {
+            remove_variable = ffpa_cp_reparations_offer
+        }
+        ai_chance = { base = 35 }
+    }
+
+    option = {
+        name = ffpa_cp.106.b
+        custom_tooltip = ffpa_cp.106.b_tt
+        hidden_effect = {
+            ffpa_cp_pay_reparations = yes
+        }
+        ai_chance = {
+            base = 55
+            modifier = { trigger = { in_default = yes } multiply = 0 }
+        }
+    }
+}
+
+ffpa_cp.107 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.107.t
+    desc = ffpa_cp.107.d
+    flavor = ffpa_cp.107.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_military.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            exists = scope:ffpa_cp_attacked
+            ffpa_cp_has_aid_offer = yes
+        }
+    }
+
+    option = {
+        name = ffpa_cp.107.a
+        trigger = {
+            hidden_trigger = {
+                ffpa_cp_can_send_support = yes
+            }
+        }
+        custom_tooltip = ffpa_cp.107.a_tt
+        hidden_effect = {
+            ffpa_cp_send_support = yes
+        }
+        ai_chance = {
+            base = 10
+            modifier = { trigger = { ffpa_cp_ai_support_weight >= 45 } add = 35 }
+            modifier = { trigger = { ffpa_cp_ai_support_weight >= 80 } add = 35 }
+            modifier = { trigger = { ffpa_cp_is_core_node = yes } add = 20 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.107.b
+        default_option = yes
+        custom_tooltip = ffpa_cp.107.b_tt
+        hidden_effect = {
+            ffpa_cp_decline_support = yes
+        }
+        ai_chance = { base = 10 }
+    }
+}
+
+# AI departures are adjudicated synchronously by C5. Integration alumni can still reply here.
+ffpa_cp.108 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.108.t
+    desc = ffpa_cp.108.d
+    flavor = ffpa_cp.108.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_map.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            is_ai = no
+            ffpa_cp_can_summit_exit = yes
+        }
+    }
+
+    option = {
+        name = ffpa_cp.108.a
+        default_option = yes
+        custom_tooltip = ffpa_cp.108.a_tt
+        hidden_effect = {
+            if = {
+                limit = { has_variable = ffpa_cp_summit_offer }
+                ffpa_cp_summit_stay = yes
+            }
+        }
+        ai_chance = { base = 100 }
+    }
+
+    option = {
+        name = ffpa_cp.108.b
+        trigger = {
+            hidden_trigger = {
+                is_ai = no
+                ffpa_cp_can_summit_exit = yes
+            }
+        }
+        custom_tooltip = ffpa_cp.108.b_tt
+        hidden_effect = {
+            if = {
+                limit = { is_ai = no }
+                ffpa_cp_summit_exit = yes
+            }
+        }
+        ai_chance = { base = 0 }
+    }
+}
+
+ffpa_cp.109 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.109.t
+    desc = ffpa_cp.109.d
+    flavor = ffpa_cp.109.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_military.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            ffpa_cp_member = yes
+            global_var:ffpa_cp_phase ?= 3
+            global_var:ffpa_cp_route ?= 1
+            has_global_variable = ffpa_cp_cold_war
+            has_global_variable = ffpa_sc_founded
+        }
+    }
+
+    option = {
+        name = ffpa_cp.109.a
+        trigger = {
+            hidden_trigger = {
+                ffpa_cp_member = yes
+                has_global_variable = ffpa_sc_founded
+            }
+        }
+        custom_tooltip = ffpa_cp.109.a_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes has_global_variable = ffpa_sc_founded }
+                ffpa_cp_confront_council = yes
+                add_modifier = { name = ffpa_cp_mobilization months = 24 }
+            }
+        }
+        ai_chance = {
+            base = 40
+            modifier = { trigger = { var:ffpa_cp_stance ?= 1 } add = 50 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.109.b
+        default_option = yes
+        custom_tooltip = ffpa_cp.109.b_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes }
+                add_modifier = { name = ffpa_cp_clearance months = 24 }
+            }
+        }
+        ai_chance = { base = 55 }
+    }
+}
+
+ffpa_cp.110 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.110.t
+    desc = ffpa_cp.110.d
+    flavor = ffpa_cp.110.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_map.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            is_ai = no
+            ffpa_cp_can_join_exclusive_bloc = yes
+        }
+    }
+
+    immediate = {
+        global_var:ffpa_cp_bloc_leader ?= { save_scope_as = ffpa_cp_inviting_leader }
+    }
+
+    option = {
+        name = ffpa_cp.110.a
+        trigger = {
+            hidden_trigger = {
+                is_ai = no
+                ffpa_cp_can_join_exclusive_bloc = yes
+                scope:ffpa_cp_inviting_leader ?= global_var:ffpa_cp_bloc_leader
+            }
+        }
+        custom_tooltip = ffpa_cp.110.a_tt
+        hidden_effect = {
+            if = {
+                limit = { is_ai = no scope:ffpa_cp_inviting_leader ?= global_var:ffpa_cp_bloc_leader }
+                ffpa_cp_join_exclusive_bloc = yes
+            }
+        }
+        ai_chance = { base = 0 }
+    }
+
+    option = {
+        name = ffpa_cp.110.b
+        default_option = yes
+        custom_tooltip = ffpa_cp.110.b_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes ffpa_cp_in_protocol_bloc = no }
+                add_loyalists = { value = 0.01 strata = middle }
+            }
+        }
+        ai_chance = { base = 100 }
+    }
+}
+
+ffpa_cp.111 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.111.t
+    desc = ffpa_cp.111.d
+    flavor = ffpa_cp.111.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            ffpa_cp_member = yes
+            global_var:ffpa_cp_phase ?= 3
+            global_var:ffpa_cp_route ?= 1
+            has_variable = ffpa_cp_overextension_warned
+        }
+    }
+
+    option = {
+        name = ffpa_cp.111.a
+        default_option = yes
+        if = {
+            limit = { hidden_trigger = { ffpa_cp_member = yes global_var:ffpa_cp_route ?= 1 } }
+            custom_tooltip = ffpa_cp.111.a_tt
+            hidden_effect = { ffpa_cp_relieve_overextension = yes }
+            # Let the native tooltip display the scaled weekly tax loss.
+            add_modifier = {
+                name = ffpa_cp_devolution
+                multiplier = money_amount_multiplier_very_small
+                months = 24
+            }
+        }
+        ai_chance = {
+            base = 60
+            modifier = { trigger = { var:ffpa_cp_overextension >= 75 } add = 60 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.111.b
+        custom_tooltip = ffpa_cp.111.b_tt
+        hidden_effect = {
+            if = {
+                limit = { ffpa_cp_member = yes global_var:ffpa_cp_route ?= 1 }
+                add_modifier = { name = ffpa_cp_martial_rule months = 24 }
+                add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
+            }
+        }
+        ai_chance = { base = 35 }
+    }
+}
+
+# Consultation reserves human seats before dispatch. Only C5 may ratify, change tag or incorporate an AI.
+ffpa_cp.112 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.112.t
+    desc = ffpa_cp.112.d
+    flavor = ffpa_cp.112.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            is_ai = no
+            ffpa_cp_has_convergence_offer = yes
+        }
+    }
+
+    option = {
+        name = ffpa_cp.112.a
+        default_option = yes
+        custom_tooltip = ffpa_cp.112.a_tt
+        hidden_effect = {
+            ffpa_cp_keep_independence = yes
+        }
+        ai_chance = { base = 100 }
+    }
+
+    option = {
+        name = ffpa_cp.112.b
+        trigger = {
+            hidden_trigger = {
+                is_ai = no
+                ffpa_cp_has_convergence_offer = yes
+            }
+        }
+        custom_tooltip = ffpa_cp.112.b_tt
+        hidden_effect = {
+            ffpa_cp_leave_convergence = yes
+        }
+        ai_chance = { base = 0 }
+    }
+
+    option = {
+        name = ffpa_cp.112.c
+        trigger = {
+            hidden_trigger = {
+                is_ai = no
+                ffpa_cp_can_counterbid = yes
+            }
+        }
+        custom_tooltip = ffpa_cp.112.c_tt
+        hidden_effect = {
+            ffpa_cp_counterbid = yes
+        }
+        ai_chance = { base = 0 }
+    }
+}
+
+ffpa_cp.113 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.113.t
+    desc = ffpa_cp.113.d
+    flavor = ffpa_cp.113.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_map.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            ffpa_cp_can_integrate_compact = yes
+        }
+    }
+
+    option = {
+        name = ffpa_cp.113.a
+        trigger = {
+            hidden_trigger = {
+                ffpa_cp_can_integrate_compact = yes
+            }
+        }
+        custom_tooltip = ffpa_cp.113.a_tt
+        hidden_effect = {
+            ffpa_cp_join_compact = yes
+        }
+        ai_chance = {
+            base = 70
+            modifier = { trigger = { var:ffpa_cp_stance ?= 3 } add = 50 }
+        }
+    }
+
+    option = {
+        name = ffpa_cp.113.b
+        default_option = yes
+        custom_tooltip = ffpa_cp.113.b_tt
+        hidden_effect = {
+            remove_variable = ffpa_cp_invited_epoch
+        }
+        ai_chance = { base = 25 }
+    }
+}
+
+# No charge on open. Each choice revalidates the same archive cooldown and pays once.
+ffpa_cp.114 = {
+    type = country_event
+    placement = root
+    title = ffpa_cp.114.t
+    desc = ffpa_cp.114.d
+    flavor = ffpa_cp.114.f
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    icon = "gfx/interface/icons/event_icons/event_industry.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            ffpa_cp_can_archive_sync = yes
+        }
+    }
+
+    option = {
+        name = ffpa_cp.114.a
+        default_option = yes
+        custom_tooltip = ffpa_cp.114.a_tt
+        hidden_effect = {
+            ffpa_cp_do_archive_sync = { FIELD = research }
+        }
+        ai_chance = { base = 40 }
+    }
+
+    option = {
+        name = ffpa_cp.114.b
+        custom_tooltip = ffpa_cp.114.b_tt
+        hidden_effect = {
+            ffpa_cp_do_archive_sync = { FIELD = industry }
+        }
+        ai_chance = { base = 35 }
+    }
+
+    option = {
+        name = ffpa_cp.114.c
+        custom_tooltip = ffpa_cp.114.c_tt
+        hidden_effect = {
+            ffpa_cp_do_archive_sync = { FIELD = demographics }
+        }
+        ai_chance = { base = 25 }
+    }
+}
+
+ffpa_cp.200 = {
+    type = country_event
+    placement = root
+    gui_window = event_window_superevent_modern
+    title = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { this ?= global_var:ffpa_cp_federation }
+                desc = ffpa_cp.200.t_founder
+            }
+            triggered_desc = {
+                trigger = { always = yes }
+                desc = ffpa_cp.200.t
+            }
+        }
+    }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { this ?= global_var:ffpa_cp_federation }
+                desc = ffpa_cp.200.d_founder
+            }
+            triggered_desc = {
+                trigger = { always = yes }
+                desc = ffpa_cp.200.d
+            }
+        }
+    }
+    flavor = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { this ?= global_var:ffpa_cp_federation }
+                desc = ffpa_cp.200.f_founder
+            }
+            triggered_desc = {
+                trigger = { always = yes }
+                desc = ffpa_cp.200.f
+            }
+        }
+    }
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_milestone.dds" }
+    icon = "gfx/interface/icons/event_icons/event_map.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    on_opened_soundeffect = "event:/MUSIC/Stingers/events/civil"
+    duration = 3
+
+    trigger = {
+        hidden_trigger = {
+            global_var:ffpa_cp_unified ?= 1
+            exists = global_var:ffpa_cp_federation
+        }
+    }
+
+    option = {
+        name = ffpa_cp.200.navy
+        trigger = {
+            hidden_trigger = {
+                this ?= global_var:ffpa_cp_federation
+            }
+        }
+        add_modifier = { name = ffpa_cp_blue_water months = 36 }
+        ai_chance = { base = 45 }
+    }
+
+    option = {
+        name = ffpa_cp.200.works
+        default_option = yes
+        trigger = {
+            hidden_trigger = {
+                this ?= global_var:ffpa_cp_federation
+            }
+        }
+        add_modifier = { name = ffpa_cp_public_works months = 36 }
+        ai_chance = { base = 55 }
+    }
+
+    option = {
+        name = ffpa_cp.200.recognize
+        default_option = yes
+        trigger = {
+            hidden_trigger = {
+                exists = global_var:ffpa_cp_federation
+                NOT = { this ?= global_var:ffpa_cp_federation }
+            }
+        }
+        change_relations = { country = global_var:ffpa_cp_federation value = 20 }
+        ai_chance = { base = 65 }
+    }
+
+    option = {
+        name = ffpa_cp.200.prepare
+        trigger = {
+            hidden_trigger = {
+                NOT = { this ?= global_var:ffpa_cp_federation }
+            }
+        }
+        add_modifier = { name = ffpa_cp_mobilization months = 12 }
+        ai_chance = {
+            base = 20
+            modifier = { trigger = { country_rank >= rank_value:major_power } add = 30 }
+        }
+    }
+}
