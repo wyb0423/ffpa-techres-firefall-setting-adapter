@@ -1,0 +1,131 @@
+ffpa_cp_in_protocol_bloc = {
+    exists = power_bloc
+    power_bloc ?= {
+        OR = {
+            has_identity = identity:identity_ffpa_cp_hegemony
+            has_identity = identity:identity_ffpa_cp_directorate
+        }
+    }
+}
+
+ffpa_cp_can_lead_bloc = {
+    ffpa_cp_is_core_node = yes
+    global_var:ffpa_cp_phase ?= 3
+    global_var:ffpa_cp_bloc_created ?= 0
+    global_var:ffpa_cp_unified ?= 0
+    is_subject = no
+    OR = {
+        AND = {
+            ffpa_cp_is_prime_node = yes
+            OR = { global_var:ffpa_cp_route = 1 global_var:ffpa_cp_route = 2 }
+        }
+        AND = {
+            global_var:ffpa_cp_route = 2
+            global_var:ffpa_cp_awakening_months >= 24
+            this ?= global_var:ffpa_cp_second_node
+        }
+    }
+}
+
+ffpa_cp_is_bloc_leader = {
+    ffpa_cp_member = yes
+    global_var:ffpa_cp_phase ?= 3
+    global_var:ffpa_cp_bloc_created ?= 1
+    this ?= global_var:ffpa_cp_bloc_leader
+    is_power_bloc_leader = yes
+    OR = {
+        AND = {
+            global_var:ffpa_cp_route ?= 1
+            power_bloc ?= { has_identity = identity:identity_ffpa_cp_hegemony }
+        }
+        AND = {
+            global_var:ffpa_cp_route ?= 2
+            power_bloc ?= { has_identity = identity:identity_ffpa_cp_directorate }
+        }
+    }
+}
+
+# Protection is frozen before any departures. Also recheck the live rank and
+# counter at execution, including when an event has changed hands.
+ffpa_cp_can_summit_exit = {
+    global_var:ffpa_cp_phase ?= 3
+    NOT = { var:ffpa_cp_stance ?= global_var:ffpa_cp_route }
+    OR = {
+        AND = {
+            is_ai = no
+            has_variable = ffpa_cp_summit_offer
+            OR = { ffpa_cp_member = yes has_variable = ffpa_cp_alumni_integration }
+        }
+        AND = {
+            is_ai = yes
+            ffpa_cp_member = yes
+            has_global_variable = ffpa_cp_summit_in_session
+            NOT = { has_variable = ffpa_cp_summit_protected }
+            ffpa_cp_is_top_two_node = no
+            global_var:ffpa_cp_summit_exits < 2
+            ffpa_cp_ai_dissent_score >= 90
+        }
+    }
+}
+
+ffpa_cp_convergence_ready = {
+    ffpa_cp_is_bloc_leader = yes
+    global_var:ffpa_cp_route ?= 2
+    global_var:ffpa_cp_unified ?= 0
+    global_var:ffpa_cp_bloc_months >= 36
+    power_bloc.current_cohesion_number >= 70
+    NOT = { exists = c:CTY }
+}
+
+ffpa_cp_can_advance_convergence = {
+    ffpa_cp_convergence_ready = yes
+    global_var:ffpa_cp_convergence_progress < 100
+    var:ffpa_cp_draft_cd ?= 0
+    in_default = no
+    NOT = { has_global_variable = ffpa_cp_consultation }
+}
+
+ffpa_cp_can_launch_convergence = {
+    ffpa_cp_convergence_ready = yes
+    global_var:ffpa_cp_convergence_progress >= 100
+    NOT = { has_global_variable = ffpa_cp_consultation }
+}
+
+ffpa_cp_has_convergence_offer = {
+    is_ai = no
+    ffpa_cp_member = yes
+    has_variable = ffpa_cp_convergence_offer
+    has_global_variable = ffpa_cp_consultation
+    NOT = { this ?= global_var:ffpa_cp_bloc_leader }
+}
+
+ffpa_cp_can_counterbid = {
+    ffpa_cp_has_convergence_offer = yes
+    has_global_variable = ffpa_cp_bid_threshold
+    var:ffpa_cp_standing_cached >= global_var:ffpa_cp_bid_threshold
+    is_subject = no
+}
+
+# The treaty covers consenting AI signatories in the actual directorate.
+# A prior human choice of independence survives a subsequent switch to AI.
+ffpa_cp_can_incorporate = {
+    is_ai = yes
+    ffpa_cp_member = yes
+    NOT = { this = scope:ffpa_cp_founder }
+    NOT = { has_variable = ffpa_cp_independence }
+    is_in_same_power_bloc = scope:ffpa_cp_founder
+    power_bloc ?= { has_identity = identity:identity_ffpa_cp_directorate }
+}
+
+ffpa_cp_can_integrate_compact = {
+    has_variable = ffpa_cp_alumni_integration
+    has_global_variable = ffpa_sc_founded
+    var:ffpa_cp_invited_epoch ?= global_var:ffpa_sc_epoch
+    ffpa_sc_eligible = yes
+    NOT = { has_variable = ffpa_sc_membership }
+    NOT = { has_variable = ffpa_sc_hegemony_active }
+    trigger_if = {
+        limit = { has_variable = ffpa_sc_hegemony_months }
+        var:ffpa_sc_hegemony_months <= 0
+    }
+}

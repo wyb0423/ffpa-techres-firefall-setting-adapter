@@ -1,0 +1,70 @@
+# Each external state contributes six points on entry and releases six
+# when integrated or lost. Do not add the whole stock again every month.
+ffpa_cp_clear_overextension = {
+    remove_modifier = ffpa_cp_overextension_1
+    remove_modifier = ffpa_cp_overextension_2
+    remove_modifier = ffpa_cp_overextension_3
+}
+
+ffpa_cp_apply_overextension = {
+    if = {
+        limit = { NOT = { has_modifier = ffpa_cp_overextension_$LEVEL$ } }
+        ffpa_cp_clear_overextension = yes
+        add_modifier = ffpa_cp_overextension_$LEVEL$
+    }
+}
+
+ffpa_cp_sync_overextension = {
+    set_variable = { name = ffpa_cp_overextension value = { value = var:ffpa_cp_overextension min = 0 max = 100 } }
+    if = {
+        limit = { var:ffpa_cp_overextension >= 75 }
+        ffpa_cp_apply_overextension = { LEVEL = 3 }
+    }
+    else_if = {
+        limit = { var:ffpa_cp_overextension >= 50 }
+        ffpa_cp_apply_overextension = { LEVEL = 2 }
+    }
+    else_if = {
+        limit = { var:ffpa_cp_overextension >= 25 }
+        ffpa_cp_apply_overextension = { LEVEL = 1 }
+    }
+    else = { ffpa_cp_clear_overextension = yes }
+    if = {
+        limit = {
+            var:ffpa_cp_overextension > 60
+            NOT = { has_variable = ffpa_cp_overextension_warned }
+        }
+        set_variable = ffpa_cp_overextension_warned
+        trigger_event = { id = ffpa_cp.111 popup = yes }
+    }
+}
+
+ffpa_cp_refresh_overextension = {
+    if = {
+        limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 3 global_var:ffpa_cp_route ?= 1 }
+        set_variable = { name = ffpa_cp_new_stock value = ffpa_cp_external_state_count }
+        change_variable = {
+            name = ffpa_cp_overextension
+            add = { value = var:ffpa_cp_new_stock subtract = var:ffpa_cp_external_states multiply = 6 }
+        }
+        if = {
+            limit = { infamy >= 50 }
+            change_variable = { name = ffpa_cp_overextension add = 1.5 }
+        }
+        else_if = {
+            limit = { var:ffpa_cp_new_stock <= var:ffpa_cp_external_states }
+            change_variable = { name = ffpa_cp_overextension add = -1 }
+        }
+        set_variable = { name = ffpa_cp_external_states value = var:ffpa_cp_new_stock }
+        remove_variable = ffpa_cp_new_stock
+        ffpa_cp_sync_overextension = yes
+    }
+}
+
+ffpa_cp_relieve_overextension = {
+    if = {
+        limit = { ffpa_cp_member = yes global_var:ffpa_cp_route ?= 1 }
+        change_variable = { name = ffpa_cp_overextension add = -25 }
+        ffpa_cp_sync_overextension = yes
+    }
+}

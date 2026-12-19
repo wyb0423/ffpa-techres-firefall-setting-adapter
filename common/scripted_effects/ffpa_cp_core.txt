@@ -1,0 +1,373 @@
+# These are global entry points. Only the global monthly on_action owns time.
+ffpa_cp_initialize = {
+    hidden_effect = {
+        if = {
+            limit = { NOT = { has_global_variable = ffpa_cp_initialized } }
+            set_global_variable = ffpa_cp_initialized
+            set_global_variable = { name = ffpa_cp_phase value = 1 }
+            set_global_variable = { name = ffpa_cp_integrity value = 85 }
+            set_global_variable = { name = ffpa_cp_awakening value = 0 }
+            set_global_variable = { name = ffpa_cp_route value = 0 }
+            set_global_variable = { name = ffpa_cp_months_elapsed value = 0 }
+            set_global_variable = { name = ffpa_cp_low_integrity_months value = 0 }
+            set_global_variable = { name = ffpa_cp_fracture_months value = 0 }
+            set_global_variable = { name = ffpa_cp_archive_months value = 0 }
+            set_global_variable = { name = ffpa_cp_awakening_months value = 0 }
+            set_global_variable = { name = ffpa_cp_awakening_breach_cd value = 0 }
+            set_global_variable = { name = ffpa_cp_deterrence_months value = 0 }
+            set_global_variable = { name = ffpa_cp_compact_bonus_applied value = 0 }
+            set_global_variable = { name = ffpa_cp_bloc_created value = 0 }
+            set_global_variable = { name = ffpa_cp_bloc_months value = 0 }
+            set_global_variable = { name = ffpa_cp_convergence_progress value = 0 }
+            set_global_variable = { name = ffpa_cp_unified value = 0 }
+            set_global_variable = { name = ffpa_cp_summit_exits value = 0 }
+
+            # Optional country scopes are evaluated only during the first bootstrap.
+            c:WNZ ?= { ffpa_cp_register_node = { TIER = 2 STANCE = 2 } }
+            c:WHY ?= { ffpa_cp_register_node = { TIER = 2 STANCE = 2 } }
+            c:WUY ?= { ffpa_cp_register_node = { TIER = 2 STANCE = 3 } }
+            c:WPT ?= { ffpa_cp_register_node = { TIER = 2 STANCE = 1 } }
+            c:WWA ?= { ffpa_cp_register_node = { TIER = 2 STANCE = 2 } }
+            c:WTS ?= { ffpa_cp_register_node = { TIER = 2 STANCE = 2 } }
+            c:WAK ?= { ffpa_cp_register_node = { TIER = 2 STANCE = 1 } }
+            c:WIS ?= { ffpa_cp_register_node = { TIER = 2 STANCE = 3 } }
+            c:WMN ?= { ffpa_cp_register_node = { TIER = 1 STANCE = 1 } }
+            c:WMG ?= { ffpa_cp_register_node = { TIER = 1 STANCE = 1 } }
+            c:WFI ?= { ffpa_cp_register_node = { TIER = 1 STANCE = 2 } }
+            c:WGL ?= { ffpa_cp_register_node = { TIER = 1 STANCE = 3 } }
+            c:WPX ?= { ffpa_cp_register_node = { TIER = 1 STANCE = 3 } }
+            ffpa_cp_rebuild_standing = yes
+            ffpa_cp_sync_seals = yes
+            ffpa_cp_recount_founders = yes
+        }
+        ffpa_cp_refresh_views = yes
+    }
+}
+
+ffpa_cp_register_node = {
+    if = {
+        limit = {
+            is_subject = no
+            exists = capital
+            NOT = { has_variable = ffpa_cp_exited_forever }
+            NOT = { has_variable = ffpa_sc_membership }
+        }
+        set_variable = ffpa_cp_membership
+        set_variable = { name = ffpa_cp_tier value = $TIER$ }
+        set_variable = { name = ffpa_cp_stance value = $STANCE$ }
+        if = {
+            limit = { has_law_or_variant = law_type:law_no_migration_controls }
+            set_variable = { name = ffpa_cp_stance value = 3 }
+        }
+        set_variable = { name = ffpa_cp_archive_cd value = 0 }
+        set_variable = { name = ffpa_cp_stance_cd value = 0 }
+        set_variable = { name = ffpa_cp_lobby_cd value = 0 }
+        set_variable = { name = ffpa_cp_action_cd value = 0 }
+        set_variable = { name = ffpa_cp_draft_cd value = 0 }
+        set_variable = { name = ffpa_cp_breach_penalty_months value = 0 }
+        set_variable = { name = ffpa_cp_breach_window value = 0 }
+        set_variable = { name = ffpa_cp_breach_count value = 0 }
+        set_variable = { name = ffpa_cp_contribution_points value = 0 }
+        set_variable = { name = ffpa_cp_overextension value = 0 }
+        set_variable = { name = ffpa_cp_external_states value = 0 }
+        ffpa_cp_record_starting_regions = yes
+        every_scope_state = { set_variable = { name = ffpa_cp_sovereign value = owner } }
+    }
+}
+
+ffpa_cp_refresh_views = {
+    hidden_effect = {
+        every_country = {
+            limit = { ffpa_cp_member = yes }
+            ffpa_cp_refresh_country = yes
+        }
+        ffpa_cp_refresh_cmf = yes
+    }
+}
+
+# Tally from the same membership snapshot as the leaderboard. Preserve the
+# final ballot after lock-in even when a dissenter subsequently leaves.
+ffpa_cp_rebuild_standing = {
+    hidden_effect = {
+        clear_global_variable_list = ffpa_cp_ranked_members
+        remove_global_variable = ffpa_cp_prime_node
+        remove_global_variable = ffpa_cp_second_node
+        set_global_variable = { name = ffpa_cp_member_count value = 0 }
+        if = {
+            limit = { ffpa_cp_sealed = yes }
+            set_global_variable = { name = ffpa_cp_votes_1 value = 0 }
+            set_global_variable = { name = ffpa_cp_votes_2 value = 0 }
+            set_global_variable = { name = ffpa_cp_votes_3 value = 0 }
+        }
+        every_country = {
+            limit = { ffpa_cp_member = yes }
+            change_global_variable = { name = ffpa_cp_member_count add = 1 }
+            set_variable = { name = ffpa_cp_standing_cached value = ffpa_cp_standing_score }
+            if = {
+                limit = { ffpa_cp_sealed = yes }
+                if = {
+                    limit = { var:ffpa_cp_stance = 1 }
+                    change_global_variable = { name = ffpa_cp_votes_1 add = var:ffpa_cp_tier }
+                }
+                else_if = {
+                    limit = { var:ffpa_cp_stance = 2 }
+                    change_global_variable = { name = ffpa_cp_votes_2 add = var:ffpa_cp_tier }
+                }
+                else = { change_global_variable = { name = ffpa_cp_votes_3 add = var:ffpa_cp_tier } }
+            }
+        }
+        set_global_variable = { name = ffpa_cp_rank_cursor value = 0 }
+        ordered_country = {
+            limit = { ffpa_cp_member = yes }
+            order_by = ffpa_cp_rank_order
+            if = {
+                limit = { has_global_variable = ffpa_cp_rank_cursor }
+                change_global_variable = { name = ffpa_cp_rank_cursor add = 1 }
+                set_variable = { name = ffpa_cp_rank value = global_var:ffpa_cp_rank_cursor }
+                add_to_global_variable_list = { name = ffpa_cp_ranked_members target = this }
+                if = {
+                    limit = { ffpa_cp_is_core_node = yes }
+                    if = {
+                        limit = { NOT = { has_global_variable = ffpa_cp_prime_node } }
+                        set_global_variable = { name = ffpa_cp_prime_node value = this }
+                    }
+                    else_if = {
+                        limit = { NOT = { has_global_variable = ffpa_cp_second_node } }
+                        set_global_variable = { name = ffpa_cp_second_node value = this }
+                    }
+                }
+            }
+        }
+        remove_global_variable = ffpa_cp_rank_cursor
+    }
+}
+
+ffpa_cp_change_meters = {
+    change_global_variable = { name = ffpa_cp_integrity add = $INTEGRITY$ }
+    change_global_variable = { name = ffpa_cp_awakening add = $AWAKENING$ }
+    set_global_variable = { name = ffpa_cp_integrity value = { value = global_var:ffpa_cp_integrity min = 0 max = 100 } }
+    set_global_variable = { name = ffpa_cp_awakening value = { value = global_var:ffpa_cp_awakening min = 0 max = 100 } }
+}
+
+# Only replace a tier on an actual transition. A breach interrupts the
+# sanctuary independently of the restraints and the colony rules.
+ffpa_cp_remove_sanctuary = {
+    remove_modifier = ffpa_cp_dormant_sanctuary_high
+    remove_modifier = ffpa_cp_dormant_sanctuary_mid
+    remove_modifier = ffpa_cp_dormant_sanctuary_low
+}
+
+ffpa_cp_remove_seal = {
+    remove_modifier = ffpa_cp_dormant_restraint_high
+    remove_modifier = ffpa_cp_dormant_restraint_mid
+    remove_modifier = ffpa_cp_dormant_restraint_low
+    ffpa_cp_remove_sanctuary = yes
+}
+
+ffpa_cp_apply_seal = {
+    if = {
+        limit = { NOT = { has_modifier = ffpa_cp_dormant_restraint_$LEVEL$ } }
+        ffpa_cp_remove_seal = yes
+        add_modifier = ffpa_cp_dormant_restraint_$LEVEL$
+    }
+    if = {
+        limit = { var:ffpa_cp_breach_penalty_months > 0 }
+        ffpa_cp_remove_sanctuary = yes
+    }
+    else_if = {
+        limit = { NOT = { has_modifier = ffpa_cp_dormant_sanctuary_$LEVEL$ } }
+        add_modifier = ffpa_cp_dormant_sanctuary_$LEVEL$
+    }
+}
+
+ffpa_cp_sync_seals = {
+    if = {
+        limit = { ffpa_cp_sealed = yes }
+        every_country = {
+            limit = { ffpa_cp_member = yes }
+            if = {
+                limit = { global_var:ffpa_cp_integrity < 35 }
+                ffpa_cp_apply_seal = { LEVEL = low }
+            }
+            else_if = {
+                limit = { OR = { global_var:ffpa_cp_phase = 2 global_var:ffpa_cp_integrity < 65 } }
+                ffpa_cp_apply_seal = { LEVEL = mid }
+            }
+            else = { ffpa_cp_apply_seal = { LEVEL = high } }
+            ffpa_cp_sync_country_colonies = yes
+            every_scope_state = {
+                limit = { NOT = { var:ffpa_cp_sovereign ?= owner } }
+                set_variable = { name = ffpa_cp_sovereign value = owner }
+            }
+        }
+    }
+}
+
+ffpa_cp_tick_timer = {
+    if = {
+        limit = { var:ffpa_cp_$KEY$ > 0 }
+        change_variable = { name = ffpa_cp_$KEY$ add = -1 }
+    }
+}
+
+ffpa_cp_tick_node = {
+    ffpa_cp_tick_timer = { KEY = archive_cd }
+    ffpa_cp_tick_timer = { KEY = stance_cd }
+    ffpa_cp_tick_timer = { KEY = lobby_cd }
+    ffpa_cp_tick_timer = { KEY = action_cd }
+    ffpa_cp_tick_timer = { KEY = draft_cd }
+    ffpa_cp_tick_timer = { KEY = breach_penalty_months }
+    ffpa_cp_tick_timer = { KEY = breach_window }
+    if = {
+        limit = { var:ffpa_cp_breach_window = 0 var:ffpa_cp_breach_count > 0 }
+        set_variable = { name = ffpa_cp_breach_count value = 0 }
+    }
+    if = {
+        limit = { var:ffpa_cp_breach_penalty_months = 0 has_modifier = ffpa_cp_breach_penalty }
+        remove_modifier = ffpa_cp_breach_penalty
+    }
+}
+
+ffpa_cp_tick_sealed = {
+    ffpa_cp_change_meters = { INTEGRITY = ffpa_cp_integrity_drift AWAKENING = ffpa_cp_awakening_drift }
+    if = {
+        limit = { global_var:ffpa_cp_integrity < 15 }
+        change_global_variable = { name = ffpa_cp_low_integrity_months add = 1 }
+    }
+    else = { set_global_variable = { name = ffpa_cp_low_integrity_months value = 0 } }
+    if = {
+        limit = {
+            OR = {
+                global_var:ffpa_cp_low_integrity_months >= 24
+                global_var:ffpa_cp_member_count < 3
+            }
+        }
+        ffpa_cp_dissolve_collapse = yes
+    }
+    else_if = {
+        limit = { global_var:ffpa_cp_phase = 1 global_var:ffpa_cp_awakening >= 60 }
+        set_global_variable = { name = ffpa_cp_phase value = 2 }
+        set_global_variable = { name = ffpa_cp_fracture_months value = 0 }
+    }
+    else_if = {
+        limit = { global_var:ffpa_cp_phase = 2 }
+        change_global_variable = { name = ffpa_cp_fracture_months add = 1 }
+        if = {
+            limit = { global_var:ffpa_cp_fracture_months = 6 }
+            every_country = {
+                limit = { ffpa_cp_member = yes }
+                trigger_event = { id = ffpa_cp.101 popup = yes }
+            }
+        }
+        else_if = {
+            limit = { global_var:ffpa_cp_fracture_months = 18 }
+            every_country = {
+                limit = { ffpa_cp_member = yes }
+                trigger_event = { id = ffpa_cp.102 popup = yes }
+            }
+        }
+        else_if = {
+            limit = { global_var:ffpa_cp_fracture_months = 30 }
+            every_country = {
+                limit = { ffpa_cp_member = yes }
+                trigger_event = { id = ffpa_cp.103 popup = yes }
+            }
+        }
+        else_if = {
+            limit = { global_var:ffpa_cp_fracture_months = 42 }
+            every_country = {
+                limit = { ffpa_cp_member = yes }
+                trigger_event = { id = ffpa_cp.104 popup = yes }
+            }
+        }
+        if = {
+            limit = { global_var:ffpa_cp_fracture_months >= 48 global_var:ffpa_cp_awakening >= 100 }
+            ffpa_cp_resolve_summit = yes
+        }
+    }
+    ffpa_cp_sync_seals = yes
+}
+
+ffpa_cp_monthly_pulse = {
+    hidden_effect = {
+        if = {
+            limit = {
+                has_global_variable = ffpa_cp_initialized
+                NOT = { global_var:ffpa_cp_phase ?= 4 }
+                NOT = { global_var:ffpa_cp_last_pulse ?= game_date }
+            }
+            set_global_variable = { name = ffpa_cp_last_pulse value = game_date }
+            change_global_variable = { name = ffpa_cp_months_elapsed add = 1 }
+            ffpa_cp_tick_deterrence = yes
+            set_global_variable = ffpa_cp_batch
+            every_country = {
+                limit = { ffpa_cp_member = yes }
+                ffpa_cp_on_become_subject = yes
+                if = {
+                    limit = { ffpa_cp_member = yes }
+                    ffpa_cp_tick_node = yes
+                    if = { limit = { is_ai = yes } ffpa_cp_ai_node = yes }
+                }
+            }
+            remove_global_variable = ffpa_cp_batch
+            ffpa_cp_rebuild_standing = yes
+            if = {
+                limit = { ffpa_cp_sealed = yes }
+                ffpa_cp_tick_sealed = yes
+            }
+            else_if = {
+                limit = { global_var:ffpa_cp_phase = 3 }
+                ffpa_cp_tick_awakened = yes
+            }
+            ffpa_cp_refresh_views = yes
+        }
+    }
+}
+
+ffpa_cp_on_compact_founded = {
+    hidden_effect = {
+        if = {
+            limit = {
+                has_global_variable = ffpa_sc_founded
+                ffpa_cp_sealed = yes
+                global_var:ffpa_cp_compact_bonus_applied ?= 0
+            }
+            set_global_variable = { name = ffpa_cp_compact_bonus_applied value = 1 }
+            ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 18 }
+        }
+        ffpa_cp_check_collision = yes
+    }
+}
+
+ffpa_cp_recount_founders = {
+    if = {
+        limit = {
+            has_global_variable = ffpa_sc_v2_state_ready
+            NOT = { has_global_variable = ffpa_sc_founded }
+        }
+        ffpa_sc_v2_count_founders = yes
+    }
+}
+
+ffpa_cp_dissolve_collapse = {
+    set_global_variable = { name = ffpa_cp_phase value = 4 }
+    ffpa_cp_clear_alert = yes
+    every_country = {
+        limit = { ffpa_cp_member = yes }
+        ffpa_cp_remove_membership = yes
+    }
+    ffpa_cp_rebuild_standing = yes
+    ffpa_cp_recount_founders = yes
+}
+
+ffpa_cp_on_become_subject = {
+    if = {
+        limit = {
+            ffpa_cp_member = yes
+            is_subject = yes
+            overlord ?= { ffpa_cp_member = no }
+        }
+        ffpa_cp_remove_membership = yes
+        ffpa_cp_after_roster_change = yes
+    }
+}

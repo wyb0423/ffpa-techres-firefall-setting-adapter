@@ -1,0 +1,102 @@
+ffpa_cp_clear_alert = {
+    remove_global_variable = ffpa_cp_deterrence_target
+    set_global_variable = { name = ffpa_cp_deterrence_months value = 0 }
+    every_country = {
+        limit = { has_variable = ffpa_cp_aid_offer }
+        remove_variable = ffpa_cp_aid_offer
+    }
+}
+
+ffpa_cp_tick_deterrence = {
+    if = {
+        limit = { global_var:ffpa_cp_awakening_breach_cd > 0 }
+        change_global_variable = { name = ffpa_cp_awakening_breach_cd add = -1 }
+    }
+    if = {
+        limit = { global_var:ffpa_cp_deterrence_months > 0 }
+        change_global_variable = { name = ffpa_cp_deterrence_months add = -1 }
+        if = {
+            limit = {
+                OR = {
+                    global_var:ffpa_cp_deterrence_months = 0
+                    NOT = { exists = global_var:ffpa_cp_deterrence_target }
+                    global_var:ffpa_cp_deterrence_target ?= { ffpa_cp_member = no }
+                }
+            }
+            ffpa_cp_clear_alert = yes
+        }
+    }
+}
+
+ffpa_cp_raise_alert = {
+    if = {
+        limit = {
+            ffpa_cp_member = yes
+            ffpa_cp_sealed = yes
+            global_var:ffpa_cp_awakening_breach_cd = 0
+        }
+        set_global_variable = { name = ffpa_cp_awakening_breach_cd value = 12 }
+        ffpa_cp_change_meters = { INTEGRITY = -6 AWAKENING = 12 }
+        ffpa_cp_clear_alert = yes
+        set_global_variable = { name = ffpa_cp_deterrence_target value = this }
+        set_global_variable = { name = ffpa_cp_deterrence_months value = 24 }
+        save_scope_as = ffpa_cp_attacked
+        every_country = {
+            limit = { ffpa_cp_member = yes NOT = { this = scope:ffpa_cp_attacked } }
+            set_variable = { name = ffpa_cp_aid_offer value = scope:ffpa_cp_attacked }
+            trigger_event = { id = ffpa_cp.107 popup = yes }
+        }
+        ffpa_cp_sync_seals = yes
+        ffpa_cp_after_action = yes
+    }
+}
+
+ffpa_cp_send_support = {
+    if = {
+        limit = { ffpa_cp_can_send_support = yes }
+        remove_variable = ffpa_cp_aid_offer
+        add_treasury = ffpa_cp_dispatch_cost
+        change_variable = { name = ffpa_cp_contribution_points add = 20 }
+        global_var:ffpa_cp_deterrence_target ?= {
+            # Multiple donors renew the same supply line, never stack it.
+            remove_modifier = ffpa_cp_deterrence_support
+            add_modifier = { name = ffpa_cp_deterrence_support months = 24 }
+        }
+        ffpa_cp_after_action = yes
+    }
+}
+
+ffpa_cp_decline_support = {
+    if = {
+        limit = { ffpa_cp_has_aid_offer = yes }
+        remove_variable = ffpa_cp_aid_offer
+        change_relations = { country = global_var:ffpa_cp_deterrence_target value = -5 }
+        change_variable = { name = ffpa_cp_contribution_points add = -2 }
+        ffpa_cp_after_action = yes
+    }
+}
+
+# As with the Compact's state-transfer observer, remember the old sovereign
+# on the state itself. A play and its settlement share the twelve-month lock.
+ffpa_cp_on_state_owner_change = {
+    hidden_effect = {
+        if = {
+            limit = { ffpa_cp_sealed = yes exists = owner }
+            if = {
+                limit = {
+                    exists = var:ffpa_cp_sovereign
+                    var:ffpa_cp_sovereign ?= { ffpa_cp_member = yes }
+                    owner = { ffpa_cp_member = no }
+                    NOT = { owner = var:ffpa_cp_sovereign }
+                }
+                var:ffpa_cp_sovereign ?= { ffpa_cp_raise_alert = yes }
+            }
+            if = {
+                limit = { owner = { ffpa_cp_member = yes } }
+                set_variable = { name = ffpa_cp_sovereign value = owner }
+            }
+            else = { remove_variable = ffpa_cp_sovereign }
+            ffpa_cp_sync_colony_state = yes
+        }
+    }
+}

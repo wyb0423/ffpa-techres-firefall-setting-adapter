@@ -1,0 +1,85 @@
+ffpa_cp_ai_archive = {
+    if = {
+        limit = { techs_researched < 240 }
+        ffpa_cp_do_archive_sync = { FIELD = research }
+    }
+    else_if = {
+        limit = { gdp < 25000000 }
+        ffpa_cp_do_archive_sync = { FIELD = industry }
+    }
+    else = { ffpa_cp_do_archive_sync = { FIELD = demographics } }
+}
+
+ffpa_cp_ai_align = {
+    if = {
+        limit = { ffpa_cp_ai_route_1 > ffpa_cp_ai_route_2 ffpa_cp_ai_route_1 > ffpa_cp_ai_route_3 }
+        ffpa_cp_set_stance = { ROUTE = 1 }
+    }
+    else_if = {
+        limit = { ffpa_cp_ai_route_2 > ffpa_cp_ai_route_1 ffpa_cp_ai_route_2 > ffpa_cp_ai_route_3 }
+        ffpa_cp_set_stance = { ROUTE = 2 }
+    }
+    else_if = {
+        limit = { ffpa_cp_ai_route_3 > ffpa_cp_ai_route_1 ffpa_cp_ai_route_3 > ffpa_cp_ai_route_2 }
+        ffpa_cp_set_stance = { ROUTE = 3 }
+    }
+}
+
+ffpa_cp_ai_node = {
+    if = {
+        limit = { ffpa_cp_can_promote_core = yes }
+        ffpa_cp_promote_core_node = yes
+    }
+    if = {
+        limit = { ffpa_cp_sealed = yes ffpa_cp_can_archive_sync = yes }
+        ffpa_cp_ai_archive = yes
+    }
+    if = {
+        limit = {
+            global_var:ffpa_cp_phase = 1
+            global_var:ffpa_cp_integrity < 25
+            has_law_or_variant = law_type:law_free_trade
+            has_law_or_variant = law_type:law_no_migration_controls
+            ffpa_cp_can_voluntary_exit = yes
+        }
+        random = { chance = 0.1 ffpa_cp_execute_exit = yes }
+    }
+    else_if = {
+        limit = {
+            global_var:ffpa_cp_phase = 2
+            ffpa_cp_is_top_two_node = no
+            ffpa_cp_can_set_stance = yes
+        }
+        ffpa_cp_ai_align = yes
+    }
+}
+
+# No random retry delay. The first eligible monthly pulse establishes the bloc.
+ffpa_cp_ai_form_bloc = {
+    global_var:ffpa_cp_prime_node ?= {
+        if = {
+            limit = { is_ai = yes ffpa_cp_can_form_bloc = yes }
+            ffpa_cp_form_exclusive_bloc = yes
+        }
+    }
+    if = {
+        limit = { global_var:ffpa_cp_bloc_created = 0 global_var:ffpa_cp_awakening_months >= 24 }
+        global_var:ffpa_cp_second_node ?= {
+            if = {
+                limit = { is_ai = yes ffpa_cp_can_form_bloc = yes }
+                ffpa_cp_form_exclusive_bloc = yes
+            }
+        }
+    }
+}
+
+ffpa_cp_ai_directorate = {
+    if = {
+        limit = { is_ai = yes ffpa_cp_can_advance_convergence = yes }
+        ffpa_cp_advance_convergence = yes
+    }
+    if = {
+        limit = { is_ai = yes ffpa_cp_can_launch_convergence = yes }
+        ffpa_cp_launch_grand_convergence = yes
+    }
+}

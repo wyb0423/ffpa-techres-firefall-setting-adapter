@@ -1,0 +1,152 @@
+# Membership is granted once, during bootstrap. The same flag excludes Compact accession.
+ffpa_cp_member = {
+    has_variable = ffpa_cp_membership
+    NOT = { has_variable = ffpa_cp_exited_forever }
+}
+
+ffpa_cp_sealed = {
+    OR = {
+        global_var:ffpa_cp_phase ?= 1
+        global_var:ffpa_cp_phase ?= 2
+    }
+}
+
+ffpa_cp_is_core_node = {
+    ffpa_cp_member = yes
+    var:ffpa_cp_tier ?= 2
+}
+
+ffpa_cp_is_prime_node = {
+    ffpa_cp_is_core_node = yes
+    this ?= global_var:ffpa_cp_prime_node
+}
+
+ffpa_cp_is_top_two_node = {
+    ffpa_cp_is_core_node = yes
+    OR = {
+        this ?= global_var:ffpa_cp_prime_node
+        this ?= global_var:ffpa_cp_second_node
+    }
+}
+
+ffpa_cp_can_promote_core = {
+    ffpa_cp_member = yes
+    var:ffpa_cp_tier ?= 1
+    OR = {
+        country_rank >= rank_value:major_power
+        techs_researched >= 240
+        gdp >= 25000000
+    }
+}
+
+ffpa_cp_open_laws = {
+    NOT = { has_law_or_variant = law_type:law_isolationism }
+    NOT = { has_law_or_variant = law_type:law_closed_borders }
+}
+
+ffpa_cp_can_voluntary_exit = {
+    ffpa_cp_member = yes
+    NOT = { has_variable = ffpa_cp_summit_offer }
+    NOT = { has_variable = ffpa_cp_convergence_offer }
+    NOT = { has_global_variable = ffpa_cp_summit_in_session }
+    OR = {
+        global_var:ffpa_cp_months_elapsed >= 120
+        global_var:ffpa_cp_phase >= 2
+        global_var:ffpa_cp_integrity < 50
+    }
+    is_at_war = no
+    in_default = no
+    NOT = { has_modifier = declared_bankruptcy }
+    OR = {
+        country_rank >= rank_value:major_power
+        gdp >= 25000000
+        any_scope_state = { count >= 2 is_split_state = no }
+    }
+    ffpa_cp_open_laws = yes
+}
+
+ffpa_cp_can_archive_sync = {
+    ffpa_cp_member = yes
+    var:ffpa_cp_archive_cd ?= 0
+    var:ffpa_cp_breach_penalty_months ?= 0
+    in_default = no
+}
+
+ffpa_cp_can_set_stance = {
+    ffpa_cp_member = yes
+    ffpa_cp_sealed = yes
+    var:ffpa_cp_stance_cd ?= 0
+}
+
+ffpa_cp_can_reinforce_quarantine = {
+    ffpa_cp_member = yes
+    ffpa_cp_sealed = yes
+    var:ffpa_cp_action_cd ?= 0
+    authority >= 50
+    bureaucracy >= 0
+}
+
+ffpa_cp_can_catalyze_awakening = {
+    ffpa_cp_member = yes
+    ffpa_cp_sealed = yes
+    var:ffpa_cp_action_cd ?= 0
+    influence >= 100
+}
+
+# Caller is the adjacent country scope, both for the button and the target draw.
+ffpa_cp_lobby_target = {
+    ffpa_cp_member = yes
+    is_ai = yes
+    ffpa_cp_is_top_two_node = no
+    NOT = { var:ffpa_cp_stance = prev.var:ffpa_cp_stance }
+    NOT = { has_variable = ffpa_cp_lobbied }
+    OR = {
+        var:ffpa_cp_tier = 1
+        country_rank < rank_value:major_power
+    }
+}
+
+ffpa_cp_can_lobby_node = {
+    ffpa_cp_member = yes
+    global_var:ffpa_cp_phase ?= 2
+    var:ffpa_cp_lobby_cd ?= 0
+    influence >= 100
+    any_country = { ffpa_cp_lobby_target = yes }
+}
+
+# Diplomatic play scope. Do not punish an independence bid or a defensive call.
+ffpa_cp_territorial_play = {
+    OR = {
+        is_diplomatic_play_type = dp_conquer_state
+        is_diplomatic_play_type = dp_return_state
+        is_diplomatic_play_type = dp_return_state_to_subject
+        is_diplomatic_play_type = dp_take_treaty_port
+        is_diplomatic_play_type = dp_annex_subject
+        is_diplomatic_play_type = dp_annex_war
+        is_diplomatic_play_type = dp_make_tributary
+        is_diplomatic_play_type = dp_make_dominion
+        is_diplomatic_play_type = dp_make_protectorate
+        is_diplomatic_play_type = dp_transfer_subject
+        is_diplomatic_play_type = dp_reduce_autonomy
+        is_diplomatic_play_type = dp_release_as_subject
+    }
+}
+
+ffpa_cp_has_aid_offer = {
+    ffpa_cp_member = yes
+    ffpa_cp_sealed = yes
+    global_var:ffpa_cp_deterrence_months > 0
+    exists = global_var:ffpa_cp_deterrence_target
+    NOT = { this = global_var:ffpa_cp_deterrence_target }
+    global_var:ffpa_cp_deterrence_target ?= { ffpa_cp_member = yes }
+    var:ffpa_cp_aid_offer ?= global_var:ffpa_cp_deterrence_target
+    trigger_if = {
+        limit = { exists = scope:ffpa_cp_attacked }
+        scope:ffpa_cp_attacked = global_var:ffpa_cp_deterrence_target
+    }
+}
+
+ffpa_cp_can_send_support = {
+    ffpa_cp_has_aid_offer = yes
+    in_default = no
+}

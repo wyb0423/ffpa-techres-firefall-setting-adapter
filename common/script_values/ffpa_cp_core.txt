@@ -1,0 +1,72 @@
+ffpa_cp_external_state_count = {
+    value = 0
+    every_scope_state = {
+        limit = {
+            NOT = { is_homeland_of_country_cultures = owner }
+            NOT = {
+                owner = {
+                    is_target_in_variable_list = { name = ffpa_cp_starting_state_regions target = prev.state_region }
+                }
+            }
+            OR = {
+                is_incorporated = no
+                has_modifier = recently_conquered_state
+            }
+        }
+        add = 1
+    }
+}
+
+# Projection has diminishing returns. A small node can offset either service
+# with contributions, without inheriting GDP or technologies from its subjects.
+ffpa_cp_standing_score = {
+    value = prestige
+    multiply = 0.15
+    add = { value = gdp divide = 1000000 multiply = 2.5 }
+    add = { value = techs_researched multiply = 0.4 }
+    add = { value = army_power_projection multiply = 100 divide = { value = army_power_projection add = 5000 } }
+    add = { value = naval_power_projection multiply = 100 divide = { value = naval_power_projection add = 4000 } }
+    add = var:ffpa_cp_contribution_points
+}
+
+ffpa_cp_rank_order = { value = var:ffpa_cp_standing_cached }
+
+ffpa_cp_dispatch_cost = {
+    value = gdp
+    multiply = 0.001
+    min = 1000
+    max = 100000
+    multiply = -1
+}
+
+ffpa_cp_integrity_drift = {
+    value = 0
+    if = { limit = { global_var:ffpa_cp_member_count >= 10 } add = 0.05 }
+    else_if = { limit = { global_var:ffpa_cp_member_count <= 6 } subtract = 0.25 }
+}
+
+ffpa_cp_external_pressure = {
+    value = 0
+    every_country = {
+        limit = {
+            country_rank = rank_value:great_power
+            NOT = { has_variable = ffpa_cp_tier }
+        }
+        add = 0.15
+    }
+    max = 0.60
+}
+
+ffpa_cp_awakening_drift = {
+    value = 0
+    if = {
+        limit = { global_var:ffpa_cp_fracture_months >= 48 }
+        add = 2
+    }
+    else = {
+        if = { limit = { global_var:ffpa_cp_months_elapsed <= 120 } add = 0.15 }
+        else = { add = 0.40 }
+        if = { limit = { has_global_variable = ffpa_sc_founded } add = 0.35 }
+        add = ffpa_cp_external_pressure
+    }
+}

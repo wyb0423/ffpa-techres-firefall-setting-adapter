@@ -1,0 +1,82 @@
+# Root is the play. Classify both parties before any expulsion so a second
+# internal offence cannot also be counted as an external attack.
+ffpa_cp_on_diplomatic_play_started = {
+    hidden_effect = {
+        if = {
+            limit = {
+                ffpa_cp_sealed = yes
+                exists = scope:initiator
+                exists = scope:target
+            }
+            if = {
+                limit = {
+                    global_var:ffpa_cp_phase = 1
+                    scope:initiator = { ffpa_cp_member = yes }
+                    scope:target = {
+                        OR = {
+                            ffpa_cp_member = yes
+                            NOT = { is_country_type = decentralized }
+                        }
+                    }
+                    ffpa_cp_territorial_play = yes
+                }
+                scope:initiator = { ffpa_cp_record_breach = yes }
+            }
+            else_if = {
+                limit = {
+                    scope:initiator = { ffpa_cp_member = no }
+                    scope:target = { ffpa_cp_member = yes }
+                }
+                scope:target = { ffpa_cp_raise_alert = yes }
+            }
+        }
+    }
+}
+
+ffpa_cp_record_breach = {
+    ffpa_cp_change_meters = { INTEGRITY = -10 AWAKENING = 8 }
+    change_variable = { name = ffpa_cp_breach_count add = 1 }
+    if = {
+        limit = { var:ffpa_cp_breach_count = 1 }
+        set_variable = { name = ffpa_cp_breach_window value = 120 }
+        set_variable = { name = ffpa_cp_breach_penalty_months value = 36 }
+        add_modifier = { name = ffpa_cp_breach_penalty months = 36 }
+        ffpa_cp_change_peer_relations = { CHANGE = -30 }
+        ffpa_cp_sync_seals = yes
+        set_variable = { name = ffpa_cp_breach_offer months = 3 }
+        trigger_event = { id = ffpa_cp.105 popup = yes }
+        ffpa_cp_after_action = yes
+    }
+    else = {
+        # Enforcement is unconditional. The event can offer reparations only.
+        remove_modifier = ffpa_cp_breach_penalty
+        set_variable = { name = ffpa_cp_breach_penalty_months value = 0 }
+        ffpa_cp_remove_membership = yes
+        add_modifier = { name = ffpa_cp_expelled_stigma months = 48 }
+        ffpa_cp_change_peer_relations = { CHANGE = -40 }
+        set_variable = { name = ffpa_cp_reparations_offer months = 3 }
+        ffpa_cp_after_roster_change = yes
+        trigger_event = { id = ffpa_cp.106 popup = yes }
+    }
+}
+
+ffpa_cp_breach_exit = {
+    if = {
+        limit = {
+            ffpa_cp_member = yes
+            has_variable = ffpa_cp_breach_offer
+            ffpa_cp_sealed = yes
+            is_ai = no
+        }
+        ffpa_cp_depart = { AMNESTY = no }
+    }
+}
+
+ffpa_cp_pay_reparations = {
+    if = {
+        limit = { has_variable = ffpa_cp_reparations_offer has_variable = ffpa_cp_exited_forever }
+        remove_variable = ffpa_cp_reparations_offer
+        add_treasury = ffpa_cp_dispatch_cost
+        ffpa_cp_change_peer_relations = { CHANGE = 20 }
+    }
+}

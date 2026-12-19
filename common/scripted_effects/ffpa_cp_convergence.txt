@@ -1,0 +1,237 @@
+# Check the actual leader and identity. The presence of a cached country
+# alone must never keep a dissolved bloc's mandate or progress alive.
+ffpa_cp_tick_bloc = {
+    if = {
+        limit = {
+            global_var:ffpa_cp_bloc_created = 1
+            NOT = {
+                AND = {
+                    exists = global_var:ffpa_cp_bloc_leader
+                    global_var:ffpa_cp_bloc_leader ?= { ffpa_cp_is_bloc_leader = yes }
+                }
+            }
+        }
+        ffpa_cp_end_consultation = yes
+        set_global_variable = { name = ffpa_cp_bloc_created value = 0 }
+        set_global_variable = { name = ffpa_cp_bloc_months value = 0 }
+        set_global_variable = { name = ffpa_cp_convergence_progress value = 0 }
+        remove_global_variable = ffpa_cp_bloc_leader
+        # A native succession can leave a valid exclusive bloc in place.
+        every_country = {
+            limit = {
+                ffpa_cp_member = yes
+                is_power_bloc_leader = yes
+                ffpa_cp_in_protocol_bloc = yes
+            }
+            set_global_variable = { name = ffpa_cp_bloc_leader value = this }
+            set_global_variable = { name = ffpa_cp_bloc_created value = 1 }
+        }
+    }
+    if = {
+        limit = { global_var:ffpa_cp_bloc_created = 0 }
+        ffpa_cp_ai_form_bloc = yes
+    }
+    else = {
+        global_var:ffpa_cp_bloc_leader ?= {
+            if = {
+                limit = { ffpa_cp_is_bloc_leader = yes }
+                change_global_variable = { name = ffpa_cp_bloc_months add = 1 }
+                if = {
+                    limit = { ffpa_cp_convergence_ready = yes }
+                    if = {
+                        limit = { has_global_variable = ffpa_cp_consultation }
+                        ffpa_cp_try_ratify = yes
+                    }
+                    else = {
+                        ffpa_cp_add_progress = { AMOUNT = ffpa_cp_convergence_gain }
+                        ffpa_cp_ai_directorate = yes
+                    }
+                }
+                else_if = {
+                    limit = { has_global_variable = ffpa_cp_consultation }
+                    ffpa_cp_end_consultation = yes
+                }
+            }
+        }
+    }
+}
+
+ffpa_cp_add_progress = {
+    change_global_variable = { name = ffpa_cp_convergence_progress add = $AMOUNT$ }
+    set_global_variable = {
+        name = ffpa_cp_convergence_progress
+        value = { value = global_var:ffpa_cp_convergence_progress min = 0 max = 100 }
+    }
+}
+
+ffpa_cp_advance_convergence = {
+    if = {
+        limit = { ffpa_cp_can_advance_convergence = yes }
+        add_treasury = ffpa_cp_dispatch_cost
+        set_variable = { name = ffpa_cp_draft_cd value = 12 }
+        ffpa_cp_add_progress = { AMOUNT = 5 }
+        hidden_effect = { ffpa_cp_refresh_views = yes }
+    }
+}
+
+# Reserve all the seats before delivering any events. This also handles
+# simultaneous multiplayer responses and a save made during consultation.
+ffpa_cp_launch_grand_convergence = {
+    hidden_effect = {
+        if = {
+            limit = { ffpa_cp_can_launch_convergence = yes }
+            set_global_variable = ffpa_cp_consultation
+            set_global_variable = {
+                name = ffpa_cp_bid_threshold
+                value = { value = var:ffpa_cp_standing_cached multiply = 0.85 }
+            }
+            every_country = {
+                limit = { ffpa_cp_member = yes is_ai = no }
+                set_variable = ffpa_cp_independence
+                if = {
+                    limit = { NOT = { this = global_var:ffpa_cp_bloc_leader } }
+                    set_variable = { name = ffpa_cp_convergence_offer months = 3 }
+                }
+            }
+            every_country = {
+                limit = { ffpa_cp_has_convergence_offer = yes }
+                trigger_event = { id = ffpa_cp.112 popup = yes }
+            }
+            ffpa_cp_try_ratify = yes
+        }
+    }
+}
+
+ffpa_cp_keep_independence = {
+    if = {
+        limit = { ffpa_cp_has_convergence_offer = yes }
+        remove_variable = ffpa_cp_convergence_offer
+        set_variable = ffpa_cp_independence
+        ffpa_cp_try_ratify = yes
+    }
+}
+
+ffpa_cp_leave_convergence = {
+    if = {
+        limit = { ffpa_cp_has_convergence_offer = yes }
+        ffpa_cp_depart = { AMNESTY = yes }
+        ffpa_cp_try_ratify = yes
+    }
+}
+
+ffpa_cp_counterbid = {
+    if = {
+        limit = { ffpa_cp_can_counterbid = yes }
+        if = {
+            limit = { NOT = { is_in_same_power_bloc = global_var:ffpa_cp_bloc_leader } }
+            ffpa_cp_join_exclusive_bloc = yes
+        }
+        if = {
+            limit = { is_in_same_power_bloc = global_var:ffpa_cp_bloc_leader }
+            set_variable = ffpa_cp_counterbid_pending
+            remove_variable = ffpa_cp_convergence_offer
+            ffpa_cp_try_ratify = yes
+        }
+    }
+}
+
+ffpa_cp_end_consultation = {
+    remove_global_variable = ffpa_cp_consultation
+    remove_global_variable = ffpa_cp_bid_threshold
+    every_country = {
+        limit = {
+            OR = {
+                has_variable = ffpa_cp_counterbid_pending
+                has_variable = ffpa_cp_convergence_offer
+            }
+        }
+        remove_variable = ffpa_cp_counterbid_pending
+        remove_variable = ffpa_cp_convergence_offer
+    }
+}
+
+ffpa_cp_try_ratify = {
+    hidden_effect = {
+        if = {
+            limit = {
+                has_global_variable = ffpa_cp_consultation
+                NOT = { any_country = { ffpa_cp_has_convergence_offer = yes } }
+                exists = global_var:ffpa_cp_bloc_leader
+                global_var:ffpa_cp_bloc_leader ?= {
+                    ffpa_cp_convergence_ready = yes
+                    global_var:ffpa_cp_convergence_progress >= 100
+                }
+            }
+            global_var:ffpa_cp_bloc_leader = { save_scope_as = ffpa_cp_founder }
+            # Only the strongest valid counterbid pays the prestige cost.
+            ordered_country = {
+                limit = {
+                    has_variable = ffpa_cp_counterbid_pending
+                    ffpa_cp_member = yes
+                    is_ai = no
+                    is_subject = no
+                    is_in_same_power_bloc = global_var:ffpa_cp_bloc_leader
+                }
+                order_by = ffpa_cp_rank_order
+                max = 1
+                check_range_bounds = no
+                save_scope_as = ffpa_cp_founder
+                add_modifier = { name = ffpa_cp_bid_cost months = 60 }
+            }
+            ffpa_cp_end_consultation = yes
+            scope:ffpa_cp_founder = { ffpa_cp_found_federation = yes }
+        }
+    }
+}
+
+ffpa_cp_found_federation = {
+    if = {
+        limit = {
+            this = scope:ffpa_cp_founder
+            ffpa_cp_member = yes
+            global_var:ffpa_cp_unified ?= 0
+            global_var:ffpa_cp_route ?= 2
+            NOT = { exists = c:CTY }
+        }
+        # Set before annexation callbacks. A human seat is never a target,
+        # regardless of which player or AI won the presidency.
+        set_global_variable = { name = ffpa_cp_unified value = 1 }
+        every_country = {
+            limit = { ffpa_cp_can_incorporate = yes }
+            if = {
+                limit = { is_ai = yes ffpa_cp_can_incorporate = yes }
+                save_temporary_scope_as = ffpa_cp_absorbed
+                every_primary_culture = {
+                    scope:ffpa_cp_founder = {
+                        if = {
+                            limit = { NOT = { country_has_primary_culture = prev } }
+                            add_primary_culture = prev
+                        }
+                    }
+                }
+                every_direct_subject = {
+                    limit = { NOT = { this = scope:ffpa_cp_founder } }
+                    scope:ffpa_cp_founder = { transfer_subject = prev }
+                }
+                ffpa_cp_strip_membership = yes
+                set_variable = ffpa_cp_incorporated
+                scope:ffpa_cp_founder = {
+                    if = {
+                        limit = { scope:ffpa_cp_absorbed = { is_ai = yes } }
+                        annex_with_incorporation = scope:ffpa_cp_absorbed
+                    }
+                }
+            }
+        }
+        change_tag = CTY
+        add_modifier = { name = ffpa_cp_federation_birth months = 120 }
+        set_global_variable = { name = ffpa_cp_federation value = this }
+        set_global_variable = { name = ffpa_cp_bloc_leader value = this }
+        ffpa_cp_rebuild_standing = yes
+        every_country = {
+            limit = { NOT = { is_country_type = decentralized } }
+            trigger_event = { id = ffpa_cp.200 popup = yes }
+        }
+        ffpa_cp_refresh_views = yes
+    }
+}

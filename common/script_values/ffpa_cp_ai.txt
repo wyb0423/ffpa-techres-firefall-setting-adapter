@@ -1,0 +1,78 @@
+# The two leading cores together can swing an uncommitted node. A recently
+# lobbied node retains its position even against both until the lock expires.
+ffpa_cp_ai_route_1 = {
+    value = 0
+    if = { limit = { var:ffpa_cp_stance = 1 } add = 45 }
+    if = { limit = { global_var:ffpa_cp_prime_node ?= { var:ffpa_cp_stance = 1 } } add = 35 }
+    if = { limit = { global_var:ffpa_cp_second_node ?= { var:ffpa_cp_stance = 1 } } add = 25 }
+    if = { limit = { var:ffpa_cp_stance = 1 has_variable = ffpa_cp_lobbied } add = 80 }
+    if = { limit = { army_power_projection > naval_power_projection } add = 15 }
+}
+
+ffpa_cp_ai_route_2 = {
+    value = 0
+    if = { limit = { var:ffpa_cp_stance = 2 } add = 45 }
+    if = { limit = { global_var:ffpa_cp_prime_node ?= { var:ffpa_cp_stance = 2 } } add = 35 }
+    if = { limit = { global_var:ffpa_cp_second_node ?= { var:ffpa_cp_stance = 2 } } add = 25 }
+    if = { limit = { var:ffpa_cp_stance = 2 has_variable = ffpa_cp_lobbied } add = 80 }
+    if = { limit = { naval_power_projection > army_power_projection } add = 15 }
+}
+
+ffpa_cp_ai_route_3 = {
+    value = 0
+    if = { limit = { var:ffpa_cp_stance = 3 } add = 45 }
+    if = { limit = { global_var:ffpa_cp_prime_node ?= { var:ffpa_cp_stance = 3 } } add = 35 }
+    if = { limit = { global_var:ffpa_cp_second_node ?= { var:ffpa_cp_stance = 3 } } add = 25 }
+    if = { limit = { var:ffpa_cp_stance = 3 has_variable = ffpa_cp_lobbied } add = 80 }
+    if = { limit = { has_law_or_variant = law_type:law_no_migration_controls } add = 20 }
+}
+
+ffpa_cp_ai_dissent_score = {
+    value = 0
+    if = {
+        limit = {
+            OR = {
+                AND = { var:ffpa_cp_stance = 1 global_var:ffpa_cp_route = 3 }
+                AND = { var:ffpa_cp_stance = 3 global_var:ffpa_cp_route = 1 }
+            }
+        }
+        add = 60
+    }
+    if = { limit = { global_var:ffpa_cp_integrity < 35 } add = 20 }
+    if = { limit = { var:ffpa_cp_breach_count > 0 } add = 20 }
+    if = { limit = { var:ffpa_cp_contribution_points < 30 } add = 10 }
+    if = { limit = { country_rank >= rank_value:major_power } add = 10 }
+    if = { limit = { is_at_war = yes } subtract = 50 }
+}
+
+# Used by the aid option of .107. A government in default cannot authorize payment.
+ffpa_cp_ai_support_weight = {
+    value = 0
+    if = {
+        limit = { ffpa_cp_can_send_support = yes }
+        add = 80
+        if = { limit = { ffpa_cp_is_core_node = yes } add = 20 }
+        if = { limit = { is_at_war = yes } subtract = 35 }
+    }
+}
+
+# At cohesion 70 the first principle gives 2 points/month, at 100 it
+# gives 2.6. Higher levels and national draft work shorten the timetable.
+ffpa_cp_convergence_gain = {
+    value = power_bloc.current_cohesion_number
+    subtract = 70
+    multiply = 0.02
+    add = 1.5
+    if = {
+        limit = { power_bloc ?= { has_principle = principle:principle_ffpa_cp_convergence_3 } }
+        add = 1.8
+    }
+    else_if = {
+        limit = { power_bloc ?= { has_principle = principle:principle_ffpa_cp_convergence_2 } }
+        add = 1
+    }
+    else_if = {
+        limit = { power_bloc ?= { has_principle = principle:principle_ffpa_cp_convergence_1 } }
+        add = 0.5
+    }
+}

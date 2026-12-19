@@ -1,0 +1,163 @@
+# National actions are also called by AI and delayed event options. Check
+# affordability and membership at execution, not just when opening a panel.
+ffpa_cp_after_action = {
+    hidden_effect = {
+        if = {
+            limit = { NOT = { has_global_variable = ffpa_cp_batch } }
+            ffpa_cp_rebuild_standing = yes
+            ffpa_cp_refresh_views = yes
+        }
+    }
+}
+
+ffpa_cp_do_archive_sync = {
+    if = {
+        limit = { ffpa_cp_can_archive_sync = yes }
+        add_treasury = ffpa_cp_dispatch_cost
+        add_modifier = { name = ffpa_cp_archive_$FIELD$ months = 24 }
+        set_variable = { name = ffpa_cp_archive_cd value = 36 }
+        change_variable = { name = ffpa_cp_contribution_points add = 15 }
+        ffpa_cp_after_action = yes
+    }
+}
+
+ffpa_cp_set_stance = {
+    if = {
+        limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance = $ROUTE$ } }
+        set_variable = { name = ffpa_cp_stance value = $ROUTE$ }
+        set_variable = { name = ffpa_cp_stance_cd value = 12 }
+        ffpa_cp_after_action = yes
+    }
+}
+
+ffpa_cp_lobby_node = {
+    if = {
+        limit = { ffpa_cp_can_lobby_node = yes }
+        random_country = {
+            limit = { ffpa_cp_lobby_target = yes }
+            set_variable = { name = ffpa_cp_stance value = prev.var:ffpa_cp_stance }
+            set_variable = { name = ffpa_cp_lobbied months = 12 }
+            set_variable = { name = ffpa_cp_stance_cd value = 12 }
+        }
+        add_modifier = { name = ffpa_cp_lobby_cost months = 12 }
+        set_variable = { name = ffpa_cp_lobby_cd value = 12 }
+        change_variable = { name = ffpa_cp_contribution_points add = 12 }
+        ffpa_cp_after_action = yes
+    }
+}
+
+ffpa_cp_reinforce_quarantine = {
+    if = {
+        limit = { ffpa_cp_can_reinforce_quarantine = yes }
+        add_modifier = { name = ffpa_cp_reinforce_cost months = 12 }
+        set_variable = { name = ffpa_cp_action_cd value = 48 }
+        ffpa_cp_change_meters = { INTEGRITY = 6 AWAKENING = -3 }
+        change_variable = { name = ffpa_cp_contribution_points add = 10 }
+        hidden_effect = { ffpa_cp_sync_seals = yes }
+        ffpa_cp_after_action = yes
+    }
+}
+
+ffpa_cp_catalyze_awakening = {
+    if = {
+        limit = { ffpa_cp_can_catalyze_awakening = yes }
+        add_modifier = { name = ffpa_cp_lobby_cost months = 12 }
+        set_variable = { name = ffpa_cp_action_cd value = 48 }
+        ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 7 }
+        change_variable = { name = ffpa_cp_contribution_points add = 15 }
+        ffpa_cp_after_action = yes
+    }
+}
+
+ffpa_cp_promote_core_node = {
+    if = {
+        limit = { ffpa_cp_can_promote_core = yes }
+        set_variable = { name = ffpa_cp_tier value = 2 }
+        ffpa_cp_after_action = yes
+    }
+}
+
+# Only an actual departure records an irreversible exit. Integration alumni
+# and members incorporated into CTY have their own historical flags.
+ffpa_cp_strip_membership = {
+    remove_variable = ffpa_cp_membership
+    remove_variable = ffpa_cp_rank
+    remove_variable = ffpa_cp_aid_offer
+    remove_variable = ffpa_cp_convergence_offer
+    remove_variable = ffpa_cp_breach_offer
+    ffpa_cp_remove_seal = yes
+    remove_modifier = ffpa_cp_archive_research
+    remove_modifier = ffpa_cp_archive_industry
+    remove_modifier = ffpa_cp_archive_demographics
+    remove_modifier = ffpa_cp_deterrence_support
+    remove_modifier = ffpa_cp_awakened_reclamation
+    remove_modifier = ffpa_cp_awakened_convergence
+    ffpa_cp_clear_overextension = yes
+    ffpa_cp_sync_country_colonies = yes
+    every_scope_state = { remove_variable = ffpa_cp_sovereign }
+    if = {
+        limit = { this ?= global_var:ffpa_cp_deterrence_target }
+        ffpa_cp_clear_alert = yes
+    }
+}
+
+ffpa_cp_remove_membership = {
+    if = {
+        limit = { ffpa_cp_in_protocol_bloc = yes }
+        leave_power_bloc = yes
+    }
+    ffpa_cp_strip_membership = yes
+    remove_variable = ffpa_cp_summit_offer
+    set_variable = ffpa_cp_exited_forever
+    add_to_global_variable_list = { name = ffpa_cp_exited_members target = this }
+}
+
+ffpa_cp_change_peer_relations = {
+    save_temporary_scope_as = ffpa_cp_departing
+    every_country = {
+        limit = {
+            OR = { ffpa_cp_member = yes has_variable = ffpa_cp_alumni_integration }
+            NOT = { this = scope:ffpa_cp_departing }
+        }
+        change_relations = { country = scope:ffpa_cp_departing value = $CHANGE$ }
+    }
+}
+
+ffpa_cp_after_roster_change = {
+    hidden_effect = {
+        if = {
+            limit = { NOT = { has_global_variable = ffpa_cp_summit_in_session } }
+            ffpa_cp_recount_founders = yes
+            ffpa_cp_sync_seals = yes
+            ffpa_cp_after_action = yes
+        }
+    }
+}
+
+ffpa_cp_depart = {
+    ffpa_cp_remove_membership = yes
+    ffpa_cp_change_meters = { INTEGRITY = -12 AWAKENING = 10 }
+    if = {
+        limit = { always = $AMNESTY$ }
+        add_modifier = { name = ffpa_cp_severance_shock_summit months = 24 }
+        ffpa_cp_change_peer_relations = { CHANGE = -25 }
+        every_country = {
+            limit = { OR = { ffpa_cp_member = yes has_variable = ffpa_cp_alumni_integration } }
+            create_bidirectional_truce = { country = prev months = 60 }
+        }
+        capital ?= { add_radicals = { value = 0.025 strata = lower } }
+    }
+    else = {
+        add_modifier = { name = ffpa_cp_severance_shock months = 60 }
+        ffpa_cp_change_peer_relations = { CHANGE = -40 }
+        capital ?= { add_radicals = { value = 0.05 strata = lower } }
+    }
+    ffpa_cp_after_roster_change = yes
+}
+
+ffpa_cp_execute_exit = {
+    if = {
+        limit = { ffpa_cp_can_voluntary_exit = yes }
+        ffpa_cp_depart = { AMNESTY = no }
+    }
+}
