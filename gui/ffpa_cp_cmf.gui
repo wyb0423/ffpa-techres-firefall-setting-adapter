@@ -1,0 +1,66 @@
+# The protocol has no permanent headquarters or chair. Show its own seal,
+# the current phase and the summit decision in the CMF journal icon slot.
+flowcontainer = {
+    name = "ffpa_cp_cmf_organization_widget"
+    direction = vertical
+    parentanchor = hcenter
+    widget = {
+        size = { 530 112 }
+        background = {
+            texture = "[JournalEntry.GetType.GetGroup.GetIllustration]"
+            using = top_illu_properties
+            alpha = 0.65
+        }
+        icon = {
+            size = { 92 92 }
+            position = { 14 0 }
+            parentanchor = vcenter
+            texture = "[JournalEntry.GetIcon]"
+        }
+        flowcontainer = {
+            parentanchor = vcenter
+            position = { 122 0 }
+            direction = vertical
+            spacing = 4
+            margin = { 12 7 }
+            background = { using = dark_area }
+            textbox = {
+                text = "[GetPlayer.GetCustom('ffpa_cp_phase_text')]"
+                min_width = 364
+                max_width = 364
+                multiline = yes
+                autoresize = yes
+                align = left|nobaseline
+                using = fontsize_large
+            }
+            divider_clean = { size = { 364 2 } }
+            textbox = {
+                text = "[GetPlayer.GetCustom('ffpa_cp_route_text')]"
+                max_width = 364
+                multiline = yes
+                autoresize = yes
+                align = left|nobaseline
+            }
+        }
+    }
+    flowcontainer = {
+        parentanchor = hcenter
+        margin_top = 6
+        visible = "[And(GetPlayer.MakeScope.Var('ffpa_cp_national_ref').IsSet, GetScriptedGui('ffpa_cp_ui_national').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+        flowcontainer = {
+            datacontext = "[GetPlayer.MakeScope.Var('ffpa_cp_national_ref').GetJournalEntry]"
+            button = {
+                size = { 504 38 }
+                using = default_button
+                enabled = "[And(JournalEntry.IsValid, JournalEntry.IsActive)]"
+                onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+                textbox = {
+                    text = "ffpa_cp_open_national"
+                    parentanchor = center
+                    autoresize = yes
+                    align = hcenter|nobaseline
+                }
+            }
+        }
+    }
+}

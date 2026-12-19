@@ -1,0 +1,77 @@
+# Global labels are resolved on the viewer. Row labels are resolved on
+# Scope.GetCountry, including when the viewer is not a protocol member.
+ffpa_cp_phase_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { global_var:ffpa_cp_phase ?= 1 } localization_key = ffpa_cp_phase_dormant }
+    text = { trigger = { global_var:ffpa_cp_phase ?= 2 } localization_key = ffpa_cp_phase_fracture }
+    text = { trigger = { global_var:ffpa_cp_phase ?= 3 } localization_key = ffpa_cp_phase_awakened }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_phase_archived }
+}
+
+ffpa_cp_route_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { global_var:ffpa_cp_route ?= 1 } localization_key = ffpa_cp_route_1 }
+    text = { trigger = { global_var:ffpa_cp_route ?= 2 } localization_key = ffpa_cp_route_2 }
+    text = { trigger = { global_var:ffpa_cp_route ?= 3 } localization_key = ffpa_cp_route_3 }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_route_open }
+}
+
+ffpa_cp_vote_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { ffpa_cp_sealed = yes } localization_key = ffpa_cp_vote_live }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_vote_final }
+}
+
+ffpa_cp_stance_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { var:ffpa_cp_stance ?= 1 } localization_key = ffpa_cp_route_1 }
+    text = { trigger = { var:ffpa_cp_stance ?= 2 } localization_key = ffpa_cp_route_2 }
+    text = { trigger = { var:ffpa_cp_stance ?= 3 } localization_key = ffpa_cp_route_3 }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_route_open }
+}
+
+ffpa_cp_tier_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { var:ffpa_cp_tier ?= 2 } localization_key = ffpa_cp_core }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_peripheral }
+}
+
+ffpa_cp_seat_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { ffpa_cp_is_prime_node = yes } localization_key = ffpa_cp_prime }
+    text = { trigger = { this ?= global_var:ffpa_cp_second_node } localization_key = ffpa_cp_second }
+    text = { trigger = { ffpa_cp_is_core_node = yes } localization_key = ffpa_cp_core }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_peripheral }
+}
+
+ffpa_cp_state_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { has_variable = ffpa_cp_exited_forever } localization_key = ffpa_cp_exited }
+    text = { trigger = { has_variable = ffpa_cp_alumni_integration } localization_key = ffpa_cp_integrated }
+    text = {
+        trigger = { has_variable = ffpa_cp_breach_penalty_months var:ffpa_cp_breach_penalty_months > 0 }
+        localization_key = ffpa_cp_breach
+    }
+    text = {
+        trigger = { has_variable = ffpa_cp_breach_count var:ffpa_cp_breach_count > 0 }
+        localization_key = ffpa_cp_warning
+    }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_clear }
+}
+
+ffpa_cp_mandate_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { global_var:ffpa_cp_unified ?= 1 } localization_key = ffpa_cp_federation }
+    text = { trigger = { has_global_variable = ffpa_cp_consultation } localization_key = ffpa_cp_consultation }
+    text = { trigger = { global_var:ffpa_cp_bloc_created ?= 0 } localization_key = ffpa_cp_form_bloc }
+    text = { trigger = { global_var:ffpa_cp_convergence_progress >= 100 } localization_key = ffpa_cp_launch }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_draft }
+}

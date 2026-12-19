@@ -1,0 +1,58 @@
+ffpa_cp_national = {
+    group = je_group_foreign_affairs
+    icon = "gfx/interface/icons/invention_icons/pan_nationalism.dds"
+    weight = 100
+    should_be_pinned_by_default_uninvolved_or_context = yes
+    can_deactivate = yes
+    transferable = no
+    progressbar = no
+    scripted_progress_bar = ffpa_cp_integrity_bar
+    scripted_progress_bar = ffpa_cp_awakening_bar
+
+    is_shown_when_inactive = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_member
+            hidden_trigger = { ffpa_cp_member = yes }
+        }
+    }
+    possible = {
+        custom_tooltip = {
+            text = ffpa_cp_tt_member
+            hidden_trigger = { ffpa_cp_member = yes }
+        }
+    }
+    immediate = {
+        hidden_effect = {
+            set_variable = { name = ffpa_cp_national_ref value = scope:journal_entry }
+            scope:journal_entry = {
+                set_bar_progress = { name = ffpa_cp_integrity_bar value = global_var:ffpa_cp_integrity }
+                set_bar_progress = { name = ffpa_cp_awakening_bar value = global_var:ffpa_cp_awakening }
+            }
+        }
+    }
+    outcome = {
+        flags = { hidden invalid_outcome }
+        conclusion_desc = je_standard_failure_conclusion_desc
+        trigger = {
+            custom_tooltip = {
+                text = ffpa_cp_tt_ended
+                hidden_trigger = { ffpa_cp_member = no }
+            }
+        }
+        effect = {
+            hidden_effect = {
+                remove_variable = ffpa_cp_national_ref
+                remove_variable = ffpa_cp_strategy_menu
+            }
+        }
+    }
+    scripted_button = ffpa_cp_archive_button
+    scripted_button = ffpa_cp_stance_1_button
+    scripted_button = ffpa_cp_stance_2_button
+    scripted_button = ffpa_cp_stance_3_button
+    scripted_button = ffpa_cp_strategy_button
+    scripted_button = ffpa_cp_lobby_button
+    scripted_button = ffpa_cp_promote_button
+    scripted_button = ffpa_cp_mandate_button
+    scripted_button = ffpa_cp_exit_button
+}

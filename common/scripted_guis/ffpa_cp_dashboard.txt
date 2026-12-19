@@ -1,0 +1,65 @@
+# Country-rooted row predicates use the actual core order, not the
+# positions of countries in the general standings.
+ffpa_cp_ui_top_two = {
+    scope = country
+    is_shown = {
+        custom_tooltip = {
+            text = ffpa_cp_rank_title
+            hidden_trigger = { ffpa_cp_is_top_two_node = yes }
+        }
+    }
+}
+
+ffpa_cp_ui_breach = {
+    scope = country
+    is_shown = {
+        custom_tooltip = {
+            text = ffpa_cp_breach
+            hidden_trigger = {
+                ffpa_cp_member = yes
+                has_variable = ffpa_cp_breach_penalty_months
+                var:ffpa_cp_breach_penalty_months > 0
+            }
+        }
+    }
+}
+
+ffpa_cp_ui_reclamation = {
+    scope = country
+    is_shown = {
+        custom_tooltip = {
+            text = ffpa_cp_route_1
+            hidden_trigger = { global_var:ffpa_cp_route ?= 1 }
+        }
+    }
+}
+
+ffpa_cp_ui_convergence = {
+    scope = country
+    is_shown = {
+        custom_tooltip = {
+            text = ffpa_cp_route_2
+            hidden_trigger = { global_var:ffpa_cp_route ?= 2 }
+        }
+    }
+}
+
+ffpa_cp_ui_integration = {
+    scope = country
+    is_shown = {
+        custom_tooltip = {
+            text = ffpa_cp_route_3
+            hidden_trigger = { global_var:ffpa_cp_route ?= 3 }
+        }
+    }
+}
+
+ffpa_cp_ui_federation = {
+    scope = country
+    is_shown = {
+        custom_tooltip = {
+            text = ffpa_cp_federation
+            hidden_trigger = { global_var:ffpa_cp_unified ?= 1 }
+        }
+    }
+}
