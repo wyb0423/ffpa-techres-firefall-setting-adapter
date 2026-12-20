@@ -334,6 +334,7 @@ ffpa_cp_on_compact_founded = {
             }
             set_global_variable = { name = ffpa_cp_compact_bonus_applied value = 1 }
             ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 18 }
+            ffpa_cp_refresh_views = yes
         }
         ffpa_cp_check_collision = yes
     }

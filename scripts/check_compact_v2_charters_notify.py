@@ -85,7 +85,19 @@ def notification_contract():
     for name, effect in definitions("scripted_effects").items():
         if name.startswith(V) and "$" not in str(effect.value):
             collect(effect.value)
-    assert calls == messages.keys(), calls ^ messages.keys()
+    # The Compact founding callback now refreshes the Protocol's national log.
+    # Keep the complete Compact set and verify both reachable Protocol toasts.
+    protocol = {k: v for k, v in definitions("messages").items() if k.startswith("ffpa_cp_")}
+    assert set(protocol) == {"ffpa_cp_fracture", "ffpa_cp_promoted"}
+    expected = messages.keys() | protocol.keys()
+    assert calls == expected, calls ^ expected
+    for lang in LANGUAGES:
+        labels = locale(lang, ROOT / "localization" / lang / f"ffpa_cp_l_{lang}.yml")
+        for k, msg in protocol.items():
+            assert child(msg, "type").value == "country" and child(msg, "notification_type").value == "toast"
+            # The five-root interface gate resolves these native textures.
+            assert child(msg, "texture").value.strip('"').startswith("gfx/interface/icons/")
+            assert labels[f"notification_{k}_name"] and labels[f"notification_{k}_desc"]
     paths = [ROOT / "localization" / lang / f"{BUNDLE}_l_{lang}.yml" for lang in LANGUAGES]
     en, zh = [locale(lang, path) for lang, path in zip(LANGUAGES, paths)]
     assert en.keys() == zh.keys()
@@ -134,7 +146,8 @@ def notification_contract():
                     key = V + "diag_" + suffix
                     assert V + "charter_" + suffix + "_modifier" in en[key], key
     assert len({event.key for event in events}) == len(events)
-    print(f"PASS {len(messages)} toasts, {len(events)-1} events, {len(en)} bilingual keys, {len(custom)} selectors")
+    print(f"PASS {len(messages)} Compact + {len(protocol)} Protocol toasts, {len(events)-1} events, "
+          f"{len(en)} bilingual keys, {len(custom)} selectors")
 
 
 def transitions():

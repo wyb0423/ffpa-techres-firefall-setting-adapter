@@ -19,9 +19,9 @@ def check_caption(key, rows, ancestors=()):
         check_caption(alias, rows, (*ancestors, key))
 
 
-def check_cursor(nodes, hidden=False, guarded=False):
+def check_cursor(nodes, hidden=False, guarded=False, name="ffpa_sc_rank_cursor"):
     reads = 0
-    cursor = "global_var:ffpa_sc_rank_cursor"
+    cursor = "global_var:" + name
     for node in nodes:
         if node.key == cursor or node.value == cursor:
             assert hidden and guarded, ("unguarded rank cursor", node.start)
@@ -29,11 +29,11 @@ def check_cursor(nodes, hidden=False, guarded=False):
         if not isinstance(node.value, list):
             continue
         guard = node.key == "if" and any(
-            test.key == "has_global_variable" and test.value == "ffpa_sc_rank_cursor"
+            test.key == "has_global_variable" and test.value == name
             for test in child(node, "limit").value)
         for entry in node.value:
             reads += check_cursor([entry], hidden or node.key == "hidden_effect",
-                                  guarded or (guard and entry.key != "limit"))
+                                  guarded or (guard and entry.key != "limit"), name)
     return reads
 
 
@@ -132,21 +132,24 @@ def check(roots=()):
     for name in ("rebuild_ranks", "seat_council"):
         assert check_cursor(effects["ffpa_sc_v2_" + name].value) > 0
     assert [node.key for node in effects["ffpa_sc_v2_refresh_cmf"].value] == ["hidden_effect"]
+    assert check_cursor(effects["ffpa_cp_rebuild_standing"].value, name="ffpa_cp_rank_cursor") > 0
+    for name in ("refresh_cmf", "refresh_country", "refresh_views", "record_incorporation"):
+        assert [node.key for node in effects["ffpa_cp_" + name].value] == ["hidden_effect"]
     options = []
     for path in (ROOT / "events").rglob("*.txt"):
         for event in parse(path.read_text(encoding="utf-8-sig")):
             if not isinstance(event.value, list):
                 continue
-            texts = [field.value for field in event.value if field.key in ("title", "desc", "flavor")]
+            texts = [field.value for field in walk(event.value) if field.key in ("title", "desc", "flavor")]
             for option in (field for field in event.value if field.key == "option"):
                 names = [field.value for field in option.value if field.key == "name"]
                 assert len(names) == 1 and isinstance(names[0], str) and names[0].strip('"'), (path, event.key)
-                if event.key.startswith("ffpa_sc."):
+                if event.key.startswith(("ffpa_sc.", "ffpa_cp.")):
                     assert names[0] not in texts, (path, event.key, names[0])
                 options.append(names[0].strip('"'))
     for lang, files in zip(LANGUAGES, (english, chinese)):
         missing = set(options) - {key for rows in files.values() for key in rows}
-        assert not any(key.startswith("ffpa_sc.") for key in missing), missing
+        assert not any(key.startswith(("ffpa_sc.", "ffpa_cp.")) for key in missing), missing
         for root in roots:
             for path in (root / "localization" / lang).rglob("*.yml"):
                 missing.difference_update(re.findall(r"(?m)^\s*([\w.-]+):", path.read_text(encoding="utf-8-sig")))

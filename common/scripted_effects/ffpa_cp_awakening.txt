@@ -161,6 +161,9 @@ ffpa_cp_integrate = {
         hidden_effect = { ffpa_sc_v2_refresh_public = yes }
         every_country = {
             limit = { has_variable = ffpa_cp_alumni_integration }
+            # Reserve this epoch even while a human is deciding the summit offer.
+            # Otherwise the Compact monthly tick can send .117 alongside .113.
+            set_variable = { name = ffpa_sc_invited_epoch value = global_var:ffpa_sc_epoch }
             set_variable = { name = ffpa_cp_invited_epoch value = global_var:ffpa_sc_epoch }
             set_variable = ffpa_cp_invitation_pending
             ffpa_cp_issue_invitation = yes

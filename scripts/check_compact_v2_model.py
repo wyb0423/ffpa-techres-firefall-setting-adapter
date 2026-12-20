@@ -28,16 +28,16 @@ def founding():
     for i in range(16):
         c = f"country{i}"
         w.countries.append(c)
-        w.facts[c].update(ffpa_sc_eligible=True, has_technology_researched=i < 14,
+        w.facts[c].update(is_subject=False, is_country_type=False, has_technology_researched=i < 7,
                           is_revolutionary=False, is_secessionist=False, capital=c,
                           ffpa_sc_v2_major=i < 3, prestige=i, is_ai=True)
     run(w, "count_founders")
-    assert w.g["ffpa_sc_eligible_tech_count"] == 14 and w.g["ffpa_sc_eligible_major_count"] == 3
+    assert w.g["ffpa_sc_eligible_tech_count"] == 7 and w.g["ffpa_sc_eligible_major_count"] == 3
     assert not w.test(possible, "country0")
     w.facts["country14"]["has_technology_researched"] = True
     w.facts["country2"]["ffpa_sc_v2_major"] = False
     run(w, "monthly")
-    assert w.g["ffpa_sc_eligible_tech_count"] == 15 and w.g["ffpa_sc_eligible_major_count"] == 2
+    assert w.g["ffpa_sc_eligible_tech_count"] == 8 and w.g["ffpa_sc_eligible_major_count"] == 2
     assert not w.test(possible, "country0") and w.g["ffpa_sc_founding_ready_months"] == 0
     w.facts["country2"]["ffpa_sc_v2_major"] = True
     w.facts["country15"]["ffpa_sc_v2_major"] = True
@@ -51,11 +51,18 @@ def founding():
     assert not w.test(possible, "country14") and not w.test(possible, "country15")
     assert not any(name == V2 + "found" for name, _ in w.calls)
 
-    w.facts["country14"]["ffpa_sc_eligible"] = False
+    w.vars["country14"]["ffpa_cp_membership"] = 1
     w.date = 7
     run(w, "monthly")
     assert not w.test(possible, "country1") and w.g["ffpa_sc_founding_ready_months"] == 0
-    w.facts["country14"]["ffpa_sc_eligible"] = True
+    assert w.g["ffpa_sc_eligible_tech_count"] == 7 and w.g["ffpa_sc_eligible_major_count"] == 3
+    del w.vars["country14"]["ffpa_cp_membership"]
+    w.vars["country2"]["ffpa_cp_membership"] = 1
+    run(w, "count_founders")
+    assert w.g["ffpa_sc_eligible_tech_count"] == 7 and w.g["ffpa_sc_eligible_major_count"] == 2
+    assert not test(w, "qualified", "country2")
+    del w.vars["country2"]["ffpa_cp_membership"]
+    w.vars["country2"]["ffpa_cp_exited_forever"] = 1
     for month in range(1, 7):
         w.date += 1
         run(w, "monthly")
@@ -71,6 +78,9 @@ def founding():
     assert w.number(weight, "country0") == 4 and w.number(weight, "country14") == 1
     w.g["ffpa_sc_founded"] = 1
     assert w.number(weight, "country0") == 1
+    assert test(w, "can_join", "country2")
+    w.vars["country0"]["ffpa_cp_membership"] = 1
+    assert not test(w, "can_join", "country0")
 
 
 def accession():

@@ -1,0 +1,8 @@
+CTY = {
+    color = { 34 62 98 }
+    country_type = recognized
+    tier = hegemony
+    cultures = { australian new_zealander anglo_american german_american }
+    capital = STATE_NORTH_ISLAND
+    religion = protestant
+}

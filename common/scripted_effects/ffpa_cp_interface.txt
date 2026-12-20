@@ -1,0 +1,153 @@
+ffpa_cp_refresh_cmf = {
+    hidden_effect = {
+        if = {
+            limit = {
+                has_global_variable = ffpa_cp_initialized
+                NOT = { global_var:ffpa_cp_phase ?= 4 }
+            }
+            if = {
+                limit = { NOT = { is_target_in_global_variable_list = { name = custom_button_list_flag target = flag:com_international_organizations_sgui } } }
+                add_to_global_variable_list = { name = custom_button_list_flag target = flag:com_international_organizations_sgui }
+            }
+            if = {
+                limit = { NOT = { is_target_in_global_variable_list = { name = com_international_organization_journal_groups target = flag:je_group_ffpa_cp_cmf } } }
+                com_add_journal_group_to_interorg_list_and_hide_from_journal = { name = je_group_ffpa_cp_cmf }
+            }
+            else_if = {
+                limit = { NOT = { is_target_in_global_variable_list = { name = com_hidden_journal_groups target = flag:je_group_ffpa_cp_cmf } } }
+                com_hide_journal_entry_group = { name = je_group_ffpa_cp_cmf }
+            }
+            if = {
+                limit = { NOT = { has_global_variable = com_international_organization_panel_active } }
+                com_activate_interorg_sidebar = yes
+            }
+            if = {
+                limit = { NOT = { exists = global_var:ffpa_cp_public_ref } }
+                add_contextless_journal_entry = ffpa_cp_cmf_organization
+            }
+            global_var:ffpa_cp_public_ref ?= {
+                set_bar_progress = { name = ffpa_cp_integrity_bar value = global_var:ffpa_cp_integrity }
+                set_bar_progress = { name = ffpa_cp_awakening_bar value = global_var:ffpa_cp_awakening }
+                set_bar_progress = { name = ffpa_cp_convergence_bar value = global_var:ffpa_cp_convergence_progress }
+            }
+            clear_global_variable_list = ffpa_cp_alumni
+            every_country = {
+                limit = {
+                    OR = {
+                        ffpa_cp_member = yes
+                        is_involved_in_journal_entry = ffpa_cp_cmf_organization
+                        has_variable = ffpa_cp_alumni_integration
+                    }
+                }
+                ffpa_sc_v2_sync_involvement = {
+                    REF = ffpa_cp_public_ref
+                    ENTRY = ffpa_cp_cmf_organization
+                    PARTICIPANT = ffpa_cp_member
+                }
+                if = {
+                    limit = { has_variable = ffpa_cp_alumni_integration }
+                    add_to_global_variable_list = { name = ffpa_cp_alumni target = this }
+                }
+            }
+        }
+    }
+}
+
+ffpa_cp_refresh_country = {
+    hidden_effect = {
+        if = {
+            limit = {
+                ffpa_cp_member = yes
+                NOT = { has_journal_entry = ffpa_cp_national }
+                NOT = { has_inactive_journal_entry = ffpa_cp_national }
+            }
+            add_journal_entry = { type = ffpa_cp_national }
+        }
+        if = {
+            limit = { ffpa_cp_member = yes has_journal_entry = ffpa_cp_national }
+            set_variable = { name = ffpa_cp_national_ref value = je:ffpa_cp_national }
+            var:ffpa_cp_national_ref ?= {
+                set_bar_progress = { name = ffpa_cp_integrity_bar value = global_var:ffpa_cp_integrity }
+                set_bar_progress = { name = ffpa_cp_awakening_bar value = global_var:ffpa_cp_awakening }
+            }
+        }
+        if = {
+            limit = { ffpa_cp_member = yes }
+            if = {
+                limit = { ffpa_cp_sealed = no has_variable = ffpa_cp_strategy_menu }
+                remove_variable = ffpa_cp_strategy_menu
+            }
+            if = {
+                limit = { is_ai = no }
+                if = {
+                    limit = { var:ffpa_cp_seen_phase ?= 1 global_var:ffpa_cp_phase ?= 2 }
+                    post_notification = ffpa_cp_fracture
+                }
+                if = {
+                    limit = { var:ffpa_cp_seen_tier ?= 1 ffpa_cp_is_core_node = yes }
+                    post_notification = ffpa_cp_promoted
+                }
+                set_variable = { name = ffpa_cp_seen_phase value = global_var:ffpa_cp_phase }
+                set_variable = { name = ffpa_cp_seen_tier value = var:ffpa_cp_tier }
+            }
+        }
+    }
+}
+
+# Preserve a localization key instead of a country scope about to be destroyed.
+ffpa_cp_record_incorporation = {
+    hidden_effect = {
+        if = {
+            limit = { this ?= c:WNZ }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WNZ }
+        }
+        else_if = {
+            limit = { this ?= c:WHY }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WHY }
+        }
+        else_if = {
+            limit = { this ?= c:WUY }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WUY }
+        }
+        else_if = {
+            limit = { this ?= c:WPT }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WPT }
+        }
+        else_if = {
+            limit = { this ?= c:WWA }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WWA }
+        }
+        else_if = {
+            limit = { this ?= c:WTS }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WTS }
+        }
+        else_if = {
+            limit = { this ?= c:WAK }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WAK }
+        }
+        else_if = {
+            limit = { this ?= c:WIS }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WIS }
+        }
+        else_if = {
+            limit = { this ?= c:WMN }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WMN }
+        }
+        else_if = {
+            limit = { this ?= c:WMG }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WMG }
+        }
+        else_if = {
+            limit = { this ?= c:WFI }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WFI }
+        }
+        else_if = {
+            limit = { this ?= c:WGL }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WGL }
+        }
+        else_if = {
+            limit = { this ?= c:WPX }
+            add_to_global_variable_list = { name = ffpa_cp_incorporated_tags target = flag:WPX }
+        }
+    }
+}

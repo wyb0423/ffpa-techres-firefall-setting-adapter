@@ -1,0 +1,16 @@
+CTY = {
+    pattern = "pattern_solid.tga"
+    color1 = { 0.13 0.24 0.38 }
+    colored_emblem = {
+        texture = "ce_frame_circle.dds"
+        color1 = "white"
+        instance = { position = { 0.5 0.5 } scale = { 0.50 0.75 } }
+        instance = { position = { 0.5 0.5 } scale = { 0.26 0.75 } }
+        instance = { position = { 0.5 0.5 } scale = { 0.50 0.39 } }
+    }
+    colored_emblem = {
+        texture = "ce_star_08.dds"
+        color1 = "white"
+        instance = { position = { 0.5 0.5 } scale = { 0.19 0.285 } }
+    }
+}

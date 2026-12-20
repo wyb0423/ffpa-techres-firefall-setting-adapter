@@ -1,3 +1,10 @@
+ffpa_cp_external_entry_allowed = {
+    custom_tooltip = {
+        text = ffpa_cp_tt_external_entry
+        hidden_trigger = { OR = { ffpa_cp_member = no ffpa_cp_sealed = no } }
+    }
+}
+
 # C5 owns the leadership rules, including route 2 succession after 24 months.
 # A zero-valued creation flag is present from the first day of the campaign.
 ffpa_cp_can_form_bloc = {

@@ -22,7 +22,7 @@ CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Communit
 - 参照 `2050-firefall-myflavor/docs/agent-style-guide.md` 第 2 节，只使用原版深色富文本标签。公共页供查阅，本国日志交代可办事项，表决日志简述计票和票约。局势页与开场、结案事件连读，避免重复介绍双方立场。按钮用简短的 `#lore` 说明意图，保留玩家决策所需的条件和代价。
 - 用自然的现代书面语。重要会议可以有分量，普通通告说清结果即可。文书按签发机关的职责写，场景和对话可以独立成段，不要求署名或格言。可以虚构小人物和生活细节。先查接收国、议案成败、当前会员资格和选项效果，不能预设玩家政体、港口、法律或投票结果。两种语言保留相同事实和动态引用。
 - 2026-09-09 已批准增加青霉素、社会民主主义、疫苗接种运动、遗传病筛检、新女权主义、基因工程六项人口适配。五项出生率各 +5%，六项合计净增劳动力比例 10 个百分点、死亡率额外 -4%；保留其他原有效果。数值见 `docs/superpowers/specs/2026-09-09-population-recovery-design.md`。
-- 协定 2.0 以 15 个已研究国际组织的独立合格国家且其中至少 3 个主要列强或列强为成立门槛。连续达标 6 个月后由最高威望的合格 AI 发起。全局月脉冲独占时钟。常规届期 36+6 月，紧急轨 3 月，各轨独立清理。每国的外交权重包含附庸折算。
+- 协定 2.0 以 8 个已研究国际组织的独立合格国家且其中至少 3 个主要列强或列强为成立门槛。活跃连续性协议成员不得计入或加入。连续达标 6 个月后由最高威望的合格 AI 发起。全局月脉冲独占时钟。常规届期 36+6 月，紧急轨 3 月，各轨独立清理。每国的外交权重包含附庸折算。
 - 条约只影响当轮。同轨对立买家使卖方强制中立，权重计入总分母。保留 `ztr_is_un_member` 委托 `ffpa_sc_member` 的契约，以及既有核条约与退出锁定期。
 - 市场、福利、迁徙、安全四轴按公信力三档缩放。实际审议解除任一现存冲突的法律即豁免该轴摩擦。解体需连续 60 月低于 15，重建冷却 120 月。
 - 「协定宪章履约推力」`ffpa_sc_v2_reform_modifier` 仅绑定正在审议且能解除市场、福利或迁徙宪章冲突的具体法案。制裁期及安全轴禁用。激活时触发保守派反噬并进入 12 个月冷却期。允许手动撤回，换法或任一资格失效时立即自动撤回。
@@ -31,7 +31,13 @@ CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Communit
 - 拓展机制时先追踪脚本和 UI 调用链。保留上游开局清理与原生国家行为，限定定点覆盖。开局科技只允许替换 `tff_tech_advanced`，并且只删除 `neoimperialism` 的授予，保留其他授予顺序。禁止整份恢复 Firefall 已删除的上游 on_action、复制原版生产方式或其他 FFPA Mod 的定居与统一战争逻辑。历史门禁仅放行已批准的 `common/production_methods/ffpa_sc_v2_headquarters.txt`。
 - 界面可见条件通过语义 tooltip 与 `hidden_trigger` 包装。`scripted_progress_bar` 的 `desc` 及其引用必须单行，禁用 `\n`，多行规则用 `#tooltip:` 引用独立键。沿用原生深色卡片（`dark_area`、`entry_bg_simple`、`default_header_bg`、`divider_clean`），避免无背景的纯文本和缺图标的空暗框。
 - `ffpa_sc_v2_refresh_cmf` 等 CMF 视觉同步须放入 `hidden_effect`，防止 `JournalEntry` 宏泄入 `country_event` 选项悬浮窗并截断提示。排名和理事会排序时，在 `hidden_effect` 内先用 `has_global_variable` 检查，再读取 `ffpa_sc_rank_cursor` 等游标。
-- 16 个抉择事件中，超事件限 .101、.112、.114、.116。当前接口以 [2.0 契约](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-contracts.md) 为准，任务分工见[分波计划](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-plan.md)。
+- 协定超事件限 `ffpa_sc.101`、`ffpa_sc.112`、`ffpa_sc.114`、`ffpa_sc.116`。连续性协议 16 个抉择事件中，超事件限 `ffpa_cp.100`、`ffpa_cp.200`。协定接口见 [2.0 契约](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-contracts.md)，任务分工见[分波计划](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-plan.md)。
+
+## 连续性协议
+
+- 遵循[冻结契约与十场景验收](docs/superpowers/plans/2026-12-19-continuity-protocol-codex-execution-plan.md)。仅新局登记 12 个飞地，可选 Core Balance 提供 WWA 时为 13 个。保留开局州列表、退会永久标记与同版存档。全局月脉冲独占时钟，协定成立回调仅加一次势能。
+- 两个公共标签与 SGUI 只读，九项操作归本国日志。同步放入 hidden_effect。前二核心 AI 不得在峰会退出，其余 AI 至多退出两国。大统合在筛选和吞并前均须确认目标为 AI，保留人类独立选择。两集团首项原则须匹配身份且无需 DLC。
+- 运行 `python3 scripts/check_continuity_protocol_model.py` 与 README 全部门禁。保持双语键、数字、动态引用对称，仅使用 1.15.3 核验的词条和现有贴图。
 
 ## 日志实例、制裁与兼容入口
 

@@ -135,6 +135,7 @@
  ffpa_cp_tt_member:0 "本国是在册的连续性节点。"
  ffpa_cp_tt_visible:0 "连续性协议已启用，尚未归档。"
  ffpa_cp_tt_ended:0 "本日志已失效或本国不再具备节点资格。"
+ ffpa_cp_tt_external_entry:0 "协议处于休眠期或裂变期时，在册节点不得加入外部国家集团。"
  ffpa_cp_tt_sealed:0 "本国须为休眠期或裂变期的在册节点。"
  ffpa_cp_tt_strategy:0 "封存期内至少有一项可用措施。已打开菜单时可直接返回。"
  ffpa_cp_tt_fracture:0 "本国须为裂变期的在册节点。"

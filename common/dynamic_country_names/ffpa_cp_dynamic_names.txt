@@ -1,0 +1,32 @@
+CTY = {
+    dynamic_country_name = {
+        name = dyn_c_ffpa_cp_corporation
+        adjective = dyn_c_ffpa_cp_corporation_adj
+        priority = 50
+        trigger = { scope:actor ?= { has_law_or_variant = law_type:law_corporate_state } }
+    }
+    dynamic_country_name = {
+        name = dyn_c_ffpa_cp_committee
+        adjective = dyn_c_ffpa_cp_committee_adj
+        priority = 40
+        trigger = { scope:actor ?= { has_law_or_variant = law_type:law_council_republic } }
+    }
+    dynamic_country_name = {
+        name = dyn_c_ffpa_cp_grand_duchy
+        adjective = dyn_c_ffpa_cp_grand_duchy_adj
+        priority = 30
+        trigger = { scope:actor ?= { has_law_or_variant = law_type:law_monarchy } }
+    }
+    dynamic_country_name = {
+        name = dyn_c_ffpa_cp_directorate
+        adjective = dyn_c_ffpa_cp_directorate_adj
+        priority = 20
+        trigger = { scope:actor ?= { has_law_or_variant = law_type:law_technocracy } }
+    }
+    dynamic_country_name = {
+        name = dyn_c_ffpa_cp_federation
+        adjective = dyn_c_ffpa_cp_federation_adj
+        priority = 10
+        trigger = { always = yes }
+    }
+}

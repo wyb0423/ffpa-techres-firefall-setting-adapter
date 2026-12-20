@@ -1,0 +1,19 @@
+principle_group_ffpa_cp_reclamation = {
+    primary_for_identity = identity_ffpa_cp_hegemony
+    unlocking_identity = identity_ffpa_cp_hegemony
+    levels = {
+        principle_ffpa_cp_reclamation_1
+        principle_ffpa_cp_reclamation_2
+        principle_ffpa_cp_reclamation_3
+    }
+}
+
+principle_group_ffpa_cp_convergence = {
+    primary_for_identity = identity_ffpa_cp_directorate
+    unlocking_identity = identity_ffpa_cp_directorate
+    levels = {
+        principle_ffpa_cp_convergence_1
+        principle_ffpa_cp_convergence_2
+        principle_ffpa_cp_convergence_3
+    }
+}

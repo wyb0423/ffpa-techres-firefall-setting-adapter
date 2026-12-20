@@ -215,6 +215,7 @@ ffpa_cp_found_federation = {
                 }
                 ffpa_cp_strip_membership = yes
                 set_variable = ffpa_cp_incorporated
+                ffpa_cp_record_incorporation = yes
                 scope:ffpa_cp_founder = {
                     if = {
                         limit = { scope:ffpa_cp_absorbed = { is_ai = yes } }

@@ -1,0 +1,7 @@
+CTY = {
+    flag_definition = {
+        coa = CTY
+        priority = 100
+        trigger = { always = yes }
+    }
+}

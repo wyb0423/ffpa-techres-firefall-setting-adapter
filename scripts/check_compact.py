@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 from compact_script import ROOT, bind, child, definitions, parse, walk
-from compact_v2_loc_manifest import LANGUAGES, locale, parse_gui
+from compact_v2_loc_manifest import LANGUAGES, compact_locale, parse_gui
 from check_compact_v2_guardrails import check as check_guardrails
 
 LAYERS = ("game", "cmf", "techres", "firefall", "compat")
@@ -134,6 +134,16 @@ def check(roots):
         assert key in database(folder), (owner, folder, key)
         checked[folder].add(key)
 
+    federation = definitions("country_definitions")["CTY"]
+    for culture in child(federation, "cultures").value:
+        require("cultures", culture.key, "CTY")
+    require("religions", child(federation, "religion").value, "CTY")
+    require("coat_of_arms/coat_of_arms", child(child(definitions("flag_definitions")["CTY"],
+                                                    "flag_definition"), "coa").value, "CTY")
+    for group in definitions("power_bloc_principle_groups").values():
+        for level in child(group, "levels").value:
+            require("power_bloc_principles", level.key, group.key)
+
     scripts = {key: (folder, obj) for folder in CALLS for key, obj in definitions(folder).items()}
     seen = set()
     writes = defaultdict(set)
@@ -201,11 +211,12 @@ def check(roots):
                     if isinstance(obj.value, list):
                         inspect(k, bind(obj.value, args))
                 continue
-            if n.op and k.startswith(("ffpa_sc_", "com_")):
+            if n.op and k.startswith(("ffpa_sc_", "ffpa_cp_", "com_")):
                 folder = next((f for f in CALLS if k in database(f)), None)
                 assert folder, (owner, "unknown script", k)
                 require(folder, k, owner)
-            if (parent in ("level_scaled", "workforce_scaled", "unscaled", "static_modifiers") or
+            if (parent in ("level_scaled", "workforce_scaled", "unscaled", "static_modifiers",
+                           "power_bloc_modifier", "leader_modifier", "participant_modifier") or
                 (parent == "modifier" and owner in definitions("technology/technologies"))) and k != "icon":
                 require("modifier_type_definitions", k, owner)
                 goods = re.fullmatch(r"goods_(?:input|output)_(.+)_(?:add|mult)", k)
@@ -230,7 +241,13 @@ def check(roots):
                 require("laws", v.split(":")[1], owner)
             if v.startswith("rank_value:"):
                 require("country_ranks", v.split(":")[1], owner)
-            if v.startswith("ffpa_sc_") and (k in {"value", "add", "subtract", "multiply", "order_by", "progress_value"} or n.op in ("<", ">", "<=", ">=")):
+            if k in ("identity", "primary_for_identity", "unlocking_identity", "has_identity"):
+                require("power_bloc_identities", v.split(":")[-1], owner)
+            if k in ("principle", "has_principle"):
+                require("power_bloc_principles", v.split(":")[-1], owner)
+            if k == "is_diplomatic_play_type" and owner.startswith("ffpa_cp_"):
+                require("diplomatic_plays", v, owner)
+            if v.startswith(("ffpa_sc_", "ffpa_cp_")) and (k in {"value", "add", "subtract", "multiply", "order_by", "progress_value"} or n.op in ("<", ">", "<=", ">=")):
                 require("script_values", v, owner)
     for folder, key, obj in objects:
         # Templates are inspected with correlated arguments from every calling site.
@@ -241,9 +258,9 @@ def check(roots):
                for key, (_, obj) in scripts.items() if re.search(r"\$[A-Z_]+\$", str(obj.value))), "uncalled macro"
     bindings = [p.read_text() for p in (ROOT / "gui").glob("*.gui")]
     for lang in LANGUAGES:
-        bindings.extend(locale(lang).values())
+        bindings.extend(compact_locale(lang).values())
     for getter, key in re.findall(r"(GetGlobalVariable|Var)\('([^']+)'\)", "\n".join(bindings)):
-        if key.startswith("ffpa_sc_"):
+        if key.startswith(("ffpa_sc_", "ffpa_cp_")):
             assert key in writes[getter], ("retired display variable", getter, key)
     print(f"PASS {len(files)} script/GUI files, 14 approved technology overrides, {len(tree)} technology nodes, "
           f"{len(starters)} opening Compact tech holders, {len(advanced_starters)} advanced starts without neoimperialism, "

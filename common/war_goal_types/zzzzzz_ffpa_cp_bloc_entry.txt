@@ -1,0 +1,7 @@
+# Preserve the native leader check on a forced accession.
+INJECT:join_power_bloc = {
+    valid = {
+        is_power_bloc_leader = yes
+        scope:target_country = { ffpa_cp_external_entry_allowed = yes }
+    }
+}

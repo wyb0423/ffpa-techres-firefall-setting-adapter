@@ -1,0 +1,72 @@
+principle_ffpa_cp_reclamation_1 = {
+    icon = "gfx/interface/icons/principles_icons/fleet_unification.dds"
+    participant_modifier = {
+        unit_army_offense_mult = 0.05
+        ship_hull_damage_mult = 0.05
+    }
+    leader_modifier = {
+        country_liberty_desire_of_subjects_add = -0.05
+        country_subject_income_transfer_mult = 0.05
+    }
+    ai_weight = { value = 100 }
+}
+
+principle_ffpa_cp_reclamation_2 = {
+    icon = "gfx/interface/icons/principles_icons/fleet_unification.dds"
+    participant_modifier = {
+        unit_army_offense_mult = 0.10
+        ship_hull_damage_mult = 0.10
+    }
+    leader_modifier = {
+        country_liberty_desire_of_subjects_add = -0.10
+        country_subject_income_transfer_mult = 0.10
+    }
+    ai_weight = { value = 100 }
+}
+
+principle_ffpa_cp_reclamation_3 = {
+    icon = "gfx/interface/icons/principles_icons/fleet_unification.dds"
+    participant_modifier = {
+        unit_army_offense_mult = 0.15
+        ship_hull_damage_mult = 0.15
+    }
+    leader_modifier = {
+        country_liberty_desire_of_subjects_add = -0.15
+        country_subject_income_transfer_mult = 0.15
+    }
+    ai_weight = { value = 100 }
+}
+
+principle_ffpa_cp_convergence_1 = {
+    icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
+    participant_modifier = {
+        building_port_throughput_add = 0.10
+        country_tech_spread_mult = 0.10
+        country_weekly_innovation_max_add = 10
+    }
+    ai_weight = { value = 100 }
+}
+
+principle_ffpa_cp_convergence_2 = {
+    icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
+    participant_modifier = {
+        building_port_throughput_add = 0.20
+        country_tech_spread_mult = 0.15
+        country_weekly_innovation_max_add = 15
+        country_max_companies_add = 1
+        country_company_throughput_bonus_add = 0.05
+    }
+    ai_weight = { value = 100 }
+}
+
+principle_ffpa_cp_convergence_3 = {
+    icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
+    participant_modifier = {
+        building_port_throughput_add = 0.30
+        country_tech_spread_mult = 0.20
+        country_weekly_innovation_max_add = 20
+        country_max_companies_add = 1
+        country_company_throughput_bonus_add = 0.10
+    }
+    ai_weight = { value = 100 }
+}

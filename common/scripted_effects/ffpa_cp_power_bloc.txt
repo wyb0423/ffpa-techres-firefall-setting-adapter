@@ -15,7 +15,7 @@ ffpa_cp_form_exclusive_bloc = {
                     global_var:ffpa_cp_route ?= 1
                 }
                 create_power_bloc = {
-                    name = identity_ffpa_cp_hegemony
+                    name = FFPA_CP_BLOC_HEGEMONY
                     map_color = { 104 47 56 }
                     identity = identity_ffpa_cp_hegemony
                     principle = principle_ffpa_cp_reclamation_1
@@ -27,7 +27,7 @@ ffpa_cp_form_exclusive_bloc = {
                     global_var:ffpa_cp_route ?= 2
                 }
                 create_power_bloc = {
-                    name = identity_ffpa_cp_directorate
+                    name = FFPA_CP_BLOC_DIRECTORATE
                     map_color = { 34 62 98 }
                     identity = identity_ffpa_cp_directorate
                     principle = principle_ffpa_cp_convergence_1

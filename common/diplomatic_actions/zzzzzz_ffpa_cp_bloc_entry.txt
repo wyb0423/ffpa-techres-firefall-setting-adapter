@@ -1,0 +1,17 @@
+# Tech & Res replaces both actions. Retain its potential checks, leverage
+# thresholds and acceptance logic. The native join modifier is script_only.
+INJECT:join_power_bloc = {
+    potential = {
+        scope:target_country = { is_power_bloc_leader = yes }
+        ffpa_cp_external_entry_allowed = yes
+    }
+}
+
+INJECT:invite_to_power_bloc = {
+    potential = {
+        scope:target_country ?= {
+            NOT = { is_country_type = decentralized }
+            ffpa_cp_external_entry_allowed = yes
+        }
+    }
+}

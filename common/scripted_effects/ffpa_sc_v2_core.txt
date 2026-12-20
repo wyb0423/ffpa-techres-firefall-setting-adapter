@@ -297,6 +297,7 @@ ffpa_sc_v2_found = {
                 limit = { has_variable = ffpa_sc_legacy_invitee }
                 remove_variable = ffpa_sc_legacy_invitee
             }
+            ffpa_cp_on_compact_founded = yes
         }
     }
 }

@@ -135,6 +135,7 @@
  ffpa_cp_tt_member:0 "Our country is an active Protocol member."
  ffpa_cp_tt_visible:0 "The Protocol has been initialised and remains on record."
  ffpa_cp_tt_ended:0 "This record is no longer active or our node has lost membership."
+ ffpa_cp_tt_external_entry:0 "Dormant and fractured Protocol nodes cannot join an outside power bloc."
  ffpa_cp_tt_sealed:0 "Requires an active node during dormancy or fracture."
  ffpa_cp_tt_strategy:0 "At least one measure must be available while sealed. An open menu can always be closed."
  ffpa_cp_tt_fracture:0 "Requires an active node during fracture."

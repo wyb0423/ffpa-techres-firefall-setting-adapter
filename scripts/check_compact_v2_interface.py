@@ -111,11 +111,11 @@ def check(roots):
     for lang in ("english", "simp_chinese"):
         rows = compact_locale(lang)
         text = "\n".join(rows.values())
-        custom = refs["GetCustom"] | set(re.findall(r"GetCustom\('(ffpa_sc_[^']+)'\)", text))
+        custom = refs["GetCustom"] | set(re.findall(r"GetCustom\('(ffpa_(?:sc|cp)_[^']+)'\)", text))
         selectors = definitions("customizable_localization").keys()
         assert custom == selectors, (lang, custom ^ selectors)
         for method in ("ScriptValue", "GetTimedModifier", "GetScriptedGui"):
-            refs[method].update(re.findall(rf"{method}\('(ffpa_sc_[^']+)'\)", text))
+            refs[method].update(re.findall(rf"{method}\('(ffpa_(?:sc|cp)_[^']+)'\)", text))
     assert refs["GetScriptedGui"] == definitions_sgui.keys()
     assert refs["GetTimedModifier"] <= definitions("static_modifiers").keys()
     values = definitions("script_values")
@@ -137,7 +137,7 @@ def check(roots):
     widgets = {}
     containers = (cmf / "gui/com_gui_journal_entry.gui").read_text(encoding="utf-8-sig")
     for key, journal in journals.items():
-        if not key.startswith("ffpa_sc_"):
+        if not key.startswith(("ffpa_sc_", "ffpa_cp_")):
             continue
         for prop in journal.value:
             if prop.key == "scripted_button":
@@ -148,8 +148,12 @@ def check(roots):
             instances = [child(e, "name").value.strip('"') for e in parse_gui(gui_files[path])
                          if any(c.key == "name" for c in e.value)]
             assert instances.count(name) == 1, (key, path, name)
-            assert f'name = "{slot}"' in containers and slot != "com_custom_widget_container_scripted_progress_bars"
+            assert f'name = "{slot}"' in containers
+            assert (slot == "com_custom_widget_container_scripted_progress_bars") == (
+                (key, name) == ("ffpa_cp_cmf_organization", "ffpa_cp_cmf_details_widget"))
             widgets[key, name] = slot
+    assert widgets["ffpa_cp_cmf_organization", "ffpa_cp_cmf_organization_widget"] == "custom_widget_container_je_icon"
+    assert widgets["ffpa_cp_cmf_organization", "ffpa_cp_cmf_details_widget"] == "com_custom_widget_container_scripted_progress_bars"
     assert widgets[national.key, "ffpa_sc_v2_national_header_widget"] == "custom_widget_container_je_icon"
     assert widgets[national.key, "ffpa_sc_v2_national_crisis_widget"] == "custom_widget_container_4"
     assert (national.key, "ffpa_sc_v2_service_widget") in widgets
@@ -234,6 +238,10 @@ def check(roots):
             covered.add(key)
     assert covered == speaking
     paths = set()
+    for node in walk(definitions("coat_of_arms/coat_of_arms")["CTY"].value):
+        if node.key in ("texture", "pattern"):
+            folder = "patterns" if node.key == "pattern" else "colored_emblems"
+            paths.add("gfx/coat_of_arms/" + folder + "/" + node.value.strip('"'))
     for path in [*(ROOT / "common").rglob("*.txt"), *(ROOT / "events").rglob("*.txt"), *(ROOT / "gui").glob("*.gui")]:
         source = path.read_text(encoding="utf-8-sig")
         assert set(re.findall(r'"(event:/[^"]+)"', source)) <= guids, path

@@ -10,7 +10,8 @@ from compact_script import parse, walk
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("english", "simp_chinese")
-OWN = re.compile(r"(?:ffpa_sc[._]|(?:je_group|building|bg|pmg|pm)_ffpa_)")
+OWN = re.compile(r"(?:ffpa_(?:sc|cp)[._]|(?:je_group|building|bg|pmg|pm)_ffpa_|"
+                 r"(?:identity|principle|principle_group|dyn_c)_ffpa_cp_|FFPA_CP_|CTY$)")
 LEGACY_JE = {"ffpa_sc_overview", "ffpa_sc_task_journal"}
 TEXT_FIELDS = {
     "text", "raw_text", "tooltip", "custom_tooltip", "desc", "title", "flavor",
@@ -27,6 +28,10 @@ OBJECT_SUFFIXES = {
     "production_methods": ("", "_desc"),
     "journal_entries": ("", "_reason", "_status"),
     "journal_entry_groups": ("",),
+    "power_bloc_identities": ("", "_desc"),
+    "power_bloc_principles": ("", "_desc"),
+    "power_bloc_principle_groups": ("", "_desc"),
+    "country_definitions": ("", "_ADJ"),
 }
 
 
@@ -58,7 +63,8 @@ def compact_locale(language):
     rows = {}
     base = ROOT / "localization" / language
     for path in [base / f"ffpa_survivor_compact_l_{language}.yml",
-                 *sorted(base.glob(f"ffpa_sc_v2_*_l_{language}.yml"))]:
+                 *sorted(base.glob(f"ffpa_sc_v2_*_l_{language}.yml")),
+                 *sorted(base.glob(f"ffpa_cp*_l_{language}.yml"))]:
         bundle = locale(language, path)
         assert not bundle.keys() & rows.keys(), (path, bundle.keys() & rows.keys())
         rows.update(bundle)
@@ -71,6 +77,10 @@ def check_text():
     for key in en:
         tokens = r"\[[^\[\]]+\]|\$[^$]+\$"
         assert sorted(re.findall(tokens, en[key])) == sorted(re.findall(tokens, zh[key])), key
+        if key.startswith(("ffpa_cp", "notification_ffpa_cp")):
+            def numbers(text):
+                return sorted(re.findall(r"[+-]?\d+(?:\.\d+)?%?", re.sub(tokens, "", text).replace(",", "")))
+            assert numbers(en[key]) == numbers(zh[key]), (key, numbers(en[key]), numbers(zh[key]))
         for lang, value in (("english", en[key]), ("simp_chinese", zh[key])):
             assert not any(ch in re.sub(tokens, "", value) for ch in "[]$"), (lang, key)
             depth = 0
@@ -118,6 +128,11 @@ def inventory():
                     if category == "buildings":
                         optional.add(key + "_lens_option")
                 labels = [e for e in walk(obj.value) if e.key in TEXT_FIELDS]
+                if category == "dynamic_country_names" and key == "CTY":
+                    labels.extend(e for e in walk(obj.value) if e.key in ("name", "adjective"))
+                if category == "scripted_effects":
+                    labels.extend(e for e in walk(obj.value) if e.key == "name"
+                                  and isinstance(e.value, str) and e.value.startswith("FFPA_CP_BLOC_"))
                 if category in ("scripted_buttons", "scripted_progress_bars"):
                     labels.extend(e for e in obj.value if e.key == "name")
                 if category == "events":
@@ -129,7 +144,7 @@ def inventory():
                     value = field.value.strip('"')
                     if not OWN.match(value):
                         continue
-                    group = "condition_tooltips" if value.startswith("ffpa_sc_tt_") else category
+                    group = "condition_tooltips" if value.startswith(("ffpa_sc_tt_", "ffpa_cp_tt_")) else category
                     require(value, group, location)
 
     # Wave 2B may share text between PMs or several denominations of the same modifier.
@@ -137,7 +152,12 @@ def inventory():
     while queue:
         key = queue.pop()
         for lang, rows in locales.items():
-            for alias in re.findall(r"\$([\w.]+)(?:\|[^$]*)?\$", rows.get(key, "")):
+            text = rows.get(key, "")
+            aliases = re.findall(r"\$([\w.]+)(?:\|[^$]*)?\$", text)
+            for pair in re.findall(r"SelectLocalization\([^\]]*?,\s*'(ffpa_cp_\w+)',\s*'(ffpa_cp_\w+)'\)", text):
+                aliases.extend(pair)
+            aliases.extend(re.findall(r"#tooltip:[^,]+,(ffpa_cp_\w+)", text))
+            for alias in aliases:
                 if alias not in existing and not OWN.match(alias):
                     continue
                 if alias not in categories:

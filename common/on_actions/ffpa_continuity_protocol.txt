@@ -1,0 +1,14 @@
+# Append handlers to the native actions. Only the global month advances time.
+on_game_started = { on_actions = { ffpa_cp_startup } }
+on_monthly_pulse = { on_actions = { ffpa_cp_month } }
+on_colony_created = { on_actions = { ffpa_cp_new_colony } }
+on_diplomatic_play_started = { on_actions = { ffpa_cp_play_started } }
+on_become_subject = { on_actions = { ffpa_cp_subject } }
+on_state_owner_change = { on_actions = { ffpa_cp_state_transfer } }
+
+ffpa_cp_startup = { effect = { ffpa_cp_initialize = yes } }
+ffpa_cp_month = { effect = { ffpa_cp_monthly_pulse = yes } }
+ffpa_cp_new_colony = { effect = { ffpa_cp_sync_colony_state = yes } }
+ffpa_cp_play_started = { effect = { ffpa_cp_on_diplomatic_play_started = yes } }
+ffpa_cp_subject = { effect = { ffpa_cp_on_become_subject = yes } }
+ffpa_cp_state_transfer = { effect = { ffpa_cp_on_state_owner_change = yes } }

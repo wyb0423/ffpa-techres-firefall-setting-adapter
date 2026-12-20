@@ -1,0 +1,5 @@
+# The base article's possible block is empty. The directed source is root
+# here. Named party scopes become available later in can_ratify.
+INJECT:join_power_bloc = {
+    possible = { ffpa_cp_external_entry_allowed = yes }
+}

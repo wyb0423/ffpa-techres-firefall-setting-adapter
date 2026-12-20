@@ -179,7 +179,7 @@ def check_history(layers, flavor):
             leftovers = sorted((root / 'events').glob('zzzz_ffpa_global_ig_compat_*.txt'))
             assert not leftovers, f'Obsolete event overlays: {leftovers}'
     retired = set()
-    # Only new Compact events can skip comparison with historical originals.
+    # Only allocated Compact and Protocol events may lack historical originals.
     # Check their paths and allocated IDs so a history overlay cannot hide here.
     compact_domains = {
         Path('events/ffpa_sc_v2_charters_notify.txt'): range(120, 140),
@@ -188,7 +188,14 @@ def check_history(layers, flavor):
         Path('events/ffpa_sc_v2_crises.txt'): range(180, 200),
     }
     assert compact_domains.keys() <= local.keys()
+    protocol = Path('events/ffpa_cp_events.txt')
+    assert protocol in local and protocol not in upstream
     for rel, patch in local.items():
+        if rel == protocol:
+            entries = script(patch)
+            assert entries.pop('namespace').value == 'ffpa_cp'
+            assert entries.keys() == {f'ffpa_cp.{i}' for i in (*range(100, 115), 200)}
+            continue
         if rel in compact_domains:
             assert rel not in upstream, rel
             entries = script(patch)
@@ -242,8 +249,14 @@ def check_history(layers, flavor):
     pool = child(script(yearly)['japan_yearly_events'], 'random_events')
     regional = {f'japan_events.{i}' for i in range(32, 36)}
     assert {n.value for n in pool.value} >= regional and retired.isdisjoint(regional)
-    for folder in ('common/country_formation', 'common/country_definitions'):
-        assert not (ROOT / folder).exists(), folder
+    assert not (ROOT / 'common/country_formation').exists()
+    # CTY exists only for the Protocol's change_tag. No upstream tag edits.
+    countries = ROOT / 'common/country_definitions'
+    country_file = countries / 'ffpa_cp_countries.txt'
+    assert {p for p in countries.rglob('*') if p.is_file()} == {country_file}
+    assert set(script(country_file)) == {'CTY'}
+    for path in sources(layers, 'common/country_definitions').values():
+        assert not re.search(r'(?m)^\s*(?:\w+:)?CTY\s*=', read(path)), path
     pm = ROOT / 'common/production_methods'
     assert {p.relative_to(pm).as_posix() for p in pm.rglob('*') if p.is_file()} == {'ffpa_sc_v2_headquarters.txt'}
     approved = {
