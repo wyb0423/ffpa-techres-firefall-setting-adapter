@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|
 | A 日志分组横幅 | 1 | **2216×400** | 不透明 RGB | 1108×200 | `banners/` |
 | B 图标 | 7 | **600×600** | **透明 RGBA**（直通 Alpha） | 150×150（界面 24–100 px） | `icons/` |
-| C 事件场景图 | 9 | **2560×1440** | 不透明 RGB | 1700×1200（默认 `event_window`）／1280×800（`event_window_superevent_modern`）／992×376（两种国际局势） | `scenes/` |
+| C 事件场景图 | 11 | **2560×1440** | 不透明 RGB | 1700×1200（默认 `event_window`）／1280×800（`event_window_superevent_modern`）／992×376（两种国际局势） | `scenes/` |
 
 **PNG 落盘根目录**（位于 Mod 仓库之外，防止高分辨率源文件被打进发布包）：
 ```
@@ -37,7 +37,9 @@ Victoria 3/mod/ffpa-art-src/ffpa-techres-firefall-setting-adapter/
     ├── ffsc_scene_relay_depot.png
     ├── ffsc_scene_workers_quarters.png
     ├── ffsc_scene_harbor_dispatch.png
-    └── ffsc_scene_reconstruction_orders.png
+    ├── ffsc_scene_reconstruction_orders.png
+    ├── ffsc_scene_secretariat_correspondence.png
+    └── ffsc_scene_headquarters_mailroom.png
 ```
 
 ---
@@ -141,7 +143,7 @@ Victoria 3/mod/ffpa-art-src/ffpa-techres-firefall-setting-adapter/
 
 ---
 
-## 4. C 类：事件场景图（9 张，2560×1440 RGB）
+## 4. C 类：事件场景图（11 张，2560×1440 RGB）
 
 ### 构图安全区（严格遵守，供事件窗裁切）
 ```
@@ -167,8 +169,12 @@ Victoria 3/mod/ffpa-art-src/ffpa-techres-firefall-setting-adapter/
 | S7 | `ffsc_scene_workers_quarters` | 职工宿舍 | 工人下班后在临时宿舍前休息和交谈。 | 暖灰、橙红 |
 | S8 | `ffsc_scene_harbor_dispatch` | 港口调度 | 调度员用无线电联络靠泊中的货轮。 | 海灰、冷蓝 |
 | S9 | `ffsc_scene_reconstruction_orders` | 重建订单分配 | 五金商户在柜台上逐项核对多页供货单，承包人手里只拿一张汇总单。门锁与螺栓交代供货内容，避免签约或握手。 | 灰绿、砖红、钢灰 |
+| S10 | `ffsc_scene_secretariat_correspondence` | 秘书处函件 | 收件方桌面俯视。拆开的信封、折痕清楚的来函、空白签名栏和未使用的印章同框，文字不可读。 | 深青、纸白、少量酒红 |
+| S11 | `ffsc_scene_headquarters_mailroom` | 总部日常运转 | 职员把信件放入分拣格，邮袋车停在柜旁。从门洞能看见携行李的专员在接待处报到，办公区正常运转。 | 灰绿、浅木、暗红 |
 
 `ffpa_sc.104` 使用 S9 普通窗。S6 的中继站检修仍供 `ffpa_cp.101` 和 `ffpa_cp.107` 使用。
+
+S10 用于 `ffpa_sc.117`、`ffpa_cp.110`、`ffpa_cp.112`、`ffpa_cp.113` 的普通窗，保留待答复状态。S11 用于 `ffpa_sc.109` 和 `ffpa_sc.110` 的普通窗，避免出现庆典、搬空办公室等暗示承办结果的情节。
 
 ### 成品裁切
 

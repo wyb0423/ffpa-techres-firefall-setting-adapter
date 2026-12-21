@@ -683,7 +683,7 @@ ffpa_cp.110 = {
     title = ffpa_cp.110.t
     desc = ffpa_cp.110.d
     flavor = ffpa_cp.110.f
-    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_secretariat_correspondence_event.dds" }
     icon = "gfx/interface/icons/event_icons/event_map.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -793,7 +793,7 @@ ffpa_cp.112 = {
     title = ffpa_cp.112.t
     desc = ffpa_cp.112.d
     flavor = ffpa_cp.112.f
-    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_secretariat_correspondence_event.dds" }
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -852,7 +852,7 @@ ffpa_cp.113 = {
     title = ffpa_cp.113.t
     desc = ffpa_cp.113.d
     flavor = ffpa_cp.113.f
-    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_secretariat_correspondence_event.dds" }
     icon = "gfx/interface/icons/event_icons/event_map.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3

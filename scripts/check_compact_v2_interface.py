@@ -253,6 +253,13 @@ def check(roots):
     assert protocol_art["ffpa_cp.107"] == "ffsc_scene_relay_depot_event"
     orders = child(child(events["ffpa_sc.104"], "event_image"), "texture").value.strip('"')
     assert orders == "gfx/event_pictures/ffsc/ffsc_scene_reconstruction_orders_event.dds"
+    for key in ("ffpa_cp.110", "ffpa_cp.112", "ffpa_cp.113"):
+        assert protocol_art[key] == "ffsc_scene_secretariat_correspondence_event", key
+    for key, scene in (("ffpa_sc.117", "secretariat_correspondence"),
+                       ("ffpa_sc.109", "headquarters_mailroom"),
+                       ("ffpa_sc.110", "headquarters_mailroom")):
+        texture = child(child(events[key], "event_image"), "texture").value.strip('"')
+        assert texture == f"gfx/event_pictures/ffsc/ffsc_scene_{scene}_event.dds", key
     assert protocol_art["ffpa_cp.200"] == "ffsc_scene_compact_founding_milestone"
     for key in ("ffpa_sc.112", "ffpa_sc.116"):
         assert child(child(events[key], "event_image"), "texture").value.endswith('crisis_hegemony_milestone.dds"')

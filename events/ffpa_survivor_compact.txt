@@ -147,7 +147,7 @@ ffpa_sc.117 = {
 	title = ffpa_sc.117.t
 	desc = ffpa_sc.117.d
 	flavor = ffpa_sc.117.f
-	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_records_office_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_secretariat_correspondence_event.dds" }
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
 	duration = 3
 	trigger = {
@@ -511,7 +511,7 @@ ffpa_sc.109 = {
 	title = ffpa_sc.109.t
 	desc = ffpa_sc.109.d
 	flavor = ffpa_sc.109.f
-	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_headquarters_mailroom_event.dds" }
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -558,7 +558,7 @@ ffpa_sc.110 = {
 	title = ffpa_sc.110.t
 	desc = ffpa_sc.110.d
 	flavor = ffpa_sc.110.f
-	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_headquarters_mailroom_event.dds" }
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_active_task.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
