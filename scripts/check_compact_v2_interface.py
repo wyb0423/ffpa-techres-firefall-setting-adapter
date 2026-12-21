@@ -230,8 +230,14 @@ def check(roots):
     guids = {line.rsplit(maxsplit=1)[-1] for line in (game / "sound/GUIDs.txt").read_text().splitlines() if line.strip()}
     assert set(re.findall(r'"(event:/[^"]+)"', event_text)) <= guids
     art = json.loads((ROOT / "scripts/ffpa_art_crops.json").read_text())
+    scene_dir = ROOT / "gfx/event_pictures/ffsc"
+    shipped = {p.relative_to(ROOT).as_posix() for p in scene_dir.glob("ffsc_scene_*.dds")}
+    declared = {row["output"] for row in art["outputs"] if row["source"].startswith("scenes/")}
+    assert shipped == declared, shipped ^ declared
     covered = set()
     for art_file in art["outputs"]:
+        if art_file["window"] in ("event_window", "event_window_superevent_modern"):
+            assert art_file["events"] or art_file.get("protocol_events"), art_file["output"]
         for key in art_file["events"]:
             evt = events[key]
             assert key not in covered and child(child(evt, "event_image"), "texture").value.strip('"') == art_file["output"]
