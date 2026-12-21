@@ -164,6 +164,8 @@ git diff --check
 
 通用图标和总部建筑共用 `scripts/ffpa_png_to_dds.py` 的入口。用 `--only ffsc_icon_compact_seal` 可单独重建指定图标。通用图标采用 600 px 透明母图，等比放入圆框安全区，导出 150 px 和完整八级 mip。总部仍按 256 px 圆角铺满规则验收。
 
+重建合作与连续性协议共用日志横幅。用 `python3 scripts/ffpa_png_to_dds.py --only ffsc_je_group_illu_reconstruction_compact` 将 `banners/ffsc_banner_reconstruction_compact.png` 整幅从 2216×400 缩至 1108×200。`--verify` 同时检查此横幅，预览时黄色虚线标出右侧会堂区。
+
 事件场景图由 `scripts/ffpa_png_to_dds.py` 从仓库外的 `../ffpa-art-src/ffpa-techres-firefall-setting-adapter/scenes/` 母图生成，窗口尺寸、裁切框与母图主体水平中心（`subject_center_x`）写在 `scripts/ffpa_art_crops.json`，普通窗与超事件的主体中心偏离成品中线不超过 5%。协定和连续性协议的事件分别用 `events` 与 `protocol_events` 登记。两张局势横幅按 496×188 控件另裁 992×376，避开底部 40 px 标题带，规格见[美术规格](docs/superpowers/specs/2026-12-06-setting-adapter-art-spec.md)第 4 节。`--dry-run` 只报告裁切几何，不带参数时重建全部 DDS，`--verify` 只检查现有 DDS，`--verify --preview DIR` 另输出带标线的预览图（黄色虚线为安全框，品红为超事件正文或局势标题边界，青色为主体中心线）。
 
 早期协定、援助池与国际组织调研保存在[第一版档案](docs/archive/compact-v1/)。维护现行机制时请以本文开头列出的 2.0 设计与契约为准。

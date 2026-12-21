@@ -7,7 +7,9 @@ files with a full mip chain. Crop boxes and window sizes live in
 scripts/ffpa_art_crops.json. Event crops must contain the art-spec subject safe
 box and keep the measured subject centre (subject_center_x, the column
 detail-energy centroid of each source) within subject_center_tolerance of the
-frame centre. Situation strips have a separate safe box above their title. HQ buildings use
+frame centre. Situation strips have a separate safe box above their title.
+Journal banners use the whole 2216x400 source with the focal area on the right.
+HQ buildings use
 256px framed BGRA tiles with nine mips; badges use 150px cutouts with eight.
 Rebuilding either icon type requires Pillow 9.1+.
 
@@ -349,10 +351,18 @@ def geometry(cfg, entry):
     if win is None:
         return ['%s: unknown window %s' % (name, entry['window'])], []
     dw, dh = win['size']
+    errors = []
+    if entry['window'] == 'journal_banner':
+        stem = Path(entry['source']).stem
+        name_part = stem.removeprefix('ffsc_banner_')
+        if name_part == stem or name != f'gfx/interface/illustrations/journal/ffsc_je_group_illu_{name_part}.dds':
+            errors.append(f'{name}: journal image name does not match {stem}')
+        if (win['source_size'], win['size'], entry['crop']) != ([2216, 400], [1108, 200], [0, 0, 2216, 400]):
+            errors.append(f'{name}: journal banner requires the full 2216x400 source at half scale')
+        return errors, ['journal banner 2216x400 -> 1108x200']
     sw, sh = cfg['source_size']
     x0, y0, cw, ch = entry['crop']
     sx0, sy0, sx1, sy1 = entry.get('strip_safe_box', cfg['subject_safe_box'])
-    errors = []
     if not Path(name).stem.endswith(win['suffix']):
         errors.append('%s: name must end with %s for %s' % (name, win['suffix'], entry['window']))
     if cw * dh != ch * dw:
@@ -399,7 +409,8 @@ def geometry(cfg, entry):
 def build(cfg, entry, src_root):
     dw, dh = cfg['windows'][entry['window']]['size']
     sw, sh, rows = read_png(src_root / entry['source'])
-    if [sw, sh] != list(cfg['source_size']):
+    source_size = cfg['windows'][entry['window']].get('source_size', cfg['source_size'])
+    if [sw, sh] != source_size:
         raise ValueError('%s: source is %dx%d' % (entry['source'], sw, sh))
     cur, w, h = crop_resize(rows, entry['crop'], dw, dh), dw, dh
     levels = []
@@ -415,12 +426,13 @@ def write_preview(cfg, entry, dds_path, out_dir):
     dw, dh = cfg['windows'][entry['window']]['size']
     rows = decode_level0(Path(dds_path).read_bytes(), dw, dh)
     x0, y0, cw, ch = entry['crop']
-    sx0, sy0, sx1, sy1 = entry.get('strip_safe_box', cfg['subject_safe_box'])
+    window = cfg['windows'][entry['window']]
+    default_box = window.get('subject_safe_box', cfg['subject_safe_box'])
+    sx0, sy0, sx1, sy1 = entry.get('strip_safe_box', default_box)
     mx = lambda x: int(round((x - x0) * dw / cw))
     my = lambda y: int(round((y - y0) * dh / ch))
     yellow, magenta = bytes((255, 220, 0)), bytes((255, 0, 255))
     guides = [(mx(sx0), yellow), (mx(sx1), yellow)]
-    window = cfg['windows'][entry['window']]
     if 'panel_start' in window:
         guides.append((window['panel_start'], magenta))
     if entry['window'] == 'situation_banner':
@@ -522,7 +534,7 @@ def verify_icon(data, *, building):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Build FFSC event scenes, cutout icons and HQ tiles.')
+    ap = argparse.ArgumentParser(description='Build FFSC journal banners, event scenes, cutout icons and HQ tiles.')
     ap.add_argument('--config', default=str(CONFIG))
     ap.add_argument('--src-root', help='source PNG root (default: config source_root)')
     ap.add_argument('--only', action='append', default=[], help='output file stem to process')
