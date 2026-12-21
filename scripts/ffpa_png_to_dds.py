@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'''FFSC scene and headquarters art pipeline (Python 3.9+).
+'''FFSC scene, icon and headquarters art pipeline (Python 3.9+).
 
 Crops the 2560x1440 source PNGs in ffpa-art-src to the exact aspect ratio of
 the target event window, resamples with an area filter and writes DXT5 DDS
@@ -9,7 +9,7 @@ box and keep the measured subject centre (subject_center_x, the column
 detail-energy centroid of each source) within subject_center_tolerance of the
 frame centre, so each scene reads as a centred composition. HQ buildings use
 256px framed BGRA tiles with nine mips; badges use 150px cutouts with eight.
-Only rebuilding HQ tiles requires Pillow 9.1+.
+Rebuilding either icon type requires Pillow 9.1+.
 
   python3 scripts/ffpa_png_to_dds.py --dry-run      # geometry report only
   python3 scripts/ffpa_png_to_dds.py                # rebuild all DDS files
@@ -438,31 +438,56 @@ def icon_header(width):
 
 def icon_alpha(alpha, width, *, building):
     # The rounded frames in the 1.15.3 and Tech & Res references cover 94.0-94.8%.
-    low, high = (0.93, 0.96) if building else (0.25, 0.40)
     coverage = sum(value >= 128 for value in alpha) / len(alpha)
-    if not low <= coverage <= high:
-        raise ValueError('solid area %.1f%% outside %.0f-%.0f%%' % (100 * coverage, 100 * low, 100 * high))
     if building:
+        if not 0.93 <= coverage <= 0.96:
+            raise ValueError('building solid area %.1f%% outside 93-96%%' % (100 * coverage))
         if max(alpha[i] for i in (0, width - 1, -width, -1)) >= 128:
             raise ValueError('building tile requires transparent corners')
         inset = width // 12
         for y in range(inset, width - inset):
             if min(alpha[y * width + inset:(y + 1) * width - inset]) < 250:
                 raise ValueError('building scene must fill the frame')
+    else:
+        # A narrow steel seal and a broad desk need different amounts of ink.
+        # Measure their usable silhouette and clearance inside the journal frame.
+        solid = [i for i, a in enumerate(alpha) if a >= 128]
+        if not solid or max(alpha) < 250:
+            raise ValueError('missing opaque icon subject')
+        center = (width - 1) / 2
+        left, right = width, 0
+        for i in solid:
+            y, x = divmod(i, width)
+            if (x - center) ** 2 + (y - center) ** 2 > (0.46 * width) ** 2:
+                raise ValueError('subject outside circular safe area')
+            left, right = min(left, x), max(right, x)
+        span = max(right - left, solid[-1] // width - solid[0] // width) + 1
+        if span < 0.60 * width:
+            raise ValueError('icon too small for the slot')
+        if alpha.count(255) < len(solid) * 0.65:
+            raise ValueError('insufficient opaque interior')
+        if any(a > 5 and (i % width in (0, width - 1) or i // width in (0, width - 1))
+               for i, a in enumerate(alpha)):
+            raise ValueError('icon requires transparent edges')
     return 'solid %.1f%%' % (100 * coverage)
 
 
-def build_icon(source):
+def build_icon(source, *, building=True):
     from PIL import Image
     with Image.open(source) as im:
         if im.format != 'PNG' or im.mode != 'RGBA' or im.size != (600, 600):
             raise ValueError('expected 600x600 RGBA PNG')
-        icon_alpha(im.getchannel('A').tobytes(), 600, building=True)
+        icon_alpha(im.getchannel('A').tobytes(), 600, building=building)
         # Filter premultiplied colours to keep transparent edges free of dark halos.
         master = im.convert('RGBa')
-        return icon_header(256) + b''.join(
-            master.resize(size, Image.Resampling.LANCZOS).convert('RGBA').tobytes('raw', 'BGRA')
-            for size in mip_dims(256, 256))
+        width = 256 if building else 150
+        data = bytearray(icon_header(width))
+        for size in mip_dims(width, width):
+            level = master.resize(size, Image.Resampling.LANCZOS).convert('RGBA')
+            if not building:
+                level.putalpha(level.getchannel('A').point(lambda a: 255 if a >= 240 else a))
+            data.extend(level.tobytes('raw', 'BGRA'))
+        return bytes(data)
 
 
 def verify_icon(data, *, building):
@@ -477,7 +502,7 @@ def verify_icon(data, *, building):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Build FFSC event scenes and HQ icons.')
+    ap = argparse.ArgumentParser(description='Build FFSC event scenes, cutout icons and HQ tiles.')
     ap.add_argument('--config', default=str(CONFIG))
     ap.add_argument('--src-root', help='source PNG root (default: config source_root)')
     ap.add_argument('--only', action='append', default=[], help='output file stem to process')
@@ -489,7 +514,7 @@ def main(argv=None):
     src_root = Path(args.src_root) if args.src_root else (ROOT / cfg['source_root']).resolve()
     entries = [e for e in cfg['outputs'] if not args.only or Path(e['output']).stem in args.only]
     buildings = cfg.get('hq_icons', [])
-    badges = cfg.get('badge_icons', []) if args.verify else []
+    badges = cfg.get('badge_icons', [])
     icons = [name for name in buildings + badges if not args.only or name in args.only]
     if not entries and not icons:
         print('no matching outputs')
@@ -502,7 +527,7 @@ def main(argv=None):
         if args.dry_run:
             continue
         try:
-            data = out.read_bytes() if args.verify else build_icon(src_root / 'icons' / (name + '.png'))
+            data = out.read_bytes() if args.verify else build_icon(src_root / 'icons' / (name + '.png'), building=building)
             print('  ' + verify_icon(data, building=building))
             if not args.verify:
                 out.parent.mkdir(parents=True, exist_ok=True)

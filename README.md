@@ -162,6 +162,8 @@ git diff --check
 
 连续性协议的十项仿真从实际脚本读取条件、按钮、事件选项和效果。国家集团、日志实例、吞并等引擎操作由测试环境模拟。新局与读档、实际 UI、舰队和三条路线仍按[施工书第 5.3 节](docs/superpowers/plans/2026-12-19-continuity-protocol-codex-execution-plan.md)实机复核。协定复核操作见[2.0 验收清单](docs/2026-12-09-survivor-compact-v2-validation.md)。本地化清单支持追加 JSON 输出路径以定位具体缺键。
 
+通用图标和总部建筑共用 `scripts/ffpa_png_to_dds.py` 的入口。用 `--only ffsc_icon_compact_seal` 可单独重建指定图标。通用图标采用 600 px 透明母图，等比放入圆框安全区，导出 150 px 和完整八级 mip。总部仍按 256 px 圆角铺满规则验收。
+
 事件场景图由 `scripts/ffpa_png_to_dds.py` 从仓库外的 `../ffpa-art-src/ffpa-techres-firefall-setting-adapter/scenes/` 母图生成，窗口尺寸、裁切框与母图主体水平中心（`subject_center_x`）写在 `scripts/ffpa_art_crops.json`，裁切按主体中心居中取景（偏离成品中线不超过 5%），规格见[美术规格](docs/superpowers/specs/2026-12-06-setting-adapter-art-spec.md)第 4 节。`--dry-run` 只报告裁切几何，不带参数时重建全部 DDS，`--verify` 只检查现有 DDS，`--verify --preview DIR` 另输出带标线的预览图（黄色虚线为安全框，品红为文字面板边，青色为主体中心线）。
 
 早期协定、援助池与国际组织调研保存在[第一版档案](docs/archive/compact-v1/)。维护现行机制时请以本文开头列出的 2.0 设计与契约为准。
