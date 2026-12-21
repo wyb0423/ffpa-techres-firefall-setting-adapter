@@ -179,7 +179,9 @@ def check(roots):
               "is_shown_when_inactive", "potential", "allow", "is_valid", "complete", "invalid", "trigger", "show_as_unavailable"}
     checked = 0
     event_text = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted((ROOT / "events").glob("ffpa*.txt")))
-    events = {e.key: e for e in parse(event_text) if e.key.startswith("ffpa_sc.")}
+    parsed = parse(event_text)
+    events = {e.key: e for e in parsed if e.key.startswith("ffpa_sc.")}
+    protocol_events = {e.key: e for e in parsed if e.key.startswith("ffpa_cp.")}
     for obj in (*definitions_sgui.values(), *definitions("customizable_localization").values(), *events.values()):
         for node in walk(obj.value):
             if node.key.startswith("ffpa_sc_"):
@@ -237,6 +239,33 @@ def check(roots):
             assert window == art_file["window"]
             covered.add(key)
     assert covered == speaking
+    protocol_art = {}
+    for entry in art["outputs"]:
+        for key in entry.get("protocol_events", []):
+            assert key not in protocol_art, key
+            evt = protocol_events[key]
+            window = next((n.value for n in evt.value if n.key == "gui_window"), "event_window")
+            texture = child(child(evt, "event_image"), "texture").value.strip('"')
+            assert (texture, window) == (entry["output"], entry["window"]), key
+            protocol_art[key] = Path(texture).stem
+    assert set(protocol_art) == set(protocol_events)
+    assert protocol_art["ffpa_cp.101"] == "ffsc_scene_relay_depot_event"
+    assert protocol_art["ffpa_cp.200"] == "ffsc_scene_compact_founding_milestone"
+    for key in ("ffpa_sc.112", "ffpa_sc.116"):
+        assert child(child(events[key], "event_image"), "texture").value.endswith('crisis_hegemony_milestone.dds"')
+    assert art["windows"]["event_window_superevent_modern"]["panel_start"] == 730
+    assert art["windows"]["situation_banner"]["size"] == [992, 376]
+    banners = {e["output"] for e in art["outputs"] if e["window"] == "situation_banner"}
+    layouts = parse_gui(gui_files["gui/ffpa_compact_cmf_situations.gui"])
+    for crisis in ("hegemony", "migration"):
+        name = f"ffpa_sc_v2_situation_{crisis}_widget"
+        widget = next(o for o in layouts if any(t.key == "name" and t.value.strip('"') == name for t in o.value))
+        frame = child(widget, "widget")
+        image = child(frame, "icon")
+        assert [n.key for n in child(image, "size").value] == ["496", "188"]
+        assert [n.key for n in child(child(frame, "widget"), "size").value] == ["496", "40"]
+        path = f"gfx/event_pictures/ffsc/ffsc_scene_crisis_{crisis}_banner.dds"
+        assert child(image, "texture").value.strip('"') == path and path in banners, name
     paths = set()
     for node in walk(definitions("coat_of_arms/coat_of_arms")["CTY"].value):
         if node.key in ("texture", "pattern"):
@@ -258,7 +287,7 @@ def check(roots):
         else:
             raise AssertionError(path)
     print(f"{len(widgets)} widgets, {len(refs['GetScriptedGui'])} scripted GUIs, {len(selectors)} custom locs, "
-          f"{checked} condition blocks, {len(speaking)} events, {len(opened)} FMOD hooks, {len(paths)} asset paths OK")
+          f"{checked} condition blocks, {len(speaking)} Compact and {len(protocol_art)} protocol events, {len(opened)} FMOD hooks, {len(paths)} asset paths OK")
 
 
 if __name__ == "__main__":

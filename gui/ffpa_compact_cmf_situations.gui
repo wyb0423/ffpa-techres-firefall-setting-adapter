@@ -11,7 +11,7 @@ flowcontainer = {
  widget = {
   size = { 504 196 }
   background = { using = entry_bg_simple }
-  icon = { parentanchor = center size = { 496 188 } texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+  icon = { parentanchor = center size = { 496 188 } texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_banner.dds" }
   widget = {
    parentanchor = bottom|hcenter
    size = { 496 40 }
@@ -117,7 +117,7 @@ flowcontainer = {
  widget = {
   size = { 504 196 }
   background = { using = entry_bg_simple }
-  icon = { parentanchor = center size = { 496 188 } texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+  icon = { parentanchor = center size = { 496 188 } texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_banner.dds" }
   widget = {
    parentanchor = bottom|hcenter
    size = { 496 40 }

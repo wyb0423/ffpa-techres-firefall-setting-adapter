@@ -4,10 +4,10 @@
 Crops the 2560x1440 source PNGs in ffpa-art-src to the exact aspect ratio of
 the target event window, resamples with an area filter and writes DXT5 DDS
 files with a full mip chain. Crop boxes and window sizes live in
-scripts/ffpa_art_crops.json. Every crop must contain the art-spec subject safe
+scripts/ffpa_art_crops.json. Event crops must contain the art-spec subject safe
 box and keep the measured subject centre (subject_center_x, the column
 detail-energy centroid of each source) within subject_center_tolerance of the
-frame centre, so each scene reads as a centred composition. HQ buildings use
+frame centre. Situation strips have a separate safe box above their title. HQ buildings use
 256px framed BGRA tiles with nine mips; badges use 150px cutouts with eight.
 Rebuilding either icon type requires Pillow 9.1+.
 
@@ -351,7 +351,7 @@ def geometry(cfg, entry):
     dw, dh = win['size']
     sw, sh = cfg['source_size']
     x0, y0, cw, ch = entry['crop']
-    sx0, sy0, sx1, sy1 = cfg['subject_safe_box']
+    sx0, sy0, sx1, sy1 = entry.get('strip_safe_box', cfg['subject_safe_box'])
     errors = []
     if not Path(name).stem.endswith(win['suffix']):
         errors.append('%s: name must end with %s for %s' % (name, win['suffix'], entry['window']))
@@ -361,6 +361,15 @@ def geometry(cfg, entry):
         errors.append('%s: crop exceeds %dx%d source' % (name, sw, sh))
     if x0 > sx0 or y0 > sy0 or x0 + cw < sx1 or y0 + ch < sy1:
         errors.append('%s: crop cuts the subject safe box' % name)
+    if entry['window'] == 'situation_banner':
+        # The bottom 40 of 188 GUI pixels are occupied by the title.
+        if 'strip_safe_box' not in entry or (sy1 - y0) * 188 > ch * 148:
+            errors.append('%s: missing safe box or subject behind the title' % name)
+        if not (x0 <= sx0 < sx1 <= x0 + cw and y0 <= sy0 < sy1):
+            errors.append('%s: invalid strip subject bounds' % name)
+        return errors, ['strip %dx%d at %d,%d -> %dx%d above title' % (cw, ch, x0, y0, dw, dh)]
+    if 'strip_safe_box' in entry:
+        errors.append('%s: event must use the standard safe box' % name)
     right = (sx1 - x0) / cw
     centre_x = cfg.get('subject_center_x', {}).get(entry['source'])
     tol = cfg.get('subject_center_tolerance', 0.05)
@@ -374,9 +383,13 @@ def geometry(cfg, entry):
                           % (name, (offset + 0.5) * 100, tol * 100))
     lines = ['crop x %d-%d y %d-%d (%dx%d) -> %dx%d, scale %.4f'
              % (x0, x0 + cw, y0, y0 + ch, cw, ch, dw, dh, dw / cw),
-             'subject box x %.1f%%-%.1f%%, y %.1f%%-%.1f%% of frame; art-spec panel edge x=%d at %.1f%%'
-             % ((sx0 - x0) / cw * 100, right * 100, (sy0 - y0) / ch * 100, (sy1 - y0) / ch * 100,
-                cfg['text_panel_x'], (cfg['text_panel_x'] - x0) / cw * 100)]
+             'subject box x %.1f%%-%.1f%%, y %.1f%%-%.1f%% of frame'
+             % ((sx0 - x0) / cw * 100, right * 100, (sy0 - y0) / ch * 100, (sy1 - y0) / ch * 100)]
+    if 'panel_start' in win:
+        edge = win['panel_start'] / dw
+        lines.append('panel at %.1f%% of frame (source x=%.1f)' % (100 * edge, x0 + edge * cw))
+        if centre_x is not None and centre_x >= x0 + edge * cw:
+            errors.append('%s: subject centre behind panel' % name)
     if offset is not None:
         lines.append('subject centre x=%d at %.1f%% of frame (offset %+.1f%%, tolerance %.0f%%)'
                      % (centre_x, (offset + 0.5) * 100, offset * 100, tol * 100))
@@ -402,13 +415,20 @@ def write_preview(cfg, entry, dds_path, out_dir):
     dw, dh = cfg['windows'][entry['window']]['size']
     rows = decode_level0(Path(dds_path).read_bytes(), dw, dh)
     x0, y0, cw, ch = entry['crop']
-    sx0, sy0, sx1, sy1 = cfg['subject_safe_box']
+    sx0, sy0, sx1, sy1 = entry.get('strip_safe_box', cfg['subject_safe_box'])
     mx = lambda x: int(round((x - x0) * dw / cw))
     my = lambda y: int(round((y - y0) * dh / ch))
     yellow, magenta = bytes((255, 220, 0)), bytes((255, 0, 255))
-    guides = [(mx(sx0), yellow), (mx(sx1), yellow), (mx(cfg['text_panel_x']), magenta)]
+    guides = [(mx(sx0), yellow), (mx(sx1), yellow)]
+    window = cfg['windows'][entry['window']]
+    if 'panel_start' in window:
+        guides.append((window['panel_start'], magenta))
+    if entry['window'] == 'situation_banner':
+        for x in range(dw):
+            if x % 8 < 4:
+                rows[dh - 80][3*x:3*x+3] = magenta
     centre_x = cfg.get('subject_center_x', {}).get(entry['source'])
-    if centre_x is not None:
+    if centre_x is not None and entry['window'] != 'situation_banner':
         guides.append((mx(centre_x), bytes((0, 220, 255))))
     for x, color in guides:
         for xx in (x, x + 1):

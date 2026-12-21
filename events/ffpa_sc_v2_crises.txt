@@ -291,7 +291,7 @@ ffpa_sc.187 = {
         }
     }
     flavor = ffpa_sc.187.f
-    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_records_office_event.dds" }
     icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 14
@@ -326,7 +326,7 @@ ffpa_sc.188 = {
         }
     }
     flavor = ffpa_sc.188.f
-    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_records_office_event.dds" }
     icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 14

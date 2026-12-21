@@ -1,18 +1,49 @@
 {
   "source_root": "../ffpa-art-src/ffpa-techres-firefall-setting-adapter",
-  "source_size": [2560, 1440],
-  "subject_safe_box": [230, 220, 1700, 1220],
+  "source_size": [
+    2560,
+    1440
+  ],
+  "subject_safe_box": [
+    230,
+    220,
+    1700,
+    1220
+  ],
   "subject_center_x": {
     "scenes/ffsc_scene_compact_assembly.png": 1065,
     "scenes/ffsc_scene_compact_founding.png": 1135,
-    "scenes/ffsc_scene_crisis_hegemony.png": 1110,
-    "scenes/ffsc_scene_crisis_migration.png": 973
+    "scenes/ffsc_scene_crisis_hegemony.png": 1001,
+    "scenes/ffsc_scene_crisis_migration.png": 1236,
+    "scenes/ffsc_scene_records_office.png": 1167,
+    "scenes/ffsc_scene_relay_depot.png": 1255,
+    "scenes/ffsc_scene_workers_quarters.png": 1219,
+    "scenes/ffsc_scene_harbor_dispatch.png": 1336
   },
   "subject_center_tolerance": 0.05,
-  "text_panel_x": 1760,
   "windows": {
-    "event_window": {"size": [1700, 1200], "suffix": "_event"},
-    "event_window_superevent_modern": {"size": [1280, 800], "suffix": "_milestone"}
+    "event_window": {
+      "size": [
+        1700,
+        1200
+      ],
+      "suffix": "_event"
+    },
+    "event_window_superevent_modern": {
+      "size": [
+        1280,
+        800
+      ],
+      "panel_start": 730,
+      "suffix": "_milestone"
+    },
+    "situation_banner": {
+      "size": [
+        992,
+        376
+      ],
+      "suffix": "_banner"
+    }
   },
   "hq_icons": [
     "ffsc_building_hq_recon_bank",
@@ -30,12 +61,18 @@
     "ffsc_icon_trade_corridor_compact"
   ],
   "outputs": [
-    {"source": "scenes/ffsc_scene_compact_assembly.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds", "window": "event_window", "crop": [45, 0, 2040, 1440], "events": ["ffpa_sc.102", "ffpa_sc.103", "ffpa_sc.104", "ffpa_sc.105", "ffpa_sc.106", "ffpa_sc.107", "ffpa_sc.108", "ffpa_sc.109", "ffpa_sc.110", "ffpa_sc.111", "ffpa_sc.117", "ffpa_sc.120", "ffpa_sc.121", "ffpa_sc.122", "ffpa_sc.123", "ffpa_sc.124", "ffpa_sc.125", "ffpa_sc.126", "ffpa_sc.127", "ffpa_sc.128", "ffpa_sc.130", "ffpa_sc.131", "ffpa_sc.132", "ffpa_sc.140", "ffpa_sc.160", "ffpa_sc.161", "ffpa_sc.162", "ffpa_sc.163", "ffpa_sc.164", "ffpa_sc.165"]},
-    {"source": "scenes/ffsc_scene_compact_founding.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds", "window": "event_window_superevent_modern", "crop": [0, 0, 2304, 1440], "events": ["ffpa_sc.101", "ffpa_sc.116"]},
+    {"source": "scenes/ffsc_scene_compact_assembly.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_event.dds", "window": "event_window", "crop": [45, 0, 2040, 1440], "events": ["ffpa_sc.102", "ffpa_sc.103", "ffpa_sc.108", "ffpa_sc.109", "ffpa_sc.110", "ffpa_sc.111", "ffpa_sc.113", "ffpa_sc.120", "ffpa_sc.121", "ffpa_sc.122", "ffpa_sc.123", "ffpa_sc.124", "ffpa_sc.125", "ffpa_sc.126", "ffpa_sc.127", "ffpa_sc.128", "ffpa_sc.130", "ffpa_sc.140", "ffpa_sc.160", "ffpa_sc.161", "ffpa_sc.162", "ffpa_sc.163", "ffpa_sc.164", "ffpa_sc.165"], "protocol_events": ["ffpa_cp.110", "ffpa_cp.112", "ffpa_cp.113"]},
+    {"source": "scenes/ffsc_scene_compact_founding.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds", "window": "event_window_superevent_modern", "crop": [0, 0, 2304, 1440], "events": ["ffpa_sc.101"], "protocol_events": ["ffpa_cp.100", "ffpa_cp.200"]},
     {"source": "scenes/ffsc_scene_compact_assembly.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_compact_assembly_milestone.dds", "window": "event_window_superevent_modern", "crop": [0, 0, 2304, 1440], "events": []},
-    {"source": "scenes/ffsc_scene_crisis_hegemony.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_milestone.dds", "window": "event_window_superevent_modern", "crop": [0, 0, 2304, 1440], "events": ["ffpa_sc.112"]},
-    {"source": "scenes/ffsc_scene_crisis_hegemony.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds", "window": "event_window", "crop": [90, 0, 2040, 1440], "events": ["ffpa_sc.113", "ffpa_sc.180", "ffpa_sc.182", "ffpa_sc.183", "ffpa_sc.184", "ffpa_sc.185"]},
-    {"source": "scenes/ffsc_scene_crisis_migration.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_milestone.dds", "window": "event_window_superevent_modern", "crop": [0, 60, 2112, 1320], "events": ["ffpa_sc.114"]},
-    {"source": "scenes/ffsc_scene_crisis_migration.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds", "window": "event_window", "crop": [0, 0, 2040, 1440], "events": ["ffpa_sc.115", "ffpa_sc.181", "ffpa_sc.186", "ffpa_sc.187", "ffpa_sc.188", "ffpa_sc.189"]}
+    {"source": "scenes/ffsc_scene_crisis_hegemony.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_milestone.dds", "window": "event_window_superevent_modern", "crop": [0, 60, 2112, 1320], "events": ["ffpa_sc.112", "ffpa_sc.116"]},
+    {"source": "scenes/ffsc_scene_crisis_hegemony.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds", "window": "event_window", "crop": [0, 0, 2040, 1440], "events": ["ffpa_sc.180", "ffpa_sc.182", "ffpa_sc.183", "ffpa_sc.184", "ffpa_sc.185"], "protocol_events": ["ffpa_cp.106"]},
+    {"source": "scenes/ffsc_scene_crisis_migration.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_milestone.dds", "window": "event_window_superevent_modern", "crop": [84, 0, 2304, 1440], "events": ["ffpa_sc.114"]},
+    {"source": "scenes/ffsc_scene_crisis_migration.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds", "window": "event_window", "crop": [216, 0, 2040, 1440], "events": ["ffpa_sc.115", "ffpa_sc.181", "ffpa_sc.186", "ffpa_sc.189"]},
+    {"source": "scenes/ffsc_scene_crisis_hegemony.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_banner.dds", "window": "situation_banner", "crop": [0, 335, 2480, 940], "events": [], "strip_safe_box": [230, 390, 1600, 1050]},
+    {"source": "scenes/ffsc_scene_crisis_migration.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_banner.dds", "window": "situation_banner", "crop": [0, 100, 2480, 940], "events": [], "strip_safe_box": [300, 200, 1680, 815]},
+    {"source": "scenes/ffsc_scene_relay_depot.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_relay_depot_event.dds", "window": "event_window", "crop": [220, 0, 2040, 1440], "events": ["ffpa_sc.104"], "protocol_events": ["ffpa_cp.101", "ffpa_cp.107"]},
+    {"source": "scenes/ffsc_scene_records_office.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_records_office_event.dds", "window": "event_window", "crop": [147, 0, 2040, 1440], "events": ["ffpa_sc.106", "ffpa_sc.117", "ffpa_sc.131", "ffpa_sc.132", "ffpa_sc.187", "ffpa_sc.188"], "protocol_events": ["ffpa_cp.102", "ffpa_cp.103", "ffpa_cp.105", "ffpa_cp.108", "ffpa_cp.109", "ffpa_cp.111", "ffpa_cp.114"]},
+    {"source": "scenes/ffsc_scene_workers_quarters.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_workers_quarters_event.dds", "window": "event_window", "crop": [205, 0, 2040, 1440], "events": ["ffpa_sc.105", "ffpa_sc.107"]},
+    {"source": "scenes/ffsc_scene_harbor_dispatch.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_harbor_dispatch_event.dds", "window": "event_window", "crop": [230, 0, 2040, 1440], "events": [], "protocol_events": ["ffpa_cp.104"]}
   ]
 }
