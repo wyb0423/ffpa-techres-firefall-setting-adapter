@@ -11,6 +11,7 @@
     1220
   ],
   "subject_center_x": {
+    "scenes/ffsc_scene_reconstruction_orders.png": 1142,
     "scenes/ffsc_scene_compact_assembly.png": 1276,
     "scenes/ffsc_scene_compact_founding.png": 1031,
     "scenes/ffsc_scene_crisis_hegemony.png": 1001,
@@ -76,7 +77,8 @@
     {"source": "scenes/ffsc_scene_crisis_migration.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_event.dds", "window": "event_window", "crop": [216, 0, 2040, 1440], "events": ["ffpa_sc.115", "ffpa_sc.181", "ffpa_sc.186", "ffpa_sc.189"]},
     {"source": "scenes/ffsc_scene_crisis_hegemony.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_banner.dds", "window": "situation_banner", "crop": [0, 335, 2480, 940], "events": [], "strip_safe_box": [230, 390, 1600, 1050]},
     {"source": "scenes/ffsc_scene_crisis_migration.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_crisis_migration_banner.dds", "window": "situation_banner", "crop": [0, 100, 2480, 940], "events": [], "strip_safe_box": [300, 200, 1680, 815]},
-    {"source": "scenes/ffsc_scene_relay_depot.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_relay_depot_event.dds", "window": "event_window", "crop": [220, 0, 2040, 1440], "events": ["ffpa_sc.104"], "protocol_events": ["ffpa_cp.101", "ffpa_cp.107"]},
+    {"source": "scenes/ffsc_scene_reconstruction_orders.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_reconstruction_orders_event.dds", "window": "event_window", "crop": [122, 0, 2040, 1440], "events": ["ffpa_sc.104"]},
+    {"source": "scenes/ffsc_scene_relay_depot.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_relay_depot_event.dds", "window": "event_window", "crop": [220, 0, 2040, 1440], "events": [], "protocol_events": ["ffpa_cp.101", "ffpa_cp.107"]},
     {"source": "scenes/ffsc_scene_records_office.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_records_office_event.dds", "window": "event_window", "crop": [147, 0, 2040, 1440], "events": ["ffpa_sc.106", "ffpa_sc.117", "ffpa_sc.131", "ffpa_sc.132", "ffpa_sc.187", "ffpa_sc.188"], "protocol_events": ["ffpa_cp.102", "ffpa_cp.103", "ffpa_cp.105", "ffpa_cp.108", "ffpa_cp.109", "ffpa_cp.111", "ffpa_cp.114"]},
     {"source": "scenes/ffsc_scene_workers_quarters.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_workers_quarters_event.dds", "window": "event_window", "crop": [205, 0, 2040, 1440], "events": ["ffpa_sc.105", "ffpa_sc.107"]},
     {"source": "scenes/ffsc_scene_harbor_dispatch.png", "output": "gfx/event_pictures/ffsc/ffsc_scene_harbor_dispatch_event.dds", "window": "event_window", "crop": [230, 0, 2040, 1440], "events": [], "protocol_events": ["ffpa_cp.104"]}

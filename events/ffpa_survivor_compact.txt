@@ -275,7 +275,7 @@ ffpa_sc.104 = {
 	title = ffpa_sc.104.t
 	desc = ffpa_sc.104.d
 	flavor = ffpa_sc.104.f
-	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_relay_depot_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_reconstruction_orders_event.dds" }
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3

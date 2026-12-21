@@ -250,6 +250,9 @@ def check(roots):
             protocol_art[key] = Path(texture).stem
     assert set(protocol_art) == set(protocol_events)
     assert protocol_art["ffpa_cp.101"] == "ffsc_scene_relay_depot_event"
+    assert protocol_art["ffpa_cp.107"] == "ffsc_scene_relay_depot_event"
+    orders = child(child(events["ffpa_sc.104"], "event_image"), "texture").value.strip('"')
+    assert orders == "gfx/event_pictures/ffsc/ffsc_scene_reconstruction_orders_event.dds"
     assert protocol_art["ffpa_cp.200"] == "ffsc_scene_compact_founding_milestone"
     for key in ("ffpa_sc.112", "ffpa_sc.116"):
         assert child(child(events[key], "event_image"), "texture").value.endswith('crisis_hegemony_milestone.dds"')

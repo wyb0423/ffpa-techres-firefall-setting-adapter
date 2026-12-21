@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|
 | A 日志分组横幅 | 1 | **2216×400** | 不透明 RGB | 1108×200 | `banners/` |
 | B 图标 | 7 | **600×600** | **透明 RGBA**（直通 Alpha） | 150×150（界面 24–100 px） | `icons/` |
-| C 事件场景图 | 8 | **2560×1440** | 不透明 RGB | 1700×1200（默认 `event_window`）／1280×800（`event_window_superevent_modern`）／992×376（两种国际局势） | `scenes/` |
+| C 事件场景图 | 9 | **2560×1440** | 不透明 RGB | 1700×1200（默认 `event_window`）／1280×800（`event_window_superevent_modern`）／992×376（两种国际局势） | `scenes/` |
 
 **PNG 落盘根目录**（位于 Mod 仓库之外，防止高分辨率源文件被打进发布包）：
 ```
@@ -36,7 +36,8 @@ Victoria 3/mod/ffpa-art-src/ffpa-techres-firefall-setting-adapter/
     ├── ffsc_scene_records_office.png
     ├── ffsc_scene_relay_depot.png
     ├── ffsc_scene_workers_quarters.png
-    └── ffsc_scene_harbor_dispatch.png
+    ├── ffsc_scene_harbor_dispatch.png
+    └── ffsc_scene_reconstruction_orders.png
 ```
 
 ---
@@ -140,7 +141,7 @@ Victoria 3/mod/ffpa-art-src/ffpa-techres-firefall-setting-adapter/
 
 ---
 
-## 4. C 类：事件场景图（8 张，2560×1440 RGB）
+## 4. C 类：事件场景图（9 张，2560×1440 RGB）
 
 ### 构图安全区（严格遵守，供事件窗裁切）
 ```
@@ -165,6 +166,9 @@ Victoria 3/mod/ffpa-art-src/ffpa-techres-firefall-setting-adapter/
 | S6 | `ffsc_scene_relay_depot` | 中继站检修 | 技师在工作灯下核对轴承与传动轴。 | 靛蓝、橙黄 |
 | S7 | `ffsc_scene_workers_quarters` | 职工宿舍 | 工人下班后在临时宿舍前休息和交谈。 | 暖灰、橙红 |
 | S8 | `ffsc_scene_harbor_dispatch` | 港口调度 | 调度员用无线电联络靠泊中的货轮。 | 海灰、冷蓝 |
+| S9 | `ffsc_scene_reconstruction_orders` | 重建订单分配 | 五金商户在柜台上逐项核对多页供货单，承包人手里只拿一张汇总单。门锁与螺栓交代供货内容，避免签约或握手。 | 灰绿、砖红、钢灰 |
+
+`ffpa_sc.104` 使用 S9 普通窗。S6 的中继站检修仍供 `ffpa_cp.101` 和 `ffpa_cp.107` 使用。
 
 ### 成品裁切
 
