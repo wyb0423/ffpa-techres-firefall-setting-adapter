@@ -1,5 +1,5 @@
-# The two leading cores together can swing an uncommitted node. A recently
-# lobbied node retains its position even against both until the lock expires.
+# The first two seats together can sway an uncommitted member. A recently
+# lobbied member retains its position against both until the lock expires.
 ffpa_cp_ai_route_1 = {
     value = 0
     if = { limit = { var:ffpa_cp_stance = 1 } add = 45 }

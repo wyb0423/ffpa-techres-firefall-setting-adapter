@@ -303,7 +303,7 @@ def check(roots):
         else:
             raise AssertionError(path)
     print(f"{len(widgets)} widgets, {len(refs['GetScriptedGui'])} scripted GUIs, {len(selectors)} custom locs, "
-          f"{checked} condition blocks, {len(speaking)} Compact and {len(protocol_art)} protocol events, {len(opened)} FMOD hooks, {len(paths)} asset paths OK")
+          f"{checked} condition blocks, {len(speaking)} Compact and {len(protocol_art)} Hobart Accord events, {len(opened)} FMOD hooks, {len(paths)} asset paths OK")
 
 
 if __name__ == "__main__":

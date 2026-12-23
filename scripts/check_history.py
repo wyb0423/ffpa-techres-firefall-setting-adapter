@@ -179,7 +179,7 @@ def check_history(layers, flavor):
             leftovers = sorted((root / 'events').glob('zzzz_ffpa_global_ig_compat_*.txt'))
             assert not leftovers, f'Obsolete event overlays: {leftovers}'
     retired = set()
-    # Only allocated Compact and Protocol events may lack historical originals.
+    # Only allocated Compact and Hobart Accord events may lack historical originals.
     # Check their paths and allocated IDs so a history overlay cannot hide here.
     compact_domains = {
         Path('events/ffpa_sc_v2_charters_notify.txt'): range(120, 140),
@@ -250,7 +250,7 @@ def check_history(layers, flavor):
     regional = {f'japan_events.{i}' for i in range(32, 36)}
     assert {n.value for n in pool.value} >= regional and retired.isdisjoint(regional)
     assert not (ROOT / 'common/country_formation').exists()
-    # CTY exists only for the Protocol's change_tag. No upstream tag edits.
+    # CTY exists only for the Hobart Accord's change_tag. No upstream tag edits.
     countries = ROOT / 'common/country_definitions'
     country_file = countries / 'ffpa_cp_countries.txt'
     assert {p for p in countries.rglob('*') if p.is_file()} == {country_file}

@@ -106,7 +106,7 @@ ffpa_cp_can_counterbid = {
     is_subject = no
 }
 
-# The treaty covers consenting AI signatories in the actual directorate.
+# Only consenting AI signatories in the Hobart Economic Community may be incorporated.
 # A prior human choice of independence survives a subsequent switch to AI.
 ffpa_cp_can_incorporate = {
     is_ai = yes

@@ -77,7 +77,7 @@ ffpa_cp_promote_core_node = {
     }
 }
 
-# Only an actual departure records an irreversible exit. Integration alumni
+# Only an actual departure records an irreversible exit. Former members under Diplomatic Parity
 # and members incorporated into CTY have their own historical flags.
 ffpa_cp_strip_membership = {
     remove_variable = ffpa_cp_membership

@@ -223,8 +223,8 @@ ffpa_cp_promote_button = {
     ai_chance = { value = 0 }
 }
 
-# Before foundation the mandate follows the prime node (including the
-# directorate's delayed succession). Afterwards only its actual leader can act.
+# The first seat may form a bloc. The second may form the Hobart Economic
+# Community after the waiting period. Once formed, only its leader can act.
 ffpa_cp_mandate_button = {
     name = ffpa_cp_mandate_button
     desc = ffpa_cp_mandate_button_desc

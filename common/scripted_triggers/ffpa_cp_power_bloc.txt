@@ -39,7 +39,7 @@ ffpa_cp_can_join_exclusive_bloc = {
 }
 
 # Country scope of the prospective entrant. An ordinary invitation alone
-# does not qualify an outsider for the hegemony.
+# does not qualify an outsider for the Hobart Alliance.
 ffpa_cp_forced_bloc_entry = {
     NOT = { is_country_type = decentralized }
     exists = scope:power_bloc.power_bloc_leader

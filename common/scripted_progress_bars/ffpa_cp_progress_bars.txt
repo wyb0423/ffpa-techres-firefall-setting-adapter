@@ -1,4 +1,4 @@
-# Display only. The protocol pulse and action effects own all three values.
+# Display only. The Hobart Accord pulse and action effects own all three values.
 ffpa_cp_integrity_bar = {
     name = "ffpa_cp_integrity_bar"
     desc = "ffpa_cp_integrity_bar_desc"

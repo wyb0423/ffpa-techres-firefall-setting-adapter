@@ -32,7 +32,7 @@ ffpa_cp_apply_colony_quarantine = {
     }
 }
 
-# State scope for on_colony_created. Fracture caps the penalty at the middle tier.
+# State scope for on_colony_created. Revision Talks cap the penalty at the middle tier.
 ffpa_cp_sync_colony_state = {
     if = {
         limit = { ffpa_cp_needs_colony_quarantine = yes }
@@ -54,7 +54,7 @@ ffpa_cp_sync_colony_state = {
     else = { ffpa_cp_clear_colony_quarantine = yes }
 }
 
-# Country scope for monthly reconciliation, exit, collapse and awakening.
+# Country scope for monthly reconciliation, withdrawal, dissolution and the Special Assembly resolution.
 ffpa_cp_sync_country_colonies = {
     every_scope_state = {
         limit = {

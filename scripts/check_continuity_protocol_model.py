@@ -1,7 +1,7 @@
-"""Execute the shipped Continuity Protocol hooks, triggers, buttons and effects.
+"""Execute the shipped Hobart Accord hooks, triggers, buttons and effects.
 
 The adapter supplies native scopes, calendar, bloc, journal and annex primitives.
-No Protocol effect or trigger is replaced by a fixture. Compact bookkeeping outside
+No Accord effect or trigger is replaced by a fixture. Compact bookkeeping outside
 the accession/founding boundary is tested separately by check_compact_v2_model.
 """
 from copy import deepcopy
@@ -105,7 +105,7 @@ class Protocol(World):
 
     def number(self, value, c):
         if isinstance(value, list):
-            # The only value iterators used by the Protocol sum per-scope terms.
+            # The only value iterators used by the Accord sum per-scope terms.
             if not any(n.key in ("every_country", "every_scope_state") for n in value):
                 return super().number(value, c)
             expanded = []

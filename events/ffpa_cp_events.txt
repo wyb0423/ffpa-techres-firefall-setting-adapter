@@ -1,6 +1,6 @@
 namespace = ffpa_cp
 
-# The summit has counted the ballots. Never change the tally or pre-empt the dissent window here.
+# The Special Assembly has counted the ballots. Never change the tally or pre-empt the dissent window here.
 ffpa_cp.100 = {
     type = country_event
     placement = root
@@ -133,7 +133,7 @@ ffpa_cp.100 = {
     }
 }
 
-# Fracture decisions respect the twelve-month stance lock, including a successful lobby.
+# Decisions during Revision Talks respect the twelve-month stance lock, including a successful lobby.
 ffpa_cp.101 = {
     type = country_event
     placement = root
@@ -569,7 +569,7 @@ ffpa_cp.107 = {
     }
 }
 
-# AI departures are adjudicated synchronously by C5. Integration alumni can still reply here.
+# AI departures are adjudicated synchronously by C5. Former members under Diplomatic Parity can still reply here.
 ffpa_cp.108 = {
     type = country_event
     placement = root

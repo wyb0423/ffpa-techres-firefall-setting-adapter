@@ -149,8 +149,8 @@ ffpa_cp_change_meters = {
     set_global_variable = { name = ffpa_cp_awakening value = { value = global_var:ffpa_cp_awakening min = 0 max = 100 } }
 }
 
-# Only replace a tier on an actual transition. A breach interrupts the
-# sanctuary independently of the restraints and the colony rules.
+# Only replace a tier on an actual transition. A breach suspends civil aid
+# independently of expansion limits and colony rules.
 ffpa_cp_remove_sanctuary = {
     remove_modifier = ffpa_cp_dormant_sanctuary_high
     remove_modifier = ffpa_cp_dormant_sanctuary_mid

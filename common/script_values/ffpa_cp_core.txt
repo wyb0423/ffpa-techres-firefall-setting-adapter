@@ -17,7 +17,7 @@ ffpa_cp_external_state_count = {
     }
 }
 
-# Projection has diminishing returns. A small node can offset either service
+# Projection has diminishing returns. A small member state can offset either service
 # with contributions, without inheriting GDP or technologies from its subjects.
 ffpa_cp_standing_score = {
     value = prestige

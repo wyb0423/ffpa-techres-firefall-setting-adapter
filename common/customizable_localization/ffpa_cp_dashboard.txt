@@ -1,5 +1,5 @@
 # Global labels are resolved on the viewer. Row labels are resolved on
-# Scope.GetCountry, including when the viewer is not a protocol member.
+# Scope.GetCountry, including when the viewer does not belong to the Hobart Accord.
 ffpa_cp_phase_text = {
     type = country
     random_valid = no

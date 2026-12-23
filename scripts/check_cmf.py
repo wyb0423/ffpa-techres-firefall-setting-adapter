@@ -149,7 +149,7 @@ def check(cmf):
                 check_conditions(n.value, triggers, chain=(obj.key,))
     print(f"PASS CMF {metadata['version']}: Compact 3 read-only tabs, 1 national journal, "
           f"{len(buttons)} national buttons, 1 temporary ballot with {len(votes)} votes, "
-          "2 situations, Protocol 2 tabs + 9 national buttons, 6 super events, guarded journal conditions")
+          "2 situations, Hobart Accord 2 tabs + 9 national buttons, 6 super events, guarded journal conditions")
 
 
 if __name__ == "__main__":

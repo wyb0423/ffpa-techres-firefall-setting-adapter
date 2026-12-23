@@ -1,4 +1,4 @@
-# The third bar belongs only to the directorate on the second tab.
+# The third bar belongs only to the Hobart Economic Community on the second tab.
 # Keep the order in sync with the two slices of GetScriptedProgressBars.
 ffpa_cp_cmf_organization = {
     group = je_group_ffpa_cp_cmf

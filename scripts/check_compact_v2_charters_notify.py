@@ -85,8 +85,8 @@ def notification_contract():
     for name, effect in definitions("scripted_effects").items():
         if name.startswith(V) and "$" not in str(effect.value):
             collect(effect.value)
-    # The Compact founding callback now refreshes the Protocol's national log.
-    # Keep the complete Compact set and verify both reachable Protocol toasts.
+    # The Compact founding callback now refreshes the Hobart Accord's national log.
+    # Keep the complete Compact set and verify both reachable Accord toasts.
     protocol = {k: v for k, v in definitions("messages").items() if k.startswith("ffpa_cp_")}
     assert set(protocol) == {"ffpa_cp_fracture", "ffpa_cp_promoted"}
     expected = messages.keys() | protocol.keys()
@@ -146,7 +146,7 @@ def notification_contract():
                     key = V + "diag_" + suffix
                     assert V + "charter_" + suffix + "_modifier" in en[key], key
     assert len({event.key for event in events}) == len(events)
-    print(f"PASS {len(messages)} Compact + {len(protocol)} Protocol toasts, {len(events)-1} events, "
+    print(f"PASS {len(messages)} Compact + {len(protocol)} Hobart Accord toasts, {len(events)-1} events, "
           f"{len(en)} bilingual keys, {len(custom)} selectors")
 
 

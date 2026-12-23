@@ -1,5 +1,5 @@
-# The protocol has no permanent headquarters or chair. Show its own seal,
-# the current phase and the summit decision in the CMF journal icon slot.
+# The Hobart Accord has no permanent headquarters or chair. Show its emblem,
+# the current phase and the Special Assembly resolution in the CMF journal icon slot.
 flowcontainer = {
     name = "ffpa_cp_cmf_organization_widget"
     direction = vertical
