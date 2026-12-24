@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 '''FFSC scene, icon and headquarters art pipeline (Python 3.9+).
 
-Crops the 2560x1440 source PNGs in ffpa-art-src to the exact aspect ratio of
-the target event window, resamples with an area filter and writes DXT5 DDS
+Crops the 2560x1440 source PNGs in ffpa-art-src to the intended visible frame
+(frame_ratio for ordinary events), resamples with an area filter and writes DXT5 DDS
 files with a full mip chain. Crop boxes and window sizes live in
 scripts/ffpa_art_crops.json. Event crops must contain the art-spec subject safe
 box and keep the measured subject centre (subject_center_x, the column
@@ -352,6 +352,8 @@ def geometry(cfg, entry):
         return ['%s: unknown window %s' % (name, entry['window'])], []
     dw, dh = win['size']
     errors = []
+    if entry['window'] != 'event_window' and 'frame_ratio' in entry:
+        errors.append(f'{name}: only ordinary events use frame_ratio')
     if entry['window'] == 'journal_banner':
         stem = Path(entry['source']).stem
         name_part = stem.removeprefix('ffsc_banner_')
@@ -362,10 +364,20 @@ def geometry(cfg, entry):
         return errors, ['journal banner 2216x400 -> 1108x200']
     sw, sh = cfg['source_size']
     x0, y0, cw, ch = entry['crop']
+    if cw <= 0 or ch <= 0:
+        return [f'{name}: crop dimensions must be positive'], []
     sx0, sy0, sx1, sy1 = entry.get('strip_safe_box', cfg['subject_safe_box'])
     if not Path(name).stem.endswith(win['suffix']):
         errors.append('%s: name must end with %s for %s' % (name, win['suffix'], entry['window']))
-    if cw * dh != ch * dw:
+    if entry['window'] == 'event_window':
+        # The GUI stretches the entire DDS to the variable-height event window.
+        # Match the source crop to that frame, while retaining 1700x1200 on disk.
+        ratio = entry.get('frame_ratio')
+        if not isinstance(ratio, (int, float)) or not 1.5 <= ratio <= 1.8:
+            errors.append(f'{name}: expected an ordinary event frame_ratio in [1.5, 1.8]')
+        elif ch != round(cw / ratio) or cw < dw or ch < dh:
+            errors.append(f'{name}: crop {cw}x{ch} must fit {ratio}:1 without upscaling')
+    elif cw * dh != ch * dw:
         errors.append('%s: crop %dx%d is not %d:%d' % (name, cw, ch, dw, dh))
     if x0 < 0 or y0 < 0 or x0 + cw > sw or y0 + ch > sh:
         errors.append('%s: crop exceeds %dx%d source' % (name, sw, sh))
@@ -391,8 +403,8 @@ def geometry(cfg, entry):
         if abs(offset) > tol:
             errors.append('%s: subject centre at %.1f%% of width (frame centre 50%%, tolerance %.0f%%)'
                           % (name, (offset + 0.5) * 100, tol * 100))
-    lines = ['crop x %d-%d y %d-%d (%dx%d) -> %dx%d, scale %.4f'
-             % (x0, x0 + cw, y0, y0 + ch, cw, ch, dw, dh, dw / cw),
+    lines = ['crop x %d-%d y %d-%d (%dx%d) -> %dx%d, scale x %.4f y %.4f'
+             % (x0, x0 + cw, y0, y0 + ch, cw, ch, dw, dh, dw / cw, dh / ch),
              'subject box x %.1f%%-%.1f%%, y %.1f%%-%.1f%% of frame'
              % ((sx0 - x0) / cw * 100, right * 100, (sy0 - y0) / ch * 100, (sy1 - y0) / ch * 100)]
     if 'panel_start' in win:
@@ -426,6 +438,11 @@ def write_preview(cfg, entry, dds_path, out_dir):
     dw, dh = cfg['windows'][entry['window']]['size']
     rows = decode_level0(Path(dds_path).read_bytes(), dw, dh)
     x0, y0, cw, ch = entry['crop']
+    if entry['window'] == 'event_window':
+        # Show the texture stretched to its intended frame before adding guides.
+        height = round(dw * ch / cw)
+        rows = crop_resize(rows, (0, 0, dw, dh), dw, height)
+        dh = height
     window = cfg['windows'][entry['window']]
     default_box = window.get('subject_safe_box', cfg['subject_safe_box'])
     sx0, sy0, sx1, sy1 = entry.get('strip_safe_box', default_box)
@@ -433,6 +450,8 @@ def write_preview(cfg, entry, dds_path, out_dir):
     my = lambda y: int(round((y - y0) * dh / ch))
     yellow, magenta = bytes((255, 220, 0)), bytes((255, 0, 255))
     guides = [(mx(sx0), yellow), (mx(sx1), yellow)]
+    if entry['window'] == 'event_window':
+        guides.append((dw // 2, magenta))
     if 'panel_start' in window:
         guides.append((window['panel_start'], magenta))
     if entry['window'] == 'situation_banner':
