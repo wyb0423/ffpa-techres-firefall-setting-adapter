@@ -1,3 +1,13 @@
+# These conflicts each have a single offending law in the group.
+# Test the bill's group to support optional economic and health laws.
+ffpa_sc_v2_replacing_conflict = {
+    has_law_or_variant = law_type:$CONFLICT$
+    currently_enacting_law.type ?= {
+        is_same_law_group_as = law_type:$CONFLICT$
+        NOT = { this = law_type:$CONFLICT$ }
+    }
+}
+
 ffpa_sc_v2_market_left_aligned = {
     OR = {
         has_law_or_variant = law_type:law_free_trade
@@ -25,18 +35,7 @@ ffpa_sc_v2_market_left_reforming = {
                 currently_enacting_law.type = law_type:law_free_trade
             }
         }
-        AND = {
-            has_law_or_variant = law_type:law_command_economy
-            OR = {
-                currently_enacting_law.type = law_type:law_traditionalism
-                currently_enacting_law.type = law_type:law_interventionism
-                currently_enacting_law.type = law_type:law_agrarianism
-                currently_enacting_law.type = law_type:law_industry_banned
-                currently_enacting_law.type = law_type:law_extraction_economy
-                currently_enacting_law.type = law_type:law_laissez_faire
-                currently_enacting_law.type = law_type:law_cooperative_ownership
-            }
-        }
+        ffpa_sc_v2_replacing_conflict = { CONFLICT = law_command_economy }
     }
 }
 
@@ -53,16 +52,7 @@ ffpa_sc_v2_market_right_opposed = { has_law_or_variant = law_type:law_laissez_fa
 ffpa_sc_v2_market_right_reforming = {
     enacting_any_law = yes
     NOT = { has_variable = ffpa_sc_law_ending }
-    has_law_or_variant = law_type:law_laissez_faire
-    OR = {
-        currently_enacting_law.type = law_type:law_traditionalism
-        currently_enacting_law.type = law_type:law_interventionism
-        currently_enacting_law.type = law_type:law_agrarianism
-        currently_enacting_law.type = law_type:law_industry_banned
-        currently_enacting_law.type = law_type:law_extraction_economy
-        currently_enacting_law.type = law_type:law_cooperative_ownership
-        currently_enacting_law.type = law_type:law_command_economy
-    }
+    ffpa_sc_v2_replacing_conflict = { CONFLICT = law_laissez_faire }
 }
 
 ffpa_sc_v2_welfare_left_aligned = {
@@ -96,14 +86,7 @@ ffpa_sc_v2_welfare_left_reforming = {
                 currently_enacting_law.type = law_type:law_compulsory_primary_school
             }
         }
-        AND = {
-            has_law_or_variant = law_type:law_no_health_system
-            OR = {
-                currently_enacting_law.type = law_type:law_charitable_health_system
-                currently_enacting_law.type = law_type:law_private_health_insurance
-                currently_enacting_law.type = law_type:law_public_health_insurance
-            }
-        }
+        ffpa_sc_v2_replacing_conflict = { CONFLICT = law_no_health_system }
     }
 }
 

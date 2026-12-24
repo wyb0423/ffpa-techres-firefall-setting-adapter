@@ -9,6 +9,19 @@ from compact_script import bind, child, definitions
 COMPARE = {"=": operator.eq, "?=": operator.eq, "!=": operator.ne, ">=": operator.ge,
            "<=": operator.le, ">": operator.gt, "<": operator.lt}
 
+# Engine fixtures for the two single-law charter conflicts. Other groups
+# (notably trade policy) must never count as replacements for these laws.
+LAW_GROUPS = {
+    "law_type:law_" + law: group
+    for group, names in {
+        "economic_system": ("traditionalism interventionism agrarianism industry_banned extraction_economy "
+                            "laissez_faire cooperative_ownership command_economy ffpa_emergency_rationing"),
+        "health_system": ("no_health_system charitable_health_system private_health_insurance "
+                          "public_health_insurance ffpa_primary_care_clinics"),
+    }.items()
+    for law in names.split()
+}
+
 
 @lru_cache(None)
 def body(folder, name, args=()):
@@ -115,6 +128,10 @@ class World:
             return v in self.facts[c].get("journals" if k == "has_journal_entry" else "inactive", ())
         if k == "has_building": return v in self.buildings[c]
         if k == "has_law_or_variant": return v in self.facts[c]["laws"]
+        if k == "currently_enacting_law.type" and isinstance(v, list):
+            proposal = self.facts[c].get(k)
+            return bool(proposal) and self.test(v, proposal)
+        if k == "is_same_law_group_as": return LAW_GROUPS.get(c) == LAW_GROUPS[v]
         if k == "is_target_in_variable_list":
             return self.number(child(n, "target").value, c) in self.lists[c, child(n, "name").value]
         if k in ("any_in_list", "any_country", "any_state"):

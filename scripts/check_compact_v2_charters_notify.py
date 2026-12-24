@@ -4,7 +4,7 @@ import re
 
 from compact_script import ROOT, bind, child, definitions, parse, walk
 from compact_v2_loc_manifest import LANGUAGES, locale
-from compact_v2_simulation import World, body
+from compact_v2_simulation import LAW_GROUPS, World, body
 
 V = "ffpa_sc_v2_"
 AXES = ("market", "welfare", "migration", "security")
@@ -262,6 +262,80 @@ def charters():
         assert not w.test(rule, "home")
 
 
+def postwar_charters():
+    # Simulate engine law groups. The Compact can also run without Core Balance.
+    prefix = "law_type:law_"
+    ration = prefix + "ffpa_emergency_rationing"
+    clinic = prefix + "ffpa_primary_care_clinics"
+    banned = prefix + "slavery_banned"
+    other = [prefix + "ffpa_" + name for name in
+             ("provisional_council", "in_kind_requisition", "provisional_tenure", "local_defense_corps")]
+    hooks = parse((ROOT / "common/on_actions/ffpa_survivor_compact.txt").read_text())
+    ending = child(next(n for n in hooks if n.key == V + "law_ending"), "effect").value
+    for axis, direction, conflict, proposal, enacted in (
+        ("market", -1, "command_economy", ration, 0),
+        ("market", 1, "laissez_faire", ration, 0),
+        ("welfare", -1, "no_health_system", clinic, 1),
+    ):
+        w = Session()
+        f, state = w.facts["home"], w.vars["home"]
+        key = f"ffpa_sc_charter_{axis}"
+        w.g[key] = direction
+        f.update(laws={banned, prefix + conflict}, enacting_any_law=True, currently_enacting_law="bill")
+        trigger = V + axis + ("_left" if direction < 0 else "_right") + "_reforming"
+        group = "economic_system" if axis == "market" else "health_system"
+        for bill in [*LAW_GROUPS, *other, prefix + "free_trade"]:
+            f["currently_enacting_law.type"] = bill
+            expected = LAW_GROUPS.get(bill) == group and bill != prefix + conflict
+            assert w.test(body("scripted_triggers", trigger), "home") == expected, (trigger, bill)
+
+        f["currently_enacting_law.type"] = proposal
+        f["enacting_any_law"] = False
+        w.refresh()
+        status = key + "_status"
+        assert state[status] == -1
+        for score in (34, 35, 70):
+            w.g["ffpa_sc_credibility"] = score
+            f["enacting_any_law"] = True
+            w.refresh()
+            assert state[status] == 2
+            assert w.test(body("scripted_triggers", V + "can_reform"), "home") == (score >= 35)
+            assert not any(m.startswith(V + "charter_" + axis) for m in w.mods["home"])
+        w.do("reform")
+        assert state["ffpa_sc_compliance_drive_active"] == "bill"
+        # During on_law_enactment_ended the cancelled bill may still be visible.
+        w.execute(ending, "home")
+        assert state[status] == -1 and "ffpa_sc_compliance_drive_active" not in state
+        assert V + "reform_modifier" not in w.mods["home"]
+        assert any(m.endswith("_opposed_full_modifier") for m in w.mods["home"])
+        f.update(laws={banned, proposal}, enacting_any_law=False)
+        w.refresh()
+        assert state[status] == enacted
+        assert not any(m.endswith("_opposed_full_modifier") for m in w.mods["home"])
+
+    # Trade and labour are independent conditions even after changing the other law.
+    w = Session()
+    w.g.update(ffpa_sc_charter_market=-1, ffpa_sc_charter_welfare=-1,
+               ffpa_sc_charter_migration=-1, ffpa_sc_charter_security=1)
+    f, state = w.facts["home"], w.vars["home"]
+    baseline = {banned, *other, prefix + "isolationism", prefix + "child_labor_allowed", prefix + "closed_borders"}
+    f.update(laws=baseline | {prefix + "command_economy", prefix + "no_health_system"},
+             enacting_any_law=True, currently_enacting_law="bill")
+    for bill, expected in ((ration, [2, -1, -1, 0]), (clinic, [-1, 2, -1, 0])):
+        f["currently_enacting_law.type"] = bill
+        w.refresh()
+        assert [state[f"ffpa_sc_charter_{a}_status"] for a in AXES] == expected
+    f["laws"] = baseline | {ration, clinic}
+    for bill in (ration, clinic, *other):
+        f["currently_enacting_law.type"] = bill
+        w.refresh()
+        assert [state[f"ffpa_sc_charter_{a}_status"] for a in AXES] == [-1, -1, -1, 0]
+        assert not w.test(body("scripted_triggers", V + "can_reform"), "home")
+    f.update(laws={banned, ration, clinic, *other, prefix + "free_trade"}, enacting_any_law=False)
+    w.refresh()
+    assert [state[f"ffpa_sc_charter_{a}_status"] for a in AXES] == [1, 1, 0, 0]
+
+
 def diagnostic_matrix():
     scenarios = (
         ("market", -1, "free_trade", "isolationism laissez_faire", "mercantilism"),
@@ -448,6 +522,6 @@ def finance():
 
 if __name__ == "__main__":
     notification_contract()
-    for scenario in (transitions, charters, diagnostic_matrix, ballots, emergency, finance):
+    for scenario in (transitions, charters, postwar_charters, diagnostic_matrix, ballots, emergency, finance):
         scenario()
         print("PASS", scenario.__name__)
