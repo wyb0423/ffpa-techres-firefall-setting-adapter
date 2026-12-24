@@ -3,7 +3,7 @@
  # === Journal Entries, Progress Bars & Choice Events ===
  je_group_ffpa_sc_cmf:0 "Reconstruction Cooperation"
  ffpa_sc_cmf_organization:0 "Survivors Compact · Assembly"
- ffpa_sc_cmf_organization_reason:0 "After the nuclear war, a ship could clear quarantine in one port only to find that the next port refused to recognise its papers. Talks on health certificates and disease reporting gradually widened to include trade, labour, migration and security under the #O Survivors Compact#!.\n\nEvery three and a half years the Assembly considers a charter amendment. Headquarters and chair elections run separately. The Council may also call an emergency vote on sanctions. The Compact’s credibility determines how far members honour its resolutions.\n\n#lore This public register lists Council seats, diplomatic weights, ballots, the four charters and headquarters. Members can endorse motions, request services or pursue legislation in the national Survivors Compact journal. Votes are cast in the Assembly Ballot journal.#!"
+ ffpa_sc_cmf_organization_reason:0 "After the war, a merchant ship’s registry often had to be verified by telegram at every port of call. Governments began by discussing mutual recognition of ship registrations and travel papers. In time, they added trade, labour, migration and security to the agenda of the #O Survivors Compact#!.\n\nEvery three and a half years the Assembly considers a charter amendment. Headquarters and chair elections run separately. The Council may also call an emergency vote on sanctions. The Compact’s credibility determines how far members honour its resolutions.\n\n#lore This public register lists Council seats, diplomatic weights, ballots, the four charters and headquarters. Members can endorse motions, request services or pursue legislation in the national Survivors Compact journal. Votes are cast in the Assembly Ballot journal.#!"
  ffpa_sc_cmf_organization_status:0 "Credibility #V [GetGlobalVariable('ffpa_sc_credibility').GetValue|0]#! · [GetPlayer.GetCustom('ffpa_sc_v2_global_status_text')]"
  ffpa_sc_national:0 "Survivors Compact"
  ffpa_sc_national_reason:0 "Endorse one charter amendment, then switch or withdraw before voting opens. If a bill would resolve a charter conflict, invoke our obligations to win legislative support.\n\nThe four agencies report below. Cast votes in the #V Assembly Ballot#! journal, pinned while voting is open."
@@ -169,7 +169,7 @@
  pm_ffpa_health_recovery:0 "Post-War Recovery & Epidemiology Bureau"
  pm_ffpa_health_recovery_desc:0 "#lore Disease prevention and maternity care raise birth rates and lower mortality. Devastated areas recover faster.#!"
  pm_ffpa_health_resettlement:0 "Cross-Border Resettlement Authority"
- pm_ffpa_health_resettlement_desc:0 "#lore Shared quarantine and resettlement procedures increase migration attraction, acceptance of cultures with shared heritage and population qualifications.#!"
+ pm_ffpa_health_resettlement_desc:0 "#lore Arrange housing and medical care for new arrivals. This increases migration attraction, acceptance of cultures with shared heritage and population qualifications. The health system requires more bureaucracy.#!"
  pm_ffpa_health_public_assim:0 "Public Hygiene & Civic Integration Center"
  pm_ffpa_health_public_assim_desc:0 "#lore Local clinics and civic education reduce mortality, speed assimilation and improve acceptance of primary cultures.#!"
  pm_ffpa_maritime_freeport:0 "Free-Port & Customs Clearing Office"

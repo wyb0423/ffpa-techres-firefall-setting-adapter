@@ -3,7 +3,7 @@
  # === Journal Entries, Progress Bars & Choice Events ===
  je_group_ffpa_sc_cmf:0 "重建合作"
  ffpa_sc_cmf_organization:0 "幸存者协定 · 议会"
- ffpa_sc_cmf_organization_reason:0 "核战后，商船在出发港领到的检疫证明，到了下一座港口未必管用。各国从互认单据、通报疫情谈起，逐渐把贸易、劳工、迁徙和安全事务也列入了 #O 幸存者协定#! 的议程。\n\n大会每三年半审议一次宪章修正案。总部选址和主席国选举各有日程。理事会还可提请大会紧急表决制裁事宜。各国在多大程度上遵守决议，取决于协定的公信力。\n\n#lore 本页仅供查阅理事会席位、外交权重、表决进度、四项宪章及四座总部的资料。会员国可在本国的“幸存者协定”日志中联署议案、申请服务或推动立法，在“大会表决”日志中投票。#!"
+ ffpa_sc_cmf_organization_reason:0 "战后，一艘商船换个港口靠泊，港务局往往就得发电报核实一次船籍。各国从互认船籍和通行证件谈起，逐渐把贸易、劳工、迁徙和安全事务也列入了 #O 幸存者协定#! 的议程。\n\n大会每三年半审议一次宪章修正案。总部选址和主席国选举各有日程。理事会还可提请大会紧急表决制裁事宜。各国在多大程度上遵守决议，取决于协定的公信力。\n\n#lore 本页仅供查阅理事会席位、外交权重、表决进度、四项宪章及四座总部的资料。会员国可在本国的“幸存者协定”日志中联署议案、申请服务或推动立法，在“大会表决”日志中投票。#!"
  ffpa_sc_cmf_organization_status:0 "公信力 #V [GetGlobalVariable('ffpa_sc_credibility').GetValue|0]#! · [GetPlayer.GetCustom('ffpa_sc_v2_global_status_text')]"
  ffpa_sc_national:0 "幸存者协定"
  ffpa_sc_national_reason:0 "代表团可以联署一项宪章修正案，在开议前改签或撤回。如果在审法案能解除与宪章的冲突，还可援引履约义务争取立法支持。\n\n下方列出四大机构的服务情况。各项表决在临时固定的 #V 大会表决#! 日志中办理。"
@@ -169,7 +169,7 @@
  pm_ffpa_health_recovery:0 "战后复苏与防疫局"
  pm_ffpa_health_recovery_desc:0 "#lore 扩建防疫和妇幼保健服务，提高出生率，降低死亡率，并加快荒废地区的恢复。#!"
  pm_ffpa_health_resettlement:0 "跨境安置统筹署"
- pm_ffpa_health_resettlement_desc:0 "#lore 统一检疫和安置手续，提高移民吸引力、同源文化接纳度和人口资质。#!"
+ pm_ffpa_health_resettlement_desc:0 "#lore 为移民安排住处和医疗服务，提高移民吸引力、同源文化接纳度和人口资质，同时增加医疗机构的行政开支。#!"
  pm_ffpa_health_public_assim:0 "公共卫生与公民融合中心"
  pm_ffpa_health_public_assim_desc:0 "#lore 社区诊所和公民教育有助于降低死亡率，加快同化，提高对主流文化的接纳度。#!"
  pm_ffpa_maritime_freeport:0 "自由港与关税协定处"
