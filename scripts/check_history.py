@@ -66,7 +66,7 @@ def check_formation(layers, firefall):
     original, patched = read(base[rel]), read(ROOT / rel)
     # Remove only the historical branches of these shared callbacks.
     parsed = {e.key: e for e in parse(original)}
-    removals = []
+    edits = []
     for callback, scope, marker in [('on_become_independent', 'if', 'filipino_mestizo_now_primary_culture'),
                                     ('on_character_death', 'if', 'SER_mihailo_obrenovic'),
                                     ('on_law_activated', 'owner', 'japan_religion.10')]:
@@ -76,9 +76,17 @@ def check_formation(layers, firefall):
         if callback == 'on_law_activated':
             (law_branch,) = match[0].value
             assert [n.key for n in law_branch.value] == ['limit', 'trigger_event']
-        removals.append((match[0].start, match[0].end))
-    for start, end in sorted(removals, reverse=True):
-        original = original[:start] + original[end:]
+        edits.append((match[0].start, match[0].end, ''))
+    # Direct grants bypass the law picker. Only change this release callback,
+    # at the original command position and in the original scope.
+    release = child(parsed['on_country_released_as_company_subject'], 'effect')
+    old = 'law_type:law_colonial_exploitation'
+    grant, = [n for n in release.value if n.key == 'activate_law' and n.value == old]
+    start = grant.end - len(old)
+    assert original[start:grant.end] == old
+    edits.append((start, grant.end, 'law_type:law_colonial_resettlement'))
+    for start, end, replacement in sorted(edits, reverse=True):
+        original = original[:start] + replacement + original[end:]
     # All other vanilla callbacks must survive this shared-file override.
     expected = [t for t in tokens(original) if t not in OLD_FORMATION]
     actual = [t for t in tokens(patched) if t != 'ffpa_reconstruction.1']
