@@ -17,41 +17,12 @@ namespace = ffpa_sc
 
 # --- Retired 1.x events (silent) ---------------------------------------------
 
-ffpa_sc.1 = {
-	type = country_event
-	hidden = yes
-	trigger = { always = no }
-}
-
-ffpa_sc.2 = {
-	type = country_event
-	hidden = yes
-	trigger = { always = no }
-}
-
-ffpa_sc.3 = {
-	type = country_event
-	hidden = yes
-	trigger = { always = no }
-}
-
-ffpa_sc.4 = {
-	type = country_event
-	hidden = yes
-	trigger = { always = no }
-}
-
-ffpa_sc.5 = {
-	type = country_event
-	hidden = yes
-	trigger = { always = no }
-}
-
-ffpa_sc.6 = {
-	type = country_event
-	hidden = yes
-	trigger = { always = no }
-}
+ffpa_sc.1 = { type = country_event hidden = yes trigger = { always = no } }
+ffpa_sc.2 = { type = country_event hidden = yes trigger = { always = no } }
+ffpa_sc.3 = { type = country_event hidden = yes trigger = { always = no } }
+ffpa_sc.4 = { type = country_event hidden = yes trigger = { always = no } }
+ffpa_sc.5 = { type = country_event hidden = yes trigger = { always = no } }
+ffpa_sc.6 = { type = country_event hidden = yes trigger = { always = no } }
 
 # --- E01 Founding declaration or invitation (SUPEREVENT) --------------------
 

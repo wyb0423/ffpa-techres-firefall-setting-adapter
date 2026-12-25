@@ -278,22 +278,23 @@ types ffpa_sc_v2_situation_types {
   ffpa_sc_v2_sit_text = { block "side_outcome" { text = "" } }
   ffpa_sc_v2_sit_text = { text = "ffpa_sc_v2_crisis_you_are_here" block "side_player" { visible = no } }
  }
- type ffpa_sc_v2_hegemony_supporter = flowcontainer {
-   datacontext = "[Scope.GetCountry]"
-   spacing = 8
-   ignoreinvisible = yes
-   widget = { size = { 60 30 } small_flag = {} }
-   textbox = { text = "[Country.GetName]" min_width = 196 max_width = 196 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+ type ffpa_sc_v2_sit_supporter = flowcontainer {
+  datacontext = "[Scope.GetCountry]"
+  spacing = 8
+  ignoreinvisible = yes
+  widget = { size = { 60 30 } small_flag = {} }
+  textbox = { text = "[Country.GetName]" min_width = 196 max_width = 196 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+  block "supporter_power" {}
+ }
+ type ffpa_sc_v2_hegemony_supporter = ffpa_sc_v2_sit_supporter {
+  blockoverride "supporter_power" {
    ffpa_sc_v2_label = { text = "[Country.MakeScope.Var('ffpa_sc_crisis_hegemony_power').GetValue|0]" parentanchor = vcenter }
   }
-
- type ffpa_sc_v2_migration_supporter = flowcontainer {
-   datacontext = "[Scope.GetCountry]"
-   spacing = 8
-   ignoreinvisible = yes
-   widget = { size = { 60 30 } small_flag = {} }
-   textbox = { text = "[Country.GetName]" min_width = 196 max_width = 196 multiline = yes autoresize = yes parentanchor = vcenter align = left|nobaseline }
+ }
+ type ffpa_sc_v2_migration_supporter = ffpa_sc_v2_sit_supporter {
+  blockoverride "supporter_power" {
    ffpa_sc_v2_label = { text = "[Country.MakeScope.Var('ffpa_sc_crisis_migration_power').GetValue|0]" parentanchor = vcenter }
   }
+ }
 
 }

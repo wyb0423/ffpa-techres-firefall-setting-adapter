@@ -1,32 +1,30 @@
 # On award and old-save inspection, initialize only a host with no loan
 # history. Existing lenders recover missing counts from the contract ledger.
+ffpa_sc_v2_init_loan_count = {
+    if = {
+        limit = { NOT = { has_variable = ffpa_sc_loan_count_$TIER$ } }
+        set_variable = { name = ffpa_sc_loan_count_$TIER$ value = 0 }
+    }
+}
+
+ffpa_sc_v2_issue_loan_tier = {
+    add_treasury = $CASH$
+    add_modifier = { name = ffpa_sc_v2_loan_repay_$TIER$_modifier }
+    var:ffpa_sc_loan_bank = {
+        change_variable = { name = ffpa_sc_loan_count_$TIER$ add = 1 }
+        ffpa_sc_v2_pay_dividend = { TIER = $TIER$ }
+    }
+}
+
 ffpa_sc_v2_prepare_bank = {
     if = {
         limit = { NOT = { has_variable = ffpa_sc_lender } }
-        if = {
-            limit = { NOT = { has_variable = ffpa_sc_loan_count_1 } }
-            set_variable = { name = ffpa_sc_loan_count_1 value = 0 }
-        }
-        if = {
-            limit = { NOT = { has_variable = ffpa_sc_loan_count_2 } }
-            set_variable = { name = ffpa_sc_loan_count_2 value = 0 }
-        }
-        if = {
-            limit = { NOT = { has_variable = ffpa_sc_loan_count_3 } }
-            set_variable = { name = ffpa_sc_loan_count_3 value = 0 }
-        }
-        if = {
-            limit = { NOT = { has_variable = ffpa_sc_loan_count_4 } }
-            set_variable = { name = ffpa_sc_loan_count_4 value = 0 }
-        }
-        if = {
-            limit = { NOT = { has_variable = ffpa_sc_loan_count_5 } }
-            set_variable = { name = ffpa_sc_loan_count_5 value = 0 }
-        }
-        if = {
-            limit = { NOT = { has_variable = ffpa_sc_loan_count_6 } }
-            set_variable = { name = ffpa_sc_loan_count_6 value = 0 }
-        }
+        ffpa_sc_v2_init_loan_count = { TIER = 1 }
+        ffpa_sc_v2_init_loan_count = { TIER = 2 }
+        ffpa_sc_v2_init_loan_count = { TIER = 3 }
+        ffpa_sc_v2_init_loan_count = { TIER = 4 }
+        ffpa_sc_v2_init_loan_count = { TIER = 5 }
+        ffpa_sc_v2_init_loan_count = { TIER = 6 }
     }
 }
 
@@ -48,60 +46,12 @@ ffpa_sc_v2_borrow = {
         set_variable = { name = ffpa_sc_loan_tier value = ffpa_sc_v2_gdp_tier }
         set_variable = { name = ffpa_sc_loan_months value = 60 }
         set_variable = { name = ffpa_sc_bank_action_cooldown value = 60 }
-        if = {
-            limit = { var:ffpa_sc_loan_tier = 1 }
-            add_treasury = 13000
-            add_modifier = { name = ffpa_sc_v2_loan_repay_1_modifier }
-            var:ffpa_sc_loan_bank = {
-                change_variable = { name = ffpa_sc_loan_count_1 add = 1 }
-                ffpa_sc_v2_pay_dividend = { TIER = 1 }
-            }
-        }
-        else_if = {
-            limit = { var:ffpa_sc_loan_tier = 2 }
-            add_treasury = 65000
-            add_modifier = { name = ffpa_sc_v2_loan_repay_2_modifier }
-            var:ffpa_sc_loan_bank = {
-                change_variable = { name = ffpa_sc_loan_count_2 add = 1 }
-                ffpa_sc_v2_pay_dividend = { TIER = 2 }
-            }
-        }
-        else_if = {
-            limit = { var:ffpa_sc_loan_tier = 3 }
-            add_treasury = 260000
-            add_modifier = { name = ffpa_sc_v2_loan_repay_3_modifier }
-            var:ffpa_sc_loan_bank = {
-                change_variable = { name = ffpa_sc_loan_count_3 add = 1 }
-                ffpa_sc_v2_pay_dividend = { TIER = 3 }
-            }
-        }
-        else_if = {
-            limit = { var:ffpa_sc_loan_tier = 4 }
-            add_treasury = 780000
-            add_modifier = { name = ffpa_sc_v2_loan_repay_4_modifier }
-            var:ffpa_sc_loan_bank = {
-                change_variable = { name = ffpa_sc_loan_count_4 add = 1 }
-                ffpa_sc_v2_pay_dividend = { TIER = 4 }
-            }
-        }
-        else_if = {
-            limit = { var:ffpa_sc_loan_tier = 5 }
-            add_treasury = 2600000
-            add_modifier = { name = ffpa_sc_v2_loan_repay_5_modifier }
-            var:ffpa_sc_loan_bank = {
-                change_variable = { name = ffpa_sc_loan_count_5 add = 1 }
-                ffpa_sc_v2_pay_dividend = { TIER = 5 }
-            }
-        }
-        else_if = {
-            limit = { var:ffpa_sc_loan_tier = 6 }
-            add_treasury = 7800000
-            add_modifier = { name = ffpa_sc_v2_loan_repay_6_modifier }
-            var:ffpa_sc_loan_bank = {
-                change_variable = { name = ffpa_sc_loan_count_6 add = 1 }
-                ffpa_sc_v2_pay_dividend = { TIER = 6 }
-            }
-        }
+        if = { limit = { var:ffpa_sc_loan_tier = 1 } ffpa_sc_v2_issue_loan_tier = { TIER = 1 CASH = 13000 } }
+        else_if = { limit = { var:ffpa_sc_loan_tier = 2 } ffpa_sc_v2_issue_loan_tier = { TIER = 2 CASH = 65000 } }
+        else_if = { limit = { var:ffpa_sc_loan_tier = 3 } ffpa_sc_v2_issue_loan_tier = { TIER = 3 CASH = 260000 } }
+        else_if = { limit = { var:ffpa_sc_loan_tier = 4 } ffpa_sc_v2_issue_loan_tier = { TIER = 4 CASH = 780000 } }
+        else_if = { limit = { var:ffpa_sc_loan_tier = 5 } ffpa_sc_v2_issue_loan_tier = { TIER = 5 CASH = 2600000 } }
+        else_if = { limit = { var:ffpa_sc_loan_tier = 6 } ffpa_sc_v2_issue_loan_tier = { TIER = 6 CASH = 7800000 } }
         hidden_effect = {
             var:ffpa_sc_loan_bank = {
                 save_scope_as = ffpa_sc_signing_bank

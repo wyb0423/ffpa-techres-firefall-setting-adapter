@@ -57,89 +57,31 @@ ffpa_sc_v2_vacate = {
     set_global_variable = { name = ffpa_sc_hq_$K$_pm value = 0 }
 }
 
-ffpa_sc_v2_read_pm_recon_bank = {
-    set_global_variable = { name = ffpa_sc_hq_recon_bank_pm value = 0 }
-    global_var:ffpa_sc_hq_recon_bank_state ?= {
+ffpa_sc_v2_read_pm = {
+    set_global_variable = { name = ffpa_sc_hq_$K$_pm value = 0 }
+    global_var:ffpa_sc_hq_$K$_state ?= {
         every_scope_building = {
-            limit = { is_building_type = building_ffpa_hq_recon_bank }
+            limit = { is_building_type = building_ffpa_hq_$K$ }
             if = {
-                limit = { has_active_production_method = pm_ffpa_bank_sovereign_credit }
-                set_global_variable = { name = ffpa_sc_hq_recon_bank_pm value = 1 }
+                limit = { has_active_production_method = $PM_A$ }
+                set_global_variable = { name = ffpa_sc_hq_$K$_pm value = 1 }
             }
             else_if = {
-                limit = { has_active_production_method = pm_ffpa_bank_capital_hub }
-                set_global_variable = { name = ffpa_sc_hq_recon_bank_pm value = 2 }
+                limit = { has_active_production_method = $PM_B$ }
+                set_global_variable = { name = ffpa_sc_hq_$K$_pm value = 2 }
             }
             else_if = {
-                limit = { has_active_production_method = pm_ffpa_bank_clearing_reserve }
-                set_global_variable = { name = ffpa_sc_hq_recon_bank_pm value = 3 }
+                limit = { has_active_production_method = $PM_C$ }
+                set_global_variable = { name = ffpa_sc_hq_$K$_pm value = 3 }
             }
         }
     }
 }
 
-ffpa_sc_v2_read_pm_academy = {
-    set_global_variable = { name = ffpa_sc_hq_academy_pm value = 0 }
-    global_var:ffpa_sc_hq_academy_state ?= {
-        every_scope_building = {
-            limit = { is_building_type = building_ffpa_hq_academy }
-            if = {
-                limit = { has_active_production_method = pm_ffpa_academy_frontier }
-                set_global_variable = { name = ffpa_sc_hq_academy_pm value = 1 }
-            }
-            else_if = {
-                limit = { has_active_production_method = pm_ffpa_academy_applied }
-                set_global_variable = { name = ffpa_sc_hq_academy_pm value = 2 }
-            }
-            else_if = {
-                limit = { has_active_production_method = pm_ffpa_academy_open_net }
-                set_global_variable = { name = ffpa_sc_hq_academy_pm value = 3 }
-            }
-        }
-    }
-}
-
-ffpa_sc_v2_read_pm_health = {
-    set_global_variable = { name = ffpa_sc_hq_health_pm value = 0 }
-    global_var:ffpa_sc_hq_health_state ?= {
-        every_scope_building = {
-            limit = { is_building_type = building_ffpa_hq_health }
-            if = {
-                limit = { has_active_production_method = pm_ffpa_health_recovery }
-                set_global_variable = { name = ffpa_sc_hq_health_pm value = 1 }
-            }
-            else_if = {
-                limit = { has_active_production_method = pm_ffpa_health_resettlement }
-                set_global_variable = { name = ffpa_sc_hq_health_pm value = 2 }
-            }
-            else_if = {
-                limit = { has_active_production_method = pm_ffpa_health_public_assim }
-                set_global_variable = { name = ffpa_sc_hq_health_pm value = 3 }
-            }
-        }
-    }
-}
-
-ffpa_sc_v2_read_pm_maritime = {
-    set_global_variable = { name = ffpa_sc_hq_maritime_pm value = 0 }
-    global_var:ffpa_sc_hq_maritime_state ?= {
-        every_scope_building = {
-            limit = { is_building_type = building_ffpa_hq_maritime }
-            if = {
-                limit = { has_active_production_method = pm_ffpa_maritime_freeport }
-                set_global_variable = { name = ffpa_sc_hq_maritime_pm value = 1 }
-            }
-            else_if = {
-                limit = { has_active_production_method = pm_ffpa_maritime_escort }
-                set_global_variable = { name = ffpa_sc_hq_maritime_pm value = 2 }
-            }
-            else_if = {
-                limit = { has_active_production_method = pm_ffpa_maritime_arbitration }
-                set_global_variable = { name = ffpa_sc_hq_maritime_pm value = 3 }
-            }
-        }
-    }
-}
+ffpa_sc_v2_read_pm_recon_bank = { ffpa_sc_v2_read_pm = { K = recon_bank PM_A = pm_ffpa_bank_sovereign_credit PM_B = pm_ffpa_bank_capital_hub PM_C = pm_ffpa_bank_clearing_reserve } }
+ffpa_sc_v2_read_pm_academy = { ffpa_sc_v2_read_pm = { K = academy PM_A = pm_ffpa_academy_frontier PM_B = pm_ffpa_academy_applied PM_C = pm_ffpa_academy_open_net } }
+ffpa_sc_v2_read_pm_health = { ffpa_sc_v2_read_pm = { K = health PM_A = pm_ffpa_health_recovery PM_B = pm_ffpa_health_resettlement PM_C = pm_ffpa_health_public_assim } }
+ffpa_sc_v2_read_pm_maritime = { ffpa_sc_v2_read_pm = { K = maritime PM_A = pm_ffpa_maritime_freeport PM_B = pm_ffpa_maritime_escort PM_C = pm_ffpa_maritime_arbitration } }
 
 ffpa_sc_v2_inspect_hqs = {
     if = {

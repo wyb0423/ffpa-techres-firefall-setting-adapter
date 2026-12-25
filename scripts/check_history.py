@@ -335,7 +335,8 @@ def check_history(layers, flavor):
             assert upstream[rel] == flavor / rel and rel in local
         final_journals = sources(layers + [ROOT], 'common/journal_entries')
         for name in ('ffpa_byzantine_restoration_campaigns', 'ffpa_turkish_reconstruction_programs',
-                     'ffpa_north_american_economy', 'ffpa_north_american_governance'):
+                     'ffpa_usa_politics_v2', 'ffpa_usa_economy_tech_v2',
+                     'ffpa_usa_union_mandate_v2', 'ffpa_usa_regional_works'):
             rel = Path('common/journal_entries') / (name + '.txt')
             assert final_journals[rel] == flavor / rel
             for key in script(flavor / rel):
