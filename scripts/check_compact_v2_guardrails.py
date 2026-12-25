@@ -89,11 +89,84 @@ def check_integration(effects):
             assert any(token in n.key and float(n.value) > 0 for n in mod.value), mod.key
 
 
+def check_roll_cards(source):
+    # parse_gui normally drops the distinction between slots and overrides.
+    source = re.sub(r'\b(blockoverride|block)\s+"(roll_\w+)"\s*\{', r'\1_\2 = {', source)
+    gui = parse_gui(source)
+    types, = [n for n in gui if n.key == "ffpa_sc_v2_detail_types"]
+    ballot, = [n for n in gui if any(x.key == "name" and x.value == '"ffpa_sc_v2_ballot_widget"'
+                                     for x in n.value)]
+    slots = ["header", "empty", "toggle", "short", "full"]
+    template = child(types, "ffpa_sc_v2_roll_card")
+    assert [n.key for n in template.value if n.key.startswith("block")] == ["block_roll_" + s for s in slots]
+
+    def expect(node, key, value):
+        actual = [n.value for n in node.value if n.key == key]
+        assert actual == [f'"{value}"'], (track, group, node.key, key, actual, value)
+
+    for track, count in (("bid", 3), ("chair", 5)):
+        group = "roll"
+        name = f"ffpa_sc_v2_{track}_roll"
+        assert [n.value for n in ballot.value if n.key == name] == [[]], name
+        roll = child(types, name)
+        expect(roll, "visible", ("[GetScriptedGui('ffpa_sc_v2_bid_open').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                  if track == "bid" else "[GetGlobalVariable('ffpa_sc_chair_ballot_open').IsSet]"))
+        supporter = child(types, f"ffpa_sc_v2_{track}_supporter")
+        expect(supporter, "datacontext", "[Scope.GetCountry]")
+        weight, locked, forced = [n for n in supporter.value if n.key == "ffpa_sc_v2_label"]
+        expect(weight, "text", "[Country.MakeScope.Var('ffpa_sc_diplo_weight').GetValue|0]")
+        for label, status in ((locked, "pledge_locked"), (forced, "forced_neutral")):
+            expect(label, "visible", f"[Country.MakeScope.Var('ffpa_sc_{track}_{status}').IsSet]")
+        cards = [n for n in roll.value if n.key == "ffpa_sc_v2_roll_card"]
+        assert len(cards) == count + 1, track
+        for index, card in enumerate(cards, 1):
+            group = f"supporters_{index}" if index <= count else "undecided"
+            model = f"GetGlobalList('ffpa_sc_{track}_{group}')"
+            toggle = f"ffpa_sc_v2_expand_{track}_{group}"
+            expanded = f"GetVariableSystem.Exists('{toggle}')"
+            overrides = [n for n in card.value if n.key != "visible"]
+            assert sorted(n.key for n in overrides) == sorted("blockoverride_roll_" + s for s in slots), (track, group)
+
+            def widget(slot, kind):
+                block = child(card, "blockoverride_roll_" + slot)
+                assert [n.key for n in block.value] == [kind], (track, group, slot)
+                return block.value[0]
+
+            if group == "undecided":
+                assert not any(n.key == "visible" for n in card.value)
+                expect(widget("header", "ffpa_sc_v2_card_text"), "text", "ffpa_sc_v2_undecided")
+            else:
+                candidate = f"GetGlobalVariable('ffpa_sc_{track}_candidate_{index}')"
+                visible = (f"GetScriptedGui('ffpa_sc_v2_bid_candidate_{index}_present').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)"
+                           if track == "bid" else f"{candidate}.IsSet")
+                expect(card, "visible", f"[{visible}]")
+                header = widget("header", "flowcontainer")
+                expect(header, "datacontext", f"[{candidate}.GetCountry]")
+                expect(child(header, "textbox"), "text", "[Country.GetName]")
+                expect(child(header, "ffpa_sc_v2_label"), "text", f"[GetGlobalVariable('ffpa_sc_{track}_weight_{index}').GetValue|0]")
+            empty = widget("empty", "ffpa_sc_v2_card_text")
+            expect(empty, "visible", f"[IsDataModelEmpty({model})]")
+            expect(empty, "text", "ffpa_sc_v2_empty_support")
+            button = widget("toggle", "button")
+            expect(button, "visible", f"[GreaterThan_int32(GetDataModelSize({model}), '(int32)3')]")
+            expect(button, "onclick", f"[GetVariableSystem.Toggle('{toggle}')]")
+            more, less = [n for n in button.value if n.key == "textbox"]
+            for slot, label, text, visible, data in (
+                    ("short", more, "more", f"Not({expanded})", f"DataModelFirst({model}, '(int32)3')"),
+                    ("full", less, "less", expanded, model)):
+                expect(label, "visible", f"[{visible}]")
+                expect(label, "text", "ffpa_sc_v2_" + text)
+                rows = widget(slot, "flowcontainer")
+                expect(rows, "visible", f"[{visible}]")
+                expect(rows, "datamodel", f"[{data}]")
+                assert [n.key for n in child(rows, "item").value] == [f"ffpa_sc_v2_{track}_supporter"], (track, group, slot)
+
+
 def check_dashboard():
     details = (ROOT / "gui/ffpa_compact_cmf_details.gui").read_text()
     situations = (ROOT / "gui/ffpa_compact_cmf_situations.gui").read_text()
-    for source in (details, situations):
-        parse_gui(source)
+    parse_gui(situations)
+    check_roll_cards(details)
     assert len(re.findall(r"ffpa_sc_v2_overview_card\s*=\s*\{\s*\}", details)) == 3
     assert 'tooltip = "ffpa_sc_v2_weight_tt"' in details
     for service in ("bank", "academy", "health", "maritime"):
@@ -101,14 +174,6 @@ def check_dashboard():
         assert f"GetScriptedGui('ffpa_sc_v2_active_{service}')" in details
     for axis in ("market", "welfare", "migration", "security"):
         assert f"ffpa_sc_v2_diag_{axis}" in details
-    for track, slots in (("bid", 3), ("chair", 5)):
-        for group in ["undecided"] + [f"supporters_{i}" for i in range(1, slots + 1)]:
-            model = f"GetGlobalList('ffpa_sc_{track}_{group}')"
-            assert f"DataModelFirst({model}, '(int32)3')" in details
-            assert f'datamodel = "[{model}]"' in details
-            assert f"Toggle('ffpa_sc_v2_expand_{track}_{group}')" in details
-        for status in ("pledge_locked", "forced_neutral"):
-            assert f"Var('ffpa_sc_{track}_{status}').IsSet" in details
     for crisis in ("hegemony", "migration"):
         for side in ("left", "right"):
             assert f"GetGlobalList('ffpa_sc_crisis_{crisis}_{side}_supporters')" in situations

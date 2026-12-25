@@ -355,13 +355,18 @@ def ai_relations():
 def headquarters():
     w = World()
     w.countries = ["host"]
+    groups = definitions("production_method_groups")
     calls = [n for n in walk(body("scripted_effects", V2 + "schedule_bid")) if n.key == V2 + "try_bid"]
     assert [child(n, "HQ").value for n in calls[:4]] == ["1", "2", "3", "4"]
     for i, kind in enumerate(HQ, 1):
         w.facts["host"].update(is_ai=True, capital="old_state", ffpa_sc_member=True, ffpa_sc_v2_qualified=True,
                                gdp=10000, in_default=False, laws=set())
         w.facts["host"][V2 + f"qualification_{i}"] = True
-        stub(w, "read_pm_" + kind)
+        building = "building_ffpa_hq_" + kind
+        methods = child(groups["pmg_ffpa_hq_" + kind], "production_methods").value
+        assert len(methods) == 3, kind
+        pm = f"ffpa_sc_hq_{kind}_pm"
+        w.facts["old_state", building]["active_pm"] = methods[0].key
         assert test(w, "can_bid", "host", HQ=str(i))
         run(w, "nominate", HQ=str(i))
         assert w.g["ffpa_sc_bid_candidate_count"] == 1 and w.g["ffpa_sc_bid_candidate_1"] == "host"
@@ -369,14 +374,26 @@ def headquarters():
         assert w.g[f"ffpa_sc_hq_{kind}_term_months"] == 96
         counts = [w.vars["host"].get(f"ffpa_sc_loan_count_{t}") for t in range(1, 7)]
         assert counts == [0] * 6  # The same country later hosts each of the other HQs.
-        assert w.buildings["old_state"] == {"building_ffpa_hq_" + kind}
+        assert w.buildings["old_state"] == {building}
+        assert w.g[pm] == 1, kind
+        # Exercise the real inspection and parameterized reader in PM group order.
+        retain = V2 + "retain_" + kind
+        w.facts["host"][retain] = True
+        for index, method in enumerate(methods, 1):
+            w.facts["old_state", building]["active_pm"] = method.key
+            w.g[pm] = -1
+            run(w, "inspect_hqs")
+            assert w.g[pm] == index, (kind, method.key, index, w.g[pm])
+        del w.facts["old_state", building]["active_pm"]
+        run(w, "inspect_hqs")
+        assert w.g[pm] == 0, kind
+        del w.facts["host"][retain]
         assert not test(w, "can_bid", "host", HQ=str(i % 4 + 1))
         w.facts["host"]["capital"] = "new_state"
         run(w, "inspect_hqs")
         assert not w.buildings["old_state"] and not w.buildings["new_state"]
         assert w.vars["host"]["ffpa_sc_hq_kind"] == w.g[f"ffpa_sc_hq_{kind}_term_months"] == 0
         assert all(f"ffpa_sc_hq_{kind}_{key}" not in w.g for key in ("host", "state"))
-    groups = definitions("production_method_groups")
     bank = child(groups["pmg_ffpa_hq_recon_bank"], "production_methods").value
     assert len(bank) == 3 and sum(len(child(g, "production_methods").value) for g in groups.values()) == 12
     for pm in bank:

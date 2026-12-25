@@ -127,6 +127,10 @@ class World:
         if k in ("has_journal_entry", "has_inactive_journal_entry") and k not in self.facts[c]:
             return v in self.facts[c].get("journals" if k == "has_journal_entry" else "inactive", ())
         if k == "has_building": return v in self.buildings[c]
+        if k == "is_building_type":
+            assert isinstance(c, tuple) and len(c) == 2, ("expected (state, building)", c)
+            return c[1] == v
+        if k == "has_active_production_method": return self.facts[c].get("active_pm") == v
         if k == "has_law_or_variant": return v in self.facts[c]["laws"]
         if k == "currently_enacting_law.type" and isinstance(v, list):
             proposal = self.facts[c].get(k)
@@ -245,6 +249,11 @@ class World:
                 for group in self.facts[c]["interest_groups"]: self.execute(v, group)
             elif k == "every_scope_state":
                 for state in self.facts[c]["states"]: self.execute(v, state)
+            elif k == "every_scope_building":
+                for building in self.buildings[c]:
+                    scope = (c, building)
+                    if self.test(fields.get("limit", []), scope):
+                        self.execute([x for x in v if x.key != "limit"], scope)
             elif k == "add_contextless_journal_entry": self.events.append(("JE", v))
             elif k in definitions("scripted_effects"): self.run(k, c, **fields)
             elif k in self.countries or k == "capital" or k.startswith(("var:", "global_var:", "scope:")):
