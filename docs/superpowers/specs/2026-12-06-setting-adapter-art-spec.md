@@ -180,6 +180,15 @@ S10 用于 `ffpa_sc.117`、`ffpa_cp.110`、`ffpa_cp.112`、`ffpa_cp.113` 的普�
 
 普通事件窗将 1700×1200 DDS 铺满可变高度的窗口。每张普通窗配图用 `frame_ratio` 记录预计显示宽高比，裁框高度为 `round(宽度 / frame_ratio)`，宽高至少 1700×1200。短窗参考 1.78，三选项长窗参考 1.54。共用图结合中英文正文和可见选项组取折中值。先按裁框取景，再预压至 DDS 尺寸。预览时按裁框比例展开，分别检查长短窗口的遮挡。普通窗仍须容纳安全框并满足主体中心偏差不超过 5% 的约束。
 
+普通窗的 10 张母图导出 14 份 DDS。附加取景使用相同的 `source` 和独立的 `output`、`crop`、`frame_ratio`。将相应事件从原记录移到新记录，按 `events` 和 `protocol_events` 分别登记。一个事件只引用一个版本，中英文共用。
+
+| 附加取景 | 目标比例 | 事件 |
+|---|---:|---|
+| `compact_assembly_long_event` | 1.535 | `ffpa_sc.103`、`ffpa_sc.108` |
+| `crisis_hegemony_short_event` | 1.780 | `ffpa_cp.106` |
+| `crisis_migration_short_event` | 1.768 | `ffpa_sc.115` |
+| `records_office_medium_event` | 1.635 | `ffpa_sc.132`、`ffpa_sc.187`、`ffpa_sc.188`、`ffpa_cp.102`、`ffpa_cp.114` |
+
 以 `scripts/ffpa_art_crops.json` 登记的源图、窗口和裁切框为准。普通窗、超事件和局势横幅分别验收，前两者的主体中心约束不适用于横幅。超事件按实际文字区检查，签署、拒签与迁徙等关键动作必须出现在左半幅。两种危机各自导出独立局势图。会议图仅供议事场景，成立通告与协定面临解体采用不同图意。
 
 ---

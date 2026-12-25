@@ -231,7 +231,7 @@ ffpa_cp.102 = {
         }
     }
     flavor = ffpa_cp.102.f
-    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_records_office_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_records_office_medium_event.dds" }
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -486,7 +486,7 @@ ffpa_cp.106 = {
     title = ffpa_cp.106.t
     desc = ffpa_cp.106.d
     flavor = ffpa_cp.106.f
-    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_short_event.dds" }
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -898,7 +898,7 @@ ffpa_cp.114 = {
     title = ffpa_cp.114.t
     desc = ffpa_cp.114.d
     flavor = ffpa_cp.114.f
-    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_records_office_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_records_office_medium_event.dds" }
     icon = "gfx/interface/icons/event_icons/event_industry.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
