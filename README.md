@@ -67,7 +67,7 @@
 - 日本改法后不会再安排十年后的解禁肉食事件。维新后的历法改革和宗教政策事件停用，日本地区的灾害、防火等年度事件仍在原事件池内。英、法、日、西、葡五组具名继承人停用，普通王位继承沿用游戏规则。
 - 屏蔽事件沿用原 ID，目标日志在引擎下次评估结局时静默失效。保留已经划转的领土、宣称、人物与既成政治结果。Tech & Res 的历史内容规则仅调整新局默认选项。
 
-释放公司附属国时，`common/on_actions/00_code_on_actions.txt` 在 `on_country_released_as_company_subject` 的原位置直接授予殖民安置。为配合完整播放集对殖民剥削的屏蔽，修改仅涉及这一项授法，原有作用域和其余法律次序保持不变。该回调随本包生效。殖民行政事件的授法由 Flavor Pack 维护。
+本包覆盖 `common/on_actions/00_code_on_actions.txt` 时，保留基础兼容包 1.1.x 的 `firefall_grant_colonial_exploitation` 调用。该调用位于 `on_country_released_as_company_subject.effect`，与原版授法一样在 `scope:target` 外。默认授予殖民剥削，启用故土拓殖时改授殖民安置。关闭本包会回到基础兼容包的同路径文件，授法不变。实机验收时分别记录释放国和新附属国的法律。
 
 完整的日志和决议 ID 分别列在 [日志清单](common/journal_entries/zzzzzz_ffpa_retired_history.txt) 与 [决议清单](common/decisions/zzzzzz_ffpa_retired_history.txt)。事件按上游同路径和原 ID 存放，混合文件保留其他事件。基础组合的校验命令见下文。复核可选组合时，向同一历史检查依次追加已启用包的 `--core-root` 与 `--flavor-root` 参数。
 

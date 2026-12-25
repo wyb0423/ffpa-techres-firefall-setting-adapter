@@ -77,14 +77,15 @@ def check_formation(layers, firefall):
             (law_branch,) = match[0].value
             assert [n.key for n in law_branch.value] == ['limit', 'trigger_event']
         edits.append((match[0].start, match[0].end, ''))
-    # Direct grants bypass the law picker. Only change this release callback,
-    # at the original command position and in the original scope.
+    # Keep the compatibility pack's call at the same level and position.
     release = child(parsed['on_country_released_as_company_subject'], 'effect')
-    old = 'law_type:law_colonial_exploitation'
-    grant, = [n for n in release.value if n.key == 'activate_law' and n.value == old]
-    start = grant.end - len(old)
-    assert original[start:grant.end] == old
-    edits.append((start, grant.end, 'law_type:law_colonial_resettlement'))
+    calls = contents(release.value)
+    grant = ('firefall_grant_colonial_exploitation', '=', 'yes')
+    assert calls.count(grant) == 1, 'Update Firefall 1.15 Compatibility to 1.1.x'
+    index = calls.index(grant)
+    assert calls[index - 1:index + 2] == [
+        ('activate_law', '=', 'law_type:law_extraction_economy'), grant,
+        ('activate_law', '=', 'law_type:law_no_schools')]
     for start, end, replacement in sorted(edits, reverse=True):
         original = original[:start] + replacement + original[end:]
     # All other vanilla callbacks must survive this shared-file override.
