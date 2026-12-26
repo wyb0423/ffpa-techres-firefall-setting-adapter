@@ -1,5 +1,6 @@
 # Public contextless directory, not a country-owned action journal.
 ffpa_sc_cmf_organization = {
+ activation_description = { always = yes }
  group = je_group_ffpa_sc_cmf
  icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
  weight = 100

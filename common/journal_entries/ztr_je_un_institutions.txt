@@ -1,5 +1,6 @@
 # Retired journals. New overview/tasks are in ffpa_survivor_compact.txt.
 je_imf_modernization = {
+ activation_description = { always = no }
  icon = "gfx/interface/icons/event_icons/united_nations.dds"
  context = country
  possible = { always = no }
