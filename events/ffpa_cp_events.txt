@@ -169,7 +169,7 @@ ffpa_cp.101 = {
         ai_chance = {
             base = 40
             modifier = { trigger = { global_var:ffpa_cp_integrity < 35 } add = 30 }
-            modifier = { trigger = { in_default = yes } multiply = 0 }
+            modifier = { trigger = { in_default = yes } factor = 0 }
         }
     }
 
@@ -340,7 +340,7 @@ ffpa_cp.103 = {
         }
         ai_chance = {
             base = 30
-            modifier = { trigger = { bureaucracy < 0 } multiply = 0.25 }
+            modifier = { trigger = { bureaucracy < 0 } factor = 0.25 }
         }
     }
 
@@ -516,7 +516,7 @@ ffpa_cp.106 = {
         }
         ai_chance = {
             base = 55
-            modifier = { trigger = { in_default = yes } multiply = 0 }
+            modifier = { trigger = { in_default = yes } factor = 0 }
         }
     }
 }

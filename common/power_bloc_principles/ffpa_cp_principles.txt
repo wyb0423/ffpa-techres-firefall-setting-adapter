@@ -1,6 +1,7 @@
 principle_ffpa_cp_reclamation_1 = {
+    background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
     icon = "gfx/interface/icons/principles_icons/fleet_unification.dds"
-    participant_modifier = {
+    member_modifier = {
         unit_army_offense_mult = 0.05
         ship_hull_damage_mult = 0.05
     }
@@ -12,8 +13,9 @@ principle_ffpa_cp_reclamation_1 = {
 }
 
 principle_ffpa_cp_reclamation_2 = {
+    background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
     icon = "gfx/interface/icons/principles_icons/fleet_unification.dds"
-    participant_modifier = {
+    member_modifier = {
         unit_army_offense_mult = 0.10
         ship_hull_damage_mult = 0.10
     }
@@ -25,8 +27,9 @@ principle_ffpa_cp_reclamation_2 = {
 }
 
 principle_ffpa_cp_reclamation_3 = {
+    background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
     icon = "gfx/interface/icons/principles_icons/fleet_unification.dds"
-    participant_modifier = {
+    member_modifier = {
         unit_army_offense_mult = 0.15
         ship_hull_damage_mult = 0.15
     }
@@ -38,8 +41,9 @@ principle_ffpa_cp_reclamation_3 = {
 }
 
 principle_ffpa_cp_convergence_1 = {
+    background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
     icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
-    participant_modifier = {
+    member_modifier = {
         building_port_throughput_add = 0.10
         country_tech_spread_mult = 0.10
         country_weekly_innovation_max_add = 10
@@ -48,8 +52,9 @@ principle_ffpa_cp_convergence_1 = {
 }
 
 principle_ffpa_cp_convergence_2 = {
+    background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
     icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
-    participant_modifier = {
+    member_modifier = {
         building_port_throughput_add = 0.20
         country_tech_spread_mult = 0.15
         country_weekly_innovation_max_add = 15
@@ -60,8 +65,9 @@ principle_ffpa_cp_convergence_2 = {
 }
 
 principle_ffpa_cp_convergence_3 = {
+    background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
     icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
-    participant_modifier = {
+    member_modifier = {
         building_port_throughput_add = 0.30
         country_tech_spread_mult = 0.20
         country_weekly_innovation_max_add = 20

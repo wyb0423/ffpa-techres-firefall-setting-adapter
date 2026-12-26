@@ -81,7 +81,7 @@ identity_ffpa_cp_directorate = {
         power_bloc_mandate_progress_per_great_power_member_add = 10
         power_bloc_mandate_progress_per_major_power_member_add = 6
     }
-    participant_modifier = {
+    member_modifier = {
         country_join_power_bloc_member_in_defensive_plays_bool = yes
         state_trade_capacity_mult = 0.10
     }

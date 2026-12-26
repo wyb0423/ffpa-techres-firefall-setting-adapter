@@ -367,6 +367,7 @@ def colony():
         copy.summit(outcome)
         assert not copy.mods[external]
     w.press("exit", "WTS")
+    assert ("add_radicals_in_state", w.facts["WTS"]["capital"], "0.05", "lower") in w.events
     assert not w.mods[external]
 
 
@@ -396,7 +397,10 @@ def sanctuary():
                 ("war_goal_types", "join_power_bloc", "valid", "outside0", "WGL")):
             w.scopes = {"other_country": target} if folder == "treaty_articles" else {"target_country": target}
             obj = definitions(folder)[name]
-            assert obj.key == "INJECT:" + name
+            prefix = {"diplomatic_actions": "REPLACE:", "treaty_articles": "INJECT:",
+                      "war_goal_types": ""}[folder]
+            assert obj.key == prefix + name
+            assert sum(n.key == field for n in obj.value) == 1
             assert w.test(child(obj, field).value, actor) == (phase == 3), (folder, name, phase)
     w = Protocol()
     w.g[CP + "integrity"] = 10

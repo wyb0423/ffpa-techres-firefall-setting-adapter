@@ -132,10 +132,10 @@ class World:
             return c[1] == v
         if k == "has_active_production_method": return self.facts[c].get("active_pm") == v
         if k == "has_law_or_variant": return v in self.facts[c]["laws"]
-        if k == "currently_enacting_law.type" and isinstance(v, list):
-            proposal = self.facts[c].get(k)
-            return bool(proposal) and self.test(v, proposal)
-        if k == "is_same_law_group_as": return LAW_GROUPS.get(c) == LAW_GROUPS[v]
+        if k.startswith("law_type:") and isinstance(v, list):
+            check, = v
+            assert check.key == "is_same_law_group_as" and check.value == "prev.currently_enacting_law.type"
+            return LAW_GROUPS[k] == LAW_GROUPS.get(self.facts[c].get("currently_enacting_law.type"))
         if k == "is_target_in_variable_list":
             return self.number(child(n, "target").value, c) in self.lists[c, child(n, "name").value]
         if k in ("any_in_list", "any_country", "any_state"):
@@ -200,7 +200,9 @@ class World:
                 other = self.number(fields["country"], c)
                 relations = self.facts[c].setdefault("relations", {})
                 relations[other] = relations.get(other, 0) + self.number(fields["value"], c)
-            elif k == "add_radicals": self.events.append((k, c, fields["value"], fields["strata"]))
+            elif k in ("add_radicals", "add_radicals_in_state"):
+                assert (c in self.states) == (k == "add_radicals_in_state"), (k, c)
+                self.events.append((k, c, fields["value"], fields["strata"]))
             elif k == "add_treasury": self.vars[c]["cash"] = self.vars[c].get("cash", 0) + self.number(v, c)
             elif k == "save_scope_as": self.scopes[v] = c
             elif k == "save_scope_value_as": self.scopes[fields["name"]] = self.number(fields["value"], c)
