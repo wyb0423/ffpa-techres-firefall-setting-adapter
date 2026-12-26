@@ -11,7 +11,7 @@ frame centre. Situation strips have a separate safe box above their title.
 Journal banners use the whole 2216x400 source with the focal area on the right.
 HQ buildings use
 256px framed BGRA tiles with nine mips; badges use 150px cutouts with eight.
-Rebuilding either icon type requires Pillow 9.1+.
+Accord principles use 210px cutouts with eight mips. Rebuilding icons requires Pillow 9.1+.
 
   python3 scripts/ffpa_png_to_dds.py --dry-run      # geometry report only
   python3 scripts/ffpa_png_to_dds.py                # rebuild all DDS files
@@ -19,6 +19,7 @@ Rebuilding either icon type requires Pillow 9.1+.
   python3 scripts/ffpa_png_to_dds.py --verify --preview DIR
 '''
 import argparse
+from hashlib import sha256
 import json
 import math
 import struct
@@ -479,6 +480,11 @@ def write_preview(cfg, entry, dds_path, out_dir):
     print('  preview: %s' % target)
 
 
+# Native slot: master edge, DDS edge and destination under gfx/interface/icons.
+ICON_SLOTS = {'hq': (600, 256, 'ffsc_icons'), 'badge': (600, 150, 'ffsc_icons'),
+              'principle': (1254, 210, 'principles_icons')}
+
+
 def icon_header(width):
     return (struct.pack('<4s7I', b'DDS ', 124, 0x2100f, width, width, width * 4,
                         0, len(mip_dims(width, width)))
@@ -487,10 +493,10 @@ def icon_header(width):
             + struct.pack('<5I', DDS_CAPS, 0, 0, 0, 0))
 
 
-def icon_alpha(alpha, width, *, building):
+def icon_alpha(alpha, width, *, slot):
     # The rounded frames in the 1.15.3 and Tech & Res references cover 94.0-94.8%.
     coverage = sum(value >= 128 for value in alpha) / len(alpha)
-    if building:
+    if slot == 'hq':
         if not 0.93 <= coverage <= 0.96:
             raise ValueError('building solid area %.1f%% outside 93-96%%' % (100 * coverage))
         if max(alpha[i] for i in (0, width - 1, -width, -1)) >= 128:
@@ -499,6 +505,12 @@ def icon_alpha(alpha, width, *, building):
         for y in range(inset, width - inset):
             if min(alpha[y * width + inset:(y + 1) * width - inset]) < 250:
                 raise ValueError('building scene must fill the frame')
+    elif slot == 'principle':
+        # Free silhouettes have no round mask. Keep the outermost pixels clear.
+        if max(map(max, (alpha[:width], alpha[-width:], alpha[::width], alpha[width-1::width]))) > 5:
+            raise ValueError('principle clipped at edge')
+        if not 0.15 <= coverage <= 0.80 or sum(a >= 240 for a in alpha) < 0.85 * coverage * len(alpha):
+            raise ValueError('missing opaque principle silhouette')
     else:
         # A narrow steel seal and a broad desk need different amounts of ink.
         # Measure their usable silhouette and clearance inside the journal frame.
@@ -523,33 +535,33 @@ def icon_alpha(alpha, width, *, building):
     return 'solid %.1f%%' % (100 * coverage)
 
 
-def build_icon(source, *, building=True):
+def build_icon(source, *, slot):
     from PIL import Image
+    edge, width, _ = ICON_SLOTS[slot]
     with Image.open(source) as im:
-        if im.format != 'PNG' or im.mode != 'RGBA' or im.size != (600, 600):
-            raise ValueError('expected 600x600 RGBA PNG')
-        icon_alpha(im.getchannel('A').tobytes(), 600, building=building)
+        if im.format != 'PNG' or im.mode != 'RGBA' or im.size != (edge, edge):
+            raise ValueError(f'expected {edge}x{edge} RGBA PNG')
+        icon_alpha(im.getchannel('A').tobytes(), edge, slot=slot)
         # Filter premultiplied colours to keep transparent edges free of dark halos.
         master = im.convert('RGBa')
-        width = 256 if building else 150
         data = bytearray(icon_header(width))
         for size in mip_dims(width, width):
             level = master.resize(size, Image.Resampling.LANCZOS).convert('RGBA')
-            if not building:
+            if slot == 'badge':
                 level.putalpha(level.getchannel('A').point(lambda a: 255 if a >= 240 else a))
             data.extend(level.tobytes('raw', 'BGRA'))
         return bytes(data)
 
 
-def verify_icon(data, *, building):
-    width = 256 if building else 150
+def verify_icon(data, *, slot):
+    _, width, _ = ICON_SLOTS[slot]
     size = 128 + sum(w * h * 4 for w, h in mip_dims(width, width))
     header = icon_header(width)
     # NVTT stores its tool signature in the DDS reserved words (32:76).
     if len(data) != size or data[:32] != header[:32] or data[76:128] != header[76:]:
         raise ValueError('expected %dx%d BGRA DDS with complete mip chain' % (width, width))
     level_zero = data[128:128 + width * width * 4]
-    return icon_alpha(level_zero[3::4], width, building=building)
+    return icon_alpha(level_zero[3::4], width, slot=slot)
 
 
 def main(argv=None):
@@ -564,22 +576,28 @@ def main(argv=None):
     cfg = load_config(args.config)
     src_root = Path(args.src_root) if args.src_root else (ROOT / cfg['source_root']).resolve()
     entries = [e for e in cfg['outputs'] if not args.only or Path(e['output']).stem in args.only]
-    buildings = cfg.get('hq_icons', [])
-    badges = cfg.get('badge_icons', [])
-    icons = [name for name in buildings + badges if not args.only or name in args.only]
+    icons = [(slot, name) for slot in ICON_SLOTS for name in cfg.get(slot + '_icons', [])
+             if not args.only or name in args.only]
     if not entries and not icons:
         print('no matching outputs')
         return 1
     errors = []
-    for name in icons:
-        out = ROOT / 'gfx/interface/icons/ffsc_icons' / (name + '.dds')
-        building = name in buildings
-        print('[%s] %s' % ('HQ 256px' if building else 'badge 150px', out.relative_to(ROOT)))
+    for slot, name in icons:
+        _, width, folder = ICON_SLOTS[slot]
+        out = ROOT / 'gfx/interface/icons' / folder / (name + '.dds')
+        print('[%s %dpx] %s' % (slot, width, out.relative_to(ROOT)))
         if args.dry_run:
             continue
         try:
-            data = out.read_bytes() if args.verify else build_icon(src_root / 'icons' / (name + '.png'), building=building)
-            print('  ' + verify_icon(data, building=building))
+            source = src_root / 'icons' / (name + '.png')
+            data = out.read_bytes() if args.verify else build_icon(source, slot=slot)
+            print('  ' + verify_icon(data, slot=slot))
+            if slot == 'principle':
+                receipt = cfg['principle_icons'][name]
+                if not args.verify and sha256(source.read_bytes()).hexdigest() != receipt['png_sha256']:
+                    raise ValueError('unexpected principle master')
+                if sha256(data).hexdigest() != receipt['dds_sha256']:
+                    raise ValueError('unexpected principle texture')
             if not args.verify:
                 out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_bytes(data)

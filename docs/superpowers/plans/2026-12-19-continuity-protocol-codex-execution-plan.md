@@ -512,7 +512,7 @@ flowchart TD
 | 组织/日志主徽标 | `gfx/interface/icons/invention_icons/pan_nationalism.dds` 或 `gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds` | 定制冷灰银蓝六边形经纬火种徽章 `ffcp_icon_protocol_seal.dds` |
 | 路线①集团 Identity 图标 / 背景 | `gfx/interface/icons/central_identity_pillars_icons/military_treaty_organization.dds` / `gfx/interface/power_blocs/backgrounds/pb_background_generic.dds` | 定制协约同盟图标 |
 | 路线②集团 Identity 图标 / 背景 | `gfx/interface/icons/central_identity_pillars_icons/ideological_union.dds` / `gfx/interface/power_blocs/backgrounds/pb_background_generic.dds` | 定制协约经济共同体图标 |
-| 专属原则组 1 / 2 图标 | `gfx/interface/icons/principles_icons/fleet_unification.dds`、`gfx/interface/icons/principles_icons/advanced_research.dds` | 定制原则专属图标 |
+| 专属原则组 1 / 2 图标 | `gfx/interface/icons/principles_icons/ffpa_cp_principle_reclamation.dds`、`gfx/interface/icons/principles_icons/ffpa_cp_principle_convergence.dds` | 2026-12-26 已接入远征指挥和跨洋协作专图，每组三级共用 |
 | 静态修正图标 | 复用本仓 `gfx/interface/icons/ffsc_icons/ffsc_icon_*.dds` 与原版 `gfx/interface/icons/timed_modifier_icons/modifier_*_{positive,negative}.dds` | 按需增补专属状态图标 |
 | 2 个超事件场景图（`.100` / `.200`） | `gfx/event_pictures/ffsc/ffsc_scene_compact_founding_milestone.dds`、`gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_milestone.dds` | 在 `../ffpa-art-src/` 按 `ffpa_png_to_dds.py` 流程生成 2 张冷峻海洋指挥中枢油画场景图 |
 | 标准抉择事件图（`.101`–`.114`） | 复用本机已核验路径 `gfx/interface/icons/event_icons/event_military.dds`、`event_map.dds`、`event_industry.dds`、`event_scales.dds` 与 `gfx/event_pictures/ffsc/ffsc_scene_*_event.dds` | — |

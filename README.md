@@ -57,6 +57,8 @@
 | 筹建联邦 | 组建协约经济共同体（Hobart Economic Community）。共同体成立满 36 个月、凝聚力至少 70 后，联邦筹备进度逐月增加。进度达到 100 可提交联邦草案，征询各方意见。建国后统一称联合自由邦（United Free States，`CTY`），继承并入国的主流文化和附庸。玩家未答复时不会被并入，也可选择退约。独立且会内威信至少为领袖国 85% 的玩家可争取由本国组建联邦。符合条件的竞争者中，会内威信最高者胜出，威望降低 15%，持续 60 个月。 |
 | 对等外交 | 解除成员互斥并获得 120 个月过渡红利。幸存者协定已成立时公信力增加 10，并发出免冷却邀请。未成立时立即重算建会资格。过渡期为 36 个月，期满后霍巴特协约解散。 |
 
+协约同盟的「远征指挥」用沙盘与望远镜，协约经济共同体的「跨洋协作」用地球仪与电台。每组的[三个原则等级](common/power_bloc_principles/ffpa_cp_principles.txt)共用一枚专图。集团身份图和原版原则的贴图保持原样。
+
 ## 2050 年后的历史剧情
 
 - 德国、意大利、阿拉伯、印度尼西亚、印度、哈萨克斯坦、阿富汗、埃塞俄比亚成立时，按原版通用方式通知有关国家、给予威望并结算故土。州份整合仍走 Firefall 的成立回调。巴西、美国和南非沿用原有的重聚分支，南非换用重建时代的文字。
@@ -173,6 +175,13 @@ git diff --check
 霍巴特协约的十项仿真从实际脚本读取条件、按钮、事件选项和效果。国家集团、日志实例、吞并等引擎操作由测试环境模拟。新局与读档、实际 UI、舰队和三条路线仍按[施工书第 5.3 节](docs/superpowers/plans/2026-12-19-continuity-protocol-codex-execution-plan.md)实机复核。协定复核操作见[2.0 验收清单](docs/2026-12-09-survivor-compact-v2-validation.md)。本地化清单支持追加 JSON 输出路径以定位具体缺键。
 
 通用图标和总部建筑共用 `scripts/ffpa_png_to_dds.py` 的入口。用 `--only ffsc_icon_compact_seal` 可单独重建指定图标。通用图标采用 600 px 透明母图，等比放入圆框安全区，导出 150 px 和完整八级 mip。总部仍按 256 px 圆角铺满规则验收。
+
+两枚原则图标从仓外 `../ffpa-art-src/ffpa-techres-firefall-setting-adapter/icons/` 的 1254×1254 透明 PNG 导出到 `gfx/interface/icons/principles_icons/`。每枚 210×210，保留八级 mip。[配置清单](scripts/ffpa_art_crops.json)中的 `principle_icons` 登记了定稿和成品的 SHA-256。重建时核对两者，`--verify` 只需本仓库成品。以下命令仅重建两枚原则图标，再按启动器启用顺序检查六个等级的引用与贴图来源。将 LOAD 换为 `content_load.json` 路径。
+
+```sh
+python3 scripts/ffpa_png_to_dds.py --only ffpa_cp_principle_reclamation --only ffpa_cp_principle_convergence
+python3 scripts/check_compact_v2_interface.py "${roots[@]}" --load-order LOAD
+```
 
 重建合作与霍巴特协约共用日志横幅。用 `python3 scripts/ffpa_png_to_dds.py --only ffsc_je_group_illu_reconstruction_compact` 将 `banners/ffsc_banner_reconstruction_compact.png` 整幅从 2216×400 缩至 1108×200。`--verify` 同时检查此横幅，预览时黄色虚线标出右侧会堂区。
 

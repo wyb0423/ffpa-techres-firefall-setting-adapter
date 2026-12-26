@@ -1,5 +1,5 @@
 principle_ffpa_cp_reclamation_1 = {
-    icon = "gfx/interface/icons/principles_icons/fleet_unification.dds"
+    icon = "gfx/interface/icons/principles_icons/ffpa_cp_principle_reclamation.dds"
     participant_modifier = {
         unit_army_offense_mult = 0.05
         ship_hull_damage_mult = 0.05
@@ -12,7 +12,7 @@ principle_ffpa_cp_reclamation_1 = {
 }
 
 principle_ffpa_cp_reclamation_2 = {
-    icon = "gfx/interface/icons/principles_icons/fleet_unification.dds"
+    icon = "gfx/interface/icons/principles_icons/ffpa_cp_principle_reclamation.dds"
     participant_modifier = {
         unit_army_offense_mult = 0.10
         ship_hull_damage_mult = 0.10
@@ -25,7 +25,7 @@ principle_ffpa_cp_reclamation_2 = {
 }
 
 principle_ffpa_cp_reclamation_3 = {
-    icon = "gfx/interface/icons/principles_icons/fleet_unification.dds"
+    icon = "gfx/interface/icons/principles_icons/ffpa_cp_principle_reclamation.dds"
     participant_modifier = {
         unit_army_offense_mult = 0.15
         ship_hull_damage_mult = 0.15
@@ -38,7 +38,7 @@ principle_ffpa_cp_reclamation_3 = {
 }
 
 principle_ffpa_cp_convergence_1 = {
-    icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
+    icon = "gfx/interface/icons/principles_icons/ffpa_cp_principle_convergence.dds"
     participant_modifier = {
         building_port_throughput_add = 0.10
         country_tech_spread_mult = 0.10
@@ -48,7 +48,7 @@ principle_ffpa_cp_convergence_1 = {
 }
 
 principle_ffpa_cp_convergence_2 = {
-    icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
+    icon = "gfx/interface/icons/principles_icons/ffpa_cp_principle_convergence.dds"
     participant_modifier = {
         building_port_throughput_add = 0.20
         country_tech_spread_mult = 0.15
@@ -60,7 +60,7 @@ principle_ffpa_cp_convergence_2 = {
 }
 
 principle_ffpa_cp_convergence_3 = {
-    icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
+    icon = "gfx/interface/icons/principles_icons/ffpa_cp_principle_convergence.dds"
     participant_modifier = {
         building_port_throughput_add = 0.30
         country_tech_spread_mult = 0.20

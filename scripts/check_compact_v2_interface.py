@@ -97,7 +97,33 @@ def check_national_registration(national):
             assert model.test(child(sync, "limit").value, "player") == (member and state == "active")
 
 
-def check(roots):
+def check_principle_art(roots, art):
+    groups = definitions("power_bloc_principle_groups")
+    principles = definitions("power_bloc_principles")
+    expected = {f"ffpa_cp_principle_{name}" for name in ("reclamation", "convergence")}
+    assert set(art["principle_icons"]) == expected
+    for stem in expected:
+        name = stem.removeprefix("ffpa_cp_principle_")
+        path = f"gfx/interface/icons/principles_icons/{stem}.dds"
+        assert [r for r in roots if (r / path).is_file()] == [ROOT], path
+        levels = child(groups[f"principle_group_ffpa_cp_{name}"], "levels")
+        assert [n.key for n in levels.value] == [f"principle_ffpa_cp_{name}_{i}" for i in (1, 2, 3)]
+        for level in levels.value:
+            icons = [n.value.strip('"') for n in principles[level.key].value if n.key == "icon"]
+            assert icons == [path], (level.key, icons)
+
+    for root in roots:
+        if root == ROOT:
+            continue
+        for folder in ("power_bloc_principle_groups", "power_bloc_principles"):
+            for file in (root / "common" / folder).glob("*.txt"):
+                assert not (ROOT / "common" / folder / file.name).exists(), file
+                text = file.read_text(encoding="utf-8-sig")
+                if "ffpa_cp_" in text:
+                    assert not any(n.key.split(":")[-1] in definitions(folder) for n in parse(text)), file
+
+
+def check(roots, load_order=None):
     game, cmf = roots[:2]
     gui_files = {p.relative_to(ROOT).as_posix(): p.read_text() for p in (ROOT / "gui").glob("*.gui")}
     gui = "\n".join(gui_files.values())
@@ -230,6 +256,11 @@ def check(roots):
     guids = {line.rsplit(maxsplit=1)[-1] for line in (game / "sound/GUIDs.txt").read_text().splitlines() if line.strip()}
     assert set(re.findall(r'"(event:/[^"]+)"', event_text)) <= guids
     art = json.loads((ROOT / "scripts/ffpa_art_crops.json").read_text())
+    providers = [*roots, ROOT]
+    if load_order:
+        mods = json.loads(load_order.read_text(encoding="utf-8-sig"))["enabledMods"]
+        providers = [game, *(Path(m["path"]).resolve() for m in mods)]
+    check_principle_art(providers, art)
     scene_dir = ROOT / "gfx/event_pictures/ffsc"
     shipped = {p.relative_to(ROOT).as_posix() for p in scene_dir.glob("ffsc_scene_*.dds")}
     declared = {row["output"] for row in art["outputs"] if row["source"].startswith("scenes/")}
@@ -310,5 +341,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for layer in ("game", "cmf", "techres", "firefall", "compat"):
         cli.add_argument(f"--{layer}-root", required=True, type=Path)
+    cli.add_argument("--load-order", type=Path, help="check Accord principle providers in content_load.json")
     args = cli.parse_args()
-    check([args.game_root, args.cmf_root, args.techres_root, args.firefall_root, args.compat_root])
+    check([args.game_root, args.cmf_root, args.techres_root, args.firefall_root, args.compat_root], args.load_order)

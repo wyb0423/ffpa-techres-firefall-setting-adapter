@@ -53,6 +53,16 @@
       "suffix": "_banner"
     }
   },
+  "principle_icons": {
+    "ffpa_cp_principle_reclamation": {
+      "png_sha256": "657e882c77a8141fedf0714daa4a123916c7201b1e708e91f55ddf3f7fa5becf",
+      "dds_sha256": "152b1a114dec22ef186584846ed920ae08ed5375610bcf97a02354ba9e66ebc4"
+    },
+    "ffpa_cp_principle_convergence": {
+      "png_sha256": "b889723c8eae2f9c734f8a7da102377ffc2d15891da8484d719ea53fe9c66228",
+      "dds_sha256": "7f1f8d977c67fc5eaa84248f62b514303d8b505f9e8913406e9063ff1407d730"
+    }
+  },
   "hq_icons": [
     "ffsc_building_hq_recon_bank",
     "ffsc_building_hq_academy",

@@ -13,6 +13,7 @@
 |---|---|---|---|---|---|
 | A 日志分组横幅 | 1 | **2216×400** | 不透明 RGB | 1108×200 | `banners/` |
 | B 图标 | 7 | **600×600** | **透明 RGBA**（直通 Alpha） | 150×150（界面 24–100 px） | `icons/` |
+| 霍巴特协约集团原则 | 2 | **1254×1254** | 透明 RGBA | 210×210 | `icons/` |
 | C 事件场景图 | 11 | **2560×1440** | 不透明 RGB | 1700×1200（默认 `event_window`）／1280×800（`event_window_superevent_modern`）／992×376（两种国际局势） | `scenes/` |
 
 **PNG 落盘根目录**（位于 Mod 仓库之外，防止高分辨率源文件被打进发布包）：
@@ -27,7 +28,9 @@ Victoria 3/mod/ffpa-art-src/ffpa-techres-firefall-setting-adapter/
 │   ├── ffsc_icon_education_exchange.png
 │   ├── ffsc_icon_trade_corridor_compact.png
 │   ├── ffsc_icon_public_works_compact.png
-│   └── ffsc_icon_technical_aid.png
+│   ├── ffsc_icon_technical_aid.png
+│   ├── ffpa_cp_principle_reclamation.png
+│   └── ffpa_cp_principle_convergence.png
 └── scenes/
     ├── ffsc_scene_compact_founding.png
     ├── ffsc_scene_compact_assembly.png
@@ -128,6 +131,12 @@ Victoria 3/mod/ffpa-art-src/ffpa-techres-firefall-setting-adapter/
 | `ffsc_banner_reconstruction_compact` | 重建合作与霍巴特协约 | 从入口前庭斜看修复后的当代联席会堂，玻璃门厅、浅色挑檐与素色旗形成右侧 62%–96% 的轮廓。左侧树荫和安静步道承托标题，中央不放唯一焦点。保留公共空间与远岸的距离，不在门前布置货场。 |
 
 ---
+
+### 霍巴特协约集团原则 · 2026-12-26
+
+两枚原则专图参照原版 `principles_icons/` 中的实物画法，独立使用透明轮廓。远征指挥的沙盘上插有两面旗，望远镜斜靠在右侧。跨洋协作用带虚线航路的地球仪和一部电台。各自的三级原则沿用同一构图，等级由游戏界面区分。
+
+`scripts/ffpa_png_to_dds.py` 从 1254×1254 母图按预乘透明度缩放，再以直通 Alpha 输出 210×210 BGRA32 和完整八级 mip。验证时分别检查透明边缘、主体、文件摘要和六条 [icon 引用](../../../common/power_bloc_principles/ffpa_cp_principles.txt)。原生槽位中的显示仍待实机核对。
 
 ## 3. B 类：图标（7 个，600×600 透明 RGBA）
 
