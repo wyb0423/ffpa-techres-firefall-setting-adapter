@@ -145,12 +145,12 @@ ffpa_cp_depart = {
             limit = { OR = { ffpa_cp_member = yes has_variable = ffpa_cp_alumni_integration } }
             create_bidirectional_truce = { country = prev months = 60 }
         }
-        capital ?= { add_radicals = { value = 0.025 strata = lower } }
+        capital ?= { add_radicals_in_state = { value = 0.025 strata = lower } }
     }
     else = {
         add_modifier = { name = ffpa_cp_severance_shock months = 60 }
         ffpa_cp_change_peer_relations = { CHANGE = -40 }
-        capital ?= { add_radicals = { value = 0.05 strata = lower } }
+        capital ?= { add_radicals_in_state = { value = 0.05 strata = lower } }
     }
     ffpa_cp_after_roster_change = yes
 }

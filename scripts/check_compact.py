@@ -72,6 +72,8 @@ def later_prerequisites(tree):
 
 
 def check(roots):
+    from generate_bloc_entry import generate
+    generate(roots[0], roots[2], check=True)
     check_guardrails(roots)
     metadata = json.loads((ROOT / ".metadata/metadata.json").read_text())
     assert metadata["id"] == "com.wyb.ffpa-techres-firefall-setting-adapter"

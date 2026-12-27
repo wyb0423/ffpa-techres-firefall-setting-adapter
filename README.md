@@ -142,6 +142,8 @@ Tech & Res 或 Firefall 更新后，需要重新比较十四个完整科技对�
 
 ## 离线验证
 
+加入集团、邀请加入和强制加入沿用 Tech & Res 和原版的同路径文件，以免重复注册准入条件。维护连续性协议的限制时编辑 `scripts/bloc_entry/` 下的模板。下列生成检查会去掉新增的限制并逐项比对上游脚本。上游有变时先同步模板，再去掉 `--check` 重新生成。
+
 在仓库根目录以 Bash 或 zsh 运行。路径示例使用 macOS 的默认 Steam 库。多处安装或独立工具链可替换相应根目录。Python 3.9 及以上可执行下列检查。
 
 ```sh
@@ -154,6 +156,7 @@ FIREFALL="$WORKSHOP/3768192009"
 COMPAT="../2050-firefall-v115-compat"
 roots=(--game-root "$GAME" --cmf-root "$CMF" --techres-root "$TECHRES" --firefall-root "$FIREFALL" --compat-root "$COMPAT")
 
+python3 scripts/generate_bloc_entry.py --game-root "$GAME" --techres-root "$TECHRES" --check
 python3 scripts/check_compact.py "${roots[@]}"
 python3 scripts/check_compact_v2_interface.py "${roots[@]}"
 python3 scripts/check_cmf.py --cmf-root "$CMF"

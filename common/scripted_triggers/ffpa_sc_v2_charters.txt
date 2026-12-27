@@ -2,9 +2,10 @@
 # Test the bill's group to support optional economic and health laws.
 ffpa_sc_v2_replacing_conflict = {
     has_law_or_variant = law_type:$CONFLICT$
-    currently_enacting_law.type ?= {
-        is_same_law_group_as = law_type:$CONFLICT$
-        NOT = { this = law_type:$CONFLICT$ }
+    exists = currently_enacting_law
+    NOT = { currently_enacting_law.type = law_type:$CONFLICT$ }
+    law_type:$CONFLICT$ = {
+        is_same_law_group_as = prev.currently_enacting_law.type
     }
 }
 

@@ -1,4 +1,5 @@
 ffpa_sc_cmf_crisis_hegemony = {
+    activation_description = { always = yes }
     widget = {
         gui = "gui/ffpa_compact_cmf_situations.gui"
         name = "ffpa_sc_v2_situation_hegemony_widget"
@@ -71,6 +72,7 @@ ffpa_sc_cmf_crisis_hegemony = {
 }
 
 ffpa_sc_cmf_crisis_migration = {
+    activation_description = { always = yes }
     widget = {
         gui = "gui/ffpa_compact_cmf_situations.gui"
         name = "ffpa_sc_v2_situation_migration_widget"

@@ -351,7 +351,9 @@ def check_history(layers, flavor):
             for gate in ('possible', 'is_shown_when_inactive'):
                 assert contents(child(journal, gate).value) == [('always', '=', 'no')]
         assert not (ROOT / 'events/ffpa_formation_overrides.txt').exists()
-        assert 'formation.3' in script(flavor / 'events/ffpa_formation_overrides.txt')
+        rel = Path('events/misc_unifications.txt')
+        assert sources(layers + [ROOT], 'events')[rel] == flavor / rel
+        assert 'formation.3' in script(flavor / rel)
         cleanup = script(ROOT / JOURNALS)['REPLACE:je_ottoman_empire_collapse']
         optional = script(flavor / 'common/scripted_effects/ffpa_turkish_flavor_effects.txt')['ffpa_clear_tur_ztr_collapse_runtime_v1']
         assert {n.value for n in optional.value if n.key == 'remove_variable'} <= {
