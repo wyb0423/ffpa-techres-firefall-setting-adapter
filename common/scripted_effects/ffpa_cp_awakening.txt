@@ -1,36 +1,89 @@
-# Preserve the integer totals for the public record. Half a vote can
-# distinguish ties but cannot change an outright majority.
+# Round required votes upwards. The first seat never changes a threshold.
 ffpa_cp_select_route = {
-    set_global_variable = { name = ffpa_cp_result_1 value = global_var:ffpa_cp_votes_1 }
-    if = {
-        limit = { global_var:ffpa_cp_prime_node ?= { var:ffpa_cp_stance = 1 } }
-        change_global_variable = { name = ffpa_cp_result_1 add = 0.5 }
+    set_global_variable = {
+        name = ffpa_cp_ballot_weight
+        value = { value = global_var:ffpa_cp_votes_1 add = global_var:ffpa_cp_votes_2 add = global_var:ffpa_cp_votes_3 }
     }
-    set_global_variable = { name = ffpa_cp_result_2 value = global_var:ffpa_cp_votes_2 }
-    if = {
-        limit = { global_var:ffpa_cp_prime_node ?= { var:ffpa_cp_stance = 2 } }
-        change_global_variable = { name = ffpa_cp_result_2 add = 0.5 }
-    }
-    set_global_variable = { name = ffpa_cp_result_3 value = global_var:ffpa_cp_votes_3 }
-    if = {
-        limit = { global_var:ffpa_cp_prime_node ?= { var:ffpa_cp_stance = 3 } }
-        change_global_variable = { name = ffpa_cp_result_3 add = 0.5 }
-    }
+    set_global_variable = { name = ffpa_cp_ballot_members value = global_var:ffpa_cp_member_count }
     if = {
         limit = {
-            global_var:ffpa_cp_result_1 >= global_var:ffpa_cp_result_2
-            global_var:ffpa_cp_result_1 >= global_var:ffpa_cp_result_3
+            global_var:ffpa_cp_votes_3 >= ffpa_cp_parity_weight
+            global_var:ffpa_cp_parity_members >= ffpa_cp_parity_quorum
         }
-        set_global_variable = { name = ffpa_cp_route value = 1 }
+        set_global_variable = { name = ffpa_cp_route value = 3 }
+    }
+    else_if = { limit = { global_var:ffpa_cp_votes_1 > ffpa_cp_half_weight } set_global_variable = { name = ffpa_cp_route value = 1 } }
+    else_if = { limit = { global_var:ffpa_cp_votes_2 > ffpa_cp_half_weight } set_global_variable = { name = ffpa_cp_route value = 2 } }
+    else_if = {
+        limit = { global_var:ffpa_cp_fracture_months >= 72 }
+        ffpa_cp_runoff = yes
+    }
+    else = {
+        set_global_variable = ffpa_cp_reconsidering
+        every_country = {
+            limit = { ffpa_cp_member = yes is_ai = no }
+            post_notification = ffpa_cp_reconsider
+        }
+    }
+}
+
+# Preserve primary positions for the dissent window. A human's explicit
+# reserve instruction takes precedence. On equal scores prefer the country's
+# original route, then the larger primary delegation, then federation.
+ffpa_cp_runoff = {
+    set_global_variable = { name = ffpa_cp_runoff_1 value = global_var:ffpa_cp_votes_1 }
+    set_global_variable = { name = ffpa_cp_runoff_2 value = global_var:ffpa_cp_votes_2 }
+    every_country = {
+        limit = { ffpa_cp_member = yes }
+        set_variable = { name = ffpa_cp_final_vote value = var:ffpa_cp_stance }
+        if = {
+            limit = { var:ffpa_cp_stance = 3 }
+            if = {
+                limit = { is_ai = no OR = { var:ffpa_cp_reserve ?= 1 var:ffpa_cp_reserve ?= 2 } }
+                set_variable = { name = ffpa_cp_final_vote value = var:ffpa_cp_reserve }
+            }
+            else_if = {
+                limit = {
+                    OR = {
+                        var:ffpa_cp_score_1 > var:ffpa_cp_score_2
+                        AND = {
+                            var:ffpa_cp_score_1 = var:ffpa_cp_score_2
+                            OR = {
+                                var:ffpa_cp_origin = 1
+                                AND = { var:ffpa_cp_origin = 3 global_var:ffpa_cp_votes_1 > global_var:ffpa_cp_votes_2 }
+                            }
+                        }
+                    }
+                }
+                set_variable = { name = ffpa_cp_final_vote value = 1 }
+            }
+            else = { set_variable = { name = ffpa_cp_final_vote value = 2 } }
+            if = {
+                limit = { var:ffpa_cp_final_vote = 1 }
+                change_global_variable = { name = ffpa_cp_runoff_1 add = var:ffpa_cp_tier }
+            }
+            else = { change_global_variable = { name = ffpa_cp_runoff_2 add = var:ffpa_cp_tier } }
+        }
+    }
+    if = {
+        limit = { global_var:ffpa_cp_runoff_1 = global_var:ffpa_cp_runoff_2 }
+        if = {
+            limit = { exists = global_var:ffpa_cp_prime_node }
+            global_var:ffpa_cp_prime_node = { set_global_variable = { name = ffpa_cp_route value = var:ffpa_cp_final_vote } }
+        }
+        else = {
+            # No core seats left. The top surviving member presides instead.
+            every_country = {
+                limit = { ffpa_cp_member = yes var:ffpa_cp_rank = 1 }
+                set_global_variable = { name = ffpa_cp_route value = var:ffpa_cp_final_vote }
+            }
+        }
     }
     else_if = {
-        limit = { global_var:ffpa_cp_result_2 >= global_var:ffpa_cp_result_3 }
-        set_global_variable = { name = ffpa_cp_route value = 2 }
+        limit = { global_var:ffpa_cp_runoff_1 > global_var:ffpa_cp_runoff_2 }
+        set_global_variable = { name = ffpa_cp_route value = 1 }
     }
-    else = { set_global_variable = { name = ffpa_cp_route value = 3 } }
-    remove_global_variable = ffpa_cp_result_1
-    remove_global_variable = ffpa_cp_result_2
-    remove_global_variable = ffpa_cp_result_3
+    else = { set_global_variable = { name = ffpa_cp_route value = 2 } }
 }
 
 ffpa_cp_resolve_summit = {
@@ -39,10 +92,18 @@ ffpa_cp_resolve_summit = {
             limit = {
                 global_var:ffpa_cp_phase ?= 2
                 global_var:ffpa_cp_awakening >= 100
-                global_var:ffpa_cp_fracture_months >= 48
+                global_var:ffpa_cp_member_count >= 3
+                OR = {
+                    AND = { global_var:ffpa_cp_fracture_months >= 60 NOT = { has_global_variable = ffpa_cp_reconsidering } }
+                    global_var:ffpa_cp_fracture_months >= 72
+                }
             }
             ffpa_cp_rebuild_standing = yes
             ffpa_cp_select_route = yes
+        }
+        if = {
+            limit = { global_var:ffpa_cp_phase ?= 2 global_var:ffpa_cp_route > 0 }
+            remove_global_variable = ffpa_cp_reconsidering
             set_global_variable = { name = ffpa_cp_phase value = 3 }
             set_global_variable = ffpa_cp_summit_in_session
             ffpa_cp_clear_alert = yes
@@ -52,6 +113,8 @@ ffpa_cp_resolve_summit = {
                     limit = { ffpa_cp_is_top_two_node = yes }
                     set_variable = ffpa_cp_summit_protected
                 }
+                remove_variable = ffpa_cp_pending
+                remove_variable = ffpa_cp_lobby_pick
                 ffpa_cp_remove_seal = yes
                 ffpa_cp_sync_country_colonies = yes
                 every_scope_state = { remove_variable = ffpa_cp_sovereign }

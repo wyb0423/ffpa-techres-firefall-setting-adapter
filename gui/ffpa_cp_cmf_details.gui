@@ -299,7 +299,7 @@ types ffpa_cp_dashboard {
             direction = vertical
             spacing = 2
             ffpa_cp_label = { min_width = 254 max_width = 254 text = "[Country.GetName]" }
-            ffpa_cp_label = { max_width = 254 text = "[Country.GetCustom('ffpa_cp_stance_text')]" }
+            ffpa_cp_label = { max_width = 254 text = "[Country.GetCustom('ffpa_cp_stance_text')]" tooltip = "[Country.GetCustom('ffpa_cp_review_text')]" }
         }
         flowcontainer = {
             direction = vertical

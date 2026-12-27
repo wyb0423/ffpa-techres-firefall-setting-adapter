@@ -34,7 +34,8 @@ ffpa_cp_on_diplomatic_play_started = {
 }
 
 ffpa_cp_record_breach = {
-    ffpa_cp_change_meters = { INTEGRITY = -10 AWAKENING = 8 }
+    ffpa_cp_change_meters = { INTEGRITY = -10 AWAKENING = 0 }
+    ffpa_cp_shock = { POINTS = 3 }
     change_variable = { name = ffpa_cp_breach_count add = 1 }
     if = {
         limit = { var:ffpa_cp_breach_count = 1 }

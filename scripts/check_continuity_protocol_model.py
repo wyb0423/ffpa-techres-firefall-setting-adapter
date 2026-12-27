@@ -5,7 +5,7 @@ No Accord effect or trigger is replaced by a fixture. Compact bookkeeping outsid
 the accession/founding boundary is tested separately by check_compact_v2_model.
 """
 from copy import deepcopy
-from math import isclose
+from math import ceil, isclose
 
 from compact_script import ROOT, Entry, child, definitions, parse
 from compact_v2_simulation import COMPARE, World, body
@@ -99,12 +99,15 @@ class Protocol(World):
     def summit(self, route, dissent=()):
         for c in self.nodes:
             self.vars[c][CP + "stance"] = (3 if route == 1 else 1) if c in dissent else route
-        self.g.update(ffpa_cp_phase=2, ffpa_cp_fracture_months=48, ffpa_cp_awakening=100)
+        self.g.update(ffpa_cp_phase=2, ffpa_cp_fracture_months=60, ffpa_cp_awakening=100)
         self.run(CP + "resolve_summit")
         assert self.g[CP + "route"] == route and self.g[CP + "phase"] == 3
 
     def number(self, value, c):
         if isinstance(value, list):
+            if value and value[-1].key in ("ceiling", "modulo"):
+                operand = self.number(value[:-1], c)
+                return ceil(operand) if value[-1].key == "ceiling" else operand % int(value[-1].value)
             # The only value iterators used by the Accord sum per-scope terms.
             if not any(n.key in ("every_country", "every_scope_state") for n in value):
                 return super().number(value, c)
@@ -119,6 +122,9 @@ class Protocol(World):
                         total += self.number([x for x in n.value if x.key != "limit"], scope)
                 expanded.append(Entry("add", "=", str(total), 0, 0))
             return super().number(expanded, c)
+        if value.startswith('"relations(scope:'):
+            other = self.scopes[value[len('"relations(scope:'):-2]]
+            return self.facts[c].get("relations", {}).get(other, 0)
         if value.startswith("c:"):
             return next((p for p in self.countries if self.facts[p].get("tag", p) == value[2:]), None)
         if value in RANK:
@@ -146,6 +152,19 @@ class Protocol(World):
 
     def condition(self, n, c):
         k, v = n.key, n.value
+        if k == "ig:ig_armed_forces":
+            return self.test(v, (c, "army"))
+        if k == "is_powerful":
+            return self.facts[c].get(k, False) == (v == "yes")
+        if k == "prev" or (k.startswith(("scope:", "var:")) and isinstance(v, list)
+                           and not any(x.key == "value" for x in v)):
+            if n.op == "?=" and not self.exists(k, c):
+                return False
+            target = self.number(k, c)
+            previous, self.prev = self.prev, c
+            result = self.test(v, target)
+            self.prev = previous
+            return result
         if k in ("owner", "overlord", "power_bloc", "scope:power_bloc.power_bloc_leader") and isinstance(v, list):
             target = self.number(k, c)
             if target is None:
@@ -157,7 +176,12 @@ class Protocol(World):
             return result
         if k == "any_scope_state":
             predicate = [x for x in v if x.key != "count"]
-            count = sum(self.test(predicate, s) for s in self.facts[c]["states"])
+            states = self.facts[c].get("states")
+            if states is None:
+                states = [s for s in self.states if self.facts[s]["state_region"] == c]
+            count = sum(self.test(predicate, s) for s in states)
+            if not any(x.key == "count" for x in v):
+                return count > 0
             requirement = child(n, "count")
             return COMPARE[requirement.op](count, int(requirement.value))
         if k == "any_country":
@@ -223,7 +247,9 @@ class Protocol(World):
                 for item in selected[:1 if k == "random_country" else int(f.get("max", len(selected)))]:
                     self.execute(commands, item)
                 self.prev = previous
-            elif k.startswith("c:") or k in ("owner", "scope:power_bloc.power_bloc_leader"):
+            elif k == "add_loyalists":
+                self.events.append((k, c, f["value"], f.get("interest_group", f.get("strata"))))
+            elif k.startswith("c:") or k in ("prev", "owner", "scope:power_bloc.power_bloc_leader"):
                 target = self.number(k, c)
                 if target is None:
                     assert n.op == "?=", (k, c)
@@ -297,7 +323,7 @@ def bootstrap():
         assert w.mods["WNZ"][CP + "archive_research"] == 24 and w.vars["WNZ"]["cash"] == -20000
         w.press("strategy", "WHY")
         w.press("stance_2", "WHY")
-        assert w.g[CP + "awakening"] == 7 and w.vars["WHY"][CP + "action_cd"] == 48
+        assert w.g[CP + "awakening"] == 4 and w.vars["WHY"][CP + "action_cd"] == 48
         w.months()
         assert w.vars["WNZ"][CP + "archive_cd"] == 35
         assert w.vars[PUBLIC][CP + "awakening_bar"] == w.g[CP + "awakening"]
@@ -459,7 +485,7 @@ def breach():
     play(w, c, "outside0", "dp_independence")
     assert not w.vars[c][CP + "breach_count"]
     play(w, c, "outside0")
-    assert (w.g[CP + "integrity"], w.g[CP + "awakening"]) == (75, 8)
+    assert (w.g[CP + "integrity"], w.g[CP + "awakening"]) == (75, 3)
     assert w.mods[c][CP + "breach_penalty"] == 36 and w.vars[c][CP + "breach_window"] == 120
     assert w.facts["WHY"]["relations"][c] == -30
     w.choose(105, "a", c)
@@ -474,7 +500,7 @@ def breach():
     assert not repeat.can("member", c) and repeat.mods[c][CP + "expelled_stigma"] == 48
     assert repeat.vars[c][CP + "exited_forever"] and ("ffpa_cp.106", c) in repeat.events
     assert not repeat.g[CP + "deterrence_months"] and CP + "breach_penalty" not in repeat.mods[c]
-    assert (repeat.g[CP + "integrity"], repeat.g[CP + "awakening"]) == (65, 16)
+    assert (repeat.g[CP + "integrity"], repeat.g[CP + "awakening"]) == (65, 6)
 
 
 def exit_rules():
@@ -511,7 +537,7 @@ def exit_rules():
     assert w.test(body("scripted_triggers", "ffpa_sc_eligible"), c)
     assert w.g["ffpa_sc_eligible_tech_count"] == 2 and c not in w.involved[PUBLIC]
     assert w.mods[c] == {CP + "severance_shock": 60} and w.vars[c][CP + "exited_forever"]
-    assert (w.g[CP + "integrity"], w.g[CP + "awakening"]) == (73, 10)
+    assert (w.g[CP + "integrity"], w.g[CP + "awakening"]) == (73, 5)
     assert w.facts["WHY"]["relations"][c] == -40
     w.hook("game_started")
     w.run(CP + "register_node", c, TIER="2", STANCE="1")
@@ -524,7 +550,7 @@ def exit_rules():
 def deterrence():
     w = Protocol()
     play(w, "outside0", "WNZ")
-    assert (w.g[CP + "integrity"], w.g[CP + "awakening"]) == (79, 12)
+    assert (w.g[CP + "integrity"], w.g[CP + "awakening"]) == (79, 5)
     assert w.g[CP + "deterrence_target"] == "WNZ" and w.g[CP + "deterrence_months"] == 24
     assert {c for key, c in w.events if key == "ffpa_cp.107"} == set(w.nodes) - {"WNZ"}
     w.choose(107, "a", "WHY")
@@ -532,38 +558,40 @@ def deterrence():
     w.run(CP + "send_support", "WHY")
     assert w.vars["WHY"][CP + "contribution_points"] == 20 and w.vars["WHY"]["cash"] == -20000
     play(w, "outside0", "WAK")
-    assert w.g[CP + "deterrence_target"] == "WNZ" and w.g[CP + "awakening"] == 12
-    w.months(12)
+    assert w.g[CP + "deterrence_target"] == "WNZ" and w.g[CP + "awakening"] == 5
+    assert CP + "attacked_recently" in w.vars["WAK"]
+    w.months(17)
+    assert w.g[CP + "awakening_breach_cd"] == 1
+    w.months()
     s = w.facts["WAK"]["states"].pop()
     w.facts[s]["owner"] = "outside0"
     w.facts["outside0"]["states"].append(s)
     before = w.g[CP + "awakening"]
     w.hook("state_owner_change", s)
-    assert w.g[CP + "deterrence_target"] == "WAK" and w.g[CP + "awakening"] == before + 12
+    assert w.g[CP + "deterrence_target"] == "WAK" and w.g[CP + "awakening"] == before + 5
     w.months(24)
     assert CP + "deterrence_target" not in w.g and CP + "aid_offer" not in w.vars["WHY"]
 
 
 def summit():
     w = Protocol()
-    w.g[CP + "awakening"] = 59.9
+    w.g.update(ffpa_cp_awakening=59.9, ffpa_cp_months_elapsed=239)
     w.months()
     assert w.g[CP + "phase"] == 2 and w.g[CP + "fracture_months"] == 0
     lobby = deepcopy(w)
     lobby.facts["WPX"]["is_ai"] = True
+    lobby.run(CP + "refresh_views")
     lobby.press("lobby", "WNZ")
-    assert lobby.vars["WPX"][CP + "stance"] == 2 and lobby.vars["WNZ"][CP + "contribution_points"] == 12
+    assert CP + "lobby_2" in lobby.vars["WPX"] and lobby.vars["WPX"][CP + "stance"] == 3 and lobby.vars["WNZ"][CP + "contribution_points"] == 12
     assert lobby.vars["WNZ"][CP + "lobby_cd"] == 12
-    for month in range(1, 49):
+    w.press("stance_2", "WUY")
+    for month in range(1, 60):
         w.months()
         if month in (6, 18, 30, 42):
             event = "ffpa_cp." + str(101 + month // 12)
             assert w.events.count((event, "WNZ")) == 1
         assert w.g[CP + "phase"] == 2
-    before = w.g[CP + "awakening"]
-    w.months()
-    assert isclose(w.g[CP + "awakening"], before + 2)
-    w.g[CP + "awakening"] = 99
+        assert isclose(w.g[CP + "awakening"], 60 + 40 * month / 60)
     w.months()
     assert w.g[CP + "phase"] == 3 and w.g[CP + "awakening"] == 100
     assert w.notifications.count(("ffpa_cp_fracture", "WNZ")) == 1
@@ -574,10 +602,16 @@ def summit():
     routes = [2, 1, 3, 2, 1, 3, 2, 1, 2, 1, 3, 3, 3]
     for c, route in zip(w.nodes, routes):
         w.vars[c][CP + "stance"] = route
-    w.g.update(ffpa_cp_phase=2, ffpa_cp_fracture_months=48, ffpa_cp_awakening=100)
-    w.run(CP + "resolve_summit")
+    w.g.update(ffpa_cp_phase=2, ffpa_cp_fracture_months=59, ffpa_cp_months_elapsed=299)
+    w.months()  # Publish the reserve ballot and scores through the real first vote.
     assert [w.g[CP + f"votes_{i}"] for i in (1, 2, 3)] == [7, 7, 7]
-    assert w.g[CP + "route"] == 2
+    assert w.g[CP + "route"] == 0 and CP + "reconsidering" in w.g
+    for c in w.nodes:
+        if w.vars[c][CP + "stance"] == 3:
+            w.press("strategy", c)
+            w.press("stance_2", c)
+    w.months(12)
+    assert w.g[CP + "route"] == 2 and w.g[CP + "runoff_2"] == 14
     w.choose(108, "b", "WUY")
     assert w.mods["WUY"][CP + "severance_shock_summit"] == 24
 
@@ -613,9 +647,9 @@ def establish_compact(w):
 def hegemony():
     w = Protocol(outsiders=8)
     establish_compact(w)
-    assert w.g[CP + "awakening"] == 18 and w.vars[PUBLIC][CP + "awakening_bar"] == 18
+    assert w.g[CP + "awakening"] == 5 and w.vars[PUBLIC][CP + "awakening_bar"] == 5
     w.run(CP + "on_compact_founded", "outside0")
-    assert w.g[CP + "awakening"] == 18
+    assert w.g[CP + "awakening"] == 5
     w.summit(1)
     c = "WNZ"
     assert w.vars["outside0"][CP + "compact_alert"]
@@ -772,9 +806,361 @@ def integration():
     assert w.test(ready) and w.g["ffpa_sc_eligible_tech_count"] == 8 and w.g["ffpa_sc_eligible_major_count"] == 3
 
 
+def revision_clock():
+    for powers, expected in enumerate((300, 284, 269, 255, 255)):
+        w = Protocol(outsiders=powers)
+        for i in range(powers):
+            w.facts[f"outside{i}"]["country_rank"] = 3
+        w.months(expected-1)
+        assert w.g[CP + "phase"] == 1 and w.g[CP + "awakening"] < 60
+        w.months()
+        assert w.g[CP + "phase"] == 2 and w.g[CP + "awakening"] == 60
+        assert w.g[CP + "months_elapsed"] == expected
+    w = Protocol()
+    for compliance, rate in [(65, .04), (64, .06), (35, .06), (34, .10)]:
+        w.g[CP + "integrity"] = compliance
+        assert isclose(w.number(CP + "awakening_drift", None), rate)
+    w.g.update(ffpa_cp_months_elapsed=238, ffpa_cp_awakening=99)
+    w.months()
+    assert w.g[CP + "phase"] == 1 and w.g[CP + "awakening"] == 60
+    w.months()
+    assert w.g[CP + "phase"] == 2 and not w.can("can_catalyze_awakening", "WNZ")
+    w.g.update(ffpa_sc_founded=1, ffpa_sc_member_count=8)
+    w.run(CP + "on_compact_founded")
+    play(w, "outside0", "WHY")
+    assert w.g[CP + "awakening"] == 60
+    w.months()
+    assert isclose(w.g[CP + "awakening"], 60+40/60)
+    w = Protocol()
+    w.g[CP + "months_elapsed"] = 299
+    w.months()
+    assert w.g[CP + "phase"] == 2 and w.g[CP + "awakening"] == 60
+    w = Protocol()
+    w.g.update(ffpa_cp_months_elapsed=299, ffpa_cp_integrity=10, ffpa_cp_low_integrity_months=23)
+    w.months()
+    assert w.g[CP + "phase"] == 4
+    # An ongoing old negotiation has a live clock but no history or scores.
+    w = Protocol()
+    w.g.update(ffpa_cp_phase=2, ffpa_cp_fracture_months=48, ffpa_cp_awakening=98)
+    del w.vars["WNZ"][CP + "origin"]
+    w.months()
+    assert w.vars["WNZ"][CP + "origin"] == 2 and w.g[CP + "fracture_months"] == 49
+    assert not any(e[0] in {f"ffpa_cp.{i}" for i in range(101, 105)} for e in w.events)
+    assert w.vars["WNZ"][CP + "partners"] == 0
+
+
+def pressure_window():
+    w = Protocol()
+    play(w, "outside0", "WNZ")
+    w.months()
+    for c in ("WIS", "WPX", "WGL"):
+        play(w, c, "outside0")
+    before = w.g[CP + "awakening"]
+    w.g[CP + "integrity"] = 40
+    w.press("exit", "WHY")
+    assert isclose(w.g[CP + "awakening"], before + 1) and w.g[CP + "integrity"] == 28
+    w.months(34)
+    before = w.g[CP + "awakening"]
+    play(w, "outside0", "WPT")
+    assert isclose(w.g[CP + "awakening"], before) and CP + "attacked_recently" in w.vars["WPT"]
+    loaded = deepcopy(w)
+    loaded.hook("game_started")
+    loaded.months()
+    before = loaded.g[CP + "awakening"]
+    for c in ("WWA", "WTS"):
+        play(loaded, c, "outside0")
+    # Only the first five points have expired.
+    assert isclose(loaded.g[CP + "awakening"], before + 5)
+
+
+def economic_ties():
+    w = Protocol(outsiders=3)
+    c = "WIS"
+    w.g[CP + "months_elapsed"] = 228
+    for i in range(3):
+        other = f"outside{i}"
+        treaty = "treaty_" + other
+        w.facts[c].setdefault("any_scope_treaty", []).append(treaty)
+        w.facts[other].update(any_scope_treaty=[treaty], relations={c: 50})
+        w.facts[treaty].update(parties={c, other}, any_scope_article=["trade", "invest"] if not i else ["invest"])
+    w.facts["trade"]["has_type"] = "trade_privilege"
+    w.facts["invest"]["has_type"] = "foreign_investment_rights"
+    w.facts["outside1"]["relations"][c] = 49
+    w.facts["outside2"]["is_subject"] = True
+    w.months(11)
+    assert w.vars[c][CP + "partners"] == 0
+    w = deepcopy(w)
+    w.hook("game_started")
+    w.months()
+    assert w.vars[c][CP + "partners"] == 1
+    w.run(CP + "snapshot")
+    assert w.vars[c][CP + "facts_3"] == 11
+    w.facts["outside0"]["relations"][c] = 49
+    w.facts["outside1"]["relations"][c] = 50
+    w.facts["outside2"]["is_subject"] = False
+    w.facts["outside2"]["is_country_type"] = True
+    w.months()
+    assert w.vars[c][CP + "partners"] == 0
+    w.facts["outside0"]["relations"][c] = 50
+    w.facts["outside2"]["is_country_type"] = False
+    w.months(11)
+    assert w.vars[c][CP + "partners"] == 1
+    w.months()
+    assert w.vars[c][CP + "partners"] == 3 and not w.vars["WPT"][CP + "partners"]
+    w.g.update(ffpa_sc_founded=1, ffpa_sc_member_count=2)
+    w.facts[c]["laws"].update(["law_type:law_free_trade", "law_type:law_no_migration_controls"])
+    w.run(CP + "snapshot")
+    assert w.vars[c][CP + "facts_3"] == 32
+    play(w, "outside1", c)
+    w.g["ffpa_sc_member_count"] = 1
+    w.facts[c]["laws"] = {"law_type:law_isolationism", "law_type:law_closed_borders"}
+    w.run(CP + "snapshot")
+    assert w.vars[c][CP + "facts_3"] == -8
+
+
+def national_scores():
+    w = Protocol()
+    strong, weak, middle = "WNZ", "WHY", "WIS"
+    w.facts[strong]["prestige"] = 1200
+    w.facts[weak]["prestige"] = 1000
+    w.facts[strong]["army_power_projection"] = 125
+    w.facts[weak]["army_power_projection"] = 34
+    w.facts[middle]["army_power_projection"] = 35
+    w.facts["WPX"]["army_power_projection"] = 126
+    play(w, "outside0", weak)
+    play(w, "outside0", strong)
+    w.choose(107, "a", "WIS")
+    w.facts[strong, "army"]["is_powerful"] = True
+    w.facts["WUY"]["relations"] = {weak: 50}
+    w.facts[middle]["relations"] = {weak: 50}
+    w.run(CP + "snapshot")
+    def facts(c):
+        return tuple(w.vars[c][CP + f"facts_{i}"] for i in (1, 2, 3))
+    assert facts(strong) == (30, 5, -12) and facts(weak) == (-1, 36, -12)
+    assert facts(middle) == (0, 0, 0)
+    assert w.vars[strong][CP + "score_2"] == 13 and w.vars[weak][CP + "score_2"] == 45
+    w.facts[strong]["in_default"] = True
+    w.vars[strong][CP + "breach_window"] = 61
+    w.run(CP + "snapshot")
+    assert facts(strong) == (20, 9, -12)
+    w.months(18)
+    play(w, "outside0", weak)
+    w.choose(107, "a", middle)
+    w.run(CP + "snapshot")
+    assert facts(middle)[1] == 0  # Two shipments to one recipient.
+    w.months(18)
+    play(w, "outside0", "WPX")
+    w.choose(107, "a", middle)
+    w.run(CP + "snapshot")
+    assert facts(middle)[1] == 6
+    w.months(24)
+    w.run(CP + "snapshot")
+    assert facts(strong) == (-2, 4, 0) and facts(weak)[1] == 36
+    w.months(18)
+    w.run(CP + "snapshot")
+    assert facts(middle)[1] == 0 and facts(weak)[1] == 10
+    # Losing a later acquisition or retaining a foothold gives no territorial bonus.
+    for region in ("NEW", "ICELAND"):
+        w.state("outside0", region, False)
+    w.run(CP + "snapshot")
+    assert facts(middle)[:2] == (0, 0)
+    state = w.facts[middle]["states"].pop()
+    w.facts[state]["owner"] = "outside0"
+    w.run(CP + "snapshot")
+    assert facts(middle)[:2] == (10, 4)
+    w.state(middle, "ICELAND", False)
+    w.g[CP + "integrity"] = 34
+    w.run(CP + "snapshot")
+    assert facts(middle)[:2] == (0, -8)
+
+
+def delegation_reviews():
+    w = Protocol()
+    first, second, neutral = "WNZ", "WHY", "WIS"
+    for c in w.nodes:
+        w.facts[c].update(is_ai=True, influence=0)
+    w.facts[first].update(army_power_projection=500)
+    w.g.update(ffpa_cp_months_elapsed=239, ffpa_cp_awakening=60)
+    play(w, "outside0", first)
+    w.months(7)
+    assert w.vars[first][CP + "pending"] == 1 and w.vars[first][CP + "stance"] == 2
+    w = deepcopy(w)
+    w.hook("game_started")
+    w.months(6)
+    assert w.vars[first][CP + "stance"] == 1 and w.vars[first][CP + "stance_cd"] == 12
+    assert w.vars[neutral][CP + "score_2"] == 5  # The first seat moved after the snapshot.
+    w.months(6)
+    assert w.vars[neutral][CP + "score_2"] == 2 and w.vars[neutral][CP + "score_1"] == 3
+    assert CP + "pending" not in w.vars[first]
+    assert w.vars[second][CP + "stance"] == 2
+    w.vars[neutral].update(ffpa_cp_leader=2, ffpa_cp_margin=8)
+    w.run(CP + "ai_align", neutral)
+    assert w.vars[neutral][CP + "pending"] == 2
+    w.vars[neutral][CP + "margin"] = 7
+    w.run(CP + "ai_align", neutral)
+    assert CP + "pending" not in w.vars[neutral]
+    w.vars[neutral][CP + "margin"] = 8
+    w.run(CP + "ai_align", neutral)
+    w.vars[neutral][CP + "leader"] = 1
+    w.run(CP + "ai_align", neutral)
+    assert w.vars[neutral][CP + "stance"] == 3 and w.vars[neutral][CP + "pending"] == 1
+    w.run(CP + "ai_align", neutral)
+    assert w.vars[neutral][CP + "stance"] == 1 and CP + "pending" not in w.vars[neutral]
+    w.vars[neutral].update(ffpa_cp_leader=0, ffpa_cp_pending=2)
+    w.run(CP + "ai_align", neutral)
+    assert CP + "pending" not in w.vars[neutral]
+
+
+def lobbying():
+    w = Protocol()
+    w.g.update(ffpa_cp_months_elapsed=239, ffpa_cp_awakening=60)
+    w.months()
+    for c in ("WHY", "WPX", "WGL", "WPT"):
+        w.facts[c]["is_ai"] = True
+        w.vars[c].update(ffpa_cp_best=12, ffpa_cp_score_2=10)
+    w.vars["WHY"].update(ffpa_cp_stance=1, ffpa_cp_score_2=12)
+    w.vars["WPT"][CP + "score_2"] = 3
+    w.run(CP + "refresh_views")
+    # Ignore the second seat and prefer the smaller gap, then the higher rank.
+    assert w.vars["WNZ"][CP + "lobby_pick"] == "WGL"
+    stale = deepcopy(w)
+    stale.vars["WGL"][CP + "stance"] = 2
+    stale.run(CP + "lobby_node", "WNZ")
+    assert not stale.vars["WNZ"][CP + "lobby_cd"] and CP + "lobby_cost" not in stale.mods["WNZ"]
+    w.press("lobby", "WNZ")
+    assert w.vars["WGL"][CP + "stance"] == 3 and not w.vars["WGL"][CP + "stance_cd"]
+    assert w.mods["WNZ"][CP + "lobby_cost"] == 12
+    assert w.vars["WWA"][CP + "lobby_pick"] == "WPX"
+    w.run(CP + "snapshot")
+    assert w.vars["WGL"][CP + "score_2"] - w.vars["WPX"][CP + "score_2"] == 8
+    assert w.vars["WPT"][CP + "lobby_cd"] == 0
+    w.months(24)
+    assert CP + "lobby_2" not in w.vars["WGL"]
+    # AI sponsor needs both a ten-point lead and a target within eight.
+    w = Protocol()
+    w.g.update(ffpa_cp_phase=2, ffpa_cp_fracture_months=11)
+    w.facts["WNZ"].update(is_ai=True, influence=100, in_default=True)
+    w.facts["WIS"].update(is_ai=True, influence=0)
+    w.vars["WIS"][CP + "archive_cd"] = 12
+    w.vars["WNZ"][CP + "received_aid"] = 1
+    w.months()
+    assert w.vars["WNZ"][CP + "lobby_cd"] == 12 and CP + "lobby_2" in w.vars["WIS"]
+    assert w.vars["WIS"][CP + "stance"] == 3
+    w.vars["WIS"].pop(CP + "lobby_2")
+    w.vars["WIS"].update(ffpa_cp_best=15, ffpa_cp_score_2=6)
+    w.run(CP + "pick_lobby", "WNZ")
+    assert CP + "lobby_pick" not in w.vars["WNZ"]
+
+
+def consultation_choices():
+    def available(number):
+        options = [n for n in EVENTS[f"ffpa_cp.{number}"].value if n.key == "option"]
+        result = []
+        for option in options:
+            chance = child(option, "ai_chance")
+            assert child(chance, "base").value == "0"
+            modifier, = [x for x in chance.value if x.key == "modifier"]
+            assert child(modifier, "add").value == "100"
+            if w.test(child(modifier, "trigger").value, c):
+                result.append(child(option, "name").value[-1])
+        return "".join(result)
+
+    w = Protocol()
+    c = "WNZ"
+    w.g.update(ffpa_cp_months_elapsed=239, ffpa_cp_awakening=60)
+    w.months(7)
+    assert available(101) == "a" and available(103) == "a"
+    w.facts[c]["in_default"] = True
+    assert available(101) == "b"
+    w.vars[c][CP + "partners"] = 1
+    assert available(101) == "c" and available(103) == "b"
+    w.vars[c].update(ffpa_cp_force_band=2, ffpa_cp_attacked_recently=1)
+    assert available(101) == "b"
+    w.facts[c]["in_default"] = False
+    w.vars[c].update(ffpa_cp_score_1=5, ffpa_cp_score_2=5, ffpa_cp_score_3=2, ffpa_cp_best=5)
+    assert available(102) == available(104) == "ab"
+    for i, routes in enumerate(("213", "123", "23", "123")):
+        n = 101 + i
+        if i:
+            w.months(12)
+        for label, route in zip("abc", routes):
+            trial = deepcopy(w)
+            before = trial.g[CP + "integrity"]
+            trial.choose(n, label, c)
+            assert trial.vars[c][CP + f"opinion_{n}"] == int(route)
+            assert trial.expiry[c, CP + f"opinion_{n}"] == trial.date + 24
+            assert trial.vars[c][CP + "stance"] == 2 and not trial.vars[c][CP + "stance_cd"]
+            assert trial.g[CP + "awakening"] == w.g[CP + "awakening"]
+            assert isclose(trial.g[CP + "integrity"] - before,
+                           {"101a": .25, "102a": .25, "102b": .25, "102c": -.25, "103a": .25}.get(str(n)+label, 0))
+        w.choose(n, "a", c)
+    assert CP + "opinion_102" not in w.vars[c]
+    w.vars[c].update(ffpa_cp_opinion_101=1, ffpa_cp_opinion_102=1)
+    w.run(CP + "snapshot")
+    assert w.vars[c][CP + "score_1"] == w.vars[c][CP + "facts_1"] + 4
+
+
+def dual_majority():
+    def ballot(routes, western=True, equal=False):
+        w = Protocol(western)
+        assert len(routes) == len(w.nodes)
+        for c, vote in zip(w.nodes, routes):
+            w.vars[c][CP + "stance"] = int(vote)
+            if equal:
+                w.vars[c][CP + "tier"] = 2
+        w.g.update(ffpa_cp_phase=2, ffpa_cp_fracture_months=59, ffpa_cp_months_elapsed=299)
+        w.months()
+        return w
+
+    # Seven cores supply 14/21 votes but fewer than 60 percent of members.
+    w = ballot("3333333122222")
+    assert w.g[CP + "phase"] == 2 and w.g[CP + "parity_members"] == 7
+    # Eight countries with only 11 votes also fail.
+    w = ballot("3331112233333")
+    assert w.g[CP + "phase"] == 2 and w.g[CP + "votes_3"] == 11
+    assert ballot("3333331233112").g[CP + "route"] == 3  # 14 and 8, both exactly sufficient
+    assert ballot("333333331122", False, True).g[CP + "route"] == 3
+    w = ballot("111111222333", False, True)
+    assert w.g[CP + "phase"] == 2  # 12/24 including the first seat
+    assert ballot("111111122333", False, True).g[CP + "route"] == 1
+    # Recreate the 2095 save's 8/6/10 tally. The presiding parity voter
+    # breaks a 12/12 tie according to their own reserve, never a half vote.
+    base = ballot("333331111222", False, True)
+    assert [base.g[CP + f"votes_{i}"] for i in (1, 2, 3)] == [8, 6, 10]
+    assert base.g[CP + "phase"] == 2 and CP + "reconsidering" in base.g
+    assert not any(e[0] == "ffpa_cp.100" for e in base.events)
+    base = deepcopy(base)
+    base.hook("game_started")
+    base.months(11)
+    assert base.notifications.count(("ffpa_cp_reconsider", "WNZ")) == 1
+    assert base.g[CP + "route"] == 0 and base.can("sealed")
+    for choices, expected in [("12222", 2), ("11222", 1), ("21122", 2), ("11122", 1)]:
+        w = deepcopy(base)
+        for c, vote in zip(w.nodes, choices):
+            w.press("strategy", c)
+            w.press("stance_" + vote, c)
+            assert w.vars[c][CP + "stance"] == 3 and not w.vars[c][CP + "stance_cd"]
+        w.months()
+        assert w.g[CP + "route"] == expected and w.g[CP + "phase"] == 3
+        assert w.g[CP + "runoff_1"] == 8 + choices.count("1") * 2
+        assert w.g[CP + "runoff_1"] + w.g[CP + "runoff_2"] == 24
+        assert [w.g[CP + f"votes_{i}"] for i in (1, 2, 3)] == [8, 6, 10]
+        assert w.events.count(("ffpa_cp.100", "WNZ")) == 1
+        assert not any(e[0] in {f"ffpa_cp.{i}" for i in range(101, 105)} for e in w.events)
+        w.hook("monthly_pulse")
+        w.run(CP + "resolve_summit")
+        assert w.events.count(("ffpa_cp.100", "WNZ")) == 1
+    for c in base.nodes[5:8]:
+        base.press("stance_3", c)
+    base.months()
+    assert base.g[CP + "route"] == 3 and CP + "runoff_1" not in base.g
+
+
 if __name__ == "__main__":
     scenarios = (bootstrap, colony, sanctuary, breach, exit_rules, deterrence,
-                 summit, hegemony, convergence, integration, defensive_strategy)
+                 summit, hegemony, convergence, integration, defensive_strategy,
+                 revision_clock, pressure_window, economic_ties, national_scores,
+                 delegation_reviews, lobbying, consultation_choices, dual_majority)
     for index, scenario in enumerate(scenarios, 1):
         scenario()
         print(f"PASS {index}/{len(scenarios)} {scenario.__name__}")

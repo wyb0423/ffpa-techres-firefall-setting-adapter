@@ -1,0 +1,39 @@
+ffpa_cp_insolvent = {
+    OR = { in_default = yes has_modifier = declared_bankruptcy }
+}
+
+ffpa_cp_economic_article = {
+    any_scope_article = {
+        OR = { has_type = trade_privilege has_type = foreign_investment_rights }
+    }
+}
+
+# Region scopes come exclusively from the immutable starting list.
+ffpa_cp_lost_region = {
+    has_variable_list = ffpa_cp_starting_state_regions
+    any_in_list = {
+        variable = ffpa_cp_starting_state_regions
+        NOT = { any_scope_state = { owner = scope:ffpa_cp_delegation } }
+        any_scope_state = { owner = { ffpa_cp_member = no } }
+    }
+}
+
+# A government without funds chooses one of the two unfunded options.
+ffpa_cp_convoy = {
+    OR = {
+        AND = { var:ffpa_cp_force_band ?= 2 has_variable = ffpa_cp_attacked_recently }
+        AND = { ffpa_cp_insolvent = yes OR = { NOT = { has_variable = ffpa_cp_partners } var:ffpa_cp_partners ?= 0 } }
+    }
+}
+
+ffpa_cp_external_purchase = {
+    ffpa_cp_convoy = no
+    has_variable = ffpa_cp_partners
+    var:ffpa_cp_partners > 0
+}
+
+ffpa_cp_license = {
+    has_variable = ffpa_cp_partners
+    var:ffpa_cp_partners > 0
+    OR = { bureaucracy < 0 ffpa_cp_insolvent = yes var:ffpa_cp_leader ?= 3 }
+}

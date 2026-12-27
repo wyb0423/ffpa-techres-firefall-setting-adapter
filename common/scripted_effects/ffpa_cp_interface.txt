@@ -87,6 +87,11 @@ ffpa_cp_refresh_country = {
                     limit = { var:ffpa_cp_seen_tier ?= 1 ffpa_cp_is_core_node = yes }
                     post_notification = ffpa_cp_promoted
                 }
+                if = {
+                    limit = { global_var:ffpa_cp_phase = 2 var:ffpa_cp_lobby_cd = 0 }
+                    ffpa_cp_pick_lobby = yes
+                }
+                else = { remove_variable = ffpa_cp_lobby_pick }
                 set_variable = { name = ffpa_cp_seen_phase value = global_var:ffpa_cp_phase }
                 set_variable = { name = ffpa_cp_seen_tier value = var:ffpa_cp_tier }
             }

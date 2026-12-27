@@ -4,6 +4,7 @@ ffpa_cp_phase_text = {
     type = country
     random_valid = no
     text = { trigger = { global_var:ffpa_cp_phase ?= 1 } localization_key = ffpa_cp_phase_dormant }
+    text = { trigger = { global_var:ffpa_cp_phase ?= 2 has_global_variable = ffpa_cp_reconsidering } localization_key = ffpa_cp_phase_reconsider }
     text = { trigger = { global_var:ffpa_cp_phase ?= 2 } localization_key = ffpa_cp_phase_fracture }
     text = { trigger = { global_var:ffpa_cp_phase ?= 3 } localization_key = ffpa_cp_phase_awakened }
     text = { trigger = { always = yes } localization_key = ffpa_cp_phase_archived }
@@ -21,7 +22,8 @@ ffpa_cp_route_text = {
 ffpa_cp_vote_text = {
     type = country
     random_valid = no
-    text = { trigger = { ffpa_cp_sealed = yes } localization_key = ffpa_cp_vote_live }
+    text = { trigger = { ffpa_cp_sealed = yes has_global_variable = ffpa_cp_parity_members } localization_key = ffpa_cp_vote_live }
+    text = { trigger = { has_global_variable = ffpa_cp_runoff_1 } localization_key = ffpa_cp_vote_runoff }
     text = { trigger = { always = yes } localization_key = ffpa_cp_vote_final }
 }
 
@@ -74,4 +76,35 @@ ffpa_cp_mandate_text = {
     text = { trigger = { global_var:ffpa_cp_bloc_created ?= 0 } localization_key = ffpa_cp_form_bloc }
     text = { trigger = { global_var:ffpa_cp_convergence_progress >= 100 } localization_key = ffpa_cp_launch }
     text = { trigger = { always = yes } localization_key = ffpa_cp_draft }
+}
+
+ffpa_cp_review_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { global_var:ffpa_cp_phase ?= 2 has_variable = ffpa_cp_best } localization_key = ffpa_cp_review_scores }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_review_rules }
+}
+
+ffpa_cp_pending_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { var:ffpa_cp_pending ?= 1 } localization_key = ffpa_cp_route_1 }
+    text = { trigger = { var:ffpa_cp_pending ?= 2 } localization_key = ffpa_cp_route_2 }
+    text = { trigger = { var:ffpa_cp_pending ?= 3 } localization_key = ffpa_cp_route_3 }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_no_change }
+}
+
+ffpa_cp_reserve_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { var:ffpa_cp_reserve ?= 1 } localization_key = ffpa_cp_route_1 }
+    text = { trigger = { var:ffpa_cp_reserve ?= 2 } localization_key = ffpa_cp_route_2 }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_reserve_auto }
+}
+
+ffpa_cp_lobby_text = {
+    type = country
+    random_valid = no
+    text = { trigger = { exists = var:ffpa_cp_lobby_pick } localization_key = ffpa_cp_lobby_preview }
+    text = { trigger = { always = yes } localization_key = ffpa_cp_lobby_none }
 }

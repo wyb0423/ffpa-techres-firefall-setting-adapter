@@ -9,3 +9,9 @@ ffpa_cp_promoted = {
     texture = "gfx/interface/icons/principles_icons/advanced_research.dds"
     notification_type = toast
 }
+
+ffpa_cp_reconsider = {
+    type = country
+    texture = "gfx/interface/icons/invention_icons/pan_nationalism.dds"
+    notification_type = toast
+}

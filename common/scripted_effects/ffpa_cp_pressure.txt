@@ -1,0 +1,47 @@
+# A rolling window, not a periodic reset. No per-month scan and no timer on
+# countries that might disappear. Each accepted point expires after 36 pulses.
+ffpa_cp_shock_point = {
+    if = {
+        limit = {
+            global_var:ffpa_cp_shock_left > 0
+            OR = {
+                NOT = { has_global_variable = ffpa_cp_until_$SLOT$ }
+                global_var:ffpa_cp_until_$SLOT$ <= global_var:ffpa_cp_months_elapsed
+            }
+        }
+        set_global_variable = {
+            name = ffpa_cp_until_$SLOT$
+            value = { value = global_var:ffpa_cp_months_elapsed add = 36 }
+        }
+        change_global_variable = { name = ffpa_cp_shock_left add = -1 }
+    }
+}
+
+ffpa_cp_shock = {
+    if = {
+        limit = { global_var:ffpa_cp_phase = 1 }
+        set_global_variable = { name = ffpa_cp_shock_left value = $POINTS$ }
+        ffpa_cp_shock_point = { SLOT = 1 }
+        ffpa_cp_shock_point = { SLOT = 2 }
+        ffpa_cp_shock_point = { SLOT = 3 }
+        ffpa_cp_shock_point = { SLOT = 4 }
+        ffpa_cp_shock_point = { SLOT = 5 }
+        ffpa_cp_shock_point = { SLOT = 6 }
+        ffpa_cp_shock_point = { SLOT = 7 }
+        ffpa_cp_shock_point = { SLOT = 8 }
+        ffpa_cp_shock_point = { SLOT = 9 }
+        ffpa_cp_shock_point = { SLOT = 10 }
+        ffpa_cp_shock_point = { SLOT = 11 }
+        ffpa_cp_shock_point = { SLOT = 12 }
+        ffpa_cp_shock_point = { SLOT = 13 }
+        ffpa_cp_shock_point = { SLOT = 14 }
+        ffpa_cp_shock_point = { SLOT = 15 }
+        set_global_variable = {
+            name = ffpa_cp_shock_awarded
+            value = { value = $POINTS$ subtract = global_var:ffpa_cp_shock_left }
+        }
+        ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = global_var:ffpa_cp_shock_awarded }
+        remove_global_variable = ffpa_cp_shock_awarded
+        remove_global_variable = ffpa_cp_shock_left
+    }
+}

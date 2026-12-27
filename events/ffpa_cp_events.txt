@@ -133,7 +133,7 @@ ffpa_cp.100 = {
     }
 }
 
-# Decisions during Revision Talks respect the twelve-month stance lock, including a successful lobby.
+# The four consultations influence the next reviews without casting votes.
 ffpa_cp.101 = {
     type = country_event
     placement = root
@@ -161,15 +161,15 @@ ffpa_cp.101 = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
                 add_treasury = ffpa_cp_dispatch_cost
                 change_variable = { name = ffpa_cp_contribution_points add = 10 }
-                ffpa_cp_change_meters = { INTEGRITY = 1 AWAKENING = 0 }
+                ffpa_cp_change_meters = { INTEGRITY = 0.25 AWAKENING = 0 }
                 ffpa_cp_sync_seals = yes
+                set_variable = { name = ffpa_cp_opinion_101 value = 2 months = 24 }
                 ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 40
-            modifier = { trigger = { global_var:ffpa_cp_integrity < 35 } add = 30 }
-            modifier = { trigger = { in_default = yes } factor = 0 }
+            base = 0
+            modifier = { trigger = { ffpa_cp_insolvent = no ffpa_cp_convoy = no ffpa_cp_external_purchase = no } add = 100 }
         }
     }
 
@@ -179,17 +179,13 @@ ffpa_cp.101 = {
         hidden_effect = {
             if = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
-                ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 1 }
-                if = {
-                    limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance ?= 1 } }
-                    ffpa_cp_set_stance = { ROUTE = 1 }
-                }
-                else = { ffpa_cp_after_action = yes }
+                set_variable = { name = ffpa_cp_opinion_101 value = 1 months = 24 }
+                ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 18
-            modifier = { trigger = { var:ffpa_cp_stance ?= 1 } add = 50 }
+            base = 0
+            modifier = { trigger = { ffpa_cp_convoy = yes } add = 100 }
         }
     }
 
@@ -199,17 +195,13 @@ ffpa_cp.101 = {
         hidden_effect = {
             if = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
-                ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 1 }
-                if = {
-                    limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance ?= 3 } }
-                    ffpa_cp_set_stance = { ROUTE = 3 }
-                }
-                else = { ffpa_cp_after_action = yes }
+                set_variable = { name = ffpa_cp_opinion_101 value = 3 months = 24 }
+                ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 18
-            modifier = { trigger = { var:ffpa_cp_stance ?= 3 } add = 50 }
+            base = 0
+            modifier = { trigger = { ffpa_cp_external_purchase = yes } add = 100 }
         }
     }
 }
@@ -249,18 +241,15 @@ ffpa_cp.102 = {
         hidden_effect = {
             if = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
-                ffpa_cp_change_meters = { INTEGRITY = 1 AWAKENING = 0 }
+                ffpa_cp_change_meters = { INTEGRITY = 0.25 AWAKENING = 0 }
                 ffpa_cp_sync_seals = yes
-                if = {
-                    limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance ?= 1 } }
-                    ffpa_cp_set_stance = { ROUTE = 1 }
-                }
-                else = { ffpa_cp_after_action = yes }
+                set_variable = { name = ffpa_cp_opinion_102 value = 1 months = 24 }
+                ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 15
-            modifier = { trigger = { var:ffpa_cp_stance ?= 1 } add = 50 }
+            base = 0
+            modifier = { trigger = { var:ffpa_cp_score_1 ?= var:ffpa_cp_best } add = 100 }
         }
     }
 
@@ -271,18 +260,15 @@ ffpa_cp.102 = {
         hidden_effect = {
             if = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
-                ffpa_cp_change_meters = { INTEGRITY = 1 AWAKENING = 0 }
+                ffpa_cp_change_meters = { INTEGRITY = 0.25 AWAKENING = 0 }
                 ffpa_cp_sync_seals = yes
-                if = {
-                    limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance ?= 2 } }
-                    ffpa_cp_set_stance = { ROUTE = 2 }
-                }
-                else = { ffpa_cp_after_action = yes }
+                set_variable = { name = ffpa_cp_opinion_102 value = 2 months = 24 }
+                ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 15
-            modifier = { trigger = { var:ffpa_cp_stance ?= 2 } add = 50 }
+            base = 0
+            modifier = { trigger = { var:ffpa_cp_score_2 ?= var:ffpa_cp_best } add = 100 }
         }
     }
 
@@ -292,18 +278,15 @@ ffpa_cp.102 = {
         hidden_effect = {
             if = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
-                ffpa_cp_change_meters = { INTEGRITY = -1 AWAKENING = 0 }
+                ffpa_cp_change_meters = { INTEGRITY = -0.25 AWAKENING = 0 }
                 ffpa_cp_sync_seals = yes
-                if = {
-                    limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance ?= 3 } }
-                    ffpa_cp_set_stance = { ROUTE = 3 }
-                }
-                else = { ffpa_cp_after_action = yes }
+                set_variable = { name = ffpa_cp_opinion_102 value = 3 months = 24 }
+                ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 15
-            modifier = { trigger = { var:ffpa_cp_stance ?= 3 } add = 50 }
+            base = 0
+            modifier = { trigger = { var:ffpa_cp_score_3 ?= var:ffpa_cp_best } add = 100 }
         }
     }
 }
@@ -333,14 +316,15 @@ ffpa_cp.103 = {
             if = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
                 add_modifier = { name = ffpa_cp_reinforce_cost months = 12 }
-                ffpa_cp_change_meters = { INTEGRITY = 1 AWAKENING = 0 }
+                ffpa_cp_change_meters = { INTEGRITY = 0.25 AWAKENING = 0 }
                 ffpa_cp_sync_seals = yes
+                set_variable = { name = ffpa_cp_opinion_103 value = 2 months = 24 }
                 ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 30
-            modifier = { trigger = { bureaucracy < 0 } factor = 0.25 }
+            base = 0
+            modifier = { trigger = { ffpa_cp_license = no } add = 100 }
         }
     }
 
@@ -352,13 +336,13 @@ ffpa_cp.103 = {
             if = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
                 add_treasury = { value = ffpa_cp_dispatch_cost multiply = -1 }
-                ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 1 }
+                set_variable = { name = ffpa_cp_opinion_103 value = 3 months = 24 }
                 ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 30
-            modifier = { trigger = { var:ffpa_cp_stance ?= 3 } add = 50 }
+            base = 0
+            modifier = { trigger = { ffpa_cp_license = yes } add = 100 }
         }
     }
 }
@@ -388,12 +372,13 @@ ffpa_cp.104 = {
             if = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
                 add_loyalists = { value = 0.06 interest_group = ig:ig_armed_forces }
-                ffpa_cp_set_stance = { ROUTE = 1 }
+                set_variable = { name = ffpa_cp_opinion_104 value = 1 months = 24 }
+                ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 15
-            modifier = { trigger = { var:ffpa_cp_stance ?= 1 } add = 50 }
+            base = 0
+            modifier = { trigger = { var:ffpa_cp_score_1 ?= var:ffpa_cp_best } add = 100 }
         }
     }
 
@@ -406,12 +391,13 @@ ffpa_cp.104 = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
                 add_loyalists = { value = 0.03 interest_group = ig:ig_industrialists }
                 add_loyalists = { value = 0.03 interest_group = ig:ig_intelligentsia }
-                ffpa_cp_set_stance = { ROUTE = 2 }
+                set_variable = { name = ffpa_cp_opinion_104 value = 2 months = 24 }
+                ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 15
-            modifier = { trigger = { var:ffpa_cp_stance ?= 2 } add = 50 }
+            base = 0
+            modifier = { trigger = { var:ffpa_cp_score_2 ?= var:ffpa_cp_best } add = 100 }
         }
     }
 
@@ -422,12 +408,13 @@ ffpa_cp.104 = {
             if = {
                 limit = { ffpa_cp_member = yes global_var:ffpa_cp_phase ?= 2 }
                 add_loyalists = { value = 0.02 strata = middle }
-                ffpa_cp_set_stance = { ROUTE = 3 }
+                set_variable = { name = ffpa_cp_opinion_104 value = 3 months = 24 }
+                ffpa_cp_after_action = yes
             }
         }
         ai_chance = {
-            base = 15
-            modifier = { trigger = { var:ffpa_cp_stance ?= 3 } add = 50 }
+            base = 0
+            modifier = { trigger = { var:ffpa_cp_score_3 ?= var:ffpa_cp_best } add = 100 }
         }
     }
 }

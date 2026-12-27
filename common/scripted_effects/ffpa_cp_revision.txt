@@ -1,0 +1,198 @@
+# The nth list is the intersection of the last n monthly samples. Move
+# backwards so changing partners or signing multiple articles cannot add time.
+ffpa_cp_age_partners = {
+    clear_variable_list = ffpa_cp_trade_$NEW$
+    if = {
+        limit = { has_variable_list = ffpa_cp_trade_$OLD$ }
+        every_in_list = {
+            variable = ffpa_cp_trade_$OLD$
+            limit = {
+                scope:ffpa_cp_delegation = {
+                    is_target_in_variable_list = { name = ffpa_cp_trade_now target = prev }
+                }
+            }
+            scope:ffpa_cp_delegation = {
+                add_to_variable_list = { name = ffpa_cp_trade_$NEW$ target = prev }
+            }
+        }
+    }
+}
+
+ffpa_cp_track_partners = {
+    save_temporary_scope_as = ffpa_cp_delegation
+    clear_variable_list = ffpa_cp_trade_now
+    # Most signatories have no such treaty. Avoid a world scan for them.
+    if = {
+        limit = { any_scope_treaty = { ffpa_cp_economic_article = yes } }
+        every_country = {
+            limit = {
+                ffpa_cp_member = no
+                is_subject = no
+                NOT = { is_country_type = decentralized }
+                "relations(scope:ffpa_cp_delegation)" >= 50
+                any_scope_treaty = { binds = scope:ffpa_cp_delegation ffpa_cp_economic_article = yes }
+            }
+            scope:ffpa_cp_delegation = {
+                add_to_variable_list = { name = ffpa_cp_trade_now target = prev }
+            }
+        }
+    }
+    ffpa_cp_age_partners = { OLD = 11 NEW = 12 }
+    ffpa_cp_age_partners = { OLD = 10 NEW = 11 }
+    ffpa_cp_age_partners = { OLD = 9 NEW = 10 }
+    ffpa_cp_age_partners = { OLD = 8 NEW = 9 }
+    ffpa_cp_age_partners = { OLD = 7 NEW = 8 }
+    ffpa_cp_age_partners = { OLD = 6 NEW = 7 }
+    ffpa_cp_age_partners = { OLD = 5 NEW = 6 }
+    ffpa_cp_age_partners = { OLD = 4 NEW = 5 }
+    ffpa_cp_age_partners = { OLD = 3 NEW = 4 }
+    ffpa_cp_age_partners = { OLD = 2 NEW = 3 }
+    ffpa_cp_age_partners = { OLD = 1 NEW = 2 }
+    ffpa_cp_age_partners = { OLD = now NEW = 1 }
+    set_variable = { name = ffpa_cp_partners value = 0 }
+    if = {
+        limit = { has_variable_list = ffpa_cp_trade_12 }
+        every_in_list = {
+            variable = ffpa_cp_trade_12
+            scope:ffpa_cp_delegation = { change_variable = { name = ffpa_cp_partners add = 1 } }
+        }
+    }
+}
+
+# One record per event. A delayed answer cannot overwrite another event
+# or increase the cumulative event contribution above four points per route.
+ffpa_cp_score = {
+    set_variable = { name = ffpa_cp_event_points value = 0 }
+    if = { limit = { var:ffpa_cp_opinion_101 ?= $N$ } change_variable = { name = ffpa_cp_event_points add = 2 } }
+    if = { limit = { var:ffpa_cp_opinion_102 ?= $N$ } change_variable = { name = ffpa_cp_event_points add = 2 } }
+    if = { limit = { var:ffpa_cp_opinion_103 ?= $N$ } change_variable = { name = ffpa_cp_event_points add = 2 } }
+    if = { limit = { var:ffpa_cp_opinion_104 ?= $N$ } change_variable = { name = ffpa_cp_event_points add = 2 } }
+    set_variable = { name = ffpa_cp_facts_$N$ value = ffpa_cp_ai_route_$N$ }
+    set_variable = { name = ffpa_cp_score_$N$ value = { value = var:ffpa_cp_event_points max = 4 add = var:ffpa_cp_facts_$N$ } }
+    if = { limit = { var:ffpa_cp_origin = $N$ } change_variable = { name = ffpa_cp_score_$N$ add = 6 } }
+    if = {
+        limit = {
+            NOT = { this ?= global_var:ffpa_cp_prime_node }
+            global_var:ffpa_cp_prime_node ?= { var:ffpa_cp_stance = $N$ }
+        }
+        change_variable = { name = ffpa_cp_score_$N$ add = 3 }
+    }
+    if = {
+        limit = {
+            NOT = { this ?= global_var:ffpa_cp_second_node }
+            global_var:ffpa_cp_second_node ?= { var:ffpa_cp_stance = $N$ }
+        }
+        change_variable = { name = ffpa_cp_score_$N$ add = 2 }
+    }
+    if = { limit = { has_variable = ffpa_cp_lobby_$N$ } change_variable = { name = ffpa_cp_score_$N$ add = 8 } }
+    if = {
+        limit = { var:ffpa_cp_stance = $N$ }
+        set_variable = { name = ffpa_cp_current_score value = var:ffpa_cp_score_$N$ }
+    }
+}
+
+ffpa_cp_score_member = {
+    save_temporary_scope_as = ffpa_cp_delegation
+    # Older saves lack the initial preference. Keep the recorded position.
+    if = {
+        limit = { NOT = { has_variable = ffpa_cp_origin } }
+        set_variable = { name = ffpa_cp_origin value = var:ffpa_cp_stance }
+    }
+    if = {
+        limit = { NOT = { has_variable = ffpa_cp_partners } }
+        set_variable = { name = ffpa_cp_partners value = 0 }
+    }
+    set_variable = { name = ffpa_cp_force_band value = 1 }
+    if = {
+        limit = { global_var:ffpa_cp_force_high > 0 ffpa_cp_force_scaled >= global_var:ffpa_cp_force_high }
+        set_variable = { name = ffpa_cp_force_band value = 2 }
+    }
+    else_if = {
+        limit = { ffpa_cp_force_scaled < global_var:ffpa_cp_force_low }
+        set_variable = { name = ffpa_cp_force_band value = 0 }
+    }
+    remove_variable = ffpa_cp_displaced
+    if = { limit = { ffpa_cp_lost_region = yes } set_variable = ffpa_cp_displaced }
+    ffpa_cp_score = { N = 1 }
+    ffpa_cp_score = { N = 2 }
+    ffpa_cp_score = { N = 3 }
+    remove_variable = ffpa_cp_event_points
+    set_variable = { name = ffpa_cp_best value = { value = var:ffpa_cp_score_1 min = var:ffpa_cp_score_2 min = var:ffpa_cp_score_3 } }
+    set_variable = { name = ffpa_cp_margin value = { value = var:ffpa_cp_best subtract = var:ffpa_cp_current_score } }
+    set_variable = { name = ffpa_cp_leader value = 0 }
+    set_variable = { name = ffpa_cp_lead value = 0 }
+    ffpa_cp_find_leader = { N = 1 A = 2 B = 3 }
+    ffpa_cp_find_leader = { N = 2 A = 1 B = 3 }
+    ffpa_cp_find_leader = { N = 3 A = 1 B = 2 }
+}
+
+ffpa_cp_find_leader = {
+    if = {
+        limit = { var:ffpa_cp_score_$N$ > var:ffpa_cp_score_$A$ var:ffpa_cp_score_$N$ > var:ffpa_cp_score_$B$ }
+        set_variable = { name = ffpa_cp_leader value = $N$ }
+        set_variable = {
+            name = ffpa_cp_lead
+            value = { value = var:ffpa_cp_best subtract = { value = var:ffpa_cp_score_$A$ min = var:ffpa_cp_score_$B$ } }
+        }
+    }
+}
+
+ffpa_cp_snapshot = {
+    set_global_variable = { name = ffpa_cp_total_force value = ffpa_cp_force_sum }
+    set_global_variable = { name = ffpa_cp_force_high value = { value = global_var:ffpa_cp_total_force multiply = 1.25 } }
+    set_global_variable = { name = ffpa_cp_force_low value = { value = global_var:ffpa_cp_total_force multiply = 0.75 } }
+    every_country = {
+        limit = { ffpa_cp_member = yes }
+        ffpa_cp_score_member = yes
+    }
+}
+
+ffpa_cp_ai_align = {
+    if = {
+        limit = { var:ffpa_cp_leader > 0 var:ffpa_cp_margin >= 8 }
+        if = {
+            limit = {
+                var:ffpa_cp_pending ?= var:ffpa_cp_leader
+                ffpa_cp_can_set_stance = yes
+            }
+            ffpa_cp_set_stance = { ROUTE = var:ffpa_cp_leader }
+        }
+        else = { set_variable = { name = ffpa_cp_pending value = var:ffpa_cp_leader } }
+    }
+    else = { remove_variable = ffpa_cp_pending }
+}
+
+ffpa_cp_review_talks = {
+    if = {
+        limit = { ffpa_cp_half_year = 0 }
+        ffpa_cp_snapshot = yes
+        set_global_variable = ffpa_cp_batch
+        every_country = {
+            limit = { ffpa_cp_member = yes is_ai = yes }
+            ffpa_cp_ai_align = yes
+        }
+        remove_global_variable = ffpa_cp_batch
+        ffpa_cp_rebuild_standing = yes
+    }
+}
+
+# Spend only if another review remains. In month 60 this runs AFTER the
+# ballot, so no country pays for a lobby after a successful resolution.
+ffpa_cp_annual_lobby = {
+    set_global_variable = ffpa_cp_batch
+    ordered_country = {
+        limit = {
+            ffpa_cp_member = yes
+            is_ai = yes
+            var:ffpa_cp_leader = var:ffpa_cp_stance
+            var:ffpa_cp_lead >= 10
+            influence >= 100
+            var:ffpa_cp_lobby_cd = 0
+        }
+        order_by = ffpa_cp_rank_order
+        ffpa_cp_pick_lobby = yes
+        ffpa_cp_lobby_node = yes
+    }
+    remove_global_variable = ffpa_cp_batch
+    ffpa_cp_rebuild_standing = yes
+}

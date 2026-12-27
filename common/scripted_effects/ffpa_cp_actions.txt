@@ -26,19 +26,31 @@ ffpa_cp_set_stance = {
         limit = { ffpa_cp_can_set_stance = yes NOT = { var:ffpa_cp_stance = $ROUTE$ } }
         set_variable = { name = ffpa_cp_stance value = $ROUTE$ }
         set_variable = { name = ffpa_cp_stance_cd value = 12 }
+        remove_variable = ffpa_cp_pending
         ffpa_cp_after_action = yes
+    }
+}
+
+ffpa_cp_pick_lobby = {
+    remove_variable = ffpa_cp_lobby_pick
+    ordered_country = {
+        limit = { ffpa_cp_lobby_target = yes }
+        order_by = ffpa_cp_lobby_order
+        max = 1
+        check_range_bounds = no
+        prev = { set_variable = { name = ffpa_cp_lobby_pick value = prev } }
     }
 }
 
 ffpa_cp_lobby_node = {
     if = {
         limit = { ffpa_cp_can_lobby_node = yes }
-        random_country = {
-            limit = { ffpa_cp_lobby_target = yes }
-            set_variable = { name = ffpa_cp_stance value = prev.var:ffpa_cp_stance }
-            set_variable = { name = ffpa_cp_lobbied months = 12 }
-            set_variable = { name = ffpa_cp_stance_cd value = 12 }
+        var:ffpa_cp_lobby_pick = {
+            if = { limit = { prev.var:ffpa_cp_stance = 1 } set_variable = { name = ffpa_cp_lobby_1 months = 24 } }
+            else_if = { limit = { prev.var:ffpa_cp_stance = 2 } set_variable = { name = ffpa_cp_lobby_2 months = 24 } }
+            else = { set_variable = { name = ffpa_cp_lobby_3 months = 24 } }
         }
+        remove_variable = ffpa_cp_lobby_pick
         add_modifier = { name = ffpa_cp_lobby_cost months = 12 }
         set_variable = { name = ffpa_cp_lobby_cd value = 12 }
         change_variable = { name = ffpa_cp_contribution_points add = 12 }
@@ -63,7 +75,7 @@ ffpa_cp_catalyze_awakening = {
         limit = { ffpa_cp_can_catalyze_awakening = yes }
         add_modifier = { name = ffpa_cp_lobby_cost months = 12 }
         set_variable = { name = ffpa_cp_action_cd value = 48 }
-        ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 7 }
+        ffpa_cp_change_meters = { INTEGRITY = 0 AWAKENING = 4 }
         change_variable = { name = ffpa_cp_contribution_points add = 15 }
         ffpa_cp_after_action = yes
     }
@@ -136,7 +148,8 @@ ffpa_cp_after_roster_change = {
 
 ffpa_cp_depart = {
     ffpa_cp_remove_membership = yes
-    ffpa_cp_change_meters = { INTEGRITY = -12 AWAKENING = 10 }
+    ffpa_cp_change_meters = { INTEGRITY = -12 AWAKENING = 0 }
+    ffpa_cp_shock = { POINTS = 5 }
     if = {
         limit = { always = $AMNESTY$ }
         add_modifier = { name = ffpa_cp_severance_shock_summit months = 24 }

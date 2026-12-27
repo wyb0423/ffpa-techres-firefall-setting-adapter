@@ -29,14 +29,20 @@ ffpa_cp_tick_deterrence = {
 }
 
 ffpa_cp_raise_alert = {
+    # A second victim remembers the attack even while the joint call is locked.
+    if = {
+        limit = { ffpa_cp_member = yes ffpa_cp_sealed = yes }
+        set_variable = { name = ffpa_cp_attacked_recently months = 60 }
+    }
     if = {
         limit = {
             ffpa_cp_member = yes
             ffpa_cp_sealed = yes
             global_var:ffpa_cp_awakening_breach_cd = 0
         }
-        set_global_variable = { name = ffpa_cp_awakening_breach_cd value = 12 }
-        ffpa_cp_change_meters = { INTEGRITY = -6 AWAKENING = 12 }
+        set_global_variable = { name = ffpa_cp_awakening_breach_cd value = 18 }
+        ffpa_cp_change_meters = { INTEGRITY = -6 AWAKENING = 0 }
+        ffpa_cp_shock = { POINTS = 5 }
         ffpa_cp_clear_alert = yes
         set_global_variable = { name = ffpa_cp_deterrence_target value = this }
         set_global_variable = { name = ffpa_cp_deterrence_months value = 24 }
@@ -57,7 +63,18 @@ ffpa_cp_send_support = {
         remove_variable = ffpa_cp_aid_offer
         add_treasury = ffpa_cp_dispatch_cost
         change_variable = { name = ffpa_cp_contribution_points add = 20 }
+        # Retain the last two DISTINCT recipients, with the date of the older transfer.
+        if = {
+            limit = {
+                exists = var:ffpa_cp_last_recipient
+                NOT = { var:ffpa_cp_last_recipient = global_var:ffpa_cp_deterrence_target }
+            }
+            set_variable = { name = ffpa_cp_other_aid_until value = var:ffpa_cp_last_aid_until }
+        }
+        set_variable = { name = ffpa_cp_last_recipient value = global_var:ffpa_cp_deterrence_target }
+        set_variable = { name = ffpa_cp_last_aid_until value = { value = global_var:ffpa_cp_months_elapsed add = 60 } }
         global_var:ffpa_cp_deterrence_target ?= {
+            set_variable = { name = ffpa_cp_received_aid months = 60 }
             # Multiple donors renew the same supply line, never stack it.
             remove_modifier = ffpa_cp_deterrence_support
             add_modifier = { name = ffpa_cp_deterrence_support months = 24 }
@@ -77,7 +94,7 @@ ffpa_cp_decline_support = {
 }
 
 # As with the Compact's state-transfer observer, remember the old sovereign
-# on the state itself. A play and its settlement share the twelve-month lock.
+# on the state itself. A play and its settlement share the eighteen-month lock.
 ffpa_cp_on_state_owner_change = {
     hidden_effect = {
         if = {

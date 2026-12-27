@@ -80,7 +80,7 @@ ffpa_cp_can_set_stance = {
 
 ffpa_cp_can_reinforce_quarantine = {
     ffpa_cp_member = yes
-    ffpa_cp_sealed = yes
+    global_var:ffpa_cp_phase ?= 1
     var:ffpa_cp_action_cd ?= 0
     authority >= 50
     bureaucracy >= 0
@@ -88,21 +88,34 @@ ffpa_cp_can_reinforce_quarantine = {
 
 ffpa_cp_can_catalyze_awakening = {
     ffpa_cp_member = yes
-    ffpa_cp_sealed = yes
+    global_var:ffpa_cp_phase ?= 1
     var:ffpa_cp_action_cd ?= 0
     influence >= 100
 }
 
-# Caller is the adjacent country scope, both for the button and the target draw.
+ffpa_cp_can_choose_reserve = {
+    ffpa_cp_member = yes
+    is_ai = no
+    has_variable = ffpa_cp_best
+    global_var:ffpa_cp_phase ?= 2
+}
+
+# Candidate scope. The preceding scope is the sponsor, both for the
+# ordered search and the last check against the published target.
 ffpa_cp_lobby_target = {
     ffpa_cp_member = yes
     is_ai = yes
     ffpa_cp_is_top_two_node = no
+    has_variable = ffpa_cp_best
     NOT = { var:ffpa_cp_stance = prev.var:ffpa_cp_stance }
-    NOT = { has_variable = ffpa_cp_lobbied }
     OR = {
-        var:ffpa_cp_tier = 1
-        country_rank < rank_value:major_power
+        AND = { prev.var:ffpa_cp_stance = 1 NOT = { has_variable = ffpa_cp_lobby_1 } }
+        AND = { prev.var:ffpa_cp_stance = 2 NOT = { has_variable = ffpa_cp_lobby_2 } }
+        AND = { prev.var:ffpa_cp_stance = 3 NOT = { has_variable = ffpa_cp_lobby_3 } }
+    }
+    trigger_if = {
+        limit = { prev = { is_ai = yes } }
+        ffpa_cp_lobby_gap <= 8
     }
 }
 
@@ -111,7 +124,8 @@ ffpa_cp_can_lobby_node = {
     global_var:ffpa_cp_phase ?= 2
     var:ffpa_cp_lobby_cd ?= 0
     influence >= 100
-    any_country = { ffpa_cp_lobby_target = yes }
+    exists = var:ffpa_cp_lobby_pick
+    var:ffpa_cp_lobby_pick ?= { ffpa_cp_lobby_target = yes }
 }
 
 # Diplomatic play scope. Do not punish an independence bid or a defensive call.

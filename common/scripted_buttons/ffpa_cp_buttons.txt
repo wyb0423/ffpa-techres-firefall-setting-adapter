@@ -46,7 +46,7 @@ ffpa_cp_stance_1_button = {
             }
             custom_tooltip = {
                 text = ffpa_cp_tt_reinforce
-                hidden_trigger = { ffpa_cp_can_reinforce_quarantine = yes }
+                hidden_trigger = { OR = { ffpa_cp_can_reinforce_quarantine = yes ffpa_cp_can_choose_reserve = yes } }
             }
         }
         trigger_else = {
@@ -64,7 +64,11 @@ ffpa_cp_stance_1_button = {
             if = {
                 limit = { has_variable = ffpa_cp_strategy_menu }
                 remove_variable = ffpa_cp_strategy_menu
-                ffpa_cp_reinforce_quarantine = yes
+                if = {
+                    limit = { ffpa_cp_can_choose_reserve = yes }
+                    set_variable = { name = ffpa_cp_reserve value = 1 }
+                }
+                else = { ffpa_cp_reinforce_quarantine = yes }
             }
             else = { ffpa_cp_set_stance = { ROUTE = 1 } }
         }
@@ -91,7 +95,7 @@ ffpa_cp_stance_2_button = {
             }
             custom_tooltip = {
                 text = ffpa_cp_tt_catalyze
-                hidden_trigger = { ffpa_cp_can_catalyze_awakening = yes }
+                hidden_trigger = { OR = { ffpa_cp_can_catalyze_awakening = yes ffpa_cp_can_choose_reserve = yes } }
             }
         }
         trigger_else = {
@@ -109,7 +113,11 @@ ffpa_cp_stance_2_button = {
             if = {
                 limit = { has_variable = ffpa_cp_strategy_menu }
                 remove_variable = ffpa_cp_strategy_menu
-                ffpa_cp_catalyze_awakening = yes
+                if = {
+                    limit = { ffpa_cp_can_choose_reserve = yes }
+                    set_variable = { name = ffpa_cp_reserve value = 2 }
+                }
+                else = { ffpa_cp_catalyze_awakening = yes }
             }
             else = { ffpa_cp_set_stance = { ROUTE = 2 } }
         }
@@ -160,6 +168,7 @@ ffpa_cp_strategy_button = {
                 ffpa_cp_sealed = yes
                 OR = {
                     has_variable = ffpa_cp_strategy_menu
+                    ffpa_cp_can_choose_reserve = yes
                     ffpa_cp_can_reinforce_quarantine = yes
                     ffpa_cp_can_catalyze_awakening = yes
                 }

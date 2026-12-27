@@ -48,25 +48,23 @@ ffpa_cp_integrity_drift = {
 ffpa_cp_external_pressure = {
     value = 0
     every_country = {
-        limit = {
-            country_rank = rank_value:great_power
-            NOT = { has_variable = ffpa_cp_tier }
-        }
-        add = 0.15
+        limit = { country_rank = rank_value:great_power ffpa_cp_member = no }
+        add = 0.04
     }
-    max = 0.60
+    max = 0.12
 }
 
 ffpa_cp_awakening_drift = {
     value = 0
-    if = {
-        limit = { global_var:ffpa_cp_fracture_months >= 48 }
-        add = 2
-    }
-    else = {
-        if = { limit = { global_var:ffpa_cp_months_elapsed <= 120 } add = 0.15 }
-        else = { add = 0.40 }
-        if = { limit = { has_global_variable = ffpa_sc_founded } add = 0.35 }
-        add = ffpa_cp_external_pressure
-    }
+    if = { limit = { global_var:ffpa_cp_months_elapsed <= 120 } add = 0.06 }
+    else_if = { limit = { global_var:ffpa_cp_months_elapsed <= 240 } add = 0.14 }
+    else = { add = 0.70 }
+    if = { limit = { has_global_variable = ffpa_sc_founded } add = 0.04 }
+    if = { limit = { global_var:ffpa_cp_integrity >= 65 } subtract = 0.02 }
+    else_if = { limit = { global_var:ffpa_cp_integrity < 35 } add = 0.04 }
+    add = ffpa_cp_external_pressure
 }
+
+ffpa_cp_half_weight = { value = global_var:ffpa_cp_ballot_weight divide = 2 }
+ffpa_cp_parity_weight = { value = global_var:ffpa_cp_ballot_weight multiply = 2 divide = 3 ceiling = yes }
+ffpa_cp_parity_quorum = { value = global_var:ffpa_cp_ballot_members multiply = 3 divide = 5 ceiling = yes }

@@ -86,9 +86,13 @@ def notification_contract():
         if name.startswith(V) and "$" not in str(effect.value):
             collect(effect.value)
     # The Compact founding callback now refreshes the Hobart Accord's national log.
-    # Keep the complete Compact set and verify both reachable Accord toasts.
+    # Keep the complete Compact set and verify all reachable Accord toasts.
     protocol = {k: v for k, v in definitions("messages").items() if k.startswith("ffpa_cp_")}
-    assert set(protocol) == {"ffpa_cp_fracture", "ffpa_cp_promoted"}
+    assert set(protocol) == {"ffpa_cp_fracture", "ffpa_cp_promoted", "ffpa_cp_reconsider"}
+    # Founding must still reach the original UI notifications. Reconsideration
+    # is only reachable through the independent monthly Accord clock.
+    assert calls == messages.keys() | {"ffpa_cp_fracture", "ffpa_cp_promoted"}
+    collect(definitions("scripted_effects")["ffpa_cp_monthly_pulse"].value)
     expected = messages.keys() | protocol.keys()
     assert calls == expected, calls ^ expected
     for lang in LANGUAGES:

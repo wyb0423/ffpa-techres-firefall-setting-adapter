@@ -1,30 +1,72 @@
-# The first two seats together can sway an uncommitted member. A recently
-# lobbied member retains its position against both until the lock expires.
+# The denominator is common to all members and frozen before anyone moves.
+ffpa_cp_force = { value = army_power_projection add = naval_power_projection }
+ffpa_cp_force_sum = {
+    value = 0
+    every_country = { limit = { ffpa_cp_member = yes } add = ffpa_cp_force }
+}
+ffpa_cp_force_scaled = { value = ffpa_cp_force multiply = global_var:ffpa_cp_member_count }
+ffpa_cp_half_year = { value = global_var:ffpa_cp_fracture_months modulo = 6 }
+ffpa_cp_full_year = { value = global_var:ffpa_cp_fracture_months modulo = 12 }
+
 ffpa_cp_ai_route_1 = {
     value = 0
-    if = { limit = { var:ffpa_cp_stance = 1 } add = 45 }
-    if = { limit = { global_var:ffpa_cp_prime_node ?= { var:ffpa_cp_stance = 1 } } add = 35 }
-    if = { limit = { global_var:ffpa_cp_second_node ?= { var:ffpa_cp_stance = 1 } } add = 25 }
-    if = { limit = { var:ffpa_cp_stance = 1 has_variable = ffpa_cp_lobbied } add = 80 }
-    if = { limit = { army_power_projection > naval_power_projection } add = 15 }
+    if = { limit = { var:ffpa_cp_force_band = 2 } add = 8 }
+    else_if = { limit = { var:ffpa_cp_force_band = 0 } subtract = 6 }
+    if = {
+        limit = { has_variable = ffpa_cp_attacked_recently }
+        if = { limit = { var:ffpa_cp_force_band = 2 } add = 18 }
+        else = { add = 5 }
+    }
+    if = { limit = { has_variable = ffpa_cp_displaced } add = 10 }
+    if = { limit = { var:ffpa_cp_breach_window > 60 } add = 4 }
+    if = { limit = { ffpa_cp_insolvent = yes } subtract = 14 }
+    if = { limit = { ig:ig_armed_forces = { is_powerful = yes } } add = 4 }
 }
 
 ffpa_cp_ai_route_2 = {
     value = 0
-    if = { limit = { var:ffpa_cp_stance = 2 } add = 45 }
-    if = { limit = { global_var:ffpa_cp_prime_node ?= { var:ffpa_cp_stance = 2 } } add = 35 }
-    if = { limit = { global_var:ffpa_cp_second_node ?= { var:ffpa_cp_stance = 2 } } add = 25 }
-    if = { limit = { var:ffpa_cp_stance = 2 has_variable = ffpa_cp_lobbied } add = 80 }
-    if = { limit = { naval_power_projection > army_power_projection } add = 15 }
+    if = { limit = { var:ffpa_cp_force_band = 0 } add = 6 }
+    if = {
+        limit = { has_variable = ffpa_cp_attacked_recently }
+        if = { limit = { var:ffpa_cp_force_band = 2 } add = 5 }
+        else = { add = 16 }
+    }
+    if = { limit = { has_variable = ffpa_cp_displaced } add = 4 }
+    if = { limit = { has_variable = ffpa_cp_received_aid } add = 10 }
+    else_if = {
+        limit = {
+            has_variable = ffpa_cp_other_aid_until
+            var:ffpa_cp_other_aid_until > global_var:ffpa_cp_months_elapsed
+        }
+        add = 6
+    }
+    if = { limit = { ffpa_cp_insolvent = yes } add = 4 }
+    if = {
+        limit = {
+            any_country = {
+                count >= 2
+                ffpa_cp_member = yes
+                NOT = { this = scope:ffpa_cp_delegation }
+                "relations(scope:ffpa_cp_delegation)" >= 50
+            }
+        }
+        add = 4
+    }
+    if = { limit = { global_var:ffpa_cp_integrity < 35 } subtract = 8 }
 }
 
 ffpa_cp_ai_route_3 = {
     value = 0
-    if = { limit = { var:ffpa_cp_stance = 3 } add = 45 }
-    if = { limit = { global_var:ffpa_cp_prime_node ?= { var:ffpa_cp_stance = 3 } } add = 35 }
-    if = { limit = { global_var:ffpa_cp_second_node ?= { var:ffpa_cp_stance = 3 } } add = 25 }
-    if = { limit = { var:ffpa_cp_stance = 3 has_variable = ffpa_cp_lobbied } add = 80 }
-    if = { limit = { has_law_or_variant = law_type:law_no_migration_controls } add = 20 }
+    if = { limit = { has_law_or_variant = law_type:law_free_trade } add = 6 }
+    if = { limit = { has_law_or_variant = law_type:law_no_migration_controls } add = 4 }
+    if = { limit = { ffpa_cp_open_laws = no } subtract = 10 }
+    if = {
+        limit = { var:ffpa_cp_partners > 0 }
+        add = { value = var:ffpa_cp_partners max = 2 multiply = 7 }
+        if = { limit = { NOT = { has_variable = ffpa_cp_attacked_recently } } add = 4 }
+        if = { limit = { ffpa_sc_operational = yes } add = 4 }
+    }
+    if = { limit = { has_variable = ffpa_cp_attacked_recently } subtract = 12 }
 }
 
 ffpa_cp_ai_dissent_score = {
@@ -75,4 +117,17 @@ ffpa_cp_convergence_gain = {
         limit = { power_bloc ?= { has_principle = principle:principle_ffpa_cp_convergence_1 } }
         add = 0.5
     }
+}
+
+ffpa_cp_lobby_gap = {
+    value = var:ffpa_cp_best
+    if = { limit = { prev.var:ffpa_cp_stance = 1 } subtract = var:ffpa_cp_score_1 }
+    else_if = { limit = { prev.var:ffpa_cp_stance = 2 } subtract = var:ffpa_cp_score_2 }
+    else = { subtract = var:ffpa_cp_score_3 }
+}
+
+ffpa_cp_lobby_order = {
+    value = ffpa_cp_lobby_gap
+    multiply = -100
+    subtract = var:ffpa_cp_rank
 }
