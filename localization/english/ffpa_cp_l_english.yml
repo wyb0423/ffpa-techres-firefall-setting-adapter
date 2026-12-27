@@ -1,4 +1,6 @@
 ﻿l_english:
+ ai_strategy_ffpa_cp_armed_defence:0 "Guard the Enclave"
+ ai_strategy_ffpa_cp_armed_defence_desc:0 "[COUNTRY.GetName] prioritizes defending its territory and aiding fellow signatories of the Hobart Protocol. Its government is reluctant to use force to expand or press territorial claims."
  ffpa_cp_dormant_restraint_high:0 "Strict Expansion Limits"
  ffpa_cp_dormant_restraint_high_desc:0 "#lore The signatories agree to strict limits on the use of force abroad and the movement of people across their borders. Existing trade continues.#!"
  ffpa_cp_dormant_restraint_mid:0 "Expansion Limits"

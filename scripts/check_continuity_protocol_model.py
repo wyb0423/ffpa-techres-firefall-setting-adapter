@@ -327,6 +327,43 @@ def bootstrap():
         assert loaded.vars["WGL"][CP + "stance"] == 1 and not loaded.can("can_set_stance", "WGL")
 
 
+def defensive_strategy():
+    strategies = definitions("ai_strategies")
+    defence = strategies["ai_strategy_ffpa_cp_armed_defence"]
+    assert child(defence, "type").value == "diplomatic"
+    w = Protocol()
+    possible = child(defence, "possible").value
+    assert w.number(child(defence, "weight").value, "WNZ") == 20000
+    assert w.number(child(defence, "aggression").value, "WNZ") == -0.45
+    assert {n.key: float(n.value) for n in child(defence, "secret_goal_weights").value} == {
+        "conquer": 0.05, "dominate": 0.05}
+    assert {n.key: float(n.value) for n in child(defence, "wargoal_weights").value} == dict.fromkeys(
+        ("conquer_state", "return_state", "annex_country", "take_treaty_port",
+         "make_subject", "transfer_subject", "reduce_autonomy", "release_as_subject"), 0.05)
+    assert not w.test(possible, "WNZ")  # human
+    for c in w.countries:
+        w.facts[c]["is_ai"] = True
+    w.facts["WIS"]["is_subject"] = True
+    # Exercise the actual terminal scaling on a known upstream weight.
+    scales = [[Entry("value", "=", "100", 0, 0),
+               *child(strategies["ai_strategy_" + name], "weight").value[-2:]]
+              for name in ("territorial_expansion", "colonial_expansion", "world_revolution")]
+    for phase in (1, 2):
+        w.g[CP + "phase"] = phase
+        assert {c for c in w.countries if w.test(possible, c)} == set(w.nodes) - {"WIS"}
+        for scale in scales:
+            assert w.number(scale, "WNZ") == 1 and w.number(scale, "outside0") == 100
+    w.facts["WIS"]["is_subject"] = False
+    for route in (1, 2, 3):
+        outcome = deepcopy(w)
+        outcome.summit(route)
+        assert not any(outcome.test(possible, c) for c in outcome.nodes)
+        for scale in scales:
+            assert outcome.number(scale, "WNZ") == (250 if route == 1 else 100)
+    w.run(CP + "remove_membership", "WNZ")
+    assert not w.test(possible, "WNZ")
+
+
 def colony():
     base = Protocol(western=False)
     for c, region, exempt in (("WAK", "ALASKA", True), ("WAK", "YUKON_TERRITORY", True),
@@ -736,7 +773,8 @@ def integration():
 
 
 if __name__ == "__main__":
-    for index, scenario in enumerate((bootstrap, colony, sanctuary, breach, exit_rules, deterrence,
-                                      summit, hegemony, convergence, integration), 1):
+    scenarios = (bootstrap, colony, sanctuary, breach, exit_rules, deterrence,
+                 summit, hegemony, convergence, integration, defensive_strategy)
+    for index, scenario in enumerate(scenarios, 1):
         scenario()
-        print(f"PASS {index}/10 {scenario.__name__}")
+        print(f"PASS {index}/{len(scenarios)} {scenario.__name__}")

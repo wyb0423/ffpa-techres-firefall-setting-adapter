@@ -1,3 +1,35 @@
+# Prefer defence over the generic and superpower diplomatic plans while sealed.
+# This is a candidate, never a monthly forced strategy change.
+ai_strategy_ffpa_cp_armed_defence = {
+	icon = "gfx/interface/icons/ai_strategy_icons/armed_isolationism.dds"
+	type = diplomatic
+
+	possible = {
+		is_ai = yes
+		is_subject = no
+		ffpa_cp_member = yes
+		ffpa_cp_sealed = yes
+	}
+	weight = { value = 20000 }
+
+	# Aggression adds to the default strategy. Leave support for allies untouched.
+	aggression = { value = -0.45 }
+	secret_goal_weights = {
+		conquer = 0.05
+		dominate = 0.05
+	}
+	wargoal_weights = {
+		conquer_state = 0.05
+		return_state = 0.05
+		annex_country = 0.05
+		take_treaty_port = 0.05
+		make_subject = 0.05
+		transfer_subject = 0.05
+		reduce_autonomy = 0.05
+		release_as_subject = 0.05
+	}
+}
+
 # INJECT replaces the weight field. Preserve the Compact's UN-free expansion
 # weights, 1.15 diplomatic weights and Firefall industrial weight before scaling.
 INJECT:ai_strategy_territorial_expansion = {
@@ -51,8 +83,8 @@ INJECT:ai_strategy_territorial_expansion = {
 
 		if = {
 			limit = {
-				has_variable = ffpa_cp_membership
-				global_var:ffpa_cp_phase ?= 1
+				ffpa_cp_member = yes
+				ffpa_cp_sealed = yes
 			}
 			multiply = 0.01
 		}
@@ -144,8 +176,8 @@ INJECT:ai_strategy_colonial_expansion = {
 
 		if = {
 			limit = {
-				has_variable = ffpa_cp_membership
-				global_var:ffpa_cp_phase ?= 1
+				ffpa_cp_member = yes
+				ffpa_cp_sealed = yes
 			}
 			multiply = 0.01
 		}
@@ -242,8 +274,8 @@ INJECT:ai_strategy_world_revolution = {
 
 		if = {
 			limit = {
-				has_variable = ffpa_cp_membership
-				global_var:ffpa_cp_phase ?= 1
+				ffpa_cp_member = yes
+				ffpa_cp_sealed = yes
 			}
 			multiply = 0.01
 		}
@@ -473,8 +505,8 @@ INJECT:ai_strategy_maintain_power_balance = {
 
 		if = {
 			limit = {
-				has_variable = ffpa_cp_membership
-				global_var:ffpa_cp_phase ?= 1
+				ffpa_cp_member = yes
+				ffpa_cp_sealed = yes
 			}
 			multiply = 2.0
 		}

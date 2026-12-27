@@ -11,7 +11,7 @@ from compact_script import parse, walk
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("english", "simp_chinese")
 OWN = re.compile(r"(?:ffpa_(?:sc|cp)[._]|(?:je_group|building|bg|pmg|pm)_ffpa_|"
-                 r"(?:identity|principle|principle_group|dyn_c)_ffpa_cp_|FFPA_CP_|CTY$)")
+                 r"(?:ai_strategy|identity|principle|principle_group|dyn_c)_ffpa_cp_|FFPA_CP_|CTY$)")
 LEGACY_JE = {"ffpa_sc_overview", "ffpa_sc_task_journal"}
 TEXT_FIELDS = {
     "text", "raw_text", "tooltip", "custom_tooltip", "desc", "title", "flavor",
@@ -19,6 +19,7 @@ TEXT_FIELDS = {
     "reason", "status_desc", "conclusion_desc", "header", "effect_header",
 }
 OBJECT_SUFFIXES = {
+    "ai_strategies": ("", "_desc"),
     "static_modifiers": ("", "_desc"),
     "decisions": ("", "_desc"),
     "treaty_articles": ("", "_desc", "_article_short_desc", "_effects_desc"),

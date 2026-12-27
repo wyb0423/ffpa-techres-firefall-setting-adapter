@@ -1,4 +1,6 @@
 ﻿l_simp_chinese:
+ ai_strategy_ffpa_cp_armed_defence:0 "飞地自守"
+ ai_strategy_ffpa_cp_armed_defence_desc:0 "[COUNTRY.GetName]优先保卫本土，支援《霍巴特议定书》的其他签约国，极少为扩张领土或收复宣称地区而动武。"
  ffpa_cp_dormant_restraint_high:0 "严格限制扩张"
  ffpa_cp_dormant_restraint_high_desc:0 "#lore 各国约定从严限制对外用兵和人员出入，原有贸易照常进行。#!"
  ffpa_cp_dormant_restraint_mid:0 "限制扩张"
