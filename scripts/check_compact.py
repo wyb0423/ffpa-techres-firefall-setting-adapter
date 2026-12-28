@@ -102,6 +102,13 @@ def check(roots):
     def database(folder):
         return {key for p in files_in(folder).values() for key in upstream_names(p.read_text(encoding="utf-8-sig"))}
 
+    from generate_reform_compat import CHARTERS, SUPPORT, generate as check_compat, verify_core
+    enabled = SUPPORT in (ROOT / CHARTERS).read_text()
+    check_compat(enabled)
+    if enabled:
+        verify_core(ROOT.parent / "2050-firefall-core-balance")
+        database("laws").add("law_" + SUPPORT)
+
     profiles_file = files_in("scripted_effects", False)[Path("common/scripted_effects/tff_country_techs.txt")]
     profiles = {profile.key: profile.value for profile in parse(profiles_file.read_text(encoding="utf-8-sig"))}
     advanced = "tff_tech_advanced"

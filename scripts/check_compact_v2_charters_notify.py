@@ -343,6 +343,33 @@ def postwar_charters():
     assert [state[f"ffpa_sc_charter_{a}_status"] for a in AXES] == [1, 1, 0, 0]
 
 
+def expanded_charters():
+    from generate_reform_compat import CHARTERS, SUPPORT, generate
+    enabled = SUPPORT in (ROOT / CHARTERS).read_text()
+    generate(enabled)
+    w = Session()
+    f = w.facts["home"]
+
+    def passed(name):
+        return w.test(body("scripted_triggers", V + name), "home")
+
+    for law, high in (("old_age_pension", True), (SUPPORT, enabled), ("ffpa_food_relief", False)):
+        f["laws"] = {"law_type:law_slavery_banned", "law_type:law_" + law}
+        assert passed("welfare_left_aligned") == high
+        assert passed("welfare_right_opposed") == high
+        assert not passed("welfare_right_aligned")
+        f.update(enacting_any_law=True, currently_enacting_law="bill")
+        for bill in ("poor_laws", "chiefs_distribute_aid", "no_social_security", "wage_subsidies"):
+            f["currently_enacting_law.type"] = "law_type:law_" + bill
+            assert passed("welfare_right_reforming") == (high and bill != "wage_subsidies")
+        f["laws"].add("law_type:law_child_labor_allowed")
+        assert not passed("welfare_left_aligned")
+    f["laws"] = {"law_type:law_ffpa_settler_recruitment", "law_type:law_racial_segregation"}
+    assert not passed("migration_right_aligned") and not passed("migration_right_opposed")
+    f["laws"].add("law_type:law_national_supremacy")
+    assert passed("migration_right_aligned")
+
+
 def diagnostic_matrix():
     scenarios = (
         ("market", -1, "free_trade", "isolationism laissez_faire", "mercantilism"),
@@ -530,6 +557,6 @@ def finance():
 
 if __name__ == "__main__":
     notification_contract()
-    for scenario in (transitions, charters, postwar_charters, diagnostic_matrix, ballots, emergency, finance):
+    for scenario in (transitions, charters, postwar_charters, expanded_charters, diagnostic_matrix, ballots, emergency, finance):
         scenario()
         print("PASS", scenario.__name__)

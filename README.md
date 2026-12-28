@@ -166,6 +166,17 @@ Tech & Res 或 Firefall 更新后，需要重新比较十四个完整科技对�
 
 历史剧情兼容还需在启用与停用风味包时分别检查。混合事件文件中仍在运行的意识形态效果必须保留。复测步骤见[协定验收记录](docs/2026-12-09-survivor-compact-v2-validation.md)。
 
+## 可选的扩展法律兼容
+
+当前版本按启用 Core Balance 的播放集生成。福利宪章将最低收入保障与养老金同列高保障，沿用原有劳动、教育与医疗条件。应急救济和鼓励移民各自独立判定。启停 Core Balance 后，在新局前用实际 `content_load.json` 路径替换 LOAD，执行下列命令同步宪章条件、改革 AI、双语诊断和勾选标记。
+
+```sh
+python3 scripts/generate_reform_compat.py --load-order LOAD
+python3 scripts/generate_reform_compat.py --load-order LOAD --check
+```
+
+未使用播放集文件时可改用 `--without-core` 生成独立版本，或用 `--core-root ../2050-firefall-core-balance` 恢复组合。原有四项硬依赖不变。组合版的联合检查会核对相邻 Core Balance 仓库的福利法定义。
+
 ## 离线验证
 
 加入集团、邀请加入和强制加入沿用 Tech & Res 和原版的同路径文件，以免重复注册准入条件。维护连续性协议的限制时编辑 `scripts/bloc_entry/` 下的模板。下列生成检查会去掉新增的限制并逐项比对上游脚本。上游有变时先同步模板，再去掉 `--check` 重新生成。

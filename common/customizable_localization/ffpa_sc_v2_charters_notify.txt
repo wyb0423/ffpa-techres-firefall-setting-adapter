@@ -180,6 +180,19 @@ ffpa_sc_v2_check_old_age_pension = {
     }
 }
 
+ffpa_sc_v2_check_ffpa_income_support = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { has_law_or_variant = law_type:law_ffpa_income_support }
+        localization_key = ffpa_sc_v2_criterion_met
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_criterion_missing
+    }
+}
+
 ffpa_sc_v2_check_no_migration_controls = {
     type = country
     random_valid = no
