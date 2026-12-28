@@ -81,6 +81,10 @@
 
 协约同盟的「远征指挥」用沙盘与望远镜，协约经济共同体的「跨洋协作」用地球仪与电台。每组的[三个原则等级](common/power_bloc_principles/ffpa_cp_principles.txt)共用一枚专图。集团身份图和原版原则的贴图保持原样。
 
+## 和平统一
+
+沿用 Firefall 的外交行动。吞并成功后，吸收国重新取得一份为期 120 个月的统一国家整合。每次成功的恶名、拒绝时的关系变化、准入和 AI 沿用上游。整合效果仍来自 Tech & Res，拒绝和读档不续期。检查覆盖新局和同版状态，旧档多层同名实例的清除需引擎验证。
+
 ## 2050 年后的历史剧情
 
 见[全球入口复核及维护步骤](docs/history-entries.md)。本包统一关闭旧大陆招募移民、首次铁路贯通和亚马逊历史割地入口，保留通用迁徙、粮荒救济与资源开发。
@@ -209,6 +213,7 @@ python3 scripts/check_compact_v2_bid.py
 python3 scripts/check_compact_v2_crises.py "${roots[@]}"
 python3 scripts/check_continuity_protocol_model.py
 python3 scripts/check_history.py "${roots[@]}"
+python3 scripts/check_unification.py --techres-root "$TECHRES" --firefall-root "$FIREFALL"
 python3 scripts/audit_history_entries.py "${roots[@]}"
 python3 scripts/ffpa_png_to_dds.py --verify
 python3 scripts/test_event_crops.py
