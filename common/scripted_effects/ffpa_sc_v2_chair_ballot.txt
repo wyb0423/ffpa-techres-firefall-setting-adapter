@@ -104,58 +104,106 @@ ffpa_sc_v2_open_chair = {
             set_variable = ffpa_sc_chair_eligible
             set_variable = { name = ffpa_sc_chair_round value = global_var:ffpa_sc_chair_round }
             ffpa_sc_v2_refresh_ballot = yes
-            if = { limit = { is_ai = yes } ffpa_sc_v2_chair_ai_vote = yes }
+        }
+        every_country = {
+            limit = { ffpa_sc_v2_chair_voter = yes is_ai = yes }
+            ffpa_sc_v2_chair_ai_vote = yes
         }
         ffpa_sc_v2_tally_chair = yes
     }
 }
 
-# AI votes once. Each candidate backs itself. Unaligned countries without friendly
-# relations leave the ballot open to a treaty. No hidden reroll on a public refresh.
+# Evaluate a complete, fixed slate. Near ties leave the choice open to negotiations.
 ffpa_sc_v2_chair_ai_vote = {
-    save_scope_as = ffpa_sc_chair_elector
-    set_variable = { name = ffpa_sc_chair_best value = 0 }
+    set_variable = { name = ffpa_sc_chair_choice value = 0 }
+    set_variable = { name = ffpa_sc_chair_best value = -200 }
+    set_variable = { name = ffpa_sc_chair_second value = -200 }
     ffpa_sc_v2_chair_ai_consider = { N = 1 }
     ffpa_sc_v2_chair_ai_consider = { N = 2 }
     ffpa_sc_v2_chair_ai_consider = { N = 3 }
     ffpa_sc_v2_chair_ai_consider = { N = 4 }
     ffpa_sc_v2_chair_ai_consider = { N = 5 }
+    if = {
+        limit = {
+            OR = {
+                var:ffpa_sc_chair_best < 12
+                var:ffpa_sc_chair_best < { value = var:ffpa_sc_chair_second add = 4 }
+            }
+        }
+        set_variable = { name = ffpa_sc_chair_choice value = 0 }
+    }
+    remove_variable = ffpa_sc_chair_score
     remove_variable = ffpa_sc_chair_best
+    remove_variable = ffpa_sc_chair_second
 }
 
 ffpa_sc_v2_chair_ai_consider = {
     if = {
         limit = { exists = global_var:ffpa_sc_chair_candidate_$N$ }
-        set_variable = { name = ffpa_sc_chair_score value = 0 }
-        if = {
-            limit = { this = global_var:ffpa_sc_chair_candidate_$N$ }
-            change_variable = { name = ffpa_sc_chair_score add = 100 }
-        }
-        else = {
-            if = {
-                limit = { is_in_same_power_bloc = global_var:ffpa_sc_chair_candidate_$N$ }
-                change_variable = { name = ffpa_sc_chair_score add = 30 }
-            }
-            if = {
-                limit = {
-                    global_var:ffpa_sc_chair_candidate_$N$ = {
-                        "relations(scope:ffpa_sc_chair_elector)" >= relations_threshold:amicable
-                    }
-                }
-                change_variable = { name = ffpa_sc_chair_score add = 20 }
-            }
-            if = {
-                limit = { global_var:ffpa_sc_chair_candidate_$N$ = { infamy >= 60 } }
-                change_variable = { name = ffpa_sc_chair_score add = -30 }
-            }
-        }
+        global_var:ffpa_sc_chair_candidate_$N$ = { save_scope_as = ffpa_sc_contender }
+        set_variable = { name = ffpa_sc_chair_score value = ffpa_sc_v2_chair_preference }
         if = {
             limit = { var:ffpa_sc_chair_score > var:ffpa_sc_chair_best }
+            set_variable = { name = ffpa_sc_chair_second value = var:ffpa_sc_chair_best }
             set_variable = { name = ffpa_sc_chair_best value = var:ffpa_sc_chair_score }
             set_variable = { name = ffpa_sc_chair_choice value = $N$ }
         }
-        remove_variable = ffpa_sc_chair_score
+        else_if = {
+            limit = { var:ffpa_sc_chair_score > var:ffpa_sc_chair_second }
+            set_variable = { name = ffpa_sc_chair_second value = var:ffpa_sc_chair_score }
+        }
     }
+}
+
+ffpa_sc_v2_poll_chair = {
+    ffpa_sc_v2_tally_chair = yes
+    every_country = {
+        limit = {
+            is_ai = yes
+            ffpa_sc_v2_chair_voter = yes
+            ffpa_sc_v2_chair_unlocked = yes
+            OR = {
+                var:ffpa_sc_chair_choice = 0
+                AND = {
+                    var:ffpa_sc_chair_choice = 1
+                    exists = global_var:ffpa_sc_chair_candidate_1
+                    this != global_var:ffpa_sc_chair_candidate_1
+                    global_var:ffpa_sc_chair_candidate_1 = { save_temporary_scope_as = ffpa_sc_previous_choice }
+                    ffpa_sc_v2_hostile = { TARGET = scope:ffpa_sc_previous_choice }
+                }
+                AND = {
+                    var:ffpa_sc_chair_choice = 2
+                    exists = global_var:ffpa_sc_chair_candidate_2
+                    this != global_var:ffpa_sc_chair_candidate_2
+                    global_var:ffpa_sc_chair_candidate_2 = { save_temporary_scope_as = ffpa_sc_previous_choice }
+                    ffpa_sc_v2_hostile = { TARGET = scope:ffpa_sc_previous_choice }
+                }
+                AND = {
+                    var:ffpa_sc_chair_choice = 3
+                    exists = global_var:ffpa_sc_chair_candidate_3
+                    this != global_var:ffpa_sc_chair_candidate_3
+                    global_var:ffpa_sc_chair_candidate_3 = { save_temporary_scope_as = ffpa_sc_previous_choice }
+                    ffpa_sc_v2_hostile = { TARGET = scope:ffpa_sc_previous_choice }
+                }
+                AND = {
+                    var:ffpa_sc_chair_choice = 4
+                    exists = global_var:ffpa_sc_chair_candidate_4
+                    this != global_var:ffpa_sc_chair_candidate_4
+                    global_var:ffpa_sc_chair_candidate_4 = { save_temporary_scope_as = ffpa_sc_previous_choice }
+                    ffpa_sc_v2_hostile = { TARGET = scope:ffpa_sc_previous_choice }
+                }
+                AND = {
+                    var:ffpa_sc_chair_choice = 5
+                    exists = global_var:ffpa_sc_chair_candidate_5
+                    this != global_var:ffpa_sc_chair_candidate_5
+                    global_var:ffpa_sc_chair_candidate_5 = { save_temporary_scope_as = ffpa_sc_previous_choice }
+                    ffpa_sc_v2_hostile = { TARGET = scope:ffpa_sc_previous_choice }
+                }
+            }
+        }
+        ffpa_sc_v2_chair_ai_vote = yes
+    }
+    ffpa_sc_v2_tally_chair = yes
 }
 
 ffpa_sc_v2_validate_chair_slot = {

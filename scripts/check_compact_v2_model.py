@@ -336,21 +336,31 @@ def treaty_buyers():
 def ai_relations():
     w = World()
     w.countries = ["voter", "partner"]
-    w.scopes["ffpa_sc_voter"] = "voter"
-    w.vars["partner"].update(ffpa_sc_regular_eligible=1, ffpa_sc_emergency_eligible=1)
-    w.facts["partner"]["relations_threshold:amicable"] = 50
-    w.g["ffpa_sc_emergency_target"] = "partner"
-    for effect, actor, expected in [("align_regular", "partner", 2), ("align_emergency", "partner", 2),
-                                    ("ai_vote_emergency", "voter", 1)]:
-        script = body("scripted_effects", V2 + effect)
-        assert any(n.key == "save_scope_as" and n.value == "ffpa_sc_voter" for n in walk(script))
-        limits = [n.value for n in walk(script) if n.key == "limit"
-                  and any(x.key == '"relations(scope:ffpa_sc_voter)"' for x in walk(n.value))]
-        assert len(limits) == expected
-        for relation in (49, 50):
+    w.g.update(ffpa_sc_ballot_open=1, ffpa_sc_regular_motion=1, ffpa_sc_emergency_ballot_open=1)
+    for c in w.countries:
+        w.facts[c].update(ffpa_sc_member=True, is_ai=c == "voter", any_scope_treaty=["t", "u"])
+        w.vars[c]["ffpa_sc_diplo_weight"] = 20
+    for name, kind in (("t", "alliance"), ("u", "defensive_pact")):
+        w.facts[name].update(first_country="voter", second_country="partner", parties=set(w.countries),
+                             any_scope_article=[kind])
+        w.facts[kind]["has_type"] = kind
+    for track in ("regular", "emergency"):
+        prefix = "ffpa_sc_" + track + "_"
+        w.g[prefix + "round"] = 1
+        for c in w.countries:
+            w.vars[c].update({prefix + "round": 1, prefix + "eligible": 1, prefix + "vote": 1})
+        w.vars["voter"][prefix + "base"] = 0
+        for relation in (49, 50, 49):
             w.facts["partner"]["relations"] = {"voter": relation}
-            assert all(w.test(limit, actor) == (relation >= 50) for limit in limits)
-
+            run(w, "respond", TRACK=track)
+            assert w.vars["voter"][prefix + "vote"] == int(relation >= 50)
+        # Two treaties and a leader are one partner. A duplicate would cross the threshold.
+        w.facts["partner"]["relations"]["voter"] = 50
+        w.facts["voter"]["power_bloc.power_bloc_leader"] = "partner"
+        w.vars["voter"][prefix + "base"] = -6
+        run(w, "respond", TRACK=track)
+        assert w.vars["voter"][prefix + "vote"] == 0
+        del w.facts["voter"]["power_bloc.power_bloc_leader"]
 
 def headquarters():
     w = World()
@@ -780,28 +790,28 @@ def sanction_targets():
 
 def sanction_vote_weight():
     w = World()
-    w.countries = ["voter", "target"]
-    w.g.update(ffpa_sc_emergency_target="target", ffpa_sc_charter_security=-1, ffpa_sc_emergency_round=1)
-    w.facts["voter"].update(ffpa_sc_member=True, is_ai=True)
-    w.vars["voter"].update(ffpa_sc_emergency_eligible=1, ffpa_sc_emergency_round=1)
-    w.facts["target"].update(ffpa_sc_member=True, is_ai=False, is_at_war=False,
-                             is_in_same_power_bloc=False, relations={"voter": 50})
-    w.facts["target"]["relations_threshold:amicable"] = 50
-    stub(w, "align_emergency", "tally")
-    # An amicable voter opposes a charter-only case, but abstains at the general threshold.
+    w.countries = ["voter", "target", "proposer"]
+    w.g.update(ffpa_sc_emergency_target="target", ffpa_sc_emergency_proposer="proposer",
+               ffpa_sc_charter_security=-1, ffpa_sc_emergency_round=1, ffpa_sc_emergency_ballot_open=1)
+    for c in w.countries:
+        w.facts[c].update(ffpa_sc_member=True, is_ai=True, infamy=0, is_at_war=False,
+                          relations={"target": 20, "proposer": 0})
+        w.vars[c].update(ffpa_sc_emergency_eligible=1, ffpa_sc_emergency_round=1, ffpa_sc_diplo_weight=10)
+    w.vars["proposer"]["ffpa_sc_emergency_vote"] = 1
     for infamy, reason, vote in ((59.99, 4, -1), (60, 3, 0)):
         w.facts["target"]["infamy"] = infamy
         assert test(w, "emergency_target_1", "target")
         w.g["ffpa_sc_emergency_kind"] = 1
         run(w, "ai_vote_emergency")
         assert w.vars["voter"]["ffpa_sc_emergency_vote"] == vote
+        assert w.vars["target"]["ffpa_sc_emergency_vote"] == -1
         run(w, "begin_sanction", "target")
         assert w.vars["target"]["ffpa_sc_sanction_reason"] == reason
         w.g["ffpa_sc_emergency_kind"] = 2
         run(w, "ai_vote_emergency")
-        assert w.vars["voter"]["ffpa_sc_emergency_vote"] == -vote
+        assert w.vars["voter"]["ffpa_sc_emergency_vote"] == -1
+        assert w.vars["target"]["ffpa_sc_emergency_vote"] == 1
         run(w, "reset_sanction", "target")
-
 
 def sanctions():
     key = "ffpa_sc_sanction_months"
@@ -1166,6 +1176,7 @@ def concurrent_tracks():
         if c in ("A", "B", "C"):
             w.vars[c]["ffpa_sc_council_member"] = 1
             w.vars[c]["ffpa_sc_endorsement"] = 1 if c == "A" else 2
+            run(w, "capture_signature", c)
     stub(w, "refresh_cmf")  # CMF roster and journal registration run in accession().
     run(w, "chair_prioritize", "A")
     run(w, "start_emergency", "B", KIND="1", TARGET="D")
@@ -1304,6 +1315,7 @@ def dashboard():
     assert w.g["ffpa_sc_credibility"] == 52
     for c, weight, motion in zip(w.countries, (50, 40, 20, 5), (1, 2, 3, 2)):
         w.vars[c].update(ffpa_sc_diplo_weight=weight, ffpa_sc_endorsement=motion)
+        run(w, "capture_signature", c)
     run(w, "recount_agenda")
     assert w.g["ffpa_sc_agenda_leader"] == 2 and selected("admission_2") == V2 + "sponsored"
     assert w.number(V2 + "queue_rank_2", "member") == 2 and w.number(V2 + "gap_2", "member") == 5

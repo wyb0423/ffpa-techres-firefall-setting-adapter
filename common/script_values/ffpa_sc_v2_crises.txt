@@ -5,29 +5,41 @@ ffpa_sc_v2_crisis_weight = {
     else = { add = ffpa_sc_v2_weight }
 }
 
+# Independent interests determine both nominees and ordinary delegations.
+ffpa_sc_v2_migration_interest = {
+    value = ffpa_sc_v2_policy_migration
+    if = { limit = { ffpa_sc_v2_migration_left_aligned = yes } add = 9 }
+    if = { limit = { ffpa_sc_v2_migration_right_aligned = yes } add = -9 }
+    if = { limit = { ffpa_sc_v2_migration_left_opposed = yes } add = -6 }
+    if = { limit = { ffpa_sc_v2_migration_right_opposed = yes } add = 6 }
+    if = { limit = { scaled_debt >= 0.35 } add = 4 }
+    if = { limit = { has_modifier = ffpa_sc_v2_legacy_great_migration_modifier } add = 6 }
+    if = { limit = { has_modifier = ffpa_sc_v2_legacy_native_revival_modifier } add = -6 }
+}
+
 ffpa_sc_v2_corridor_score = {
-    value = average_sol
-    if = {
-        limit = { ffpa_sc_v2_migration_left_aligned = yes }
-        add = 50
-    }
-    if = {
-        limit = { ffpa_sc_v2_major = yes }
-        add = 10
-    }
+    value = ffpa_sc_v2_migration_interest
+    add = { value = var:ffpa_sc_diplo_weight divide = { value = var:ffpa_sc_diplo_weight add = 200 } multiply = 18 }
 }
 
 ffpa_sc_v2_border_score = {
-    value = prestige
-    min = 30
-    if = {
-        limit = { ffpa_sc_v2_migration_left_opposed = yes }
-        add = 60
-    }
-    if = {
-        limit = { ffpa_sc_v2_major = yes }
-        add = 10
-    }
+    value = ffpa_sc_v2_migration_interest
+    multiply = -1
+    add = { value = var:ffpa_sc_diplo_weight divide = { value = var:ffpa_sc_diplo_weight add = 200 } multiply = 18 }
+}
+
+ffpa_sc_v2_hegemony_interest = {
+    value = ffpa_sc_v2_policy_security
+    add = { value = "relations(scope:ffpa_sc_defender)" multiply = 0.30 }
+    subtract = { value = "relations(scope:ffpa_sc_challenger)" multiply = 0.30 }
+    if = { limit = { ffpa_sc_v2_hostile = { TARGET = scope:ffpa_sc_defender } } add = -20 }
+    if = { limit = { ffpa_sc_v2_hostile = { TARGET = scope:ffpa_sc_challenger } } add = 20 }
+    if = { limit = { is_in_same_power_bloc = scope:ffpa_sc_defender } add = 14 }
+    if = { limit = { is_in_same_power_bloc = scope:ffpa_sc_challenger } add = -14 }
+    if = { limit = { ffpa_sc_v2_defense_partner = { OTHER = scope:ffpa_sc_defender } } add = 12 }
+    if = { limit = { ffpa_sc_v2_defense_partner = { OTHER = scope:ffpa_sc_challenger } } add = -12 }
+    add = { value = scope:ffpa_sc_challenger.infamy subtract = scope:ffpa_sc_defender.infamy multiply = 0.1 min = -8 max = 8 }
+    if = { limit = { has_variable = ffpa_sc_hegemony_active } add = -15 }
 }
 
 # Cooldowns run on the global monthly pulse even after dissolution. Derive

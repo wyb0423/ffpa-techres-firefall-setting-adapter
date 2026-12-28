@@ -222,7 +222,7 @@ def charters():
     w.g["ffpa_sc_charter_security"] = 1
     f.update(enacting_any_law=True, currently_enacting_law="bill",
              **{"currently_enacting_law.type": "law_type:law_professional_army"})
-    for major, law, expected in ((False, "peasant_levies", 0), (True, "peasant_levies", 1),
+    for major, law, expected in ((False, "peasant_levies", 0), (True, "peasant_levies", 0),
                                  (False, "mass_conscription", 1), (False, "professional_army", 1)):
         f.update(ffpa_sc_v2_major=major, laws={"law_type:law_" + law})
         w.refresh()
@@ -231,7 +231,7 @@ def charters():
         assert (V + "charter_security_right_aligned_mid_modifier" in w.mods["home"]) == bool(expected)
     w.expect("security_aligned")
     w.g["ffpa_sc_charter_security"] = -1
-    for infamy, status in ((25, 0), (24.99, 1), (34.99, 0), (35, -1)):
+    for infamy, status in ((25, 0), (24.99, 0), (19.99, 1), (20, 0), (34.99, 0), (35, -1)):
         f["infamy"] = infamy
         w.refresh()
         assert v["ffpa_sc_charter_security_status"] == status and not w.events
@@ -279,7 +279,7 @@ def postwar_charters():
     for axis, direction, conflict, proposal, enacted in (
         ("market", -1, "command_economy", ration, 0),
         ("market", 1, "laissez_faire", ration, 0),
-        ("welfare", -1, "no_health_system", clinic, 1),
+        ("welfare", -1, "no_health_system", clinic, 0),
     ):
         w = Session()
         f, state = w.facts["home"], w.vars["home"]
@@ -337,6 +337,9 @@ def postwar_charters():
         assert not w.test(body("scripted_triggers", V + "can_reform"), "home")
     f.update(laws={banned, ration, clinic, *other, prefix + "free_trade"}, enacting_any_law=False)
     w.refresh()
+    assert [state[f"ffpa_sc_charter_{a}_status"] for a in AXES] == [1, 0, 0, 0]
+    f["laws"].add(prefix + "worker_protections")
+    w.refresh()
     assert [state[f"ffpa_sc_charter_{a}_status"] for a in AXES] == [1, 1, 0, 0]
 
 
@@ -344,10 +347,10 @@ def diagnostic_matrix():
     scenarios = (
         ("market", -1, "free_trade", "isolationism laissez_faire", "mercantilism"),
         ("market", 1, "command_economy", "laissez_faire", "interventionism"),
-        ("welfare", -1, "slavery_banned", "child_labor_allowed no_health_system", "restricted_child_labor"),
-        ("welfare", 1, "poor_laws", "worker_protections old_age_pension", "chiefs_distribute_aid"),
+        ("welfare", -1, "slavery_banned worker_protections", "child_labor_allowed no_health_system", "restricted_child_labor"),
+        ("welfare", 1, "no_social_security regulatory_bodies", "worker_protections old_age_pension", "chiefs_distribute_aid"),
         ("migration", -1, "no_migration_controls multicultural", "ethnostate closed_borders", "multicultural"),
-        ("migration", 1, "migration_controls", "no_migration_controls multicultural", "migration_controls"),
+        ("migration", 1, "migration_controls racial_segregation", "no_migration_controls multicultural", "migration_controls"),
     )
     for axis, direction, alignment, conflict, bill in scenarios:
         for score, grade in ((70, "full"), (35, "mid"), (34, None)):
@@ -395,6 +398,7 @@ def ballots():
         for c in w.countries:
             w.vars[c].update(ffpa_sc_endorsement=motion, ffpa_sc_bid_choice=1,
                              ffpa_sc_emergency_vote=1, ffpa_sc_bid_effective_choice=1)
+            w.do("capture_signature", c)
         w.do("regular_tick")
         assert w.g["ffpa_sc_regular_motion"] == motion and w.g["ffpa_sc_regular_months_left"] == 6
         w.scopes.clear()

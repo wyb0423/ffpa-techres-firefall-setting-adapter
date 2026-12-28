@@ -301,6 +301,17 @@ ffpa_sc_v2_inspect_hqs = {
 
 ffpa_sc_v2_nominate = {
     set_global_variable = { name = ffpa_sc_bid_candidate_count value = 0 }
+    remove_global_variable = ffpa_sc_bank_specialist
+    if = {
+        limit = { global_var:ffpa_sc_bid_hq = 1 }
+        ordered_country = {
+            limit = { var:ffpa_sc_hq_kind = 0 ffpa_sc_v2_can_bid = { HQ = $HQ$ } }
+            order_by = ffpa_sc_v2_bid_fit
+            max = 1
+            check_range_bounds = no
+            set_global_variable = { name = ffpa_sc_bank_specialist value = this }
+        }
+    }
     ordered_country = {
         limit = { ffpa_sc_v2_can_bid = { HQ = $HQ$ } }
         order_by = ffpa_sc_v2_bid_priority
@@ -320,6 +331,7 @@ ffpa_sc_v2_nominate = {
             set_global_variable = { name = ffpa_sc_bid_candidate_3 value = this }
         }
     }
+    remove_global_variable = ffpa_sc_bank_specialist
 }
 
 ffpa_sc_v2_consider_bid = {

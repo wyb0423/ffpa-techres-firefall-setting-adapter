@@ -74,6 +74,8 @@ ffpa_sc_v2_chair_prioritize = {
     if = {
         limit = { ffpa_sc_v2_chair_can_prioritize = yes }
         set_global_variable = ffpa_sc_chair_priority_used
+        set_global_variable = { name = ffpa_sc_priority_origin value = var:ffpa_sc_signed_origin }
+        set_global_variable = { name = ffpa_sc_priority_target value = var:ffpa_sc_signed_target }
         set_global_variable = { name = ffpa_sc_chair_priority value = var:ffpa_sc_endorsement }
         add_treasury = { value = gdp multiply = -0.005 }
         add_modifier = { name = ffpa_sc_v2_chair_priority_modifier months = 24 }
@@ -86,20 +88,63 @@ ffpa_sc_v2_apply_chair_priority = {
         limit = {
             has_global_variable = ffpa_sc_chair_priority
             global_var:ffpa_sc_chair_country ?= { ffpa_sc_v2_chair_authority = yes }
+            has_global_variable = ffpa_sc_priority_origin
+            has_global_variable = ffpa_sc_priority_target
             OR = {
-                AND = { global_var:ffpa_sc_chair_priority = 1 ffpa_sc_v2_motion_1 = yes }
-                AND = { global_var:ffpa_sc_chair_priority = 2 ffpa_sc_v2_motion_2 = yes }
-                AND = { global_var:ffpa_sc_chair_priority = 3 ffpa_sc_v2_motion_3 = yes }
-                AND = { global_var:ffpa_sc_chair_priority = 4 ffpa_sc_v2_motion_4 = yes }
-                AND = { global_var:ffpa_sc_chair_priority = 5 ffpa_sc_v2_motion_5 = yes }
-                AND = { global_var:ffpa_sc_chair_priority = 6 ffpa_sc_v2_motion_6 = yes }
-                AND = { global_var:ffpa_sc_chair_priority = 7 ffpa_sc_v2_motion_7 = yes }
-                AND = { global_var:ffpa_sc_chair_priority = 8 ffpa_sc_v2_motion_8 = yes }
+                AND = {
+                    global_var:ffpa_sc_chair_priority = 1
+                    ffpa_sc_v2_motion_1 = yes
+                    global_var:ffpa_sc_priority_origin = global_var:ffpa_sc_charter_market
+                    global_var:ffpa_sc_priority_target = { value = global_var:ffpa_sc_priority_origin add = -1 }
+                }
+                AND = {
+                    global_var:ffpa_sc_chair_priority = 2
+                    ffpa_sc_v2_motion_2 = yes
+                    global_var:ffpa_sc_priority_origin = global_var:ffpa_sc_charter_market
+                    global_var:ffpa_sc_priority_target = { value = global_var:ffpa_sc_priority_origin add = 1 }
+                }
+                AND = {
+                    global_var:ffpa_sc_chair_priority = 3
+                    ffpa_sc_v2_motion_3 = yes
+                    global_var:ffpa_sc_priority_origin = global_var:ffpa_sc_charter_welfare
+                    global_var:ffpa_sc_priority_target = { value = global_var:ffpa_sc_priority_origin add = -1 }
+                }
+                AND = {
+                    global_var:ffpa_sc_chair_priority = 4
+                    ffpa_sc_v2_motion_4 = yes
+                    global_var:ffpa_sc_priority_origin = global_var:ffpa_sc_charter_welfare
+                    global_var:ffpa_sc_priority_target = { value = global_var:ffpa_sc_priority_origin add = 1 }
+                }
+                AND = {
+                    global_var:ffpa_sc_chair_priority = 5
+                    ffpa_sc_v2_motion_5 = yes
+                    global_var:ffpa_sc_priority_origin = global_var:ffpa_sc_charter_migration
+                    global_var:ffpa_sc_priority_target = { value = global_var:ffpa_sc_priority_origin add = -1 }
+                }
+                AND = {
+                    global_var:ffpa_sc_chair_priority = 6
+                    ffpa_sc_v2_motion_6 = yes
+                    global_var:ffpa_sc_priority_origin = global_var:ffpa_sc_charter_migration
+                    global_var:ffpa_sc_priority_target = { value = global_var:ffpa_sc_priority_origin add = 1 }
+                }
+                AND = {
+                    global_var:ffpa_sc_chair_priority = 7
+                    ffpa_sc_v2_motion_7 = yes
+                    global_var:ffpa_sc_priority_origin = global_var:ffpa_sc_charter_security
+                    global_var:ffpa_sc_priority_target = { value = global_var:ffpa_sc_priority_origin add = -1 }
+                }
+                AND = {
+                    global_var:ffpa_sc_chair_priority = 8
+                    ffpa_sc_v2_motion_8 = yes
+                    global_var:ffpa_sc_priority_origin = global_var:ffpa_sc_charter_security
+                    global_var:ffpa_sc_priority_target = { value = global_var:ffpa_sc_priority_origin add = 1 }
+                }
             }
+
         }
         set_global_variable = { name = ffpa_sc_regular_motion value = global_var:ffpa_sc_chair_priority }
     }
-    remove_global_variable = ffpa_sc_chair_priority
+    ffpa_sc_v2_clear_priority = yes
 }
 
 ffpa_sc_v2_chair_summit = {
@@ -131,4 +176,10 @@ ffpa_sc_v2_chair_intervene = {
             ffpa_sc_v2_refresh_public = yes
         }
     }
+}
+
+ffpa_sc_v2_clear_priority = {
+    remove_global_variable = ffpa_sc_chair_priority
+    remove_global_variable = ffpa_sc_priority_origin
+    remove_global_variable = ffpa_sc_priority_target
 }

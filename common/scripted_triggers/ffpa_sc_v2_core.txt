@@ -109,3 +109,13 @@ ffpa_sc_v2_can_leave = {
     }
     ffpa_sc_member = yes
 }
+
+ffpa_sc_v2_hostile = {
+    OR = {
+        has_war_with = $TARGET$
+        has_diplomatic_pact = { who = $TARGET$ type = rivalry }
+        has_attitude = { who = $TARGET$ attitude = antagonistic }
+        has_attitude = { who = $TARGET$ attitude = belligerent }
+        "relations($TARGET$)" <= relations_threshold:hostile
+    }
+}

@@ -11,19 +11,6 @@ ffpa_sc_v2_check_free_trade = {
     }
 }
 
-ffpa_sc_v2_check_mercantilism = {
-    type = country
-    random_valid = no
-    text = {
-        trigger = { has_law_or_variant = law_type:law_mercantilism }
-        localization_key = ffpa_sc_v2_criterion_met
-    }
-    text = {
-        trigger = { always = yes }
-        localization_key = ffpa_sc_v2_criterion_missing
-    }
-}
-
 ffpa_sc_v2_check_laissez_faire = {
     type = country
     random_valid = no
@@ -128,19 +115,6 @@ ffpa_sc_v2_check_no_health_system = {
     }
 }
 
-ffpa_sc_v2_check_no_workers_rights = {
-    type = country
-    random_valid = no
-    text = {
-        trigger = { has_law_or_variant = law_type:law_no_workers_rights }
-        localization_key = ffpa_sc_v2_criterion_met
-    }
-    text = {
-        trigger = { always = yes }
-        localization_key = ffpa_sc_v2_criterion_missing
-    }
-}
-
 ffpa_sc_v2_check_regulatory_bodies = {
     type = country
     random_valid = no
@@ -159,19 +133,6 @@ ffpa_sc_v2_check_no_social_security = {
     random_valid = no
     text = {
         trigger = { has_law_or_variant = law_type:law_no_social_security }
-        localization_key = ffpa_sc_v2_criterion_met
-    }
-    text = {
-        trigger = { always = yes }
-        localization_key = ffpa_sc_v2_criterion_missing
-    }
-}
-
-ffpa_sc_v2_check_poor_laws = {
-    type = country
-    random_valid = no
-    text = {
-        trigger = { has_law_or_variant = law_type:law_poor_laws }
         localization_key = ffpa_sc_v2_criterion_met
     }
     text = {
@@ -224,19 +185,6 @@ ffpa_sc_v2_check_no_migration_controls = {
     random_valid = no
     text = {
         trigger = { has_law_or_variant = law_type:law_no_migration_controls }
-        localization_key = ffpa_sc_v2_criterion_met
-    }
-    text = {
-        trigger = { always = yes }
-        localization_key = ffpa_sc_v2_criterion_missing
-    }
-}
-
-ffpa_sc_v2_check_cultural_exclusion = {
-    type = country
-    random_valid = no
-    text = {
-        trigger = { has_law_or_variant = law_type:law_cultural_exclusion }
         localization_key = ffpa_sc_v2_criterion_met
     }
     text = {
@@ -327,7 +275,7 @@ ffpa_sc_v2_check_low = {
     type = country
     random_valid = no
     text = {
-        trigger = { infamy < 25 }
+        trigger = { infamy < 20 }
         localization_key = ffpa_sc_v2_criterion_met
     }
     text = {
@@ -354,19 +302,6 @@ ffpa_sc_v2_check_high = {
     random_valid = no
     text = {
         trigger = { infamy >= 35 }
-        localization_key = ffpa_sc_v2_criterion_met
-    }
-    text = {
-        trigger = { always = yes }
-        localization_key = ffpa_sc_v2_criterion_missing
-    }
-}
-
-ffpa_sc_v2_check_major = {
-    type = country
-    random_valid = no
-    text = {
-        trigger = { ffpa_sc_v2_major = yes }
         localization_key = ffpa_sc_v2_criterion_met
     }
     text = {
@@ -949,5 +884,57 @@ ffpa_sc_v2_grounds = {
     text = {
         trigger = { always = yes }
         localization_key = ffpa_sc_v2_grounds_review
+    }
+}
+
+ffpa_sc_v2_check_anti_strike_laws = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { has_law_or_variant = law_type:law_anti_strike_laws }
+        localization_key = ffpa_sc_v2_criterion_met
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_criterion_missing
+    }
+}
+
+ffpa_sc_v2_check_corporatized_unions = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { has_law_or_variant = law_type:law_corporatized_unions }
+        localization_key = ffpa_sc_v2_criterion_met
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_criterion_missing
+    }
+}
+
+ffpa_sc_v2_check_protectionism = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { has_law_or_variant = law_type:law_protectionism }
+        localization_key = ffpa_sc_v2_criterion_met
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_criterion_missing
+    }
+}
+
+ffpa_sc_v2_check_peaceful = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { ffpa_sc_v2_started_war = no }
+        localization_key = ffpa_sc_v2_criterion_met
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_criterion_missing
     }
 }

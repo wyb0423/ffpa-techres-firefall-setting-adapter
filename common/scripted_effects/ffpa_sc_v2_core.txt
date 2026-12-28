@@ -156,6 +156,45 @@ ffpa_sc_v2_init_country = {
 }
 
 ffpa_sc_v2_reset_session = {
+    ffpa_sc_v2_draw_order = yes
+    remove_global_variable = ffpa_sc_median_sum
+    remove_global_variable = ffpa_sc_policy_weight
+    remove_global_variable = ffpa_sc_leading_order
+    remove_global_variable = ffpa_sc_leading_count
+    remove_global_variable = ffpa_sc_support_1
+    remove_global_variable = ffpa_sc_support_2
+    remove_global_variable = ffpa_sc_support_3
+    remove_global_variable = ffpa_sc_support_4
+    remove_global_variable = ffpa_sc_support_5
+    remove_global_variable = ffpa_sc_support_6
+    remove_global_variable = ffpa_sc_support_7
+    remove_global_variable = ffpa_sc_support_8
+    remove_global_variable = ffpa_sc_balance_market
+    remove_global_variable = ffpa_sc_balance_welfare
+    remove_global_variable = ffpa_sc_balance_migration
+    remove_global_variable = ffpa_sc_balance_security
+    remove_global_variable = ffpa_sc_recent_axis
+    remove_global_variable = ffpa_sc_empty_reason
+    remove_global_variable = ffpa_sc_regular_origin
+    remove_global_variable = ffpa_sc_regular_target
+    remove_global_variable = ffpa_sc_last_regular_origin
+    remove_global_variable = ffpa_sc_last_regular_target
+    remove_global_variable = ffpa_sc_block_new_1
+    remove_global_variable = ffpa_sc_block_repeal_1
+    remove_global_variable = ffpa_sc_block_new_2
+    remove_global_variable = ffpa_sc_block_repeal_2
+    remove_global_variable = ffpa_sc_block_new_3
+    remove_global_variable = ffpa_sc_block_repeal_3
+    remove_global_variable = ffpa_sc_block_new_4
+    remove_global_variable = ffpa_sc_block_repeal_4
+    remove_global_variable = ffpa_sc_block_new_5
+    remove_global_variable = ffpa_sc_block_repeal_5
+    remove_global_variable = ffpa_sc_block_new_6
+    remove_global_variable = ffpa_sc_block_repeal_6
+    remove_global_variable = ffpa_sc_block_new_7
+    remove_global_variable = ffpa_sc_block_repeal_7
+    remove_global_variable = ffpa_sc_block_new_8
+    remove_global_variable = ffpa_sc_block_repeal_8
     set_global_variable = { name = ffpa_sc_annual_hq value = 0 }
     set_global_variable = { name = ffpa_sc_annual_infamy value = 0 }
     set_global_variable = { name = ffpa_sc_annual_hegemony value = 0 }
@@ -210,16 +249,9 @@ ffpa_sc_v2_reset_session = {
     set_global_variable = { name = ffpa_sc_agenda_weight_6 value = 0 }
     set_global_variable = { name = ffpa_sc_agenda_weight_7 value = 0 }
     set_global_variable = { name = ffpa_sc_agenda_weight_8 value = 0 }
-    set_global_variable = { name = ffpa_sc_regular_support_weight value = 0 }
-    set_global_variable = { name = ffpa_sc_regular_against_weight value = 0 }
-    set_global_variable = { name = ffpa_sc_regular_neutral_weight value = 0 }
-    set_global_variable = { name = ffpa_sc_regular_total_weight value = 0 }
-    set_global_variable = { name = ffpa_sc_regular_forced_neutral_count value = 0 }
-    set_global_variable = { name = ffpa_sc_emergency_support_weight value = 0 }
-    set_global_variable = { name = ffpa_sc_emergency_against_weight value = 0 }
-    set_global_variable = { name = ffpa_sc_emergency_neutral_weight value = 0 }
-    set_global_variable = { name = ffpa_sc_emergency_total_weight value = 0 }
-    set_global_variable = { name = ffpa_sc_emergency_forced_neutral_count value = 0 }
+    ffpa_sc_v2_reset_tally = { TRACK = regular }
+    ffpa_sc_v2_reset_tally = { TRACK = emergency }
+
     set_global_variable = { name = ffpa_sc_crisis_hegemony_months value = 0 }
     set_global_variable = { name = ffpa_sc_crisis_hegemony_score value = 0 }
     set_global_variable = { name = ffpa_sc_crisis_hegemony_outcome value = 0 }
@@ -358,6 +390,38 @@ ffpa_sc_v2_leave = {
 }
 
 ffpa_sc_v2_remove_member = {
+    ffpa_sc_v2_clear_signature = yes
+    remove_variable = ffpa_sc_focus_round
+    remove_variable = ffpa_sc_focus
+    remove_variable = ffpa_sc_best_score
+    remove_variable = ffpa_sc_best_share
+    remove_variable = ffpa_sc_best_order
+    remove_variable = ffpa_sc_share
+    remove_variable = ffpa_sc_score
+    remove_variable = ffpa_sc_value_1
+    remove_variable = ffpa_sc_utility_1
+    remove_variable = ffpa_sc_value_2
+    remove_variable = ffpa_sc_utility_2
+    remove_variable = ffpa_sc_value_3
+    remove_variable = ffpa_sc_utility_3
+    remove_variable = ffpa_sc_value_4
+    remove_variable = ffpa_sc_utility_4
+    remove_variable = ffpa_sc_value_5
+    remove_variable = ffpa_sc_utility_5
+    remove_variable = ffpa_sc_value_6
+    remove_variable = ffpa_sc_utility_6
+    remove_variable = ffpa_sc_value_7
+    remove_variable = ffpa_sc_utility_7
+    remove_variable = ffpa_sc_value_8
+    remove_variable = ffpa_sc_utility_8
+    remove_variable = ffpa_sc_policy_market
+    remove_variable = ffpa_sc_sign_market
+    remove_variable = ffpa_sc_policy_welfare
+    remove_variable = ffpa_sc_sign_welfare
+    remove_variable = ffpa_sc_policy_migration
+    remove_variable = ffpa_sc_sign_migration
+    remove_variable = ffpa_sc_policy_security
+    remove_variable = ffpa_sc_sign_security
     ffpa_sc_v2_cancel_target_motion = yes
     ffpa_sc_v2_reset_sanction = yes
     remove_variable = ffpa_sc_v2_national_ref
@@ -371,7 +435,6 @@ ffpa_sc_v2_remove_member = {
     set_variable = { name = ffpa_sc_gdp_rank value = 0 }
     set_variable = { name = ffpa_sc_prestige_rank value = 0 }
     set_variable = { name = ffpa_sc_diplo_weight value = 0 }
-    set_variable = { name = ffpa_sc_endorsement value = 0 }
     set_variable = { name = ffpa_sc_hq_bid_rank value = 0 }
     ffpa_sc_v2_clear_voter = { TRACK = regular }
     ffpa_sc_v2_clear_voter = { TRACK = emergency }
@@ -803,6 +866,7 @@ ffpa_sc_v2_session_tick = {
     }
     if = {
         limit = { ffpa_sc_operational = yes }
+        ffpa_sc_v2_seek_emergency = yes
         ffpa_sc_v2_regular_tick = yes
         ffpa_sc_v2_bid_tick = yes
         ffpa_sc_v2_chair_tick = yes

@@ -465,3 +465,15 @@ ffpa_sc_escort_ended = {
     texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
     notification_type = toast
 }
+
+ffpa_sc_motion_cancelled = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}
+
+ffpa_sc_resign_motion = {
+    type = country
+    texture = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+    notification_type = toast
+}

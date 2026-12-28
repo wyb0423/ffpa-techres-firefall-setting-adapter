@@ -76,7 +76,7 @@ ffpa_sc_v2_crisis_tick = {
             global_var:ffpa_sc_crisis_migration_cooldown = 0
             global_var:ffpa_sc_quarter = 0
         }
-        ffpa_sc_v2_measure_sol = yes
+        # The quarterly AI pass has already measured the member median and the gap.
         if = {
             limit = { ffpa_sc_v2_migration_pressure = yes }
             random = {
@@ -167,6 +167,7 @@ ffpa_sc_v2_start_crisis = {
     global_var:ffpa_sc_crisis_$CRISIS$_left = { ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 1 } }
     global_var:ffpa_sc_crisis_$CRISIS$_right = { ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 2 } }
     ffpa_sc_v2_invite_$CRISIS$ = yes
+    ffpa_sc_v2_invest = { CRISIS = $CRISIS$ }
     remove_global_variable = ffpa_sc_batch
     ffpa_sc_v2_rebuild_ranks = yes
     ffpa_sc_v2_refresh_crisis_power = { CRISIS = $CRISIS$ }
@@ -190,7 +191,7 @@ ffpa_sc_v2_invite_hegemony = {
             limit = { is_ai = no }
             trigger_event = { id = ffpa_sc.112 popup = yes }
         }
-        else = { ffpa_sc_v2_ai_side_hegemony = yes }
+        else = { ffpa_sc_v2_choose_hegemony = yes }
     }
 }
 
@@ -206,7 +207,7 @@ ffpa_sc_v2_invite_migration = {
             limit = { is_ai = no }
             trigger_event = { id = ffpa_sc.114 popup = yes }
         }
-        else = { ffpa_sc_v2_ai_side_migration = yes }
+        else = { ffpa_sc_v2_choose_migration = yes }
     }
 }
 
@@ -218,8 +219,9 @@ ffpa_sc_v2_advance_crisis = {
         set_global_variable = ffpa_sc_batch
         every_country = {
             limit = { is_ai = yes ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
-            ffpa_sc_v2_ai_side_$CRISIS$ = yes
+            ffpa_sc_v2_choose_$CRISIS$ = yes
         }
+        ffpa_sc_v2_invest = { CRISIS = $CRISIS$ }
         remove_global_variable = ffpa_sc_batch
         ffpa_sc_v2_rebuild_ranks = yes
     }
@@ -282,7 +284,7 @@ ffpa_sc_v2_finish_hegemony = {
             LEGACY = order_maker ID = 1
         }
         change_global_variable = { name = ffpa_sc_credibility add = 25 }
-        set_global_variable = { name = ffpa_sc_charter_security value = { value = global_var:ffpa_sc_charter_security add = -1 max = 1 min = -1 } }
+        ffpa_sc_v2_crisis_step = { AXIS = security N = 4 L = 7 R = 8 DIR = -1 }
         global_var:ffpa_sc_crisis_hegemony_right ?= {
             if = {
                 limit = { ffpa_sc_member = yes }
@@ -308,7 +310,7 @@ ffpa_sc_v2_finish_hegemony = {
             LEGACY = iron_order ID = 2
         }
         change_global_variable = { name = ffpa_sc_credibility add = -35 }
-        set_global_variable = { name = ffpa_sc_charter_security value = { value = global_var:ffpa_sc_charter_security add = 1 max = 1 min = -1 } }
+        ffpa_sc_v2_crisis_step = { AXIS = security N = 4 L = 7 R = 8 DIR = 1 }
         global_var:ffpa_sc_crisis_hegemony_right = {
             ffpa_sc_v2_cancel_target_motion = yes
             ffpa_sc_v2_reset_sanction = yes
@@ -330,7 +332,7 @@ ffpa_sc_v2_finish_migration = {
             CRISIS = migration WINNER = left LOSER = right SIDE = 1
             LEGACY = great_migration ID = 3
         }
-        set_global_variable = { name = ffpa_sc_charter_migration value = { value = global_var:ffpa_sc_charter_migration add = -1 max = 1 min = -1 } }
+        ffpa_sc_v2_crisis_step = { AXIS = migration N = 3 L = 5 R = 6 DIR = -1 }
         every_country = {
             limit = { ffpa_sc_member = yes }
             if = {
@@ -351,7 +353,7 @@ ffpa_sc_v2_finish_migration = {
             CRISIS = migration WINNER = right LOSER = left SIDE = 2
             LEGACY = native_revival ID = 4
         }
-        set_global_variable = { name = ffpa_sc_charter_migration value = { value = global_var:ffpa_sc_charter_migration add = 1 max = 1 min = -1 } }
+        ffpa_sc_v2_crisis_step = { AXIS = migration N = 3 L = 5 R = 6 DIR = 1 }
         every_country = {
             limit = { ffpa_sc_member = yes }
             add_modifier = { name = ffpa_sc_v2_legacy_native_revival_modifier months = 120 }

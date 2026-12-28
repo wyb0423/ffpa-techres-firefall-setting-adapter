@@ -82,6 +82,8 @@ ffpa_sc_v2_chair_can_prioritize = {
     global_var:ffpa_sc_chair_term_months >= global_var:ffpa_sc_regular_months_left
     var:ffpa_sc_endorsement >= 1
     var:ffpa_sc_endorsement <= 8
+    ffpa_sc_v2_signed_step = yes
+
     NOT = { has_global_variable = ffpa_sc_chair_priority_used }
     in_default = no
 }

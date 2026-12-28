@@ -9,6 +9,10 @@ ffpa_sc_v2_ports = {
 ffpa_sc_v2_bid_priority = {
     # Diplomatic weight already includes the Council premium.
     value = var:ffpa_sc_diplo_weight
+    divide = { value = var:ffpa_sc_diplo_weight add = 200 }
+    multiply = 20
+    add = ffpa_sc_v2_bid_fit
+    if = { limit = { global_var:ffpa_sc_bank_specialist ?= this } add = 50000 }
     if = {
         limit = { var:ffpa_sc_hq_kind > 0 }
         add = 100000

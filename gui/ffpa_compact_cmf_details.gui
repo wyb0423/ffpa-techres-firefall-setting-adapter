@@ -367,6 +367,8 @@ types ffpa_sc_v2_detail_types {
     }
     ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_total" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_total_weight').GetValue|0]" } }
    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_forced_neutral_count" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_regular_forced_neutral_count').GetValue|0]" } }
+   ffpa_sc_v2_text = { text = "ffpa_sc_v2_regular_gap_summary" }
+   ffpa_sc_v2_text = { text = "ffpa_sc_v2_regular_neutral_summary" }
    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_regular_vote_text')]" }
    ffpa_sc_v2_text = { visible = "[GetPlayer.MakeScope.Var('ffpa_sc_regular_purchases').IsSet]" text = "ffpa_sc_v2_regular_purchases" }
   }
@@ -408,6 +410,8 @@ types ffpa_sc_v2_detail_types {
    }
    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_weight_total" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_total_weight').GetValue|0]" } }
    ffpa_sc_v2_kv = { blockoverride "kv_label" { text = "ffpa_sc_v2_forced_neutral_count" } blockoverride "kv_value" { text = "[GetGlobalVariable('ffpa_sc_emergency_forced_neutral_count').GetValue|0]" } }
+   ffpa_sc_v2_text = { text = "ffpa_sc_v2_emergency_gap_summary" }
+   ffpa_sc_v2_text = { text = "ffpa_sc_v2_emergency_neutral_summary" }
    ffpa_sc_v2_text = { text = "[GetPlayer.GetCustom('ffpa_sc_v2_emergency_vote_text')]" }
    ffpa_sc_v2_text = { visible = "[GetPlayer.MakeScope.Var('ffpa_sc_emergency_purchases').IsSet]" text = "ffpa_sc_v2_emergency_purchases" }
   }

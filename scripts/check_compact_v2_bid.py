@@ -27,7 +27,7 @@ class Ballot(sim.World):
             self.facts[country].update(
                 capital=country + "_capital", is_ai=country != "player", ffpa_sc_eligible=True,
                 is_revolutionary=False, is_secessionist=False, has_technology_researched=i < 4,
-                ffpa_sc_v2_major=i < 4, in_default=False, gdp=10**9, scaled_debt=0.1,
+                ffpa_sc_v2_major=i < 4, in_default=False, government=set(), total_export_value=50000, gdp=10**9, scaled_debt=0.1,
                 average_sol=18, health=4, literacy_rate=0.92, naval_power_projection=3000,
                 prestige=weight, laws=set(), relations=defaultdict(int), ideology=defaultdict(int),
                 **{'"country_has_building_group_levels(bg_trade)"': 50})
@@ -290,7 +290,9 @@ def preferences():
         w.vars["A"]["ffpa_sc_tech_rank"] = 8
         w.facts["swing"]["relations"].update(A=50, B=50)
         w.tick()
-        assert "swing" in w.roll()[1] and "small" in w.roll()[3]
+        rank = int(w.vars["B"]["ffpa_sc_hq_bid_rank"])
+        assert rank in (1, 2) and w.g[f"ffpa_sc_bid_candidate_{rank}"] == "B"
+        assert "swing" in w.roll()[int(rank)-1] and "small" in w.roll()[3]
     for relation in ("has_war_with", "rivalry", "antagonistic", "belligerent",
                      "alliance", "defensive_pact", "is_in_same_power_bloc", "is_subject_of"):
         w = Ballot()

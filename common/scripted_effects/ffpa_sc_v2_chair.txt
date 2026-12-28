@@ -19,7 +19,7 @@ ffpa_sc_v2_init_chair = {
 }
 
 ffpa_sc_v2_reset_mandate = {
-    remove_global_variable = ffpa_sc_chair_priority
+    ffpa_sc_v2_clear_priority = yes
     remove_global_variable = ffpa_sc_chair_priority_used
     remove_global_variable = ffpa_sc_chair_summit_used
     remove_global_variable = ffpa_sc_chair_intervention_used
@@ -146,6 +146,7 @@ ffpa_sc_v2_chair_tick = {
             NOT = { global_var:ffpa_sc_chair_start_stamp ?= game_date }
         }
         ffpa_sc_v2_verify_chair_articles = yes
+        ffpa_sc_v2_poll_chair = yes
         change_global_variable = { name = ffpa_sc_chair_months_left add = -1 }
         if = {
             limit = { global_var:ffpa_sc_chair_months_left <= 0 }

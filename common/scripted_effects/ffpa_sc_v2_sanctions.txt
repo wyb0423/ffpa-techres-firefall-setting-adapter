@@ -16,8 +16,8 @@ ffpa_sc_v2_start_emergency = {
             set_variable = { name = ffpa_sc_emergency_round value = global_var:ffpa_sc_emergency_round }
             ffpa_sc_v2_refresh_ballot = yes
         }
-        ffpa_sc_v2_ai_vote_emergency = yes
         set_variable = { name = ffpa_sc_emergency_vote value = 1 }
+        ffpa_sc_v2_ai_vote_emergency = yes
         ffpa_sc_v2_tally = { TRACK = emergency }
         hidden_effect = {
             global_var:ffpa_sc_emergency_proposer = { save_scope_as = ffpa_sc_sponsor }
@@ -36,6 +36,7 @@ ffpa_sc_v2_start_emergency = {
 
 ffpa_sc_v2_emergency_tick = {
     ffpa_sc_v2_verify_emergency_articles = yes
+    ffpa_sc_v2_respond = { TRACK = emergency }
     change_global_variable = { name = ffpa_sc_emergency_months_left add = -1 }
     if = {
         limit = {

@@ -33,7 +33,7 @@ class CrisisWorld(World):
         self.g.update(ffpa_sc_quarter=1, ffpa_sc_credibility=60, ffpa_sc_epoch=1,
                       ffpa_sc_charter_security=0, ffpa_sc_charter_migration=0)
         for c in self.countries:
-            self.facts[c].update(ffpa_sc_member=True, ffpa_sc_eligible=True, is_ai=False,
+            self.facts[c].update(ffpa_sc_member=True, ffpa_sc_eligible=True, is_ai=False, government=set(), infamy=0,
                                  gdp=1000000, in_default=False, scaled_debt=0, is_at_war=False,
                                  has_war_with=False, laws=set(), interest_groups=[c + "_ig"],
                                  relations={x: 0 for x in self.countries}, roll=0)
@@ -183,7 +183,8 @@ def actions():
         w = CrisisWorld()
         w.start(kind)
         w.facts["L"].update(is_ai=True, is_at_war=war, scaled_debt=debt, ffpa_sc_v2_major=True)
-        w.run(V + "ai_side_" + kind, "L")
+        w.run(V + "choose_" + kind, "L")
+        w.run(V + "invest", CRISIS=kind)
         assert w.g[prefix(kind) + "actions"] == expected
 
 def turns():

@@ -8,10 +8,10 @@ ffpa_sc_v2_bid_fit = {
         add = {
             value = gdp
             divide = 1000000
-            multiply = 12
-            divide = { value = gdp divide = 1000000 add = 1000 }
+            multiply = 8
+            divide = { value = gdp divide = 1000000 add = 700 }
         }
-        add = { value = 8 subtract = { value = scaled_debt multiply = 16 } min = 0 max = 8 }
+        add = { value = 12 subtract = { value = scaled_debt multiply = 24 } min = 0 max = 12 }
     }
     else_if = {
         limit = { global_var:ffpa_sc_bid_hq = 2 }

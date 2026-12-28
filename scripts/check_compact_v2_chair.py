@@ -25,11 +25,13 @@ class Chamber(World):
         for i, c in enumerate(self.countries):
             self.vars[c].update(ffpa_sc_membership=1, ffpa_sc_diplo_weight=70-10*i,
                                 ffpa_sc_prestige_rank=i+1, ffpa_sc_endorsement=1)
+            self.act("capture_signature", c)
             self.facts[c].update(ffpa_sc_eligible=True, ffpa_sc_v2_major=c != "G",
                                  has_technology_researched=True, is_revolutionary=False,
                                  is_secessionist=False, capital=True, prestige=100-i,
                                  is_ai=False, infamy=0, in_default=False, is_in_same_power_bloc=False, laws=set(),
-                                 relations={p: 0 for p in self.countries}, gdp=1000000, scaled_debt=0,
+                                 relations={p: 0 for p in self.countries}, ideology={p: 0 for p in self.countries},
+                                 gdp=1000000, scaled_debt=0,
                                  ffpa_sc_v2_council_order=70-10*i,
                                  **{"relations_threshold:amicable": 20})
             if i < 5:
@@ -168,7 +170,7 @@ def ai():
     w = Chamber()
     for c in w.countries:
         w.facts[c]["is_ai"] = True
-    w.facts["B"]["relations"]["G"] = 35
+    w.facts["B"]["relations"]["G"] = w.facts["G"]["relations"]["B"] = 35
     w.tick()
     assert w.global_lists[F + "chair_supporters_2"] == ["B", "G"]
     assert w.global_lists[F + "chair_undecided"] == ["F"]
@@ -177,7 +179,10 @@ def ai():
     w.tick(6)
     assert w.check("is_chair", "A")
     w.facts["A"]["infamy"] = 60
+    for c in "CDE":
+        w.facts[c]["strategies"] = {"ai_strategy_rules_based_security"}
     w.tick()
+    assert w.vars["A"][F + "recall_vote"] == -1 and w.vars["F"][F + "recall_vote"] == 0
     assert w.g[F + "recall_months_left"] == 3 and w.g[F + "recall_proposer"] == "B"
     w.tick(3)
     assert F + "chair_country" not in w.g and w.g[F + "chair_months_left"] == 6
@@ -300,6 +305,10 @@ def buttons_and_overlap():
     w.execute(child(priority, "effect").value, "A")
     assert "cash" not in w.vars["A"]
     w.g[F + "chair_term_months"] = 3
+    assert w.number(child(priority, "ai_chance").value, "A") == 0
+    w.vars["A"].update(ffpa_sc_best_score=24, ffpa_sc_best_share=.249)
+    assert w.number(child(priority, "ai_chance").value, "A") == 0
+    w.vars["A"]["ffpa_sc_best_share"] = .25
     assert w.number(child(priority, "ai_chance").value, "A") > 0
     w.execute(child(priority, "effect").value, "A")
     w.g.update(ffpa_sc_regular_motion=2, ffpa_sc_charter_market=-1)

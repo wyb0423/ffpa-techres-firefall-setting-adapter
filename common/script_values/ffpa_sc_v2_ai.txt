@@ -1,196 +1,217 @@
-ffpa_sc_v2_util_market_left = {
+# Estimate domestic benefits once per direction, before voting or diplomacy.
+ffpa_sc_v2_sol_distance = {
     value = 0
     if = {
-        limit = { ffpa_sc_v2_market_left_aligned = yes ffpa_sc_v2_market_left_opposed = no }
-        add = 48
+        limit = { has_global_variable = ffpa_sc_median_sum }
+        value = average_sol
+        subtract = { value = global_var:ffpa_sc_median_sum multiply = 0.5 }
+        min = -4
+        max = 4
     }
+}
+
+ffpa_sc_v2_security_strategy = {
+    value = 0
+    if = { limit = { OR = { has_strategy = ai_strategy_maintain_power_balance has_strategy = ai_strategy_rules_based_security has_strategy = ai_strategy_superpower_liberal_hegemony } } add = 1 }
+    if = { limit = { OR = { has_strategy = ai_strategy_territorial_expansion has_strategy = ai_strategy_armed_isolationism has_strategy = ai_strategy_security_state_revisionism has_strategy = ai_strategy_superpower_command_hegemony has_strategy = ai_strategy_uw_reclaim_homelands } } add = -1 }
+}
+
+ffpa_sc_v2_labor_gaps = {
+    value = 0
+    if = { limit = { NOT = { has_law_or_variant = law_type:law_slavery_banned } } add = 1 }
+    if = { limit = { has_law_or_variant = law_type:law_child_labor_allowed } add = 1 }
+    if = { limit = { has_law_or_variant = law_type:law_no_health_system } add = 1 }
+}
+
+ffpa_sc_v2_policy_market = {
+    value = 0
+    if = { limit = { ig:ig_industrialists = { is_in_government = yes } } add = 12 }
+    if = { limit = { ig:ig_intelligentsia = { is_in_government = yes } } add = 7 }
+    if = { limit = { ig:ig_landowners = { is_in_government = yes } } add = -11 }
+    if = { limit = { ig:ig_trade_unions = { is_in_government = yes } } add = -7 }
+    if = { limit = { ig:ig_petty_bourgeoisie = { is_in_government = yes } } add = -6 }
+    min = -17
+    max = 17
+    if = { limit = { OR = { has_strategy = ai_strategy_industrial_expansion has_strategy = ai_strategy_economic_imperialism } } add = 11 }
+    if = { limit = { OR = { has_strategy = ai_strategy_armed_isolationism has_strategy = ai_strategy_nationalist_agenda } } add = -11 }
+    add = { value = 8 subtract = { value = scaled_debt multiply = 35 } min = -7 max = 7 }
+    add = { value = total_export_value divide = { value = gdp min = 1 } multiply = 3200 subtract = 6 min = -8 max = 8 }
+}
+
+ffpa_sc_v2_policy_welfare = {
+    value = 0
+    if = { limit = { ig:ig_trade_unions = { is_in_government = yes } } add = 17 }
+    if = { limit = { ig:ig_intelligentsia = { is_in_government = yes } } add = 10 }
+    if = { limit = { ig:ig_rural_folk = { is_in_government = yes } } add = 6 }
+    if = { limit = { ig:ig_industrialists = { is_in_government = yes } } add = -12 }
+    if = { limit = { ig:ig_landowners = { is_in_government = yes } } add = -12 }
+    min = -21
+    max = 21
+    if = { limit = { OR = { has_strategy = ai_strategy_placate_population has_strategy = ai_strategy_progressive_agenda has_strategy = ai_strategy_egalitarian_agenda } } add = 9 }
+    if = { limit = { OR = { has_strategy = ai_strategy_reactionary_agenda has_strategy = ai_strategy_conservative_agenda has_strategy = ai_strategy_industrial_expansion } } add = -9 }
+    subtract = { value = ffpa_sc_v2_sol_distance multiply = 1.5 }
+    if = { limit = { scaled_debt < 0.2 } add = 3 }
+    if = { limit = { ig:ig_industrialists = { is_in_government = yes } } add = -4 }
+}
+
+ffpa_sc_v2_policy_migration = {
+    value = 0
+    if = { limit = { ig:ig_intelligentsia = { is_in_government = yes } } add = 13 }
+    if = { limit = { ig:ig_industrialists = { is_in_government = yes } } add = 8 }
+    if = { limit = { ig:ig_petty_bourgeoisie = { is_in_government = yes } } add = -13 }
+    if = { limit = { ig:ig_landowners = { is_in_government = yes } } add = -7 }
+    if = { limit = { ig:ig_devout = { is_in_government = yes } } add = -6 }
+    min = -17
+    max = 17
+    if = { limit = { OR = { has_strategy = ai_strategy_progressive_agenda has_strategy = ai_strategy_egalitarian_agenda has_strategy = ai_strategy_industrial_expansion } } add = 13 }
+    if = { limit = { OR = { has_strategy = ai_strategy_armed_isolationism has_strategy = ai_strategy_nationalist_agenda has_strategy = ai_strategy_reactionary_agenda } } add = -13 }
+    add = { value = ffpa_sc_v2_sol_distance multiply = 2.25 }
+    if = { limit = { ig:ig_industrialists = { is_in_government = yes } } add = 3 }
+}
+
+ffpa_sc_v2_policy_security = {
+    value = 0
+    if = { limit = { ig:ig_intelligentsia = { is_in_government = yes } } add = 9 }
+    if = { limit = { ig:ig_trade_unions = { is_in_government = yes } } add = 6 }
+    if = { limit = { ig:ig_armed_forces = { is_in_government = yes } } add = -10 }
+    if = { limit = { ig:ig_petty_bourgeoisie = { is_in_government = yes } } add = -5 }
+    min = -10
+    max = 10
+
+    add = { value = ffpa_sc_v2_security_strategy multiply = 22 }
+    if = { limit = { ffpa_sc_v2_started_war = yes } add = -10 }
+    subtract = { value = infamy subtract = 25 multiply = 0.33 min = 0 max = 12 }
+}
+
+ffpa_sc_v2_charter_scale = {
+    value = 0
+    if = { limit = { global_var:ffpa_sc_credibility_tier = 2 } value = 1 }
+    else_if = { limit = { global_var:ffpa_sc_credibility_tier = 1 } value = 0.7 }
+}
+
+ffpa_sc_v2_util_market_left = {
+    value = var:ffpa_sc_policy_market
     if = {
-        limit = { ffpa_sc_v2_market_left_opposed = yes }
-        subtract = 65
+        limit = { ffpa_sc_v2_market_left_opposed = yes ffpa_sc_v2_market_left_reforming = no }
+        subtract = { value = 21 multiply = ffpa_sc_v2_charter_scale }
     }
-    if = {
-        limit = { total_export_value > 10000 }
-        add = 15
+    else_if = {
+        limit = { ffpa_sc_v2_market_left_aligned = yes }
+        add = { value = 13 multiply = ffpa_sc_v2_charter_scale }
     }
 }
 
 ffpa_sc_v2_util_market_right = {
-    value = 0
+    value = var:ffpa_sc_policy_market
+    multiply = -1
     if = {
+        limit = { ffpa_sc_v2_market_right_opposed = yes ffpa_sc_v2_market_right_reforming = no }
+        subtract = { value = 21 multiply = ffpa_sc_v2_charter_scale }
+    }
+    else_if = {
         limit = { ffpa_sc_v2_market_right_aligned = yes }
-        add = 48
-    }
-    if = {
-        limit = { ffpa_sc_v2_market_right_opposed = yes }
-        subtract = 65
-    }
-    if = {
-        limit = { scaled_debt > 0.25 }
-        add = 15
+        add = { value = 13 multiply = ffpa_sc_v2_charter_scale }
     }
 }
 
 ffpa_sc_v2_util_welfare_left = {
-    value = 0
+    value = var:ffpa_sc_policy_welfare
     if = {
+        limit = { ffpa_sc_v2_welfare_left_opposed = yes ffpa_sc_v2_welfare_left_reforming = no }
+        subtract = { value = 21 multiply = ffpa_sc_v2_charter_scale }
+    }
+    else_if = {
         limit = { ffpa_sc_v2_welfare_left_aligned = yes }
-        add = 48
+        add = { value = 13 multiply = ffpa_sc_v2_charter_scale }
     }
+    # Anticipated reform is a preference, never a modifier.
     if = {
-        limit = { ffpa_sc_v2_welfare_left_opposed = yes }
-        subtract = 65
-    }
-    if = {
-        limit = { average_sol < 13 }
-        add = 15
+        limit = {
+            ffpa_sc_v2_welfare_left_aligned = no
+            scaled_debt < 0.5
+            OR = {
+                ig:ig_trade_unions = { is_in_government = yes }
+                ig:ig_intelligentsia = { is_in_government = yes }
+                has_strategy = ai_strategy_progressive_agenda
+                has_strategy = ai_strategy_egalitarian_agenda
+                has_strategy = ai_strategy_placate_population
+            }
+            OR = {
+                has_law_or_variant = law_type:law_regulatory_bodies
+                has_law_or_variant = law_type:law_poor_laws
+                has_law_or_variant = law_type:law_restricted_child_labor
+                has_law_or_variant = law_type:law_compulsory_primary_school
+            }
+        }
+        if = { limit = { ffpa_sc_v2_labor_gaps = 0 } add = 8 }
+        else_if = { limit = { ffpa_sc_v2_labor_gaps = 1 } add = 7 }
     }
 }
 
 ffpa_sc_v2_util_welfare_right = {
-    value = 0
+    value = var:ffpa_sc_policy_welfare
+    multiply = -1
     if = {
+        limit = { ffpa_sc_v2_welfare_right_opposed = yes ffpa_sc_v2_welfare_right_reforming = no }
+        subtract = { value = 21 multiply = ffpa_sc_v2_charter_scale }
+    }
+    else_if = {
         limit = { ffpa_sc_v2_welfare_right_aligned = yes }
-        add = 48
-    }
-    if = {
-        limit = { ffpa_sc_v2_welfare_right_opposed = yes }
-        subtract = 65
-    }
-    if = {
-        limit = { ig:ig_industrialists = { is_in_government = yes } }
-        add = 15
+        add = { value = 13 multiply = ffpa_sc_v2_charter_scale }
+        if = {
+            limit = { OR = { ig:ig_industrialists = { is_in_government = no } ffpa_sc_v2_sol_distance < 0 } }
+            subtract = { value = 4 multiply = ffpa_sc_v2_charter_scale }
+        }
     }
 }
 
 ffpa_sc_v2_util_migration_left = {
-    value = 0
+    value = var:ffpa_sc_policy_migration
     if = {
+        limit = { ffpa_sc_v2_migration_left_opposed = yes ffpa_sc_v2_migration_left_reforming = no }
+        subtract = { value = 21 multiply = ffpa_sc_v2_charter_scale }
+    }
+    else_if = {
         limit = { ffpa_sc_v2_migration_left_aligned = yes }
-        add = 48
-    }
-    if = {
-        limit = { ffpa_sc_v2_migration_left_opposed = yes }
-        subtract = 65
-    }
-    if = {
-        limit = { literacy_rate >= 0.50 }
-        add = 15
+        add = { value = 13 multiply = ffpa_sc_v2_charter_scale }
     }
 }
 
 ffpa_sc_v2_util_migration_right = {
-    value = 0
+    value = var:ffpa_sc_policy_migration
+    multiply = -1
     if = {
+        limit = { ffpa_sc_v2_migration_right_opposed = yes ffpa_sc_v2_migration_right_reforming = no }
+        subtract = { value = 21 multiply = ffpa_sc_v2_charter_scale }
+    }
+    else_if = {
         limit = { ffpa_sc_v2_migration_right_aligned = yes }
-        add = 48
-    }
-    if = {
-        limit = { ffpa_sc_v2_migration_right_opposed = yes }
-        subtract = 65
-    }
-    if = {
-        limit = { has_law_or_variant = law_type:law_migration_controls }
-        add = 15
+        add = { value = 13 multiply = ffpa_sc_v2_charter_scale }
     }
 }
 
 ffpa_sc_v2_util_security_left = {
-    value = 0
+    value = var:ffpa_sc_policy_security
     if = {
+        limit = { ffpa_sc_v2_security_left_opposed = yes ffpa_sc_v2_security_left_reforming = no }
+        subtract = { value = 21 multiply = ffpa_sc_v2_charter_scale }
+    }
+    else_if = {
         limit = { ffpa_sc_v2_security_left_aligned = yes }
-        add = 48
-    }
-    if = {
-        limit = { ffpa_sc_v2_security_left_opposed = yes }
-        subtract = 65
-    }
-    if = {
-        limit = { infamy < 15 }
-        add = 15
+        add = { value = 13 multiply = ffpa_sc_v2_charter_scale }
     }
 }
 
 ffpa_sc_v2_util_security_right = {
-    value = 0
+    value = var:ffpa_sc_policy_security
+    multiply = -1
     if = {
+        limit = { ffpa_sc_v2_security_right_opposed = yes ffpa_sc_v2_security_right_reforming = no }
+        subtract = { value = 21 multiply = ffpa_sc_v2_charter_scale }
+    }
+    else_if = {
         limit = { ffpa_sc_v2_security_right_aligned = yes }
-        add = 48
-    }
-    if = {
-        limit = { infamy >= 35 }
-        add = 15
-    }
-}
-
-ffpa_sc_v2_util_1 = {
-    value = ffpa_sc_v2_util_market_left
-    if = {
-        limit = { global_var:ffpa_sc_charter_market != 0 }
-        value = 0
-        subtract = ffpa_sc_v2_util_market_right
-    }
-}
-
-ffpa_sc_v2_util_2 = {
-    value = ffpa_sc_v2_util_market_right
-    if = {
-        limit = { global_var:ffpa_sc_charter_market != 0 }
-        value = 0
-        subtract = ffpa_sc_v2_util_market_left
-    }
-}
-
-ffpa_sc_v2_util_3 = {
-    value = ffpa_sc_v2_util_welfare_left
-    if = {
-        limit = { global_var:ffpa_sc_charter_welfare != 0 }
-        value = 0
-        subtract = ffpa_sc_v2_util_welfare_right
-    }
-}
-
-ffpa_sc_v2_util_4 = {
-    value = ffpa_sc_v2_util_welfare_right
-    if = {
-        limit = { global_var:ffpa_sc_charter_welfare != 0 }
-        value = 0
-        subtract = ffpa_sc_v2_util_welfare_left
-    }
-}
-
-ffpa_sc_v2_util_5 = {
-    value = ffpa_sc_v2_util_migration_left
-    if = {
-        limit = { global_var:ffpa_sc_charter_migration != 0 }
-        value = 0
-        subtract = ffpa_sc_v2_util_migration_right
-    }
-}
-
-ffpa_sc_v2_util_6 = {
-    value = ffpa_sc_v2_util_migration_right
-    if = {
-        limit = { global_var:ffpa_sc_charter_migration != 0 }
-        value = 0
-        subtract = ffpa_sc_v2_util_migration_left
-    }
-}
-
-ffpa_sc_v2_util_7 = {
-    value = ffpa_sc_v2_util_security_left
-    if = {
-        limit = { global_var:ffpa_sc_charter_security != 0 }
-        value = 0
-        subtract = ffpa_sc_v2_util_security_right
-    }
-}
-
-ffpa_sc_v2_util_8 = {
-    value = ffpa_sc_v2_util_security_right
-    if = {
-        limit = { global_var:ffpa_sc_charter_security != 0 }
-        value = 0
-        subtract = ffpa_sc_v2_util_security_left
+        add = { value = 13 multiply = ffpa_sc_v2_charter_scale }
     }
 }
 
@@ -212,4 +233,131 @@ ffpa_sc_v2_frictions = {
         limit = { var:ffpa_sc_charter_security_status = -1 }
         add = 1
     }
+}
+
+# ffpa_sc_respondent is fixed before evaluating a pair. No sponsor signal here.
+ffpa_sc_v2_sympathy = {
+    value = "relations(scope:ffpa_sc_respondent)"
+    multiply = 0.37
+    if = { limit = { is_in_same_power_bloc = scope:ffpa_sc_respondent } add = 13 }
+    if = { limit = { ffpa_sc_v2_defense_partner = { OTHER = scope:ffpa_sc_respondent } } add = 16 }
+    if = { limit = { ffpa_sc_v2_hostile = { TARGET = scope:ffpa_sc_respondent } } add = -13 }
+}
+
+ffpa_sc_v2_rules_interest = {
+    value = ffpa_sc_v2_security_strategy
+    multiply = 17
+    subtract = { value = infamy subtract = 30 min = 0 multiply = 0.2 }
+}
+
+# All applicable grounds count. Measure infamy excess only once.
+ffpa_sc_v2_case_gravity = {
+    value = 0
+    if = { limit = { ffpa_sc_v2_sanction_high_infamy = yes } add = 2.25 }
+    if = { limit = { global_var:ffpa_sc_charter_security = -1 infamy >= 45 } add = 2.25 }
+    if = { limit = { has_variable = ffpa_sc_hq_breach } add = 1.25 }
+    if = {
+        limit = { ffpa_sc_v2_aggressor = yes }
+        add = 7.75
+        add = { value = infamy subtract = 35 multiply = 0.16 }
+    }
+    else_if = {
+        limit = { global_var:ffpa_sc_charter_security = -1 infamy >= 45 }
+        add = { value = infamy subtract = 45 multiply = 0.16 }
+    }
+    else_if = { limit = { infamy >= 60 } add = { value = infamy subtract = 60 multiply = 0.16 } }
+}
+
+ffpa_sc_v2_case_1 = {
+    value = -6
+    add = scope:ffpa_sc_respondent.ffpa_sc_v2_case_gravity
+    add = ffpa_sc_v2_rules_interest
+    subtract = ffpa_sc_v2_sympathy
+    if = { limit = { has_variable = ffpa_sc_council_member ffpa_sc_v2_sympathy <= 12 } add = 12 }
+    if = {
+        limit = {
+            is_at_war = yes
+            has_war_with = scope:ffpa_sc_respondent
+            scope:ffpa_sc_respondent = { ffpa_sc_v2_aggressor = yes }
+        }
+        add = 10
+    }
+}
+
+ffpa_sc_v2_relief = {
+    value = 0
+    if = { limit = { has_variable = ffpa_sc_severe_sanction } add = -3 }
+    else_if = {
+        limit = { has_variable = ffpa_sc_sanction_clean_months }
+        add = { value = var:ffpa_sc_sanction_clean_months multiply = 4 }
+    }
+    subtract = { value = infamy subtract = 38 min = 0 multiply = 0.30 }
+    if = { limit = { ffpa_sc_v2_liable = yes } add = -10 }
+}
+
+ffpa_sc_v2_case_2 = {
+    value = -8
+    add = ffpa_sc_v2_sympathy
+    add = { value = ffpa_sc_v2_rules_interest multiply = 0.76 }
+    add = scope:ffpa_sc_respondent.ffpa_sc_v2_relief
+}
+
+ffpa_sc_v2_chair_preference = {
+    value = 0
+    if = { limit = { this = scope:ffpa_sc_contender } value = 200 }
+    else_if = { limit = { ffpa_sc_v2_hostile = { TARGET = scope:ffpa_sc_contender } } value = -180 }
+    else = {
+        add = { value = "relations(scope:ffpa_sc_contender)" multiply = 0.35 }
+        add = { value = "ai_ideological_opinion(scope:ffpa_sc_contender)" multiply = 0.19 min = -8 max = 8 }
+        subtract = { value = scope:ffpa_sc_contender.infamy multiply = 0.23 }
+        if = { limit = { is_in_same_power_bloc = scope:ffpa_sc_contender } add = 16 }
+        if = { limit = { any_scope_treaty = { binds = scope:ffpa_sc_contender any_scope_article = { has_type = alliance } } } add = 24 }
+        else_if = { limit = { ffpa_sc_v2_defense_partner = { OTHER = scope:ffpa_sc_contender } } add = 15 }
+        if = { limit = { global_var:ffpa_sc_chair_country ?= scope:ffpa_sc_contender } add = -2 }
+        if = {
+            limit = {
+                global_var:ffpa_sc_charter_market != 0
+                OR = { var:ffpa_sc_charter_market_status ?= 1 var:ffpa_sc_charter_market_status ?= -1 }
+                scope:ffpa_sc_contender = { OR = { var:ffpa_sc_charter_market_status ?= 1 var:ffpa_sc_charter_market_status ?= -1 } }
+            }
+            add = { value = var:ffpa_sc_charter_market_status multiply = scope:ffpa_sc_contender.var:ffpa_sc_charter_market_status multiply = 3 }
+        }
+        if = {
+            limit = {
+                global_var:ffpa_sc_charter_welfare != 0
+                OR = { var:ffpa_sc_charter_welfare_status ?= 1 var:ffpa_sc_charter_welfare_status ?= -1 }
+                scope:ffpa_sc_contender = { OR = { var:ffpa_sc_charter_welfare_status ?= 1 var:ffpa_sc_charter_welfare_status ?= -1 } }
+            }
+            add = { value = var:ffpa_sc_charter_welfare_status multiply = scope:ffpa_sc_contender.var:ffpa_sc_charter_welfare_status multiply = 3 }
+        }
+        if = {
+            limit = {
+                global_var:ffpa_sc_charter_migration != 0
+                OR = { var:ffpa_sc_charter_migration_status ?= 1 var:ffpa_sc_charter_migration_status ?= -1 }
+                scope:ffpa_sc_contender = { OR = { var:ffpa_sc_charter_migration_status ?= 1 var:ffpa_sc_charter_migration_status ?= -1 } }
+            }
+            add = { value = var:ffpa_sc_charter_migration_status multiply = scope:ffpa_sc_contender.var:ffpa_sc_charter_migration_status multiply = 3 }
+        }
+        if = {
+            limit = {
+                global_var:ffpa_sc_charter_security != 0
+                OR = { var:ffpa_sc_charter_security_status ?= 1 var:ffpa_sc_charter_security_status ?= -1 }
+                scope:ffpa_sc_contender = { OR = { var:ffpa_sc_charter_security_status ?= 1 var:ffpa_sc_charter_security_status ?= -1 } }
+            }
+            add = { value = var:ffpa_sc_charter_security_status multiply = scope:ffpa_sc_contender.var:ffpa_sc_charter_security_status multiply = 3 }
+        }
+    }
+}
+
+ffpa_sc_v2_recall_preference = {
+    value = 4
+    add = { value = scope:ffpa_sc_incumbent.infamy subtract = 60 min = 0 multiply = 0.40 }
+    add = { value = scope:ffpa_sc_incumbent.ffpa_sc_v2_chair_conflicts subtract = 2 min = 0 multiply = 4.8 }
+    add = { value = ffpa_sc_v2_security_strategy multiply = 14 }
+    subtract = { value = "relations(scope:ffpa_sc_incumbent)" multiply = 0.41 }
+    subtract = { value = "ai_ideological_opinion(scope:ffpa_sc_incumbent)" multiply = 0.16 }
+    if = { limit = { is_in_same_power_bloc = scope:ffpa_sc_incumbent } add = -16 }
+    if = { limit = { any_scope_treaty = { binds = scope:ffpa_sc_incumbent any_scope_article = { has_type = alliance } } } add = -20 }
+    else_if = { limit = { ffpa_sc_v2_defense_partner = { OTHER = scope:ffpa_sc_incumbent } } add = -12 }
+    if = { limit = { ffpa_sc_v2_hostile = { TARGET = scope:ffpa_sc_incumbent } } add = 12 }
 }

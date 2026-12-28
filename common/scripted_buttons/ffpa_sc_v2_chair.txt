@@ -198,7 +198,7 @@ ffpa_sc_v2_chair_priority_button = {
         }
         custom_tooltip = {
             text = ffpa_sc_tt_chair_endorse
-            hidden_trigger = { var:ffpa_sc_endorsement >= 1 var:ffpa_sc_endorsement <= 8 }
+            hidden_trigger = { var:ffpa_sc_endorsement >= 1 var:ffpa_sc_endorsement <= 8 ffpa_sc_v2_chair_can_prioritize = yes }
         }
         custom_tooltip = {
             text = ffpa_sc_tt_chair_priority
@@ -211,6 +211,10 @@ ffpa_sc_v2_chair_priority_button = {
         if = {
             limit = {
                 ffpa_sc_v2_chair_can_prioritize = yes
+                has_variable = ffpa_sc_best_score
+                var:ffpa_sc_best_score >= 24
+                has_variable = ffpa_sc_best_share
+                var:ffpa_sc_best_share >= 0.25
                 scaled_debt < 0.35
                 global_var:ffpa_sc_regular_months_left <= 3
                 global_var:ffpa_sc_agenda_leader != var:ffpa_sc_endorsement

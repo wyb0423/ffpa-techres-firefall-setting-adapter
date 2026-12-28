@@ -78,6 +78,14 @@ class World:
         if value.startswith('"relations(scope:') and value.endswith(')"'):
             target = self.scopes[value[len('"relations(scope:'):-2]]
             return self.facts[country]["relations"][target]
+        if value.startswith('"ai_ideological_opinion(scope:'):
+            return self.facts[country]["ideology"][self.scopes[value.split(":")[1][:-2]]]
+        if value.startswith(("scope:", "global_var:", "prev.")) and "." in value:
+            owner, key = value.split(".", 1)
+            if key.startswith(("var:", "ffpa_sc_v2_")) or key in ("infamy", "prestige"):
+                return self.number(key, self.number(owner, country))
+        if value == "relations_threshold:hostile": return -80
+        if value == "relations_threshold:amicable": return self.facts[country].get(value, 50)
         if value == "this": return country
         if value == "prev": return self.facts[country].get("prev", self.prev)
         if value.startswith("je:"): return value[3:]
@@ -92,6 +100,7 @@ class World:
         return float(value)
 
     def exists(self, value, country):
+        if value == "power_bloc.power_bloc_leader": return value in self.facts[country]
         if value.startswith("global_var:"): return value[11:] in self.g
         if value.startswith("var:"): return value[4:] in self.vars[country]
         return bool(self.number(value, country))
@@ -113,6 +122,18 @@ class World:
             return True
         if k in ("any_scope_treaty", "any_scope_article", "any_diplomatic_play"):
             return any(self.test(v, obj) for obj in self.facts[c].get(k, ()))
+        if k == "has_strategy": return v in self.facts[c].get("strategies", ())
+        if k.startswith("ig:ig_"):
+            assert len(v) == 1 and v[0].key == "is_in_government"
+            return (k[6:] in self.facts[c]["government"]) == (v[0].value == "yes")
+        if k in ("has_war_with", "is_in_same_power_bloc") and not isinstance(self.facts[c].get(k), bool):
+            return self.number(v, c) in self.facts[c].get(k, ())
+        if k in ("has_diplomatic_pact", "has_attitude"):
+            other = self.number(child(n, "who").value, c)
+            typ = child(n, "type" if k == "has_diplomatic_pact" else "attitude").value
+            return other in self.facts[c].get(typ, ())
+        if k == "power_bloc.power_bloc_leader" and isinstance(v, list):
+            return self.test(v, self.number(k, c))
         if k == "has_type": return self.facts[c]["has_type"] == v
         if k == "binds": return self.number(v, c) in self.facts[c]["parties"]
         if k == "always": return v == "yes"
@@ -244,9 +265,20 @@ class World:
                     if "max" in fields: selected = selected[:int(fields["max"])]
                 commands = [x for x in v if x.key not in ("limit", "order_by", "max", "position", "check_range_bounds")]
                 for p in selected: self.execute(commands, p)
+            elif k == "random_list":
+                assert all(x.key == "1" for x in v)
+                draws = self.facts[c].get("draws")
+                index = draws.pop(0) if draws else self.facts[c].get("draw", 0) % len(v)
+                self.execute(v[index].value, c)
             elif k == "random":
                 if self.facts[c]["roll"] < float(fields["chance"]):
                     self.execute([x for x in v if x.key != "chance"], c)
+            elif k == "every_scope_treaty":
+                for obj in self.facts[c].get("any_scope_treaty", ()):
+                    if self.test(fields.get("limit", []), obj):
+                        self.execute([x for x in v if x.key != "limit"], obj)
+            elif k in ("first_country", "second_country"):
+                self.execute(v, self.facts[c][k])
             elif k == "every_interest_group":
                 for group in self.facts[c]["interest_groups"]: self.execute(v, group)
             elif k == "every_scope_state":

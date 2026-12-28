@@ -1,6 +1,14 @@
 ffpa_sc_v2_ai_law = {
     law_is_available = yes
-    owner = { enacting_any_law = no NOT = { has_law = prev.type } "enactment_chance_for_law(prev.type)" > 0.10 }
+    owner = {
+        enacting_any_law = no
+        NOT = { has_law = prev.type }
+        "enactment_chance_for_law(prev.type)" > 0.10
+        trigger_if = {
+            limit = { OR = { in_default = yes scaled_debt >= 0.5 } }
+            "enactment_chance_for_law(prev.type)" >= 0.25
+        }
+    }
     OR = {
         AND = {
             owner = {
@@ -11,6 +19,7 @@ ffpa_sc_v2_ai_law = {
             OR = {
                 type = law_type:law_free_trade
                 type = law_type:law_mercantilism
+                type = law_type:law_protectionism
             }
         }
         AND = {
@@ -83,7 +92,7 @@ ffpa_sc_v2_ai_law = {
                 global_var:ffpa_sc_charter_welfare = 1
                 has_law_or_variant = law_type:law_wage_subsidies
             }
-            OR = { type = law_type:law_poor_laws }
+            OR = { type = law_type:law_poor_laws type = law_type:law_no_social_security }
         }
         AND = {
             owner = {
@@ -91,7 +100,7 @@ ffpa_sc_v2_ai_law = {
                 global_var:ffpa_sc_charter_welfare = 1
                 has_law_or_variant = law_type:law_old_age_pension
             }
-            OR = { type = law_type:law_poor_laws }
+            OR = { type = law_type:law_poor_laws type = law_type:law_no_social_security }
         }
         AND = {
             owner = {
@@ -99,7 +108,7 @@ ffpa_sc_v2_ai_law = {
                 global_var:ffpa_sc_charter_migration = -1
                 has_law_or_variant = law_type:law_closed_borders
             }
-            OR = { type = law_type:law_no_migration_controls }
+            OR = { type = law_type:law_no_migration_controls type = law_type:law_migration_controls }
         }
         AND = {
             owner = {
@@ -129,7 +138,7 @@ ffpa_sc_v2_ai_law = {
                 global_var:ffpa_sc_charter_migration = 1
                 has_law_or_variant = law_type:law_no_migration_controls
             }
-            OR = { type = law_type:law_migration_controls }
+            OR = { type = law_type:law_migration_controls type = law_type:law_closed_borders }
         }
         AND = {
             owner = {
@@ -138,6 +147,7 @@ ffpa_sc_v2_ai_law = {
                 has_law_or_variant = law_type:law_multicultural
             }
             OR = {
+                type = law_type:law_cultural_exclusion
                 type = law_type:law_racial_segregation
                 type = law_type:law_national_supremacy
             }

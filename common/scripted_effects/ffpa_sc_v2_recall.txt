@@ -31,6 +31,7 @@ ffpa_sc_v2_tally_recall = {
 ffpa_sc_v2_start_recall = {
     if = {
         limit = { ffpa_sc_v2_can_recall = yes }
+        global_var:ffpa_sc_chair_country = { save_scope_as = ffpa_sc_incumbent }
         set_global_variable = ffpa_sc_recall_ballot_open
         set_global_variable = { name = ffpa_sc_recall_target value = global_var:ffpa_sc_chair_country }
         set_global_variable = { name = ffpa_sc_recall_proposer value = this }
@@ -44,17 +45,11 @@ ffpa_sc_v2_start_recall = {
             set_variable = { name = ffpa_sc_recall_vote value = 0 }
             if = {
                 limit = { is_ai = yes }
-                if = {
-                    limit = {
-                        OR = {
-                            ffpa_sc_v2_is_chair = yes
-                            is_in_same_power_bloc = global_var:ffpa_sc_recall_target
-                        }
-                    }
-                    set_variable = { name = ffpa_sc_recall_vote value = -1 }
-                }
-                else = { set_variable = { name = ffpa_sc_recall_vote value = 1 } }
+                if = { limit = { ffpa_sc_v2_is_chair = yes } set_variable = { name = ffpa_sc_recall_vote value = -1 } }
+                else_if = { limit = { ffpa_sc_v2_recall_preference > 7 } set_variable = { name = ffpa_sc_recall_vote value = 1 } }
+                else_if = { limit = { ffpa_sc_v2_recall_preference < -7 } set_variable = { name = ffpa_sc_recall_vote value = -1 } }
             }
+
             else = { trigger_event = ffpa_sc.161 }
             ffpa_sc_v2_refresh_ballot = yes
         }

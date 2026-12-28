@@ -116,3 +116,22 @@ ffpa_sc_v2_can_sanction_response = {
         }
     }
 }
+
+ffpa_sc_v2_lift_window = {
+    ffpa_sc_v2_emergency_target_2 = yes
+    ffpa_sc_v2_liable = no
+    var:ffpa_sc_sanction_months > 3
+    OR = {
+        has_variable = ffpa_sc_severe_sanction
+        var:ffpa_sc_sanction_clean_months ?= 1
+        var:ffpa_sc_sanction_clean_months ?= 2
+    }
+}
+
+ffpa_sc_v2_sponsor_ready = {
+    is_ai = yes
+    has_variable = ffpa_sc_council_member
+    ffpa_sc_member = yes
+    ffpa_sc_v2_sanction_clear = yes
+    var:ffpa_sc_emergency_cooldown ?= 0
+}

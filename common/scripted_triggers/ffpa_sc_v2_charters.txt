@@ -10,9 +10,9 @@ ffpa_sc_v2_replacing_conflict = {
 }
 
 ffpa_sc_v2_market_left_aligned = {
+    ffpa_sc_v2_market_left_opposed = no
     OR = {
         has_law_or_variant = law_type:law_free_trade
-        has_law_or_variant = law_type:law_mercantilism
         has_law_or_variant = law_type:law_laissez_faire
     }
 }
@@ -41,10 +41,15 @@ ffpa_sc_v2_market_left_reforming = {
 }
 
 ffpa_sc_v2_market_right_aligned = {
+    ffpa_sc_v2_market_right_opposed = no
+    NOT = { has_law_or_variant = law_type:law_free_trade }
     OR = {
-        has_law_or_variant = law_type:law_interventionism
         has_law_or_variant = law_type:law_command_economy
         has_law_or_variant = law_type:law_cooperative_ownership
+        AND = {
+            has_law_or_variant = law_type:law_interventionism
+            OR = { has_law_or_variant = law_type:law_isolationism has_law_or_variant = law_type:law_protectionism }
+        }
     }
 }
 
@@ -57,9 +62,12 @@ ffpa_sc_v2_market_right_reforming = {
 }
 
 ffpa_sc_v2_welfare_left_aligned = {
-    has_law_or_variant = law_type:law_slavery_banned
-    NOT = { has_law_or_variant = law_type:law_child_labor_allowed }
-    NOT = { has_law_or_variant = law_type:law_no_health_system }
+    ffpa_sc_v2_welfare_left_opposed = no
+    OR = {
+        has_law_or_variant = law_type:law_worker_protections
+        has_law_or_variant = law_type:law_wage_subsidies
+        has_law_or_variant = law_type:law_old_age_pension
+    }
 }
 
 ffpa_sc_v2_welfare_left_opposed = {
@@ -92,17 +100,18 @@ ffpa_sc_v2_welfare_left_reforming = {
 }
 
 ffpa_sc_v2_welfare_right_aligned = {
+    ffpa_sc_v2_welfare_right_opposed = no
+    has_law_or_variant = law_type:law_no_social_security
     OR = {
-        has_law_or_variant = law_type:law_no_workers_rights
         has_law_or_variant = law_type:law_regulatory_bodies
-        has_law_or_variant = law_type:law_no_social_security
-        has_law_or_variant = law_type:law_poor_laws
+        has_law_or_variant = law_type:law_corporatized_unions
+        has_law_or_variant = law_type:law_anti_strike_laws
     }
 }
 
 ffpa_sc_v2_welfare_right_opposed = {
-    has_law_or_variant = law_type:law_worker_protections
     OR = {
+        has_law_or_variant = law_type:law_worker_protections
         has_law_or_variant = law_type:law_wage_subsidies
         has_law_or_variant = law_type:law_old_age_pension
     }
@@ -134,9 +143,9 @@ ffpa_sc_v2_welfare_right_reforming = {
 }
 
 ffpa_sc_v2_migration_left_aligned = {
-    has_law_or_variant = law_type:law_no_migration_controls
+    ffpa_sc_v2_migration_left_opposed = no
     OR = {
-        has_law_or_variant = law_type:law_cultural_exclusion
+        has_law_or_variant = law_type:law_no_migration_controls
         has_law_or_variant = law_type:law_multicultural
     }
 }
@@ -177,18 +186,20 @@ ffpa_sc_v2_migration_left_reforming = {
 }
 
 ffpa_sc_v2_migration_right_aligned = {
+    ffpa_sc_v2_migration_right_opposed = no
     OR = {
-        has_law_or_variant = law_type:law_migration_controls
         has_law_or_variant = law_type:law_closed_borders
-        has_law_or_variant = law_type:law_national_supremacy
         has_law_or_variant = law_type:law_ethnostate
-        has_law_or_variant = law_type:law_racial_segregation
+        has_law_or_variant = law_type:law_national_supremacy
+        AND = { has_law_or_variant = law_type:law_migration_controls has_law_or_variant = law_type:law_racial_segregation }
     }
 }
 
 ffpa_sc_v2_migration_right_opposed = {
-    has_law_or_variant = law_type:law_no_migration_controls
-    has_law_or_variant = law_type:law_multicultural
+    OR = {
+        has_law_or_variant = law_type:law_no_migration_controls
+        has_law_or_variant = law_type:law_multicultural
+    }
 }
 
 ffpa_sc_v2_migration_right_reforming = {
@@ -216,9 +227,15 @@ ffpa_sc_v2_migration_right_reforming = {
     }
 }
 
+ffpa_sc_v2_started_war = {
+    is_at_war = yes
+    any_diplomatic_play = { initiator = prev is_war = yes }
+}
+
 ffpa_sc_v2_security_left_aligned = {
-    infamy < 25
+    infamy < 20
     ffpa_sc_v2_sanction_clear = yes
+    ffpa_sc_v2_started_war = no
 }
 
 ffpa_sc_v2_security_left_opposed = { infamy >= 35 }
@@ -227,15 +244,12 @@ ffpa_sc_v2_security_left_reforming = { always = no }
 
 ffpa_sc_v2_security_right_aligned = {
     OR = {
-        ffpa_sc_v2_major = yes
-        OR = {
-            has_law_or_variant = law_type:law_professional_army
-            has_law_or_variant = law_type:law_mass_conscription
-        }
+        has_law_or_variant = law_type:law_professional_army
+        has_law_or_variant = law_type:law_mass_conscription
     }
 }
 
-# Deterrence rewards qualifying powers. No friction or legislative waiver.
+# Deterrence rewards army laws. No friction or legislative waiver.
 ffpa_sc_v2_security_right_opposed = { always = no }
 
 ffpa_sc_v2_security_right_reforming = { always = no }

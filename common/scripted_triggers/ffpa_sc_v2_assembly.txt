@@ -1,18 +1,66 @@
-ffpa_sc_v2_motion_1 = { global_var:ffpa_sc_charter_market > -1 }
+ffpa_sc_v2_motion_1 = {
+    global_var:ffpa_sc_charter_market > -1
+    NOR = {
+        AND = { global_var:ffpa_sc_charter_market = 0 has_global_variable = ffpa_sc_block_new_1 }
+        AND = { global_var:ffpa_sc_charter_market != 0 has_global_variable = ffpa_sc_block_repeal_1 }
+    }
+}
 
-ffpa_sc_v2_motion_2 = { global_var:ffpa_sc_charter_market < 1 }
+ffpa_sc_v2_motion_2 = {
+    global_var:ffpa_sc_charter_market < 1
+    NOR = {
+        AND = { global_var:ffpa_sc_charter_market = 0 has_global_variable = ffpa_sc_block_new_2 }
+        AND = { global_var:ffpa_sc_charter_market != 0 has_global_variable = ffpa_sc_block_repeal_2 }
+    }
+}
 
-ffpa_sc_v2_motion_3 = { global_var:ffpa_sc_charter_welfare > -1 }
+ffpa_sc_v2_motion_3 = {
+    global_var:ffpa_sc_charter_welfare > -1
+    NOR = {
+        AND = { global_var:ffpa_sc_charter_welfare = 0 has_global_variable = ffpa_sc_block_new_3 }
+        AND = { global_var:ffpa_sc_charter_welfare != 0 has_global_variable = ffpa_sc_block_repeal_3 }
+    }
+}
 
-ffpa_sc_v2_motion_4 = { global_var:ffpa_sc_charter_welfare < 1 }
+ffpa_sc_v2_motion_4 = {
+    global_var:ffpa_sc_charter_welfare < 1
+    NOR = {
+        AND = { global_var:ffpa_sc_charter_welfare = 0 has_global_variable = ffpa_sc_block_new_4 }
+        AND = { global_var:ffpa_sc_charter_welfare != 0 has_global_variable = ffpa_sc_block_repeal_4 }
+    }
+}
 
-ffpa_sc_v2_motion_5 = { global_var:ffpa_sc_charter_migration > -1 }
+ffpa_sc_v2_motion_5 = {
+    global_var:ffpa_sc_charter_migration > -1
+    NOR = {
+        AND = { global_var:ffpa_sc_charter_migration = 0 has_global_variable = ffpa_sc_block_new_5 }
+        AND = { global_var:ffpa_sc_charter_migration != 0 has_global_variable = ffpa_sc_block_repeal_5 }
+    }
+}
 
-ffpa_sc_v2_motion_6 = { global_var:ffpa_sc_charter_migration < 1 }
+ffpa_sc_v2_motion_6 = {
+    global_var:ffpa_sc_charter_migration < 1
+    NOR = {
+        AND = { global_var:ffpa_sc_charter_migration = 0 has_global_variable = ffpa_sc_block_new_6 }
+        AND = { global_var:ffpa_sc_charter_migration != 0 has_global_variable = ffpa_sc_block_repeal_6 }
+    }
+}
 
-ffpa_sc_v2_motion_7 = { global_var:ffpa_sc_charter_security > -1 }
+ffpa_sc_v2_motion_7 = {
+    global_var:ffpa_sc_charter_security > -1
+    NOR = {
+        AND = { global_var:ffpa_sc_charter_security = 0 has_global_variable = ffpa_sc_block_new_7 }
+        AND = { global_var:ffpa_sc_charter_security != 0 has_global_variable = ffpa_sc_block_repeal_7 }
+    }
+}
 
-ffpa_sc_v2_motion_8 = { global_var:ffpa_sc_charter_security < 1 }
+ffpa_sc_v2_motion_8 = {
+    global_var:ffpa_sc_charter_security < 1
+    NOR = {
+        AND = { global_var:ffpa_sc_charter_security = 0 has_global_variable = ffpa_sc_block_new_8 }
+        AND = { global_var:ffpa_sc_charter_security != 0 has_global_variable = ffpa_sc_block_repeal_8 }
+    }
+}
 
 ffpa_sc_v2_can_endorse = {
     ffpa_sc_member = yes
@@ -113,5 +161,96 @@ ffpa_sc_v2_endorse_option_possible = {
     custom_tooltip = {
         text = ffpa_sc_tt_not_signed
         hidden_trigger = { var:ffpa_sc_endorsement != $MOTION$ }
+    }
+}
+
+ffpa_sc_v2_original_step = {
+    has_global_variable = ffpa_sc_regular_origin
+    has_global_variable = ffpa_sc_regular_target
+    global_var:ffpa_sc_regular_target >= -1
+    global_var:ffpa_sc_regular_target <= 1
+    global_var:ffpa_sc_regular_target = { value = global_var:ffpa_sc_regular_origin add = global_var:ffpa_sc_regular_direction }
+    OR = {
+        AND = { global_var:ffpa_sc_regular_motion = 1 global_var:ffpa_sc_regular_axis = 1 global_var:ffpa_sc_regular_direction = -1 global_var:ffpa_sc_regular_origin = global_var:ffpa_sc_charter_market }
+        AND = { global_var:ffpa_sc_regular_motion = 2 global_var:ffpa_sc_regular_axis = 1 global_var:ffpa_sc_regular_direction = 1 global_var:ffpa_sc_regular_origin = global_var:ffpa_sc_charter_market }
+        AND = { global_var:ffpa_sc_regular_motion = 3 global_var:ffpa_sc_regular_axis = 2 global_var:ffpa_sc_regular_direction = -1 global_var:ffpa_sc_regular_origin = global_var:ffpa_sc_charter_welfare }
+        AND = { global_var:ffpa_sc_regular_motion = 4 global_var:ffpa_sc_regular_axis = 2 global_var:ffpa_sc_regular_direction = 1 global_var:ffpa_sc_regular_origin = global_var:ffpa_sc_charter_welfare }
+        AND = { global_var:ffpa_sc_regular_motion = 5 global_var:ffpa_sc_regular_axis = 3 global_var:ffpa_sc_regular_direction = -1 global_var:ffpa_sc_regular_origin = global_var:ffpa_sc_charter_migration }
+        AND = { global_var:ffpa_sc_regular_motion = 6 global_var:ffpa_sc_regular_axis = 3 global_var:ffpa_sc_regular_direction = 1 global_var:ffpa_sc_regular_origin = global_var:ffpa_sc_charter_migration }
+        AND = { global_var:ffpa_sc_regular_motion = 7 global_var:ffpa_sc_regular_axis = 4 global_var:ffpa_sc_regular_direction = -1 global_var:ffpa_sc_regular_origin = global_var:ffpa_sc_charter_security }
+        AND = { global_var:ffpa_sc_regular_motion = 8 global_var:ffpa_sc_regular_axis = 4 global_var:ffpa_sc_regular_direction = 1 global_var:ffpa_sc_regular_origin = global_var:ffpa_sc_charter_security }
+    }
+}
+
+ffpa_sc_v2_ahead = {
+    OR = {
+        global_var:ffpa_sc_agenda_weight_$X$ > global_var:ffpa_sc_agenda_weight_$Y$
+        AND = {
+            global_var:ffpa_sc_agenda_weight_$X$ = global_var:ffpa_sc_agenda_weight_$Y$
+            OR = {
+                global_var:ffpa_sc_agenda_count_$X$ > global_var:ffpa_sc_agenda_count_$Y$
+                AND = {
+                    global_var:ffpa_sc_agenda_count_$X$ = global_var:ffpa_sc_agenda_count_$Y$
+                    has_global_variable = ffpa_sc_order_$X$
+                    has_global_variable = ffpa_sc_order_$Y$
+                    global_var:ffpa_sc_order_$X$ > global_var:ffpa_sc_order_$Y$
+                }
+            }
+        }
+    }
+}
+
+ffpa_sc_v2_signed_step = {
+    has_variable = ffpa_sc_signed_origin
+    has_variable = ffpa_sc_signed_target
+    OR = {
+        AND = {
+            var:ffpa_sc_endorsement = 1
+            ffpa_sc_v2_motion_1 = yes
+            var:ffpa_sc_signed_origin = global_var:ffpa_sc_charter_market
+            var:ffpa_sc_signed_target = { value = var:ffpa_sc_signed_origin add = -1 }
+        }
+        AND = {
+            var:ffpa_sc_endorsement = 2
+            ffpa_sc_v2_motion_2 = yes
+            var:ffpa_sc_signed_origin = global_var:ffpa_sc_charter_market
+            var:ffpa_sc_signed_target = { value = var:ffpa_sc_signed_origin add = 1 }
+        }
+        AND = {
+            var:ffpa_sc_endorsement = 3
+            ffpa_sc_v2_motion_3 = yes
+            var:ffpa_sc_signed_origin = global_var:ffpa_sc_charter_welfare
+            var:ffpa_sc_signed_target = { value = var:ffpa_sc_signed_origin add = -1 }
+        }
+        AND = {
+            var:ffpa_sc_endorsement = 4
+            ffpa_sc_v2_motion_4 = yes
+            var:ffpa_sc_signed_origin = global_var:ffpa_sc_charter_welfare
+            var:ffpa_sc_signed_target = { value = var:ffpa_sc_signed_origin add = 1 }
+        }
+        AND = {
+            var:ffpa_sc_endorsement = 5
+            ffpa_sc_v2_motion_5 = yes
+            var:ffpa_sc_signed_origin = global_var:ffpa_sc_charter_migration
+            var:ffpa_sc_signed_target = { value = var:ffpa_sc_signed_origin add = -1 }
+        }
+        AND = {
+            var:ffpa_sc_endorsement = 6
+            ffpa_sc_v2_motion_6 = yes
+            var:ffpa_sc_signed_origin = global_var:ffpa_sc_charter_migration
+            var:ffpa_sc_signed_target = { value = var:ffpa_sc_signed_origin add = 1 }
+        }
+        AND = {
+            var:ffpa_sc_endorsement = 7
+            ffpa_sc_v2_motion_7 = yes
+            var:ffpa_sc_signed_origin = global_var:ffpa_sc_charter_security
+            var:ffpa_sc_signed_target = { value = var:ffpa_sc_signed_origin add = -1 }
+        }
+        AND = {
+            var:ffpa_sc_endorsement = 8
+            ffpa_sc_v2_motion_8 = yes
+            var:ffpa_sc_signed_origin = global_var:ffpa_sc_charter_security
+            var:ffpa_sc_signed_target = { value = var:ffpa_sc_signed_origin add = 1 }
+        }
     }
 }

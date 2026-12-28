@@ -75,7 +75,31 @@ ffpa_sc_pledge_support = {
                 value = 0.12
             }
         }
-        proposal_weight = { value = 2 }
+        proposal_weight = {
+            value = 2
+            if = {
+                limit = {
+                    ffpa_sc_v2_binary_voter = { TRACK = regular }
+                    scope:other_country ?= { ffpa_sc_v2_binary_voter = { TRACK = regular } }
+                    has_global_variable = ffpa_sc_regular_gap
+                    has_global_variable = ffpa_sc_regular_floor
+                }
+                # Prefer a single decisive commitment, then a willing partner.
+                if = {
+                    limit = {
+                        NOT = { ffpa_sc_v2_passed = { TRACK = regular } }
+                        global_var:ffpa_sc_regular_against_weight < { value = global_var:ffpa_sc_regular_support_weight add = scope:other_country.var:ffpa_sc_diplo_weight }
+                        global_var:ffpa_sc_regular_floor <= { value = global_var:ffpa_sc_regular_support_weight add = scope:other_country.var:ffpa_sc_diplo_weight }
+                    }
+                    add = 2
+                }
+                if = { limit = { "relations(scope:other_country)" >= relations_threshold:amicable } add = 0.5 }
+                if = {
+                    limit = { scope:other_country = { has_variable = ffpa_sc_regular_base var:ffpa_sc_regular_base > 0 } }
+                    add = 0.5
+                }
+            }
+        }
         inherent_accept_score = {
             value = -20
             if = {
@@ -85,6 +109,12 @@ ffpa_sc_pledge_support = {
             if = {
                 limit = { is_in_same_power_bloc = scope:other_country }
                 add = 20
+            }
+            if = { limit = { ffpa_sc_v2_defense_partner = { OTHER = scope:other_country } } add = 8 }
+            if = {
+                limit = { has_variable = ffpa_sc_regular_base }
+                add = { value = var:ffpa_sc_regular_base multiply = 1 min = -15 max = 10 }
+                if = { limit = { var:ffpa_sc_regular_base <= -12 } add = -40 }
             }
         }
     }
@@ -167,7 +197,30 @@ ffpa_sc_pledge_against = {
                 value = 0.12
             }
         }
-        proposal_weight = { value = 2 }
+        proposal_weight = {
+            value = 2
+            if = {
+                limit = {
+                    ffpa_sc_v2_binary_voter = { TRACK = regular }
+                    scope:other_country ?= { ffpa_sc_v2_binary_voter = { TRACK = regular } }
+                    has_global_variable = ffpa_sc_regular_gap
+                    has_global_variable = ffpa_sc_regular_floor
+                }
+                # Prefer a single decisive commitment, then a willing partner.
+                if = {
+                    limit = {
+                        ffpa_sc_v2_passed = { TRACK = regular }
+                        global_var:ffpa_sc_regular_gap <= scope:other_country.var:ffpa_sc_diplo_weight
+                    }
+                    add = 2
+                }
+                if = { limit = { "relations(scope:other_country)" >= relations_threshold:amicable } add = 0.5 }
+                if = {
+                    limit = { scope:other_country = { has_variable = ffpa_sc_regular_base var:ffpa_sc_regular_base < 0 } }
+                    add = 0.5
+                }
+            }
+        }
         inherent_accept_score = {
             value = -20
             if = {
@@ -177,6 +230,12 @@ ffpa_sc_pledge_against = {
             if = {
                 limit = { is_in_same_power_bloc = scope:other_country }
                 add = 20
+            }
+            if = { limit = { ffpa_sc_v2_defense_partner = { OTHER = scope:other_country } } add = 8 }
+            if = {
+                limit = { has_variable = ffpa_sc_regular_base }
+                add = { value = var:ffpa_sc_regular_base multiply = -1 min = -15 max = 10 }
+                if = { limit = { var:ffpa_sc_regular_base >= 12 } add = -40 }
             }
         }
     }
@@ -341,7 +400,31 @@ ffpa_sc_pledge_emergency_support = {
                 value = 0.12
             }
         }
-        proposal_weight = { value = 2 }
+        proposal_weight = {
+            value = 2
+            if = {
+                limit = {
+                    ffpa_sc_v2_binary_voter = { TRACK = emergency }
+                    scope:other_country ?= { ffpa_sc_v2_binary_voter = { TRACK = emergency } }
+                    has_global_variable = ffpa_sc_emergency_gap
+                    has_global_variable = ffpa_sc_emergency_floor
+                }
+                # Prefer a single decisive commitment, then a willing partner.
+                if = {
+                    limit = {
+                        NOT = { ffpa_sc_v2_passed = { TRACK = emergency } }
+                        global_var:ffpa_sc_emergency_against_weight < { value = global_var:ffpa_sc_emergency_support_weight add = scope:other_country.var:ffpa_sc_diplo_weight }
+                        global_var:ffpa_sc_emergency_floor <= { value = global_var:ffpa_sc_emergency_support_weight add = scope:other_country.var:ffpa_sc_diplo_weight }
+                    }
+                    add = 2
+                }
+                if = { limit = { "relations(scope:other_country)" >= relations_threshold:amicable } add = 0.5 }
+                if = {
+                    limit = { scope:other_country = { has_variable = ffpa_sc_emergency_base var:ffpa_sc_emergency_base > 0 } }
+                    add = 0.5
+                }
+            }
+        }
         inherent_accept_score = {
             value = -20
             if = {
@@ -351,6 +434,12 @@ ffpa_sc_pledge_emergency_support = {
             if = {
                 limit = { is_in_same_power_bloc = scope:other_country }
                 add = 20
+            }
+            if = { limit = { ffpa_sc_v2_defense_partner = { OTHER = scope:other_country } } add = 8 }
+            if = {
+                limit = { has_variable = ffpa_sc_emergency_base }
+                add = { value = var:ffpa_sc_emergency_base multiply = 1 min = -15 max = 10 }
+                if = { limit = { var:ffpa_sc_emergency_base <= -7 } add = -40 }
             }
         }
     }
@@ -433,7 +522,30 @@ ffpa_sc_pledge_emergency_against = {
                 value = 0.12
             }
         }
-        proposal_weight = { value = 2 }
+        proposal_weight = {
+            value = 2
+            if = {
+                limit = {
+                    ffpa_sc_v2_binary_voter = { TRACK = emergency }
+                    scope:other_country ?= { ffpa_sc_v2_binary_voter = { TRACK = emergency } }
+                    has_global_variable = ffpa_sc_emergency_gap
+                    has_global_variable = ffpa_sc_emergency_floor
+                }
+                # Prefer a single decisive commitment, then a willing partner.
+                if = {
+                    limit = {
+                        ffpa_sc_v2_passed = { TRACK = emergency }
+                        global_var:ffpa_sc_emergency_gap <= scope:other_country.var:ffpa_sc_diplo_weight
+                    }
+                    add = 2
+                }
+                if = { limit = { "relations(scope:other_country)" >= relations_threshold:amicable } add = 0.5 }
+                if = {
+                    limit = { scope:other_country = { has_variable = ffpa_sc_emergency_base var:ffpa_sc_emergency_base < 0 } }
+                    add = 0.5
+                }
+            }
+        }
         inherent_accept_score = {
             value = -20
             if = {
@@ -443,6 +555,12 @@ ffpa_sc_pledge_emergency_against = {
             if = {
                 limit = { is_in_same_power_bloc = scope:other_country }
                 add = 20
+            }
+            if = { limit = { ffpa_sc_v2_defense_partner = { OTHER = scope:other_country } } add = 8 }
+            if = {
+                limit = { has_variable = ffpa_sc_emergency_base }
+                add = { value = var:ffpa_sc_emergency_base multiply = -1 min = -15 max = 10 }
+                if = { limit = { var:ffpa_sc_emergency_base >= 7 } add = -40 }
             }
         }
     }

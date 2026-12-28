@@ -1,10 +1,10 @@
 ffpa_sc_v2_pledge_window_regular_support = {
-    ffpa_sc_v2_open_regular = yes
-    global_var:ffpa_sc_regular_motion <= 8
+    ffpa_sc_v2_binary_regular = yes
 }
 
 ffpa_sc_v2_ai_buy_regular_support = {
     ffpa_sc_v2_pledge_window_regular_support = yes
+    ffpa_sc_v2_binary_voter = { TRACK = regular }
     OR = {
         has_variable = ffpa_sc_council_member
         ffpa_sc_v2_major = yes
@@ -12,7 +12,7 @@ ffpa_sc_v2_ai_buy_regular_support = {
     NOT = { var:ffpa_sc_regular_purchases >= 2 }
     global_var:ffpa_sc_regular_month <= 39
     ffpa_sc_v2_close_vote = { TRACK = regular }
-    var:ffpa_sc_regular_vote = 1
+    var:ffpa_sc_regular_effective_vote = 1
 }
 
 ffpa_sc_v2_pair_regular_support = {
@@ -33,17 +33,23 @@ ffpa_sc_v2_buyer_regular_support = {
         limit = { $BUYER$ = { is_ai = yes } }
         $BUYER$ = { ffpa_sc_v2_ai_buy_regular_support = yes }
         ffpa_sc_v2_ai_vote_worth_buying = yes
-        var:ffpa_sc_regular_vote = 0
+        ffpa_sc_v2_binary_unlocked = { TRACK = regular }
+        var:ffpa_sc_regular_effective_vote = 0
+        NOT = { ffpa_sc_v2_hostile = { TARGET = $BUYER$ } }
+        trigger_if = {
+            limit = { has_variable = ffpa_sc_regular_base }
+            var:ffpa_sc_regular_base > -12
+        }
     }
 }
 
 ffpa_sc_v2_pledge_window_regular_against = {
-    ffpa_sc_v2_open_regular = yes
-    global_var:ffpa_sc_regular_motion <= 8
+    ffpa_sc_v2_binary_regular = yes
 }
 
 ffpa_sc_v2_ai_buy_regular_against = {
     ffpa_sc_v2_pledge_window_regular_against = yes
+    ffpa_sc_v2_binary_voter = { TRACK = regular }
     OR = {
         has_variable = ffpa_sc_council_member
         ffpa_sc_v2_major = yes
@@ -51,7 +57,7 @@ ffpa_sc_v2_ai_buy_regular_against = {
     NOT = { var:ffpa_sc_regular_purchases >= 2 }
     global_var:ffpa_sc_regular_month <= 39
     ffpa_sc_v2_close_vote = { TRACK = regular }
-    var:ffpa_sc_regular_vote = -1
+    var:ffpa_sc_regular_effective_vote = -1
 }
 
 ffpa_sc_v2_pair_regular_against = {
@@ -72,7 +78,13 @@ ffpa_sc_v2_buyer_regular_against = {
         limit = { $BUYER$ = { is_ai = yes } }
         $BUYER$ = { ffpa_sc_v2_ai_buy_regular_against = yes }
         ffpa_sc_v2_ai_vote_worth_buying = yes
-        var:ffpa_sc_regular_vote = 0
+        ffpa_sc_v2_binary_unlocked = { TRACK = regular }
+        var:ffpa_sc_regular_effective_vote = 0
+        NOT = { ffpa_sc_v2_hostile = { TARGET = $BUYER$ } }
+        trigger_if = {
+            limit = { has_variable = ffpa_sc_regular_base }
+            var:ffpa_sc_regular_base < 12
+        }
     }
 }
 
@@ -80,13 +92,14 @@ ffpa_sc_v2_pledge_window_emergency_support = { ffpa_sc_v2_open_emergency = yes }
 
 ffpa_sc_v2_ai_buy_emergency_support = {
     ffpa_sc_v2_pledge_window_emergency_support = yes
+    ffpa_sc_v2_binary_voter = { TRACK = emergency }
     OR = {
         has_variable = ffpa_sc_council_member
         ffpa_sc_v2_major = yes
     }
     NOT = { var:ffpa_sc_emergency_purchases >= 2 }
     ffpa_sc_v2_close_vote = { TRACK = emergency }
-    var:ffpa_sc_emergency_vote = 1
+    var:ffpa_sc_emergency_effective_vote = 1
 }
 
 ffpa_sc_v2_pair_emergency_support = {
@@ -107,7 +120,13 @@ ffpa_sc_v2_buyer_emergency_support = {
         limit = { $BUYER$ = { is_ai = yes } }
         $BUYER$ = { ffpa_sc_v2_ai_buy_emergency_support = yes }
         ffpa_sc_v2_ai_vote_worth_buying = yes
-        var:ffpa_sc_emergency_vote = 0
+        ffpa_sc_v2_binary_unlocked = { TRACK = emergency }
+        var:ffpa_sc_emergency_effective_vote = 0
+        NOT = { ffpa_sc_v2_hostile = { TARGET = $BUYER$ } }
+        trigger_if = {
+            limit = { has_variable = ffpa_sc_emergency_base }
+            var:ffpa_sc_emergency_base > -7
+        }
     }
 }
 
@@ -115,13 +134,14 @@ ffpa_sc_v2_pledge_window_emergency_against = { ffpa_sc_v2_open_emergency = yes }
 
 ffpa_sc_v2_ai_buy_emergency_against = {
     ffpa_sc_v2_pledge_window_emergency_against = yes
+    ffpa_sc_v2_binary_voter = { TRACK = emergency }
     OR = {
         has_variable = ffpa_sc_council_member
         ffpa_sc_v2_major = yes
     }
     NOT = { var:ffpa_sc_emergency_purchases >= 2 }
     ffpa_sc_v2_close_vote = { TRACK = emergency }
-    var:ffpa_sc_emergency_vote = -1
+    var:ffpa_sc_emergency_effective_vote = -1
 }
 
 ffpa_sc_v2_pair_emergency_against = {
@@ -142,7 +162,13 @@ ffpa_sc_v2_buyer_emergency_against = {
         limit = { $BUYER$ = { is_ai = yes } }
         $BUYER$ = { ffpa_sc_v2_ai_buy_emergency_against = yes }
         ffpa_sc_v2_ai_vote_worth_buying = yes
-        var:ffpa_sc_emergency_vote = 0
+        ffpa_sc_v2_binary_unlocked = { TRACK = emergency }
+        var:ffpa_sc_emergency_effective_vote = 0
+        NOT = { ffpa_sc_v2_hostile = { TARGET = $BUYER$ } }
+        trigger_if = {
+            limit = { has_variable = ffpa_sc_emergency_base }
+            var:ffpa_sc_emergency_base < 7
+        }
     }
 }
 
@@ -188,5 +214,30 @@ ffpa_sc_v2_can_pledge_bid = {
         ffpa_sc_v2_ai_vote_worth_buying = yes
         ffpa_sc_v2_bid_unbound = yes
         var:ffpa_sc_bid_choice = 0
+    }
+}
+
+# At ratification, a competing offer may already have bound the seller.
+ffpa_sc_v2_registerable = {
+    ffpa_sc_member = yes
+    this != $BUYER$
+    ffpa_sc_v2_pair_$TRACK$_$CHOICE$ = { BUYER = $BUYER$ }
+    trigger_if = {
+        limit = { $BUYER$ = { is_ai = yes } }
+        $BUYER$ = {
+            OR = { has_variable = ffpa_sc_council_member ffpa_sc_v2_major = yes }
+            var:ffpa_sc_$TRACK$_purchases < 2
+            ffpa_sc_v2_wants_$CHOICE$ = { TRACK = $TRACK$ }
+        }
+    }
+}
+
+ffpa_sc_v2_wants_support = { var:ffpa_sc_$TRACK$_effective_vote = 1 }
+ffpa_sc_v2_wants_against = { var:ffpa_sc_$TRACK$_effective_vote = -1 }
+
+ffpa_sc_v2_defense_partner = {
+    any_scope_treaty = {
+        binds = $OTHER$
+        any_scope_article = { OR = { has_type = alliance has_type = defensive_pact } }
     }
 }

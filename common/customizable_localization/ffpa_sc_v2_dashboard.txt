@@ -151,12 +151,32 @@ ffpa_sc_v2_regular_phase = {
     type = country
     random_valid = no
     text = {
+        trigger = { ffpa_sc_operational = no }
+        localization_key = ffpa_sc_v2_clock_paused
+    }
+    text = {
         trigger = { global_var:ffpa_sc_regular_month < 36 }
         localization_key = ffpa_sc_v2_clock_endorse
     }
     text = {
         trigger = { has_global_variable = ffpa_sc_ballot_open }
         localization_key = ffpa_sc_v2_regular_deadline
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_empty_reason ?= 1 }
+        localization_key = ffpa_sc_v2_empty_1
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_empty_reason ?= 2 }
+        localization_key = ffpa_sc_v2_empty_2
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_empty_reason ?= 3 }
+        localization_key = ffpa_sc_v2_empty_3
+    }
+    text = {
+        trigger = { global_var:ffpa_sc_empty_reason ?= 4 }
+        localization_key = ffpa_sc_v2_empty_4
     }
     text = {
         trigger = { always = yes }
@@ -274,35 +294,35 @@ ffpa_sc_v2_priority_text = {
     random_valid = no
     text = {
         trigger = { global_var:ffpa_sc_chair_priority ?= 1 }
-        localization_key = ffpa_sc_v2_motion_1
+        localization_key = ffpa_sc_v2_proposal_1
     }
     text = {
         trigger = { global_var:ffpa_sc_chair_priority ?= 2 }
-        localization_key = ffpa_sc_v2_motion_2
+        localization_key = ffpa_sc_v2_proposal_2
     }
     text = {
         trigger = { global_var:ffpa_sc_chair_priority ?= 3 }
-        localization_key = ffpa_sc_v2_motion_3
+        localization_key = ffpa_sc_v2_proposal_3
     }
     text = {
         trigger = { global_var:ffpa_sc_chair_priority ?= 4 }
-        localization_key = ffpa_sc_v2_motion_4
+        localization_key = ffpa_sc_v2_proposal_4
     }
     text = {
         trigger = { global_var:ffpa_sc_chair_priority ?= 5 }
-        localization_key = ffpa_sc_v2_motion_5
+        localization_key = ffpa_sc_v2_proposal_5
     }
     text = {
         trigger = { global_var:ffpa_sc_chair_priority ?= 6 }
-        localization_key = ffpa_sc_v2_motion_6
+        localization_key = ffpa_sc_v2_proposal_6
     }
     text = {
         trigger = { global_var:ffpa_sc_chair_priority ?= 7 }
-        localization_key = ffpa_sc_v2_motion_7
+        localization_key = ffpa_sc_v2_proposal_7
     }
     text = {
         trigger = { global_var:ffpa_sc_chair_priority ?= 8 }
-        localization_key = ffpa_sc_v2_motion_8
+        localization_key = ffpa_sc_v2_proposal_8
     }
     text = {
         trigger = { always = yes }
@@ -348,6 +368,24 @@ ffpa_sc_v2_admission_1 = {
     type = country
     random_valid = no
     text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_market = 0 global_var:ffpa_sc_block_new_1 ?= 1 }
+                AND = { global_var:ffpa_sc_charter_market = 1 global_var:ffpa_sc_block_repeal_1 ?= 1 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_1
+    }
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_market = 0 global_var:ffpa_sc_block_new_1 ?= 2 }
+                AND = { global_var:ffpa_sc_charter_market = 1 global_var:ffpa_sc_block_repeal_1 ?= 2 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_2
+    }
+    text = {
         trigger = { ffpa_sc_v2_motion_1 = no }
         localization_key = ffpa_sc_v2_inadmissible
     }
@@ -368,6 +406,24 @@ ffpa_sc_v2_admission_1 = {
 ffpa_sc_v2_admission_2 = {
     type = country
     random_valid = no
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_market = 0 global_var:ffpa_sc_block_new_2 ?= 1 }
+                AND = { global_var:ffpa_sc_charter_market = -1 global_var:ffpa_sc_block_repeal_2 ?= 1 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_1
+    }
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_market = 0 global_var:ffpa_sc_block_new_2 ?= 2 }
+                AND = { global_var:ffpa_sc_charter_market = -1 global_var:ffpa_sc_block_repeal_2 ?= 2 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_2
+    }
     text = {
         trigger = { ffpa_sc_v2_motion_2 = no }
         localization_key = ffpa_sc_v2_inadmissible
@@ -390,6 +446,24 @@ ffpa_sc_v2_admission_3 = {
     type = country
     random_valid = no
     text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_welfare = 0 global_var:ffpa_sc_block_new_3 ?= 1 }
+                AND = { global_var:ffpa_sc_charter_welfare = 1 global_var:ffpa_sc_block_repeal_3 ?= 1 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_1
+    }
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_welfare = 0 global_var:ffpa_sc_block_new_3 ?= 2 }
+                AND = { global_var:ffpa_sc_charter_welfare = 1 global_var:ffpa_sc_block_repeal_3 ?= 2 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_2
+    }
+    text = {
         trigger = { ffpa_sc_v2_motion_3 = no }
         localization_key = ffpa_sc_v2_inadmissible
     }
@@ -410,6 +484,24 @@ ffpa_sc_v2_admission_3 = {
 ffpa_sc_v2_admission_4 = {
     type = country
     random_valid = no
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_welfare = 0 global_var:ffpa_sc_block_new_4 ?= 1 }
+                AND = { global_var:ffpa_sc_charter_welfare = -1 global_var:ffpa_sc_block_repeal_4 ?= 1 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_1
+    }
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_welfare = 0 global_var:ffpa_sc_block_new_4 ?= 2 }
+                AND = { global_var:ffpa_sc_charter_welfare = -1 global_var:ffpa_sc_block_repeal_4 ?= 2 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_2
+    }
     text = {
         trigger = { ffpa_sc_v2_motion_4 = no }
         localization_key = ffpa_sc_v2_inadmissible
@@ -432,6 +524,24 @@ ffpa_sc_v2_admission_5 = {
     type = country
     random_valid = no
     text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_migration = 0 global_var:ffpa_sc_block_new_5 ?= 1 }
+                AND = { global_var:ffpa_sc_charter_migration = 1 global_var:ffpa_sc_block_repeal_5 ?= 1 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_1
+    }
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_migration = 0 global_var:ffpa_sc_block_new_5 ?= 2 }
+                AND = { global_var:ffpa_sc_charter_migration = 1 global_var:ffpa_sc_block_repeal_5 ?= 2 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_2
+    }
+    text = {
         trigger = { ffpa_sc_v2_motion_5 = no }
         localization_key = ffpa_sc_v2_inadmissible
     }
@@ -452,6 +562,24 @@ ffpa_sc_v2_admission_5 = {
 ffpa_sc_v2_admission_6 = {
     type = country
     random_valid = no
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_migration = 0 global_var:ffpa_sc_block_new_6 ?= 1 }
+                AND = { global_var:ffpa_sc_charter_migration = -1 global_var:ffpa_sc_block_repeal_6 ?= 1 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_1
+    }
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_migration = 0 global_var:ffpa_sc_block_new_6 ?= 2 }
+                AND = { global_var:ffpa_sc_charter_migration = -1 global_var:ffpa_sc_block_repeal_6 ?= 2 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_2
+    }
     text = {
         trigger = { ffpa_sc_v2_motion_6 = no }
         localization_key = ffpa_sc_v2_inadmissible
@@ -474,6 +602,24 @@ ffpa_sc_v2_admission_7 = {
     type = country
     random_valid = no
     text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_security = 0 global_var:ffpa_sc_block_new_7 ?= 1 }
+                AND = { global_var:ffpa_sc_charter_security = 1 global_var:ffpa_sc_block_repeal_7 ?= 1 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_1
+    }
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_security = 0 global_var:ffpa_sc_block_new_7 ?= 2 }
+                AND = { global_var:ffpa_sc_charter_security = 1 global_var:ffpa_sc_block_repeal_7 ?= 2 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_2
+    }
+    text = {
         trigger = { ffpa_sc_v2_motion_7 = no }
         localization_key = ffpa_sc_v2_inadmissible
     }
@@ -494,6 +640,24 @@ ffpa_sc_v2_admission_7 = {
 ffpa_sc_v2_admission_8 = {
     type = country
     random_valid = no
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_security = 0 global_var:ffpa_sc_block_new_8 ?= 1 }
+                AND = { global_var:ffpa_sc_charter_security = -1 global_var:ffpa_sc_block_repeal_8 ?= 1 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_1
+    }
+    text = {
+        trigger = {
+            OR = {
+                AND = { global_var:ffpa_sc_charter_security = 0 global_var:ffpa_sc_block_new_8 ?= 2 }
+                AND = { global_var:ffpa_sc_charter_security = -1 global_var:ffpa_sc_block_repeal_8 ?= 2 }
+            }
+        }
+        localization_key = ffpa_sc_v2_block_2
+    }
     text = {
         trigger = { ffpa_sc_v2_motion_8 = no }
         localization_key = ffpa_sc_v2_inadmissible
@@ -576,5 +740,109 @@ ffpa_sc_v2_migration_period = {
     text = {
         trigger = { always = yes }
         localization_key = ffpa_sc_v2_period_ended
+    }
+}
+
+ffpa_sc_v2_step_1 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_charter_market ?= 1 }
+        localization_key = ffpa_sc_v2_repeal_1
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_motion_1
+    }
+}
+
+ffpa_sc_v2_step_2 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_charter_market ?= -1 }
+        localization_key = ffpa_sc_v2_repeal_2
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_motion_2
+    }
+}
+
+ffpa_sc_v2_step_3 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_charter_welfare ?= 1 }
+        localization_key = ffpa_sc_v2_repeal_3
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_motion_3
+    }
+}
+
+ffpa_sc_v2_step_4 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_charter_welfare ?= -1 }
+        localization_key = ffpa_sc_v2_repeal_4
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_motion_4
+    }
+}
+
+ffpa_sc_v2_step_5 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_charter_migration ?= 1 }
+        localization_key = ffpa_sc_v2_repeal_5
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_motion_5
+    }
+}
+
+ffpa_sc_v2_step_6 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_charter_migration ?= -1 }
+        localization_key = ffpa_sc_v2_repeal_6
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_motion_6
+    }
+}
+
+ffpa_sc_v2_step_7 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_charter_security ?= 1 }
+        localization_key = ffpa_sc_v2_repeal_7
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_motion_7
+    }
+}
+
+ffpa_sc_v2_step_8 = {
+    type = country
+    random_valid = no
+    text = {
+        trigger = { global_var:ffpa_sc_charter_security ?= -1 }
+        localization_key = ffpa_sc_v2_repeal_8
+    }
+    text = {
+        trigger = { always = yes }
+        localization_key = ffpa_sc_v2_motion_8
     }
 }
