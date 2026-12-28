@@ -83,6 +83,8 @@
 
 ## 2050 年后的历史剧情
 
+见[全球入口复核及维护步骤](docs/history-entries.md)。本包统一关闭旧大陆招募移民、首次铁路贯通和亚马逊历史割地入口，保留通用迁徙、粮荒救济与资源开发。
+
 - 德国、意大利、阿拉伯、印度尼西亚、印度、哈萨克斯坦、阿富汗、埃塞俄比亚成立时，按原版通用方式通知有关国家、给予威望并结算故土。州份整合仍走 Firefall 的成立回调。巴西、美国和南非沿用原有的重聚分支，南非换用重建时代的文字。
 - 屏蔽美国昭昭天命的决议、宣称、墨西哥和边疆战争日志。全球「刺刀之林」及其后续人民之春停用。政治运动、革命和废土美国的联邦接续继续使用各自的触发条件。
 - 其余屏蔽涉及明治维新、法国王位与巴黎公社、德雷福斯案、沙皇与俄国内战、奥斯曼解体、东印度公司、鸦片战争、美国南北战争、瓜分非洲、具名远征与灾害，以及真实人物再次登场。海运、随机地震、流感、罢工、警务、将领招募和科技系统保留。原版作家审判与心理学事件使用当代生成的人物，客轮可在首航中成功或遇险。
@@ -207,6 +209,7 @@ python3 scripts/check_compact_v2_bid.py
 python3 scripts/check_compact_v2_crises.py "${roots[@]}"
 python3 scripts/check_continuity_protocol_model.py
 python3 scripts/check_history.py "${roots[@]}"
+python3 scripts/audit_history_entries.py "${roots[@]}"
 python3 scripts/ffpa_png_to_dds.py --verify
 python3 scripts/test_event_crops.py
 python3 scripts/test_icon_pipeline.py

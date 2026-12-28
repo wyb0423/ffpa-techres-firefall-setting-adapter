@@ -1,0 +1,5 @@
+﻿namespace = sa_migration
+sa_migration.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sa_migration.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sa_migration.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+sa_migration.5 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

@@ -1,0 +1,4 @@
+﻿namespace = major_railways
+major_railways.1 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+major_railways.2 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }
+major_railways.3 = { type = country_event hidden = yes trigger = { always = no } immediate = { } }

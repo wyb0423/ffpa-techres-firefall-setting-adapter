@@ -250,6 +250,16 @@ def check_history(layers, flavor):
                 'marx_events.1', 'historical_agitators.1', 'crime_events.10', 'krakatoa.1', 'tunguska.1',
                 'peoples_springtime.1', 'opium_wars.1', 'paris_commune.1', 'ip5_historical_agitators.1'):
         assert key in retired, key
+    for prefix, ids in (("sa_migration", (1, 2, 3, 5)), ("sweden_migration", (1,)),
+                        ("major_railways", range(1, 4)), ("india_railway", range(1, 6)), ("amazonas", (2, 3))):
+        required = {f"{prefix}.{i}" for i in ids}
+        assert required <= retired, required - retired
+    assert not retired.intersection({"amazonas.1", "amazonas.4", "amazonas.5", "amazonas.6",
+                                     "amazonas.7", "amazonas.8", "indian_famines.1", "cholera.1"})
+    amazon = Path("common/journal_entries/02_amazonas.txt")
+    before = read(sources(layers, str(amazon.parent))[amazon])
+    expected = re.sub(r"(?m)^\s*scripted_button = (?:amazon_border_treaty_button_[12]|acre_dispute_button)\n", "", before)
+    assert tokens(read(ROOT / amazon.parent / "zzzzzz_ffpa_amazonas.txt")) == tokens("REPLACE:" + expected)
     assert not retired.intersection('greece.1 greece.4 greece.5 1848.1 1848.2 1848.3 1848.6 1848.10 1848.11 1848.12 central_america.1 coffee_with_milk.2 crime_events.1 crime_events.2 plague.1 strike.1'.split())
     assert {f'japan_events.{i}' for i in range(1, 6)} <= retired
     assert {f'japan_religion.{i}' for i in range(1, 14)} <= retired
@@ -293,6 +303,16 @@ def check_history(layers, flavor):
                 assert all(child(child(e, k), 'always').value == 'no' for k in ('is_shown','possible'))
                 assert not child(e, 'when_taken').value and child(child(e,'ai_chance'),'value').value == '0'
     journals = script(ROOT / JOURNALS)
+    for name in ("je_india_railway", "je_trans_continental_railway", "je_canada_pacific_railway",
+                 "je_trans_siberian_railway", "je_american_west_migration", "je_central_america_migration",
+                 "je_south_america_migration"):
+        entry = journals["REPLACE:" + name]
+        assert child(child(entry, "activation_description"), "always").value == "no"
+        if name.endswith("_migration") or name == "je_india_railway":
+            cleanup = child(child(entry, "outcome"), "effect")
+            assert contents(cleanup.value) == [(name + "_cleanup", "=", "yes")]
+    assert not {"REPLACE:je_indian_famines", "REPLACE:je_brazil_navy", "REPLACE:je_zaibatsu",
+                "REPLACE:je_cristo_redentor", "REPLACE:je_spa_economic_regeneration_master"} & set(journals)
     for name in ('je_forest_of_bayonets','je_springtime_of_the_peoples'):
         assert child(journals['REPLACE:'+name], 'group').value == 'je_group_global_international_situations'
     assert 'set_global_variable = peoples_springtime_happening' not in read(ROOT / EFFECTS)
@@ -306,14 +326,31 @@ def check_history(layers, flavor):
     philippine = script(ROOT / special)['REPLACE:PHI_emilio_aguinaldo']
     usages = [n for n in philippine.value if n.key == 'commander_usage']
     assert len(usages) == 1 and child(usages[0], 'latest_usage_date').value == '2049.12.31'
+    localized = []
     for language in ('english','simp_chinese'):
         loc = read(ROOT / f'localization/{language}/replace/ffpa_reconstruction_l_{language}.yml')
+        from compact_v2_loc_manifest import locale
+        rows = locale(language, ROOT / f'localization/{language}/replace/ffpa_reconstruction_l_{language}.yml')
+        localized.append(rows)
+        assert rows["cholera.1.d1"] == "$cholera.1.d2$"
+        for key in ("cholera.1.d2", "cholera.1.f", "cholera.1.c", "caudillo.1.d", "amazonas.1.d",
+                    "belle_epoque_events.16.d2", "belle_epoque_events.16.a", "belle_epoque_events.16.b"):
+            assert not re.search(r"John Snow|约翰|伦敦|London|十九世纪|二十世纪|19th|20th", rows[key]), key
         for key in ('titanic.1.t','titanic.2.d','titanic.3.d'):
             assert f'{key}: "${key}2$"' in loc, (language, key)
         assert 'formation.6.f3:' in loc and 'custom_titanic:' in loc
         for key in ('nihilism.4.t', 'nihilism.4.d', 'nihilism.4.f', 'nihilism.5.t', 'nihilism.5.f',
                     'factory_councils.2.f', 'ffpa_workers_revolution_dispatch'):
             assert f' {key}: "' in loc, (language, key)
+    en, zh = localized
+    assert en.keys() == zh.keys()
+    for key in en:
+        if key.startswith(("cholera.", "amazonas.", "belle_epoque", "caudillo.", "sagrada_familia.",
+                           "gran_teatro.", "pena_palace.", "atocha_railway.", "cristo_redentor.")):
+            dynamic = r"\[[^\]]+\]|\$[^$]+\$|#(?:yellow|O|!)"
+            assert sorted(re.findall(dynamic, en[key])) == sorted(re.findall(dynamic, zh[key])), key
+            for text in (en[key], zh[key]):
+                assert not re.search("#(?:O |yellow |!)", re.sub(r"#(?:O|yellow) [^#]+#!", "", text)), key
     mixed = {key: e for p in local.values() for key, e in script(p).items() if key in changed}
     for event, e in mixed.items():
         assert not any(n.key == 'template' for n in walk(e.value)), event
