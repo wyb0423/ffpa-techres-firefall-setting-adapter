@@ -4,12 +4,10 @@ ffpa_sc_v2_turn_migration = { trigger_event = ffpa_sc.181 }
 # One reply per aligned country. Stale windows cannot act on a new camp,
 # a closed crisis or another track with the same serial.
 ffpa_sc_v2_crisis_turn = {
-    hidden_effect = {
-        if = {
-            limit = { ffpa_sc_v2_crisis_turn_valid = { CRISIS = $CRISIS$ } }
-            ffpa_sc_v2_crisis_turn_$ACTION$ = { CRISIS = $CRISIS$ }
-            remove_variable = ffpa_sc_crisis_$CRISIS$_turn_pending
-        }
+    if = {
+        limit = { hidden_trigger = { ffpa_sc_v2_crisis_turn_valid = { CRISIS = $CRISIS$ } } }
+        ffpa_sc_v2_crisis_turn_$ACTION$ = { CRISIS = $CRISIS$ }
+        hidden_effect = { remove_variable = ffpa_sc_crisis_$CRISIS$_turn_pending }
     }
 }
 
@@ -18,32 +16,72 @@ ffpa_sc_v2_crisis_turn_escalate = {
         limit = { in_default = no }
         add_treasury = { value = gdp multiply = -0.002 }
         add_radicals = { value = small_radicals strata = lower }
-        ffpa_sc_v2_crisis_effort = { CRISIS = $CRISIS$ POINTS = 3 }
+        custom_tooltip = ffpa_sc_tt_crisis_escalate_effect
+        hidden_effect = { ffpa_sc_v2_crisis_effort = { CRISIS = $CRISIS$ POINTS = 3 } }
     }
 }
 
+# Previews evaluate the old side, while pressure normally evaluates the NEW
+# side after a switch. Use the original principal in each branch, including in the preview.
 ffpa_sc_v2_crisis_turn_defect = {
     if = {
-        limit = { ffpa_sc_v2_crisis_can_defect = { CRISIS = $CRISIS$ } }
+        limit = { hidden_trigger = { ffpa_sc_v2_crisis_can_defect = { CRISIS = $CRISIS$ } } }
         add_modifier = { name = ffpa_sc_v2_crisis_defection_modifier months = 24 }
         if = {
-            limit = { var:ffpa_sc_crisis_$CRISIS$_side = 1 }
-            ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 2 }
+            limit = { hidden_trigger = { var:ffpa_sc_crisis_$CRISIS$_side = 1 } }
+            ffpa_sc_v2_turn_right_$CRISIS$ = yes
+            hidden_effect = { ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 2 } }
+            ffpa_sc_v2_defect_pressure = { CRISIS = $CRISIS$ OLD = left }
         }
-        else = { ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 1 } }
-        ffpa_sc_v2_crisis_pressure = { CRISIS = $CRISIS$ COST = 15 }
+        else = {
+            custom_tooltip = ffpa_sc_tt_crisis_defect_left
+            hidden_effect = { ffpa_sc_v2_choose_side = { CRISIS = $CRISIS$ SIDE = 1 } }
+            ffpa_sc_v2_defect_pressure = { CRISIS = $CRISIS$ OLD = right }
+        }
     }
+}
+
+ffpa_sc_v2_defect_pressure = {
+    if = {
+        limit = {
+            hidden_trigger = {
+                global_var:ffpa_sc_crisis_$CRISIS$_$OLD$ ?= { ffpa_sc_v2_crisis_participant_$CRISIS$ = yes }
+            }
+        }
+        change_relations = { country = global_var:ffpa_sc_crisis_$CRISIS$_$OLD$ value = -15 }
+    }
+}
+
+# choose_side already pays the right camp's entry cost.
+ffpa_sc_v2_turn_right_hegemony = {
+    custom_tooltip = ffpa_sc_tt_crisis_defect_hegemony_effect
+    if = {
+        limit = {
+            hidden_trigger = {
+                global_var:ffpa_sc_crisis_hegemony_left ?= { ffpa_sc_v2_crisis_participant_hegemony = yes }
+            }
+        }
+        show_as_tooltip = { change_relations = { country = global_var:ffpa_sc_crisis_hegemony_left value = -10 } }
+    }
+}
+
+ffpa_sc_v2_turn_right_migration = {
+    custom_tooltip = ffpa_sc_tt_crisis_defect_migration_effect
+    show_as_tooltip = { ffpa_sc_v2_cost_migration_right = yes }
 }
 
 ffpa_sc_v2_crisis_turn_compromise = {
     add_modifier = { name = ffpa_sc_v2_crisis_truce_modifier months = 12 }
-    if = {
-        limit = { global_var:ffpa_sc_crisis_$CRISIS$_score > 50 }
-        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_actions add = -1 }
+    custom_tooltip = ffpa_sc_tt_crisis_compromise_effect
+    hidden_effect = {
+        if = {
+            limit = { global_var:ffpa_sc_crisis_$CRISIS$_score > 50 }
+            change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_actions add = -1 }
+        }
+        else_if = {
+            limit = { global_var:ffpa_sc_crisis_$CRISIS$_score < 50 }
+            change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_actions add = 1 }
+        }
+        ffpa_sc_v2_crisis_forecast = { CRISIS = $CRISIS$ }
     }
-    else_if = {
-        limit = { global_var:ffpa_sc_crisis_$CRISIS$_score < 50 }
-        change_global_variable = { name = ffpa_sc_crisis_$CRISIS$_actions add = 1 }
-    }
-    ffpa_sc_v2_crisis_forecast = { CRISIS = $CRISIS$ }
 }

@@ -1,0 +1,77 @@
+# The live ballot is cleared on settlement. Only its saved result survives.
+ffpa_sc_v2_domestic_context = {
+    ffpa_sc_member = yes
+    exists = scope:ffpa_sc_event_epoch
+    exists = scope:ffpa_sc_event_round
+    exists = scope:ffpa_sc_event_policy_axis
+    exists = scope:ffpa_sc_event_policy_target
+    exists = scope:ffpa_sc_event_motion
+    exists = scope:ffpa_sc_event_result
+    scope:ffpa_sc_event_epoch = global_var:ffpa_sc_epoch
+    scope:ffpa_sc_event_round = global_var:ffpa_sc_regular_round
+    var:ffpa_sc_policy_axis ?= scope:ffpa_sc_event_policy_axis
+    scope:ffpa_sc_event_result = 1
+    global_var:ffpa_sc_last_regular_result ?= 1
+    global_var:ffpa_sc_last_regular_motion ?= scope:ffpa_sc_event_motion
+    global_var:ffpa_sc_last_regular_target ?= scope:ffpa_sc_event_policy_target
+    scope:ffpa_sc_event_policy_target != 0
+    OR = {
+        AND = { scope:ffpa_sc_event_policy_axis = 1 global_var:ffpa_sc_charter_market ?= scope:ffpa_sc_event_policy_target }
+        AND = { scope:ffpa_sc_event_policy_axis = 2 global_var:ffpa_sc_charter_welfare ?= scope:ffpa_sc_event_policy_target }
+        AND = { scope:ffpa_sc_event_policy_axis = 3 global_var:ffpa_sc_charter_migration ?= scope:ffpa_sc_event_policy_target }
+        AND = { scope:ffpa_sc_event_policy_axis = 4 global_var:ffpa_sc_charter_security ?= scope:ffpa_sc_event_policy_target }
+    }
+}
+
+ffpa_sc_v2_domestic_receipt = {
+    ffpa_sc_v2_domestic_context = yes
+    var:ffpa_sc_receipt_pending ?= scope:ffpa_sc_event_round
+}
+
+ffpa_sc_v2_can_reply_with_reform = {
+    ffpa_sc_v2_domestic_receipt = yes
+    scope:ffpa_sc_event_policy_axis != 4
+    ffpa_sc_v2_can_activate_compliance_drive = yes
+}
+
+ffpa_sc_v2_domestic_pending = {
+    ffpa_sc_v2_domestic_context = yes
+    var:ffpa_sc_policy_pending ?= scope:ffpa_sc_event_round
+    scope:ffpa_sc_event_policy_axis = $N$
+}
+
+ffpa_sc_v2_can_market_a = {
+    ffpa_sc_v2_market_left_opposed = no
+    ig:ig_industrialists = { is_marginal = no }
+}
+
+ffpa_sc_v2_can_market_b = {
+    bureaucracy >= 0
+    ffpa_sc_v2_market_right_opposed = no
+}
+
+ffpa_sc_v2_can_welfare_a = {
+    in_default = no
+    # The same four protection and income laws that conflict with production priority.
+    ffpa_sc_v2_welfare_right_opposed = yes
+}
+
+ffpa_sc_v2_can_welfare_b = {
+    in_default = no
+    ig:ig_industrialists = { is_marginal = no }
+    any_state = { any_scope_building = { is_building_group = bg_manufacturing } }
+}
+
+ffpa_sc_v2_can_migration_a = { bureaucracy >= 0 }
+
+ffpa_sc_v2_can_migration_b = {
+    NOT = { has_law_or_variant = law_type:law_closed_borders }
+    ig:ig_industrialists = { is_marginal = no }
+}
+
+ffpa_sc_v2_can_security_a = { ffpa_sc_v2_security_left_aligned = yes }
+
+ffpa_sc_v2_can_security_b = {
+    in_default = no
+    ffpa_sc_v2_security_right_aligned = yes
+}

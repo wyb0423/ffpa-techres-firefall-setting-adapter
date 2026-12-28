@@ -383,38 +383,28 @@ ffpa_sc_v2_save_tally = {
     save_scope_value_as = { name = ffpa_sc_abstained value = global_var:ffpa_sc_$TRACK$_neutral_weight }
 }
 
-# The choices on .103 change pops. Unaffected members get a receipt only.
+# Only a new, adopted position that affects the member opens a domestic choice.
 ffpa_sc_v2_regular_receipt = {
     set_variable = { name = ffpa_sc_prior_status value = var:ffpa_sc_charter_$AXIS$_status }
     ffpa_sc_v2_diagnose_$AXIS$ = yes
-    save_scope_value_as = { name = ffpa_sc_event_axis value = global_var:ffpa_sc_regular_axis }
+    save_scope_value_as = { name = ffpa_sc_event_policy_axis value = global_var:ffpa_sc_regular_axis }
     save_scope_value_as = { name = ffpa_sc_event_round value = global_var:ffpa_sc_regular_round }
     save_scope_value_as = { name = ffpa_sc_event_motion value = global_var:ffpa_sc_regular_motion }
     save_scope_value_as = { name = ffpa_sc_event_result value = global_var:ffpa_sc_last_regular_result }
     save_scope_value_as = { name = ffpa_sc_event_epoch value = global_var:ffpa_sc_epoch }
+    save_scope_value_as = { name = ffpa_sc_event_policy_target value = global_var:ffpa_sc_regular_target }
     if = {
         limit = {
+            global_var:ffpa_sc_last_regular_result = 1
+            global_var:ffpa_sc_regular_target != 0
             OR = {
                 var:ffpa_sc_prior_status != 0
                 var:ffpa_sc_charter_$AXIS$_status != 0
             }
         }
+        set_variable = { name = ffpa_sc_receipt_pending value = global_var:ffpa_sc_regular_round months = 1 }
+        set_variable = { name = ffpa_sc_policy_axis value = global_var:ffpa_sc_regular_axis months = 1 }
         trigger_event = ffpa_sc.103
-        if = {
-            limit = { global_var:ffpa_sc_last_regular_result = 1 }
-            if = {
-                limit = { global_var:ffpa_sc_regular_axis = 1 }
-                trigger_event = ffpa_sc.104
-            }
-            else_if = {
-                limit = { global_var:ffpa_sc_regular_axis = 2 }
-                trigger_event = ffpa_sc.105
-            }
-            else_if = {
-                limit = { global_var:ffpa_sc_regular_axis = 3 }
-                trigger_event = ffpa_sc.107
-            }
-        }
     }
     else_if = {
         limit = { is_ai = no }

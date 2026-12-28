@@ -4,7 +4,7 @@ namespace = ffpa_sc
 # Survivor Compact 2.0 - milestones and charter events
 # - Legacy ffpa_sc.1-.6 are silently retired: hidden, never-firing stubs so that
 #   events still pending in old saves resolve quietly. Their IDs are never reused.
-# - .101-.116 cover the original milestones. .117 is the later accession letter.
+# - .101-.116 cover the original milestones. .117 is the later accession letter, .118 security policy.
 # - Exactly four superevents: .101 .112 .114 .116 (milestone DDS + FMOD audio hook).
 # - Event options call the shared effects. Round,
 #   motion, HQ, crisis and target context is read by those interfaces from the
@@ -190,8 +190,8 @@ ffpa_sc.103 = {
 
 	trigger = {
 		custom_tooltip = {
-			text = ffpa_sc_tt_v2_member
-			hidden_trigger = { ffpa_sc_member = yes }
+			text = ffpa_sc_tt_v2_receipt
+			hidden_trigger = { ffpa_sc_v2_domestic_receipt = yes }
 		}
 	}
 
@@ -201,10 +201,19 @@ ffpa_sc.103 = {
 		trigger = {
 			custom_tooltip = {
 				text = ffpa_sc_tt_v2_reform
-				hidden_trigger = { ffpa_sc_v2_can_activate_compliance_drive = yes }
+				hidden_trigger = { ffpa_sc_v2_can_reply_with_reform = yes }
 			}
 		}
-		ffpa_sc_v2_reform = yes
+		if = {
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_receipt
+					hidden_trigger = { ffpa_sc_v2_can_reply_with_reform = yes }
+				}
+			}
+			ffpa_sc_v2_reform = yes
+			ffpa_sc_v2_offer_policy = yes
+		}
 		ai_chance = { base = 40 }
 	}
 
@@ -214,11 +223,19 @@ ffpa_sc.103 = {
 		trigger = {
 			custom_tooltip = {
 				text = ffpa_sc_tt_v2_leave
-				hidden_trigger = { ffpa_sc_v2_can_leave = yes }
+				hidden_trigger = { ffpa_sc_v2_domestic_receipt = yes ffpa_sc_v2_can_leave = yes }
 			}
 		}
-		custom_tooltip = ffpa_sc_tt_v2_leave_effect
-		ffpa_sc_v2_leave = yes
+		if = {
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_receipt
+					hidden_trigger = { ffpa_sc_v2_domestic_receipt = yes ffpa_sc_v2_can_leave = yes }
+				}
+			}
+			custom_tooltip = ffpa_sc_tt_v2_leave_effect
+			ffpa_sc_v2_leave = yes
+		}
 		ai_chance = { base = 5 }
 	}
 
@@ -226,19 +243,28 @@ ffpa_sc.103 = {
 	option = {
 		name = ffpa_sc.103.c
 		default_option = yes
-		add_loyalists = {
-			value = medium_radicals
-			strata = middle
-		}
-		add_radicals = {
-			value = small_radicals
-			strata = lower
+		if = {
+			limit = {
+				custom_tooltip = {
+					text = ffpa_sc_tt_v2_receipt
+					hidden_trigger = { ffpa_sc_v2_domestic_receipt = yes }
+				}
+			}
+			add_loyalists = {
+				value = medium_radicals
+				strata = middle
+			}
+			add_radicals = {
+				value = small_radicals
+				strata = lower
+			}
+			ffpa_sc_v2_offer_policy = yes
 		}
 		ai_chance = { base = 35 }
 	}
 }
 
-# --- E04 Market axis shift (axis 1): domestic route ---------------------------
+# --- Domestic policy following .103: market ------------------------------------
 
 ffpa_sc.104 = {
 	type = country_event
@@ -250,52 +276,61 @@ ffpa_sc.104 = {
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
+	trigger = {
+		custom_tooltip = {
+			text = ffpa_sc_tt_v2_receipt
+			hidden_trigger = { ffpa_sc_v2_domestic_pending = { N = 1 } }
+		}
+	}
 
-	# Capital-led adjustment
 	option = {
 		name = ffpa_sc.104.a
-		add_loyalists = {
-			value = medium_radicals
-			pop_type = capitalists
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_market_a
+				hidden_trigger = {
+					ffpa_sc_v2_domestic_pending = { N = 1 }
+					ffpa_sc_v2_can_market_a = yes
+				}
+			}
 		}
-		add_radicals = {
-			value = small_radicals
-			pop_type = laborers
+		ffpa_sc_v2_implement_policy = { N = 1 AXIS = market CHOICE = a }
+		ai_chance = {
+			base = 30
+			modifier = { trigger = { scope:ffpa_sc_event_policy_target = -1 } add = 20 }
+			modifier = { trigger = { has_law_or_variant = law_type:law_free_trade } add = 10 }
 		}
-		ai_chance = { base = 35 }
 	}
 
-	# State coordination
 	option = {
 		name = ffpa_sc.104.b
-		add_loyalists = {
-			value = medium_radicals
-			pop_type = bureaucrats
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_market_b
+				hidden_trigger = {
+					ffpa_sc_v2_domestic_pending = { N = 1 }
+					ffpa_sc_v2_can_market_b = yes
+				}
+			}
 		}
-		add_radicals = {
-			value = small_radicals
-			pop_type = capitalists
+		ffpa_sc_v2_implement_policy = { N = 1 AXIS = market CHOICE = b }
+		ai_chance = {
+			base = 30
+			modifier = { trigger = { scope:ffpa_sc_event_policy_target = 1 } add = 20 }
+			modifier = { trigger = { bureaucracy < 100 } add = -25 }
 		}
-		ai_chance = { base = 30 }
 	}
 
-	# Negotiated compromise
 	option = {
 		name = ffpa_sc.104.c
 		default_option = yes
-		add_loyalists = {
-			value = small_radicals
-			pop_type = shopkeepers
-		}
-		add_loyalists = {
-			value = small_radicals
-			pop_type = clerks
-		}
-		ai_chance = { base = 35 }
+		custom_tooltip = ffpa_sc_tt_v2_keep_policy
+		ffpa_sc_v2_keep_policy = { N = 1 }
+		ai_chance = { base = 20 }
 	}
 }
 
-# --- E05 Welfare axis shift (axis 2): labor or industry -----------------------
+# --- Domestic policy following .103: welfare ------------------------------------
 
 ffpa_sc.105 = {
 	type = country_event
@@ -307,34 +342,57 @@ ffpa_sc.105 = {
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
-
-	# Side with organized labor
-	option = {
-		name = ffpa_sc.105.a
-		default_option = yes
-		add_loyalists = {
-			value = medium_radicals
-			strata = lower
+	trigger = {
+		custom_tooltip = {
+			text = ffpa_sc_tt_v2_receipt
+			hidden_trigger = { ffpa_sc_v2_domestic_pending = { N = 2 } }
 		}
-		add_radicals = {
-			value = small_radicals
-			pop_type = capitalists
-		}
-		ai_chance = { base = 50 }
 	}
 
-	# Side with industry
+	option = {
+		name = ffpa_sc.105.a
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_welfare_a
+				hidden_trigger = {
+					ffpa_sc_v2_domestic_pending = { N = 2 }
+					ffpa_sc_v2_can_welfare_a = yes
+				}
+			}
+		}
+		ffpa_sc_v2_implement_policy = { N = 2 AXIS = welfare CHOICE = a }
+		ai_chance = {
+			base = 30
+			modifier = { trigger = { scope:ffpa_sc_event_policy_target = -1 } add = 20 }
+			modifier = { trigger = { scaled_debt >= 0.5 } add = -30 }
+		}
+	}
+
 	option = {
 		name = ffpa_sc.105.b
-		add_loyalists = {
-			value = medium_radicals
-			pop_type = capitalists
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_welfare_b
+				hidden_trigger = {
+					ffpa_sc_v2_domestic_pending = { N = 2 }
+					ffpa_sc_v2_can_welfare_b = yes
+				}
+			}
 		}
-		add_radicals = {
-			value = small_radicals
-			strata = lower
+		ffpa_sc_v2_implement_policy = { N = 2 AXIS = welfare CHOICE = b }
+		ai_chance = {
+			base = 30
+			modifier = { trigger = { scope:ffpa_sc_event_policy_target = 1 } add = 20 }
+			modifier = { trigger = { scaled_debt >= 0.5 } add = -25 }
 		}
-		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = ffpa_sc.105.c
+		default_option = yes
+		custom_tooltip = ffpa_sc_tt_v2_keep_policy
+		ffpa_sc_v2_keep_policy = { N = 2 }
+		ai_chance = { base = 20 }
 	}
 }
 
@@ -372,7 +430,7 @@ ffpa_sc.106 = {
 	}
 }
 
-# --- E07 Migration axis shift (axis 3): cultural / immigration route ----------
+# --- Domestic policy following .103: migration ------------------------------------
 
 ffpa_sc.107 = {
 	type = country_event
@@ -384,34 +442,123 @@ ffpa_sc.107 = {
 	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
-
-	# Protect cultural heritage
-	option = {
-		name = ffpa_sc.107.a
-		default_option = yes
-		add_loyalists = {
-			value = medium_radicals
-			pop_type = clergymen
+	trigger = {
+		custom_tooltip = {
+			text = ffpa_sc_tt_v2_receipt
+			hidden_trigger = { ffpa_sc_v2_domestic_pending = { N = 3 } }
 		}
-		add_radicals = {
-			value = small_radicals
-			pop_type = capitalists
-		}
-		ai_chance = { base = 50 }
 	}
 
-	# Open immigration route
+	option = {
+		name = ffpa_sc.107.a
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_migration_a
+				hidden_trigger = {
+					ffpa_sc_v2_domestic_pending = { N = 3 }
+					ffpa_sc_v2_can_migration_a = yes
+				}
+			}
+		}
+		ffpa_sc_v2_implement_policy = { N = 3 AXIS = migration CHOICE = a }
+		ai_chance = {
+			base = 30
+			modifier = { trigger = { scope:ffpa_sc_event_policy_target = 1 } add = 20 }
+			modifier = { trigger = { has_law_or_variant = law_type:law_migration_controls } add = 10 }
+		}
+	}
+
 	option = {
 		name = ffpa_sc.107.b
-		add_loyalists = {
-			value = medium_radicals
-			pop_type = capitalists
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_migration_b
+				hidden_trigger = {
+					ffpa_sc_v2_domestic_pending = { N = 3 }
+					ffpa_sc_v2_can_migration_b = yes
+				}
+			}
 		}
-		add_radicals = {
-			value = small_radicals
-			pop_type = clergymen
+		ffpa_sc_v2_implement_policy = { N = 3 AXIS = migration CHOICE = b }
+		ai_chance = {
+			base = 30
+			modifier = { trigger = { scope:ffpa_sc_event_policy_target = -1 } add = 20 }
+			modifier = { trigger = { bureaucracy < 100 } add = -25 }
 		}
-		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = ffpa_sc.107.c
+		default_option = yes
+		custom_tooltip = ffpa_sc_tt_v2_keep_policy
+		ffpa_sc_v2_keep_policy = { N = 3 }
+		ai_chance = { base = 20 }
+	}
+}
+
+# --- Domestic policy following .103: security ------------------------------------
+
+ffpa_sc.118 = {
+	type = country_event
+	placement = root
+	title = ffpa_sc.118.t
+	desc = ffpa_sc.118.d
+	flavor = ffpa_sc.118.f
+	event_image = { texture = "gfx/event_pictures/ffsc/ffsc_scene_crisis_hegemony_event.dds" }
+	icon = "gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = {
+		custom_tooltip = {
+			text = ffpa_sc_tt_v2_receipt
+			hidden_trigger = { ffpa_sc_v2_domestic_pending = { N = 4 } }
+		}
+	}
+
+	option = {
+		name = ffpa_sc.118.a
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_security_a
+				hidden_trigger = {
+					ffpa_sc_v2_domestic_pending = { N = 4 }
+					ffpa_sc_v2_can_security_a = yes
+				}
+			}
+		}
+		ffpa_sc_v2_implement_policy = { N = 4 AXIS = security CHOICE = a }
+		ai_chance = {
+			base = 30
+			modifier = { trigger = { scope:ffpa_sc_event_policy_target = -1 } add = 20 }
+			modifier = { trigger = { is_at_war = no } add = 10 }
+		}
+	}
+
+	option = {
+		name = ffpa_sc.118.b
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_sc_tt_v2_security_b
+				hidden_trigger = {
+					ffpa_sc_v2_domestic_pending = { N = 4 }
+					ffpa_sc_v2_can_security_b = yes
+				}
+			}
+		}
+		ffpa_sc_v2_implement_policy = { N = 4 AXIS = security CHOICE = b }
+		ai_chance = {
+			base = 30
+			modifier = { trigger = { scope:ffpa_sc_event_policy_target = 1 } add = 20 }
+			modifier = { trigger = { OR = { is_at_war = yes any_diplomatic_play = { target = prev } } } add = 40 }
+		}
+	}
+
+	option = {
+		name = ffpa_sc.118.c
+		default_option = yes
+		custom_tooltip = ffpa_sc_tt_v2_keep_policy
+		ffpa_sc_v2_keep_policy = { N = 4 }
+		ai_chance = { base = 20 }
 	}
 }
 

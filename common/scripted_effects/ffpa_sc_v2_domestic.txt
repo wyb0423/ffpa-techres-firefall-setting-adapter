@@ -1,0 +1,109 @@
+# .103 consumes the receipt before sending a single, short-lived second question.
+ffpa_sc_v2_offer_policy = {
+    hidden_effect = {
+        if = {
+            limit = { ffpa_sc_v2_domestic_receipt = yes }
+            remove_variable = ffpa_sc_receipt_pending
+            set_variable = { name = ffpa_sc_policy_pending value = scope:ffpa_sc_event_round months = 1 }
+            set_variable = { name = ffpa_sc_policy_axis value = scope:ffpa_sc_event_policy_axis months = 1 }
+            if = { limit = { scope:ffpa_sc_event_policy_axis = 1 } trigger_event = ffpa_sc.104 }
+            else_if = { limit = { scope:ffpa_sc_event_policy_axis = 2 } trigger_event = ffpa_sc.105 }
+            else_if = { limit = { scope:ffpa_sc_event_policy_axis = 3 } trigger_event = ffpa_sc.107 }
+            else_if = { limit = { scope:ffpa_sc_event_policy_axis = 4 } trigger_event = ffpa_sc.118 }
+        }
+    }
+}
+
+ffpa_sc_v2_clear_domestic_policies = {
+    remove_variable = ffpa_sc_receipt_pending
+    ffpa_sc_v2_close_policy = yes
+    ffpa_sc_v2_clear_policy_pair = { AXIS = market }
+    ffpa_sc_v2_clear_policy_pair = { AXIS = welfare }
+    ffpa_sc_v2_clear_policy_pair = { AXIS = migration }
+    ffpa_sc_v2_clear_policy_pair = { AXIS = security }
+}
+
+ffpa_sc_v2_close_policy = {
+    remove_variable = ffpa_sc_policy_pending
+    remove_variable = ffpa_sc_policy_axis
+}
+
+ffpa_sc_v2_clear_policy_pair = {
+    if = {
+        limit = { has_modifier = ffpa_sc_v2_domestic_$AXIS$_a_modifier }
+        remove_modifier = ffpa_sc_v2_domestic_$AXIS$_a_modifier
+    }
+    if = {
+        limit = { has_modifier = ffpa_sc_v2_domestic_$AXIS$_b_modifier }
+        remove_modifier = ffpa_sc_v2_domestic_$AXIS$_b_modifier
+    }
+}
+
+# Even a choice that became ineligible after opening consumes this reply.
+# Expired events cannot consume another country's or another round's ticket.
+ffpa_sc_v2_implement_policy = {
+    if = {
+        limit = { hidden_trigger = { ffpa_sc_v2_domestic_pending = { N = $N$ } } }
+        hidden_effect = { ffpa_sc_v2_close_policy = yes }
+        if = {
+            limit = { hidden_trigger = { ffpa_sc_v2_can_$AXIS$_$CHOICE$ = yes } }
+            hidden_effect = { ffpa_sc_v2_clear_policy_pair = { AXIS = $AXIS$ } }
+            ffpa_sc_v2_enact_$AXIS$_$CHOICE$ = yes
+        }
+    }
+}
+
+ffpa_sc_v2_keep_policy = {
+    hidden_effect = {
+        if = {
+            limit = { ffpa_sc_v2_domestic_pending = { N = $N$ } }
+            ffpa_sc_v2_close_policy = yes
+        }
+    }
+}
+
+ffpa_sc_v2_enact_market_a = {
+    add_modifier = { name = ffpa_sc_v2_domestic_market_a_modifier months = 36 }
+    add_loyalists = { value = 0.02 pop_type = capitalists }
+    add_radicals = { value = 0.01 pop_type = laborers }
+}
+
+ffpa_sc_v2_enact_market_b = {
+    add_modifier = { name = ffpa_sc_v2_domestic_market_b_modifier months = 36 }
+    add_loyalists = { value = 0.02 pop_type = bureaucrats }
+    add_radicals = { value = 0.01 pop_type = capitalists }
+}
+
+ffpa_sc_v2_enact_welfare_a = {
+    add_modifier = { name = ffpa_sc_v2_domestic_welfare_a_modifier months = 36 }
+    add_treasury = { value = gdp multiply = -0.001 }
+    add_loyalists = { value = 0.02 strata = lower }
+    add_radicals = { value = 0.01 pop_type = capitalists }
+}
+
+ffpa_sc_v2_enact_welfare_b = {
+    add_modifier = { name = ffpa_sc_v2_domestic_welfare_b_modifier months = 36 }
+    add_treasury = { value = gdp multiply = -0.0005 }
+    add_loyalists = { value = 0.02 pop_type = capitalists }
+    add_radicals = { value = 0.01 strata = lower }
+}
+
+ffpa_sc_v2_enact_migration_a = {
+    add_modifier = { name = ffpa_sc_v2_domestic_migration_a_modifier months = 36 }
+    add_loyalists = { value = 0.02 pop_type = clergymen }
+    add_radicals = { value = 0.01 pop_type = capitalists }
+}
+
+ffpa_sc_v2_enact_migration_b = {
+    add_modifier = { name = ffpa_sc_v2_domestic_migration_b_modifier months = 36 }
+    add_loyalists = { value = 0.02 pop_type = capitalists }
+    add_radicals = { value = 0.01 pop_type = clergymen }
+}
+
+# No extra pop changes or law exemptions for either security policy.
+ffpa_sc_v2_enact_security_a = {
+    add_modifier = { name = ffpa_sc_v2_domestic_security_a_modifier months = 36 }
+}
+ffpa_sc_v2_enact_security_b = {
+    add_modifier = { name = ffpa_sc_v2_domestic_security_b_modifier months = 36 }
+}

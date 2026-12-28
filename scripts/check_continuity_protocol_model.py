@@ -1156,11 +1156,45 @@ def dual_majority():
     assert base.g[CP + "route"] == 3 and CP + "runoff_1" not in base.g
 
 
+def option_presentation():
+    from compact_v2_loc_manifest import compact_locale
+
+    def visible(nodes):
+        for item in nodes:
+            if item.key == "hidden_effect":
+                continue
+            yield item
+            if isinstance(item.value, list):
+                yield from visible(item.value)
+
+    for lang in ("english", "simp_chinese"):
+        loc = compact_locale(lang)
+        for number in range(101, 115):
+            event = EVENTS[f"ffpa_cp.{number}"]
+            for option in (n for n in event.value if n.key == "option"):
+                name = child(option, "name").value
+                shown = list(visible(option.value))
+                hints = [n.value for n in shown if n.key == "custom_tooltip" and isinstance(n.value, str)]
+                assert all(loc[k].strip() and "\\n" not in loc[k] for k in hints), name
+                assert not {"change_variable", "set_variable", "remove_variable"} & {n.key for n in shown}
+                if number == 104:
+                    assert sum(n.key == "add_loyalists" for n in shown) == (2 if name.endswith(".b") else 1)
+                if number == 109 or name in ("ffpa_cp.103.a", "ffpa_cp.111.a", "ffpa_cp.111.b"):
+                    assert sum(n.key == "add_modifier" for n in shown) == 1
+                if number == 114:
+                    assert len(hints) == 2 and "15" in loc[hints[0]] and "36" in loc[hints[1]]
+                    assert sum(n.key == "ffpa_cp_do_archive_sync" for n in shown) == 1
+    for effect in ("do_archive_sync", "send_support"):
+        shown = list(visible(definitions("scripted_effects")[CP + effect].value))
+        for command in ("add_treasury", "add_modifier"):
+            assert sum(n.key == command for n in shown) == 1, (effect, command)
+
+
 if __name__ == "__main__":
     scenarios = (bootstrap, colony, sanctuary, breach, exit_rules, deterrence,
                  summit, hegemony, convergence, integration, defensive_strategy,
                  revision_clock, pressure_window, economic_ties, national_scores,
-                 delegation_reviews, lobbying, consultation_choices, dual_majority)
+                 delegation_reviews, lobbying, consultation_choices, dual_majority, option_presentation)
     for index, scenario in enumerate(scenarios, 1):
         scenario()
         print(f"PASS {index}/{len(scenarios)} {scenario.__name__}")

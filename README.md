@@ -133,6 +133,8 @@ Tech & Res 或 Firefall 更新后，需要重新比较十四个完整科技对�
 
 ## 幸存者协定 2.0
 
+常规议案通过并确立新方向后，受影响会员须先处理表决结果。留会才会收到市场、福利、迁徙或安全政策事件。每项提供两种有条件的 36 个月政策和一项维持现状。福利支出按年 GDP 一次结算。政策不会改变宪章、法律、公信力或制裁。同一领域不叠加，退会与解体清理临时政策。撤回中立、否决、撤案与未受影响的国家不获得政策。判定和数值分别见 `common/scripted_triggers/ffpa_sc_v2_domestic.txt` 和 `common/static_modifiers/ffpa_sc_v2_domestic.txt`。
+
 本轮共享接口见[体验重构契约](docs/superpowers/plans/2026-12-17-survivor-compact-v2-foundation.md)。其中列明各轨时钟、唱票名单、通知入口与外交权重口径，各轨按同一日期推进，开票当天不扣表决月。
 
 国际组织前移到第四时代，以多边联盟、组织运动为前置。协定成立前，合格强国对该科技的 AI 权重从 1 提高到 4。新帝国主义前移到第五时代，以大众监控、国际组织为前置。和平统一的科技解锁随国际组织前移，外交条件沿用上游。离线校验会检查合并后的科技树有无缺失前置、循环依赖及新增的时代倒挂。
@@ -208,6 +210,7 @@ python3 scripts/check_compact_v2_model.py
 python3 scripts/check_compact_v2_voting.py
 python3 scripts/check_compact_v2_distribution.py --firefall-root "$FIREFALL"
 python3 scripts/check_compact_v2_charters_notify.py
+python3 scripts/check_compact_v2_domestic.py
 python3 scripts/check_compact_v2_chair.py
 python3 scripts/check_compact_v2_bid.py
 python3 scripts/check_compact_v2_crises.py "${roots[@]}"

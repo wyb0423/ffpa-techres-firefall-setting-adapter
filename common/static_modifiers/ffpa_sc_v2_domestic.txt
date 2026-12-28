@@ -1,0 +1,52 @@
+ffpa_sc_v2_domestic_market_a_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_trade_capacity_mult = 0.08
+    state_export_advantage_mult = 0.05
+    interest_group_ig_trade_unions_approval_add = -1
+}
+
+ffpa_sc_v2_domestic_market_b_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_trade_corridor_compact.dds
+    state_construction_mult = 0.05
+    country_bureaucracy_mult = -0.04
+    interest_group_ig_industrialists_approval_add = -1
+}
+
+ffpa_sc_v2_domestic_welfare_a_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    state_mortality_mult = -0.03
+    interest_group_ig_trade_unions_approval_add = 1
+}
+
+ffpa_sc_v2_domestic_welfare_b_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_public_works_compact.dds
+    building_group_bg_manufacturing_throughput_add = 0.04
+    interest_group_ig_trade_unions_approval_add = -1
+}
+
+ffpa_sc_v2_domestic_migration_a_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
+    state_turmoil_effects_mult = -0.08
+    state_migration_pull_mult = -0.10
+}
+
+ffpa_sc_v2_domestic_migration_b_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_education_exchange.dds
+    state_migration_pull_mult = 0.10
+    state_pop_qualifications_mult = 0.05
+    country_bureaucracy_mult = -0.04
+}
+
+ffpa_sc_v2_domestic_security_a_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_infamy_decay_mult = 0.10
+    country_prestige_mult = 0.03
+    country_influence_mult = -0.05
+}
+
+ffpa_sc_v2_domestic_security_b_modifier = {
+    icon = gfx/interface/icons/ffsc_icons/ffsc_icon_compact_seal.dds
+    country_diplomatic_play_maneuvers_add = 5
+    country_prestige_from_army_power_projection_mult = 0.05
+    country_military_goods_cost_mult = 0.05
+}

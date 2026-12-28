@@ -157,7 +157,7 @@ def inventory():
             aliases = re.findall(r"\$([\w.]+)(?:\|[^$]*)?\$", text)
             for pair in re.findall(r"SelectLocalization\([^\]]*?,\s*'(ffpa_cp_\w+)',\s*'(ffpa_cp_\w+)'\)", text):
                 aliases.extend(pair)
-            aliases.extend(re.findall(r"#tooltip:[^,]+,(ffpa_cp_\w+)", text))
+            aliases.extend(re.findall(r"#tooltip:[^,]+,(ffpa_(?:cp|sc)_\w+)", text))
             for alias in aliases:
                 if alias not in existing and not OWN.match(alias):
                     continue

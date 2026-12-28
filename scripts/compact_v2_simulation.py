@@ -209,7 +209,7 @@ class World:
                 self.mods[c][fields.get("name", v if not fields else None)] = int(fields.get("months", 0)) + 12 * int(fields.get("years", 0))
             elif k == "remove_modifier": self.mods[c].pop(v, None)
             elif k == "hidden_effect": self.execute(v, c)
-            elif k == "custom_tooltip": continue
+            elif k in ("custom_tooltip", "show_as_tooltip"): continue
             elif k == "set_bar_progress":
                 self.vars[c][fields["name"]] = self.number(fields["value"], c)
             elif k == "add_journal_entry":

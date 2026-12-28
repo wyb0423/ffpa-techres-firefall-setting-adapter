@@ -247,7 +247,7 @@ def check(roots, load_order=None):
                 assert fields.get("popup") == "yes", ("missing milestone popup", event_id)
             if event_id == "ffpa_sc.117":
                 assert fields.get("popup") != "yes"
-    expected = {f"ffpa_sc.{i}" for span in (range(101, 118), range(120, 129), range(130, 133),
+    expected = {f"ffpa_sc.{i}" for span in (range(101, 119), range(120, 129), range(130, 133),
                                             (140,), range(160, 166), range(180, 190)) for i in span}
     assert speaking == posted == expected, (speaking ^ posted, expected ^ speaking)
     opened = {key: e.value.strip('"') for key, obj in events.items() for e in obj.value if e.key == "on_opened_soundeffect"}

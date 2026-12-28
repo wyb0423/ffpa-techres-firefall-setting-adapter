@@ -206,7 +206,14 @@ def turns():
             blocked.scopes["ffpa_sc_event_crisis_serial"] += 1
             blocked.respond(number, 0, "active")
             assert blocked.g[p + "actions"] == 0
+            reverse = deepcopy(w)
+            reverse.respond(number, 1, "quiet")
+            assert reverse.vars["quiet"][p + "side"] == 1
+            assert reverse.facts["quiet"]["relations"]["R"] == -15
+            assert not reverse.vars["quiet"].get("cash")
             w.respond(number, 1, "active")
+            assert w.facts["active"]["relations"]["L"] == (-25 if kind == H else -15)
+            assert w.vars["active"].get("cash", 0) == (0 if kind == H else -250)
             assert w.vars["active"][p + "side"] == 2
             assert w.mods["active"][V + "crisis_defection_modifier"] == 24
             w.respond(number, 0, "active")
@@ -385,6 +392,24 @@ def bilingual():
         for n in walk(event.value):
             if n.key in ("name", "title", "desc", "flavor", "custom_tooltip", "text") and isinstance(n.value, str):
                 expected.add(n.value)
+    turn = parse((ROOT / "common/scripted_effects/ffpa_sc_v2_crisis_turn.txt").read_text())
+    expected.update(n.value for n in walk(turn) if n.key == "custom_tooltip")
+    effects = definitions("scripted_effects")
+    response_body = child(effects[V + "crisis_response"], "if")
+    assert child(response_body, V + "response_$CHOICE$").value == "yes"
+    assert child(child(response_body, "hidden_effect"), "remove_variable").value.endswith("_response_pending")
+    for key, native in (("escalate", "add_treasury"), ("defect", "add_modifier"), ("compromise", "add_modifier")):
+        action = effects[V + "crisis_turn_" + key]
+        assert child(action if key == "compromise" else child(action, "if"), native)
+    for number in range(182, 190):
+        options = [n for n in EVENTS[f"ffpa_sc.{number}"].value if n.key == "option"]
+        assert len(options) == 2
+        for option in options:
+            # Native consequence lines come from the same guarded script as settlement.
+            assert [n.key for n in option.value if n.key.startswith(V)] == [V + "crisis_response"]
+            assert not any(n.key in ("custom_tooltip", "hidden_effect") for n in option.value)
+            response = V + "response_" + child(child(option, V + "crisis_response"), "CHOICE").value
+            assert len(definitions("scripted_effects")[response].value) >= 2
     for button in parse((ROOT / "common/scripted_buttons/ffpa_sc_v2_crises.txt").read_text()):
         expected.update(n.value for n in walk(button.value) if n.key in ("text", "name", "desc"))
     for mod in definitions("static_modifiers"):
@@ -396,6 +421,14 @@ def bilingual():
         rows = locale(lang, path)
         shared = locale(lang, ROOT / "localization" / lang / f"ffpa_sc_v2_dashboard_l_{lang}.yml")
         assert "ffpa_sc_tt_solvent" in shared
+        for number in range(182, 190):
+            track = H if number <= 185 else M
+            key = f"ffpa_sc.{number}.d"
+            for side in ("left", "right"):
+                text = rows[key + "_" + side]
+                report = f"ffpa_sc_crisis_{track}_{side}_report"
+                assert f"${key}$" in text and f"#tooltip:[GetPlayer.GetTooltipTag],{report} " in text
+                expected.update((key, report))
         assert expected == rows.keys() | {"ffpa_sc_tt_solvent"}, expected ^ rows.keys()
         for key, value in rows.items():
             assert value and value.count("#!") == len(re.findall(r"#\w+", value)), key

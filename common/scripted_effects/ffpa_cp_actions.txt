@@ -12,12 +12,14 @@ ffpa_cp_after_action = {
 
 ffpa_cp_do_archive_sync = {
     if = {
-        limit = { ffpa_cp_can_archive_sync = yes }
+        limit = { hidden_trigger = { ffpa_cp_can_archive_sync = yes } }
         add_treasury = ffpa_cp_dispatch_cost
         add_modifier = { name = ffpa_cp_archive_$FIELD$ months = 24 }
-        set_variable = { name = ffpa_cp_archive_cd value = 36 }
-        change_variable = { name = ffpa_cp_contribution_points add = 15 }
-        ffpa_cp_after_action = yes
+        hidden_effect = {
+            set_variable = { name = ffpa_cp_archive_cd value = 36 }
+            change_variable = { name = ffpa_cp_contribution_points add = 15 }
+            ffpa_cp_after_action = yes
+        }
     }
 }
 

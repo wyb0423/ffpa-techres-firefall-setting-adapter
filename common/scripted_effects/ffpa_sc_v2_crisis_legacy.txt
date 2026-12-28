@@ -48,8 +48,10 @@ ffpa_sc_v2_record_legacy = {
 ffpa_sc_v2_crisis_relations = {
     if = {
         limit = {
-            exists = global_var:ffpa_sc_crisis_$CRISIS$_$TARGET$
-            NOT = { this = global_var:ffpa_sc_crisis_$CRISIS$_$TARGET$ }
+            hidden_trigger = {
+                exists = global_var:ffpa_sc_crisis_$CRISIS$_$TARGET$
+                NOT = { this = global_var:ffpa_sc_crisis_$CRISIS$_$TARGET$ }
+            }
         }
         change_relations = { country = global_var:ffpa_sc_crisis_$CRISIS$_$TARGET$ value = $CHANGE$ }
     }
@@ -91,15 +93,19 @@ ffpa_sc_v2_crisis_dispatch = {
     }
 }
 
+# Render the real modifier, treasury, relation and pop effects. Never expose
+# bookkeeping to the option tooltip or run a separate copy of the response.
 ffpa_sc_v2_crisis_response = {
     if = {
         limit = {
-            exists = scope:ffpa_sc_event_crisis_serial
-            ffpa_sc_v2_valid_context_$CRISIS$ = yes
-            var:ffpa_sc_crisis_$CRISIS$_response_pending ?= scope:ffpa_sc_event_crisis_serial
-            scope:ffpa_sc_event_result = global_var:ffpa_sc_crisis_$CRISIS$_outcome
+            hidden_trigger = {
+                exists = scope:ffpa_sc_event_crisis_serial
+                ffpa_sc_v2_valid_context_$CRISIS$ = yes
+                var:ffpa_sc_crisis_$CRISIS$_response_pending ?= scope:ffpa_sc_event_crisis_serial
+                scope:ffpa_sc_event_result = global_var:ffpa_sc_crisis_$CRISIS$_outcome
+            }
         }
-        remove_variable = ffpa_sc_crisis_$CRISIS$_response_pending
+        hidden_effect = { remove_variable = ffpa_sc_crisis_$CRISIS$_response_pending }
         ffpa_sc_v2_response_$CHOICE$ = yes
     }
 }

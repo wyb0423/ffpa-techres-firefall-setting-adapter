@@ -354,15 +354,17 @@ ffpa_sc_v2_leave = {
     if = {
         limit = { ffpa_sc_v2_can_leave = yes }
         custom_tooltip = ffpa_sc_tt_v2_withdrawal_cost
+        custom_tooltip = ffpa_sc_tt_v2_withdrawal_relations
+        custom_tooltip = ffpa_sc_tt_v2_withdrawal_credibility
         ffpa_sc_v2_check_early_exit = yes
         if = {
             limit = { ffpa_sc_v2_is_chair = yes }
             custom_tooltip = ffpa_sc_tt_chair_disgrace
             hidden_effect = { ffpa_sc_v2_chair_disgrace = yes }
         }
+        add_modifier = { name = ffpa_sc_v2_withdrawal_fallout_modifier months = 48 }
         hidden_effect = {
             set_variable = { name = ffpa_sc_leave_cooldown_months value = 60 }
-            add_modifier = { name = ffpa_sc_v2_withdrawal_fallout_modifier months = 48 }
             save_scope_as = ffpa_sc_departing_member
             every_country = {
                 limit = { ffpa_sc_member = yes NOT = { this = scope:ffpa_sc_departing_member } }
@@ -390,6 +392,7 @@ ffpa_sc_v2_leave = {
 }
 
 ffpa_sc_v2_remove_member = {
+    ffpa_sc_v2_clear_domestic_policies = yes
     ffpa_sc_v2_clear_signature = yes
     remove_variable = ffpa_sc_focus_round
     remove_variable = ffpa_sc_focus

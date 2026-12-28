@@ -247,11 +247,14 @@ ffpa_sc_v2_withdraw_drive = {
 ffpa_sc_v2_reform = {
     if = {
         limit = { ffpa_sc_v2_can_activate_compliance_drive = yes }
+        # apply_charters owns the live modifier and its cancellation checks.
+        show_as_tooltip = { add_modifier = { name = ffpa_sc_v2_reform_modifier } }
         custom_tooltip = ffpa_sc_tt_v2_drive_effect
+        custom_tooltip = ffpa_sc_tt_v2_drive_cooldown
+        add_radicals = { value = small_radicals strata = upper }
         hidden_effect = {
             set_variable = { name = ffpa_sc_compliance_drive_active value = currently_enacting_law }
             set_variable = { name = ffpa_sc_reform_cooldown value = 12 }
-            add_radicals = { value = small_radicals strata = upper }
             ffpa_sc_v2_apply_charters = yes
         }
     }

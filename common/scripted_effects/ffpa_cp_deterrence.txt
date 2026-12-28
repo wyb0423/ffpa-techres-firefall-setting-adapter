@@ -59,24 +59,28 @@ ffpa_cp_raise_alert = {
 
 ffpa_cp_send_support = {
     if = {
-        limit = { ffpa_cp_can_send_support = yes }
-        remove_variable = ffpa_cp_aid_offer
+        limit = { hidden_trigger = { ffpa_cp_can_send_support = yes } }
+        hidden_effect = { remove_variable = ffpa_cp_aid_offer }
         add_treasury = ffpa_cp_dispatch_cost
-        change_variable = { name = ffpa_cp_contribution_points add = 20 }
-        # Retain the last two DISTINCT recipients, with the date of the older transfer.
-        if = {
-            limit = {
-                exists = var:ffpa_cp_last_recipient
-                NOT = { var:ffpa_cp_last_recipient = global_var:ffpa_cp_deterrence_target }
+        hidden_effect = {
+            change_variable = { name = ffpa_cp_contribution_points add = 20 }
+            # Retain the last two DISTINCT recipients, with the date of the older transfer.
+            if = {
+                limit = {
+                    exists = var:ffpa_cp_last_recipient
+                    NOT = { var:ffpa_cp_last_recipient = global_var:ffpa_cp_deterrence_target }
+                }
+                set_variable = { name = ffpa_cp_other_aid_until value = var:ffpa_cp_last_aid_until }
             }
-            set_variable = { name = ffpa_cp_other_aid_until value = var:ffpa_cp_last_aid_until }
+            set_variable = { name = ffpa_cp_last_recipient value = global_var:ffpa_cp_deterrence_target }
+            set_variable = { name = ffpa_cp_last_aid_until value = { value = global_var:ffpa_cp_months_elapsed add = 60 } }
         }
-        set_variable = { name = ffpa_cp_last_recipient value = global_var:ffpa_cp_deterrence_target }
-        set_variable = { name = ffpa_cp_last_aid_until value = { value = global_var:ffpa_cp_months_elapsed add = 60 } }
         global_var:ffpa_cp_deterrence_target ?= {
-            set_variable = { name = ffpa_cp_received_aid months = 60 }
-            # Multiple donors renew the same supply line, never stack it.
-            remove_modifier = ffpa_cp_deterrence_support
+            hidden_effect = {
+                set_variable = { name = ffpa_cp_received_aid months = 60 }
+                # Multiple donors renew the same supply line, never stack it.
+                remove_modifier = ffpa_cp_deterrence_support
+            }
             add_modifier = { name = ffpa_cp_deterrence_support months = 24 }
         }
         ffpa_cp_after_action = yes
@@ -85,10 +89,10 @@ ffpa_cp_send_support = {
 
 ffpa_cp_decline_support = {
     if = {
-        limit = { ffpa_cp_has_aid_offer = yes }
-        remove_variable = ffpa_cp_aid_offer
+        limit = { hidden_trigger = { ffpa_cp_has_aid_offer = yes } }
+        hidden_effect = { remove_variable = ffpa_cp_aid_offer }
         change_relations = { country = global_var:ffpa_cp_deterrence_target value = -5 }
-        change_variable = { name = ffpa_cp_contribution_points add = -2 }
+        hidden_effect = { change_variable = { name = ffpa_cp_contribution_points add = -2 } }
         ffpa_cp_after_action = yes
     }
 }
