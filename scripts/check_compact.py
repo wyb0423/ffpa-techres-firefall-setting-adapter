@@ -9,15 +9,28 @@ from pathlib import Path
 import re
 
 from compact_script import ROOT, bind, child, definitions, parse, walk
-from compact_v2_loc_manifest import LANGUAGES, compact_locale, parse_gui
+from compact_v2_loc_manifest import LANGUAGES, compact_locale, locale, parse_gui
 from check_compact_v2_guardrails import check as check_guardrails
 
 LAYERS = ("game", "cmf", "techres", "firefall", "compat")
 DEPENDENCIES = ("com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
                 "tech.res", "alter_time_2050_fire_falls", "com.wyb.2050-firefall-v115-compat")
 # Approved overrides, including the two society techs moved for Compact founding.
-TECH = {"population": "0e66d0add87d6f4f9260ac3ad9ad06c08b1a173b28d469f6a5d1091630e5ec76",
-        "society": "820af4b10d8b6c3c96f038793417e4c6106e83a7501afefe9f48d090cbe20059"}
+TECH = {"population": "20a61204898a6de0885249890b61aaca76fdfd7d580a0a7e2d25a95d1256454f",
+        "society": "598cfca8251c3bbd581d785303f53ef759d638f7755fc94f8d7717f0a8bd5ebc"}
+P15_TECH = {
+    "socialdemocracy": (6, ("international_organizations", "keynesian_economics")),
+    "counterculture": (7, ("decolonization", "mass_propaganda")),
+    "neoliberism": (7, ("math_finance",)),
+    "transnational_activism": (8, ("pop_art", "neo_feminism")),
+}
+# Firefall's original multipliers, before this adapter's earlier changes to activism.
+DIRECT_IG = {
+    "socialdemocracy": {"intelligentsia": "1", "trade_unions": "0.5"},
+    "counterculture": {"devout": "-1", "intelligentsia": "1", "trade_unions": "0.5"},
+    "neoliberism": {"petty_bourgeoisie": "-0.25"},
+    "transnational_activism": {"intelligentsia": "1"},
+}
 CALLS = ("scripted_effects", "scripted_triggers", "script_values")
 FIELDS = {
     "add_technology_researched": "technology/technologies",
@@ -47,13 +60,15 @@ def upstream_names(text):
             yield token[1].split(":")[-1]
 
 
-def technology_tree(paths):
+def technology_tree(paths, sources=None):
     technologies = {}
     for path in paths:
         for obj in parse(path.read_text(encoding="utf-8-sig")):
             if not isinstance(obj.value, list):
                 continue
             operation, _, name = obj.key.rpartition(":")
+            if sources is not None and name in P15_TECH:
+                sources[name].append((path, obj))
             fields = {field.key: field.value for field in obj.value
                       if field.key in ("era", "unlocking_technologies")}
             if operation == "INJECT":
@@ -69,6 +84,47 @@ def technology_tree(paths):
 def later_prerequisites(tree):
     return {(name, parent) for name, (era, parents) in tree.items()
             for parent in parents if parent in tree and tree[parent][0] > era}
+
+
+def check_p15_technology(tree, sources, firefall):
+    def signature(nodes):
+        return [(n.key, n.op, signature(n.value) if isinstance(n.value, list) else n.value) for n in nodes]
+
+    for name, prereqs in P15_TECH.items():
+        assert tree[name] == prereqs, (name, tree[name])
+        # Same-path shadowing has already been resolved. Reject extra writers, including INJECT.
+        assert len(sources[name]) == 2, (name, [path for path, _ in sources[name]])
+        (origin, source), (path, final) = sources[name]
+        assert origin == firefall / "common/technology/technologies/ztr_new_society.txt" and source.key == name
+        assert path.is_relative_to(ROOT) and final.key == "REPLACE:" + name, (name, path)
+        for obj in (source, final):
+            assert sum(n.key == "modifier" for n in obj.value) == 1, name
+            assert not any(n.key == "on_researched" for n in obj.value), name
+        assert signature(n for n in source.value if n.key != "modifier") == signature(
+            n for n in final.value if n.key != "modifier"), name
+        expected = signature(child(source, "modifier").value)
+        for group, amount in DIRECT_IG[name].items():
+            expected.remove((f"interest_group_ig_{group}_pol_str_mult", "=", amount))
+        if name == "socialdemocracy":
+            expected += [("state_working_adult_ratio_add", "=", "0.05"), ("state_birth_rate_mult", "=", "0.05")]
+        if name == "transnational_activism":
+            infamy = "country_infamy_generation_against_unrecognized_mult"
+            assert expected == [(infamy, "=", "0.2")]
+            expected = [(infamy, "=", "0.1")]
+        actual = signature(child(final, "modifier").value)
+        assert not any(key.startswith("interest_group_ig_") for key, _, _ in actual), name
+        assert actual == expected, (name, actual, expected)
+
+    keys = {name + suffix for name in P15_TECH for suffix in ("", "_desc")}
+    for language in LANGUAGES:
+        base = ROOT / "localization" / language
+        path = base / "replace" / f"ffpa_p15_technology_l_{language}.yml"
+        rows = locale(language, path)
+        assert rows.keys() == keys and all(rows.values()), (path, rows.keys() ^ keys)
+        for other in base.rglob("*.yml"):
+            if other != path:
+                local = re.findall(r"^\s*([\w.-]+):", other.read_text(encoding="utf-8-sig"), re.M)
+                assert not keys.intersection(local), (other, keys.intersection(local))
 
 
 def check(roots):
@@ -188,14 +244,16 @@ def check(roots):
         file = ROOT / f"common/technology/technologies/zzzz_ffpa_techres_firefall_{suffix}.txt"
         assert hashlib.sha256(file.read_bytes().replace(b'\r\n', b'\n')).hexdigest() == digest, file
         assert all(obj.key.startswith("REPLACE:") for obj in parse(file.read_text(encoding="utf-8-sig"))), file
-    assert len(definitions("technology/technologies")) == 14
+    assert len(definitions("technology/technologies")) == 16
 
     def technology_paths(include_adapter):
         paths = sorted(files_in("technology/technologies", include_adapter).values())
         return (path for layer in layers for path in paths if path.is_relative_to(layer))
 
     upstream = technology_tree(technology_paths(False))
-    tree = technology_tree(technology_paths(True))
+    sources = defaultdict(list)
+    tree = technology_tree(technology_paths(True), sources)
+    check_p15_technology(tree, sources, roots[3])
     assert tree["international_organizations"] == (4, ("multilateral_alliances", "organized_sports"))
     assert tree["neoimperialism"] == (5, ("mass_surveillance", "international_organizations"))
     graph = {name: parents for name, (_, parents) in tree.items()}
@@ -271,7 +329,7 @@ def check(roots):
     for getter, key in re.findall(r"(GetGlobalVariable|Var)\('([^']+)'\)", "\n".join(bindings)):
         if key.startswith(("ffpa_sc_", "ffpa_cp_")):
             assert key in writes[getter], ("retired display variable", getter, key)
-    print(f"PASS {len(files)} script/GUI files, 14 approved technology overrides, {len(tree)} technology nodes, "
+    print(f"PASS {len(files)} script/GUI files, 16 approved technology overrides, {len(tree)} technology nodes, "
           f"{len(starters)} opening Compact tech holders, {len(advanced_starters)} advanced starts without neoimperialism, "
           "4 dependencies, "
           f"{len(seen)} script instantiations; " + ", ".join(f"{k}={len(v)}" for k, v in sorted(checked.items())))

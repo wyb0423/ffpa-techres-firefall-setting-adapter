@@ -17,6 +17,14 @@ EVENTS = {e.key: e for e in parse((ROOT / "events/ffpa_sc_v2_crises.txt").read_t
 BATTLE = next(n for n in parse((ROOT / "common/on_actions/ffpa_survivor_compact.txt").read_text())
               if n.key == V + "crisis_battle")
 LEGACIES = ("order_maker", "iron_order", "great_migration", "native_revival")
+IRON_ORDER = "ffvc_p15_iron_order"
+LEGACY_POLITICS = {
+    "order_maker": ({"liberal": .35}, {"pacifist": .5, "reformer": .3}),
+    "iron_order": ({"fascist": .45, "reactionary": .2}, {"jingoist_leader": .5, "fascist": .6}),
+    "great_migration": ({"cultural_minority": .4, "liberal": .2}, {"humanitarian": .6}),
+    "native_revival": ({"cultural_majority": .4, "reactionary": .2},
+                       {"ethno_nationalist": .5, "protectionist": .4}),
+}
 
 
 def prefix(kind):
@@ -230,9 +238,12 @@ def turns():
 
 
 def settlements():
+    hook = definitions("scripted_triggers")[IRON_ORDER].value
     for kind, first, passive, cooldown in [(H, 182, 113, 240), (M, 186, 115, 216)]:
         for score, win, lose, result in [(50, "L", "R", 1), (49, "R", "L", -1)]:
             w = CrisisWorld()
+            w.facts["L"]["interest_groups"].append("L_second_ig")
+            assert not w.test(hook, "L_ig")
             w.start(M if kind == H else H)
             w.start(kind)
             p = prefix(kind)
@@ -259,7 +270,10 @@ def settlements():
                 assert w.vars["R"].get("ffpa_sc_sanction_months", 0) == (96 if result == 1 else 0)
             for c in w.countries:
                 assert w.mods[c][V + "crisis_" + legacy + "_movement_modifier"] == 120
-                assert w.mods[c + "_ig"][V + "crisis_" + legacy + "_leaders_modifier"] == 120
+                assert not w.test(hook, c), (legacy, c, "country bonus must not qualify")
+                for ig in w.facts[c]["interest_groups"]:
+                    assert w.mods[ig][V + "crisis_" + legacy + "_leaders_modifier"] == 120
+                    assert w.test(hook, ig) == (legacy == "iron_order"), (legacy, ig)
                 assert w.vars[c][p + "side"] == 0 and p + "switch_lock" not in w.vars[c]
             assert not w.global_lists[p + "left_supporters"] and not w.global_lists[p + "right_supporters"]
             assert (f"ffpa_sc.{passive}", "quiet") in w.events
@@ -282,6 +296,10 @@ def settlements():
             for elapsed in (0, 1, 119, 120, 121):
                 w.g[p + "cooldown"] = cooldown - elapsed
                 assert w.number(V + "legacy_" + kind + "_months", "L") == max(0, 120 - elapsed)
+                # Model engine expiry from the durations actually awarded by the script.
+                ig = win + "_ig"
+                w.mods[ig] = {name: months for name, months in w.mods[ig].items() if months > elapsed}
+                assert w.test(hook, ig) == (legacy == "iron_order" and elapsed < 120), (legacy, elapsed)
     w = CrisisWorld()
     w.facts["R"].update(ffpa_sc_member=False, ffpa_sc_v2_weight=400)
     w.start(H)
@@ -315,7 +333,7 @@ def concurrent():
     assert w.number(V + "legacy_migration_months", "L") == 120
 
 
-def effective(roots, folder, selected):
+def effective(roots, folder, selected, allow_law_injections=False):
     paths = {}
     for root in roots:
         metadata = root / ".metadata/metadata.json"
@@ -333,13 +351,18 @@ def effective(roots, folder, selected):
         for entry in parse(text):
             key = entry.key.split(":")[-1]
             if key in selected:
+                if allow_law_injections and entry.key.startswith("INJECT:"):
+                    # The previous Core only injected law stances, never leader weights.
+                    assert folder == "ideologies" and key in found
+                    assert all(n.key.startswith("lawgroup_") for n in entry.value), (file, key)
+                    continue
                 assert not entry.key.startswith("INJECT:"), (file, key)
                 found[key] = (file, entry)
     assert found.keys() == selected, selected - found.keys()
     return found
 
 
-def politics(roots):
+def politics(roots, load_order=None):
     mods = definitions("static_modifiers")
     exodus = mods[V + "migration_exodus_modifier"]
     assert float(child(exodus, "country_tech_spread_mult").value) == .05
@@ -354,33 +377,72 @@ def politics(roots):
         assert fields[cost] < 0 < max(fields.values())
         if legacy == "iron_order":
             assert fields["state_import_advantage_mult"] < 0 and fields["state_export_advantage_mult"] < 0
-        for suffix, regex, keys in [("movement", r"state_pop_support_(movement_\w+)_mult", movement_keys),
-                                    ("leaders", r"interest_group_(ideology_\w+)_leader_chance_mult", ideologies)]:
+        movement, leaders = LEGACY_POLITICS[legacy]
+        for suffix, pattern, keys, expected in [
+            ("movement", r"state_pop_support_movement_(\w+)_mult", movement_keys, movement),
+            ("leaders", r"interest_group_ideology_(\w+)_leader_chance_mult", ideologies, leaders),
+        ]:
             effects = [e for e in mods[V + "crisis_" + legacy + "_" + suffix + "_modifier"].value if e.key != "icon"]
             assert effects and all(float(e.value) > 0 for e in effects)
-            keys.update(re.fullmatch(regex, e.key)[1] for e in effects)
+            actual = {re.fullmatch(pattern, e.key)[1]: float(e.value) for e in effects}
+            assert len(effects) == len(expected) and actual == expected, (legacy, suffix, actual)
+            keys.update(("movement_" if suffix == "movement" else "ideology_") + name for name in actual)
     assert {"movement_fascist", "movement_liberal", "movement_cultural_minority",
             "movement_cultural_majority", "movement_reactionary"} <= movement_keys
     assert {"ideology_jingoist_leader", "ideology_fascist", "ideology_pacifist",
             "ideology_humanitarian", "ideology_ethno_nationalist"} <= ideologies
-    movements = effective(roots, "political_movements", movement_keys)
+    fallback_path, fallback = effective(roots[:-1], "scripted_triggers", {IRON_ORDER})[IRON_ORDER]
+    assert fallback_path.is_relative_to(roots[-2]) and fallback.key == IRON_ORDER
+    assert [(n.key, n.op, n.value) for n in fallback.value] == [("always", "=", "no")]
+    check_providers(roots, movement_keys, ideologies)
+    if load_order:
+        from check_compact import P15_TECH
+        mods = json.loads(load_order.read_text(encoding="utf-8-sig"))["enabledMods"]
+        active = [roots[0], *(Path(m["path"]).resolve() for m in mods)]
+        assert [p for p in active if p in roots] == roots, "incorrect dependency order"
+        check_providers(active, movement_keys, ideologies, playset=True)
+        for key, (path, entry) in effective(active, "technology/technologies", set(P15_TECH)).items():
+            assert path.is_relative_to(ROOT) and entry == definitions("technology/technologies")[key], (key, path)
+        print("PASS 4 effective political technology overrides")
+
+
+def check_providers(roots, movement_keys, ideologies, playset=False):
+    triggers = effective(roots, "scripted_triggers", {IRON_ORDER, "ffvc_p15_enabled"})
+    path, hook = triggers[IRON_ORDER]
+    assert path.is_relative_to(ROOT) and hook.key == "REPLACE:" + IRON_ORDER
+    assert hook == definitions("scripted_triggers")[IRON_ORDER]
+    enabled = child(triggers["ffvc_p15_enabled"][1], "always").value == "yes"
+    movements = effective(roots, "political_movements", movement_keys | {"movement_communist"})
     for key, (path, entry) in movements.items():
-        assert path.is_relative_to(roots[1]), (key, path)
+        if key == "movement_communist":
+            assert path.is_relative_to(ROOT), path
+            assert [n.key for n in child(entry, "character_ideologies").value] == [
+                "ideology_communist_leader", "ideology_vanguardist"]
+        elif not playset:
+            assert path.is_relative_to(roots[1]), (key, path)
         creation = child(entry, "creation_trigger").value
         disband = child(entry, "disband_trigger").value
         assert creation or key == "movement_cultural_minority"
         assert disband and child(entry, "pop_support_weight").value
         assert all("ffpa_sc" not in str(node.value) for node in creation + disband)
         print("PASS", key, "creation", len(creation), "disband", len(disband), path.name)
-    leaders = effective(roots, "ideologies", ideologies)
+    leaders = effective(roots, "ideologies", ideologies, allow_law_injections=playset)
     for key, (path, entry) in leaders.items():
-        assert path.is_relative_to(roots[0]), (key, path)
-        weight = child(entry, "interest_group_leader_weight")
+        if not playset:
+            assert path.is_relative_to(roots[0]), (key, path)
         mod = "modifier:interest_group_" + key + "_leader_chance_mult"
-        assert any(n.key == "multiply" and isinstance(n.value, list)
-                   and any(x.key == "add" and x.value == mod for x in n.value)
-                   for n in weight.value), key
-    print("PASS", len(leaders), "effective IG leader weight multipliers")
+        for prefix, scope in [("", ""), ("non_", "interest_group.")]:
+            weight = child(entry, prefix + "interest_group_leader_weight")
+            matches = [n for n in weight.value if n.key == "multiply" and isinstance(n.value, list)
+                       and any(x.key == "add" and x.value == scope + mod for x in n.value)]
+            assert len(matches) == 1 and child(matches[0], "value").value == "1", (path, key, prefix)
+            assert sum(n.value == scope + mod for n in walk(weight.value)) == 1, (path, key, prefix)
+        if key == "ideology_fascist":
+            exceptions = [n.value for n in walk(child(entry, "interest_group_leader_trigger").value)
+                          if n.key == IRON_ORDER]
+            assert exceptions == (["yes"] if enabled else []), (path, exceptions)
+            assert sum(n.key == IRON_ORDER for n in walk(entry.value)) == len(exceptions)
+    print("PASS", len(leaders), "leader and non-leader multipliers, Iron Order, Core active:", enabled)
 
 
 def bilingual():
@@ -421,6 +483,13 @@ def bilingual():
         rows = locale(lang, path)
         shared = locale(lang, ROOT / "localization" / lang / f"ffpa_sc_v2_dashboard_l_{lang}.yml")
         assert "ffpa_sc_tt_solvent" in shared
+        for legacy, result in zip(LEGACIES, ("hegemony_left", "hegemony_right", "migration_left", "migration_right")):
+            report = rows[f"ffpa_sc_crisis_{result}_report"]
+            for kind, prefix, names in zip(("movement", "leaders"), ("movement", "ideology"), LEGACY_POLITICS[legacy]):
+                desc = rows[f"{V}crisis_{legacy}_{kind}_modifier_desc"]
+                tokens = sorted(f"${prefix}_{name}$" for name in names)
+                for text in (desc, report):
+                    assert sorted(re.findall(rf"\${prefix}_\w+\$", text)) == tokens, (lang, legacy, kind)
         for number in range(182, 190):
             track = H if number <= 185 else M
             key = f"ffpa_sc.{number}.d"
@@ -442,8 +511,9 @@ if __name__ == "__main__":
     layers = ("game", "cmf", "techres", "firefall", "compat")
     for layer in layers:
         parser.add_argument(f"--{layer}-root", type=Path, required=True)
+    parser.add_argument("--load-order", type=Path, help="also check political hooks in content_load.json")
     args = parser.parse_args()
     for scenario in (power, battles, actions, turns, settlements, concurrent, bilingual):
         scenario()
         print("PASS", scenario.__name__)
-    politics([getattr(args, layer + "_root") for layer in layers] + [ROOT])
+    politics([getattr(args, layer + "_root").resolve() for layer in layers] + [ROOT], args.load_order)

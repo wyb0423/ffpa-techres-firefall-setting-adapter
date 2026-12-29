@@ -1,0 +1,4 @@
+# Interest group scope. Only the ten-year leader modifier marks exposure to Iron Order.
+REPLACE:ffvc_p15_iron_order = {
+	has_modifier = ffpa_sc_v2_crisis_iron_order_leaders_modifier
+}

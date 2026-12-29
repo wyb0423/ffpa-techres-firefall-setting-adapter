@@ -1,10 +1,10 @@
 # FFPA — Tech & Res Firefall Setting Adapter
 
-为 `[1.15] Tech & Res` 与 `2050: The Fire Falls` 提供世界观适配。本版适配十四项社会科技，将联合国机制改造为“幸存者协定”，并屏蔽会在 2050 年后重新上演的历史剧情。适配目标为 Victoria 3 `1.15.*`，核对版本为 `1.15.3`。
+为 `[1.15] Tech & Res` 与 `2050: The Fire Falls` 提供世界观适配。本版适配十六项社会科技，将联合国机制改造为“幸存者协定”，并屏蔽会在 2050 年后重新上演的历史剧情。适配目标为 Victoria 3 `1.15.*`，核对版本为 `1.15.3`。
 
 本版并行运行幸存者协定 2.0 与霍巴特协约，沿用原 Mod ID。开发机只做静态检查和离线仿真。玩法与脚本接口见[协定重构说明](docs/superpowers/specs/2026-12-16-survivor-compact-v2-rework-brief.md)、[协定冻结契约](docs/superpowers/plans/2026-12-17-survivor-compact-v2-foundation.md)和[霍巴特协约施工书](docs/superpowers/plans/2026-12-19-continuity-protocol-codex-execution-plan.md)。
 
-人口恢复批次增加六项科技效果：五项出生率各 +5%，劳动力比例合计净增 10 个百分点，死亡率额外降低 4%。其他科技收益保留；具体改前／改后数值见[人口恢复设计](docs/superpowers/specs/2026-09-09-population-recovery-design.md)。游戏内人口和就业表现由另一台机器验收。
+人口恢复批次调整了六项科技。五项出生率各 +5%，劳动力比例合计净增 10 个百分点，死亡率额外降低 4%。具体改前／改后数值见[人口恢复设计](docs/superpowers/specs/2026-09-09-population-recovery-design.md)。游戏内人口和就业表现由另一台机器验收。
 
 ## 必要前置与加载顺序
 
@@ -101,9 +101,23 @@
 
 完整的日志和决议 ID 分别列在 [日志清单](common/journal_entries/zzzzzz_ffpa_retired_history.txt) 与 [决议清单](common/decisions/zzzzzz_ffpa_retired_history.txt)。事件按上游同路径和原 ID 存放，混合文件保留其他事件。基础组合的校验命令见下文。复核可选组合时，向同一历史检查依次追加已启用包的 `--core-root` 与 `--flavor-root` 参数。
 
-## 首版改动
+## 科技与利益集团
 
-- `transnational_activism` → “跨境互助网络”：弱化知识分子单一加成，加入工会互助与较温和的外交约束。
+计划 15 移除四项社会科技对特定利益集团政治力量的直接倍率。保留研究前置、时代、图标、AI 权重和其余修正。两项新增覆盖沿用上游的 `counterculture` 与 `neoliberism` 键。
+
+| 科技 | 移除的政治力量倍率 | 保留的主要效果 |
+|---|---|---|
+| 社会民主主义 | 知识分子 +100%，工会 +50% | 抚养人口工资和最低工资各 +25%，运动激进派 −20%，社保上限 +1，劳动人口比例和出生率修正 |
+| 反主流文化 | 虔信者 −100%，知识分子 +100%，工会 +50% | 环境机构上限、两项恶名修正、识字引起的生活水平预期和劳动人口比例修正 |
+| 新自由主义 | 小市民 −25% | 特许名额、权威、店主投资和国有化成本修正，财富产生的政治力量 +25% |
+| 跨境互助网络 | 知识分子和工会各 +25% | 对未受认可国家的恶名 +10% |
+
+单独使用本包及必要前置时，四项科技只赋予表中保留的效果及原有解锁。启用支持计划 15 的 Core Balance 后，由该包检查已研究科技、人物资格与国内诉求。科技本身没有新增转换回调。
+
+基础兼容包须提供 `ffvc_p15_iron_order`。本包将这个集团条件改为检查领袖修正“扩张派得势”。自主霸权一方获胜后，各参与国的利益集团获得该修正，持续 120 个月。胜方另获的国家修正“强权秩序”不能满足此条件。各项危机遗产沿用原有的领袖与运动倍率。报告和修正说明引用实际生效的人物和运动名称。
+
+## 其他社会科技
+
 - `global_stock_market` → “跨区结算网络”：改为铸币、政府分红与贸易容量加成。
 - `globalization` → “战后再联通”：保留公司数量，并改为贸易容量和市场接入加成。
 - `social_media` → “网状公共空间”：降低影响力加成，同时削弱政府权威。
@@ -113,7 +127,7 @@
 
 ## 兼容与验收
 
-Tech & Res 或 Firefall 更新后，需要重新比较十四个完整科技对象并吸收上游新增字段。建议在新局与研究相关科技后的同版存档中检查科技名称、说明、tooltip 与实际修正，并在用户日志目录的 `error.log`、`game.log`、`debug.log` 中搜索本适配包相关解析错误。
+Tech & Res 或 Firefall 更新后，需要重新比较十六个完整科技对象并吸收上游新增字段。建议在新局与研究相关科技后的同版存档中检查科技名称、说明、tooltip 与实际修正，并在用户日志目录的 `error.log`、`game.log`、`debug.log` 中搜索本适配包相关解析错误。
 
 设计与验证边界见 [`docs/superpowers/specs/2026-09-04-techres-firefall-setting-adapter-design.md`](docs/superpowers/specs/2026-09-04-techres-firefall-setting-adapter-design.md)。
 
@@ -236,6 +250,8 @@ python3 scripts/test_icon_pipeline.py
 python3 scripts/check_compact_v2_guardrails.py
 git diff --check
 ```
+
+用 `content_load.json` 的实际路径替换 LOAD，追加运行 `python3 scripts/check_compact_v2_crises.py "${roots[@]}" --load-order LOAD`。基础组合和实际播放集分别核对七种人物的领袖与非领袖倍率、五种受遗产影响的运动、共产主义运动候选人和“铁腕秩序”接口。实际播放集另查四项科技的最终来源。离线仿真按脚本发放的期限模拟修正到期。
 
 投票数值复核另跑下列两项。第一项对照开局法表与小型议会，第二项需要 NumPy，按三稿保留样本重放中期常规案。报告见[本轮验收记录](docs/2026-12-09-survivor-compact-v2-validation.md)。仅装基础组合时可省略两个命令中的 `--core-root` 参数及其路径。
 
