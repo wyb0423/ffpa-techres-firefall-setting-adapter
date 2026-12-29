@@ -20,12 +20,13 @@
 → [1.15] Tech & Res
 → 2050: The Fire Falls
 → 2050 Firefall — Victoria 3 1.15 Compatibility
+→ 两项牛奶汉化（如启用）
 → 2050 Firefall Core Balance（如启用）
-→ FFPA Firefall Flavor Pack（如启用）
 → FFPA — Tech & Res Firefall Setting Adapter
+→ FFPA Firefall Flavor Pack（如启用）
 ```
 
-使用风味包时须同时启用 Core Balance 和本适配包。推荐按上面的顺序加载。17 个历史事件文件和原版希腊民族主义日志统一由本适配包提供，风味包已移除同路径副本。
+使用风味包时须同时启用 Core Balance 和本适配包。按上面的顺序加载，确保本包提供虚无派事件、风味包提供动态党名。17 个历史事件文件和原版希腊民族主义日志统一由本适配包提供，风味包已移除同路径副本。
 
 从 CMF 国际组织侧栏进入协定公共页。三个只读标签分别展示议会与联署队列、宪章诊断、机构与总部。会员可以在公共页和本国日志之间跳转。悬停本国外交权重可查看构成。
 
