@@ -450,6 +450,7 @@ ffpa_cp.105 = {
         default_option = yes
         custom_tooltip = ffpa_cp.105.a_tt
         custom_tooltip = ffpa_cp.105.a_tt_2
+        custom_tooltip = ffpa_cp.105.a_tt_3
         hidden_effect = {
             remove_variable = ffpa_cp_breach_offer
         }
@@ -925,6 +926,7 @@ ffpa_cp.114 = {
     option = {
         name = ffpa_cp.114.a
         default_option = yes
+        custom_tooltip = ffpa_cp.114.cost_tt
         custom_tooltip = ffpa_cp.114.a_tt
         custom_tooltip = ffpa_cp.114.a_tt_2
         ffpa_cp_do_archive_sync = { FIELD = research }
@@ -933,6 +935,7 @@ ffpa_cp.114 = {
 
     option = {
         name = ffpa_cp.114.b
+        custom_tooltip = ffpa_cp.114.cost_tt
         custom_tooltip = ffpa_cp.114.b_tt
         custom_tooltip = ffpa_cp.114.b_tt_2
         ffpa_cp_do_archive_sync = { FIELD = industry }
@@ -941,6 +944,7 @@ ffpa_cp.114 = {
 
     option = {
         name = ffpa_cp.114.c
+        custom_tooltip = ffpa_cp.114.cost_tt
         custom_tooltip = ffpa_cp.114.c_tt
         custom_tooltip = ffpa_cp.114.c_tt_2
         ffpa_cp_do_archive_sync = { FIELD = demographics }

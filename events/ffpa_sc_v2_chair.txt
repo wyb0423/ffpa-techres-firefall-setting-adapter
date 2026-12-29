@@ -41,6 +41,7 @@ ffpa_sc.161 = {
     }
     option = {
         name = ffpa_sc.161.a
+        custom_tooltip = ffpa_sc_tt_v2_recall_ballot
         default_option = yes
     }
 }
@@ -63,6 +64,7 @@ ffpa_sc.162 = {
     }
     option = {
         name = ffpa_sc.162.a
+        custom_tooltip = ffpa_sc_tt_v2_chair_penalty_162
         default_option = yes
     }
 }
@@ -85,6 +87,7 @@ ffpa_sc.163 = {
     }
     option = {
         name = ffpa_sc.163.a
+        custom_tooltip = ffpa_sc_tt_v2_recall_failed
         default_option = yes
     }
 }
@@ -107,6 +110,7 @@ ffpa_sc.164 = {
     }
     option = {
         name = ffpa_sc.164.a
+        custom_tooltip = ffpa_sc_tt_v2_recall_closed
         default_option = yes
     }
 }
@@ -129,6 +133,7 @@ ffpa_sc.165 = {
     }
     option = {
         name = ffpa_sc.165.a
+        custom_tooltip = ffpa_sc_tt_v2_chair_penalty_165
         default_option = yes
     }
 }

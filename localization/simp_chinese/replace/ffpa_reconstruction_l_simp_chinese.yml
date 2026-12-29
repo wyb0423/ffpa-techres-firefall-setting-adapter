@@ -8,7 +8,7 @@
  titanic.2.d2: "[SCOPE.GetRootScope.GetCountry.GetCustom('dynamic_titanic')]在万众瞩目的首航途中触碰战前沉船残骸。船员在断电前拼死发出求救电文，这艘承载着重建时代骄傲的巨轮随后沉入冰冷海面。"
  titanic.2.f: "“……北纬读数重复一遍，海面风浪转急，救生艇已放下一半……”\n\n港务处的短波接收机整夜没有关机。家属们裹着大衣轮流守在桌前，直到天色微明时，一艘远海渔船终于从杂音里逐一报出获救者的姓名。"
  titanic.3.d: "$titanic.3.d2$"
- titanic.3.f: "汽笛长鸣穿过港口晨雾，舷梯尚未完全落稳，岸上早已挤满从各省赶来的商人与市民。一名远航归来的乘客将第一袋跨洋邮包递下码头，人群爆发出的欢呼声几乎盖过了吊机的轰鸣——久违的远洋航路终于重新贯通。"
+ titanic.3.f: "码头上，邮务员接过第一袋跨洋邮件，刚要在回执上签字，身后就有人打听起了返航的寄信日期。"
  oscar_wilde_events.1.t: "剧作家受审"
  oscar_wilde_events.1.wilde: "法庭以同另一名男子保持亲密关系为由，判处知名剧作家 #V [SCOPE.sCharacter('oscar_wilde').GetFullName]#! 监禁。剧团与文化界人士已联名向政府递交请愿书，抨击此案是对战后公民自由的倒行逆施，要求立即予以释放。"
  psychology_events.5.t: "睡眠门诊"
@@ -64,3 +64,4 @@
  cristo_redentor.1.t: "重建救世基督像"
  cristo_redentor.1.d: "[SCOPE.sState('rio_state').GetName]的#yellow 天主教团体#!已为重建救世基督像筹得一笔款项。部分捐助人希望把这笔钱用于救济，要求当局明确资金用途。"
  cristo_redentor.1.f: "筹款人拿来一张山顶的旧照片。坐在后排的妇人翻过照片，在背面写下厨房每天供应的餐数。"
+ titanic.3.d2: "[SCOPE.sState('titanic_state').GetName]造船厂建造的[SCOPE.GetRootScope.GetCountry.GetCustom('dynamic_titanic')]已顺利完成首航。新船具备长途载客和运送邮件的能力，为恢复#O 定期远洋航运#!提供了保障。"

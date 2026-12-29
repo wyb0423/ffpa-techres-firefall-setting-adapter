@@ -338,6 +338,9 @@ def check_history(layers, flavor):
             assert not re.search(r"John Snow|约翰|伦敦|London|十九世纪|二十世纪|19th|20th", rows[key]), key
         for key in ('titanic.1.t','titanic.2.d','titanic.3.d'):
             assert f'{key}: "${key}2$"' in loc, (language, key)
+        brief = rows["titanic.3.d2"]
+        assert "GetCustom('dynamic_titanic')" in brief and "sState('titanic_state').GetName" in brief
+        assert "#O " in brief and brief != rows["titanic.3.f"]
         assert 'formation.6.f3:' in loc and 'custom_titanic:' in loc
         for key in ('nihilism.4.t', 'nihilism.4.d', 'nihilism.4.f', 'nihilism.5.t', 'nihilism.5.f',
                     'factory_councils.2.f', 'ffpa_workers_revolution_dispatch'):

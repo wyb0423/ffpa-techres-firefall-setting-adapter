@@ -30,6 +30,7 @@ ffpa_sc.121 = {
 
     option = {
         name = ffpa_sc.121.a
+        custom_tooltip = ffpa_sc_tt_v2_motion_ballot
         default_option = yes
     }
 }
@@ -47,6 +48,7 @@ ffpa_sc.122 = {
 
     option = {
         name = ffpa_sc.122.a
+        custom_tooltip = ffpa_sc_tt_v2_motion_ballot
         default_option = yes
     }
 }
@@ -64,6 +66,7 @@ ffpa_sc.123 = {
 
     option = {
         name = ffpa_sc.123.a
+        custom_tooltip = ffpa_sc_tt_v2_sanctions_passed
         default_option = yes
     }
 }
@@ -81,6 +84,7 @@ ffpa_sc.124 = {
 
     option = {
         name = ffpa_sc.124.a
+        custom_tooltip = ffpa_sc_tt_v2_sanctions_failed
         default_option = yes
     }
 }
@@ -98,6 +102,7 @@ ffpa_sc.125 = {
 
     option = {
         name = ffpa_sc.125.a
+        custom_tooltip = ffpa_sc_tt_v2_motion_closed
         default_option = yes
     }
 }
@@ -115,6 +120,7 @@ ffpa_sc.126 = {
 
     option = {
         name = ffpa_sc.126.a
+        custom_tooltip = ffpa_sc_tt_v2_motion_closed
         default_option = yes
     }
 }
@@ -132,6 +138,7 @@ ffpa_sc.127 = {
 
     option = {
         name = ffpa_sc.127.a
+        custom_tooltip = ffpa_sc_tt_v2_relief_passed
         default_option = yes
     }
 }
@@ -149,6 +156,7 @@ ffpa_sc.128 = {
 
     option = {
         name = ffpa_sc.128.a
+        custom_tooltip = ffpa_sc_tt_v2_relief_failed
         default_option = yes
     }
 }

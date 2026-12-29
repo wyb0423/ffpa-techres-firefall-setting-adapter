@@ -180,6 +180,49 @@ def check_dashboard():
             assert f"ffpa_sc_v2_{crisis}_{side}_power" in situations
 
 
+def check_notice_text(labels):
+    """Acknowledge decisions already made. Never replay a penalty or a ballot."""
+    expected = {
+        121: "motion_ballot", 122: "motion_ballot", 123: "sanctions_passed", 124: "sanctions_failed",
+        125: "motion_closed", 126: "motion_closed", 127: "relief_passed", 128: "relief_failed",
+        161: "recall_ballot", 162: "chair_penalty_162", 163: "recall_failed",
+        164: "recall_closed", 165: "chair_penalty_165",
+    }
+    events = {}
+    for file in ("charters_notify", "chair"):
+        path = ROOT / "events" / f"ffpa_sc_v2_{file}.txt"
+        for event in parse(path.read_text(encoding="utf-8-sig")):
+            events[event.key] = event
+    rules = re.compile(r"%|_tt_|\d+\s*(?:个月|months?|years?)|表决日志|ballot journal|GDP", re.I)
+    for number, suffix in expected.items():
+        event = events[f"ffpa_sc.{number}"]
+        options = [node for node in event.value if node.key == "option"]
+        assert len(options) == 1
+        assert sorted(node.key for node in options[0].value) == ["custom_tooltip", "default_option", "name"]
+        key = child(options[0], "custom_tooltip").value
+        assert key == "ffpa_sc_tt_v2_" + suffix
+        assert not re.search(r"(?:^|\\n)\s*(?:\\n|$)", labels[key]), key
+        assert not rules.search(labels[child(event, "flavor").value]), event.key
+        if number in (162, 165):
+            assert "$ffpa_sc_tt_chair_disgrace$" in labels[key]
+            assert "chair_disgrace" not in labels[child(event, "desc").value]
+    rows = labels["ffpa_sc_tt_chair_disgrace"].split(r"\n")
+    assert [re.findall(r"\d+", row) for row in rows] == [["35"], ["60"], ["40"], ["20"], ["35"], ["168"]]
+    for key, bonus, cost, duration in (("bid_concession", "20", "15%", "24"), ("bid_envoy", "12", "10%", "12")):
+        score, payment = labels["ffpa_sc_tt_v2_" + key].split(r"\n")
+        assert bonus in score and cost in payment and duration in payment
+    for key in ("withdrawal_relations", "withdrawal_credibility", "early_exit"):
+        assert len(labels["ffpa_sc_tt_v2_" + key].split(r"\n")) == 2
+    for number in (105, 106, 108, 110, 112, 113, 114):
+        assert not rules.search(labels[f"ffpa_cp.{number}.f"])
+    cp = ROOT / "events/ffpa_cp_events.txt"
+    warning = next(node for node in parse(cp.read_text(encoding="utf-8-sig")) if node.key == "ffpa_cp.105")
+    stay = next(option for option in warning.value if option.key == "option"
+                and child(option, "name").value == "ffpa_cp.105.a")
+    assert any(node.key == "custom_tooltip" and node.value == "ffpa_cp.105.a_tt_3" for node in stay.value)
+    assert "120" in labels["ffpa_cp.105.a_tt_3"]
+
+
 def check(roots=()):
     check_text()
     check_dashboard()
@@ -190,6 +233,7 @@ def check(roots=()):
     bars = definitions("scripted_progress_bars")
     for language in (english, chinese):
         labels = {key: text for rows in language.values() for key, text in rows.items()}
+        check_notice_text(labels)
         for bar in bars.values():
             check_caption(child(bar, "desc").value.strip('"'), labels)
     effects = definitions("scripted_effects")

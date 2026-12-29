@@ -8,7 +8,7 @@
  titanic.2.d2: "The [SCOPE.GetRootScope.GetCountry.GetCustom('dynamic_titanic')] struck submerged pre-war wreckage on her celebrated maiden voyage. Her radio crew sent out a desperate distress call before power failed, and the pride of our rebuilding shipyards slipped beneath the cold sea."
  titanic.2.f: "“...repeating latitude, swell rising fast, half the boats are away...”\n\nThe harbour office’s shortwave receiver stayed on through the night. Families wrapped in heavy coats took turns beside the desk until, at first light, a trawler began reading the names of survivors one by one through the static."
  titanic.3.d: "$titanic.3.d2$"
- titanic.3.f: "A long whistle cut through the harbour mist. Before the gangway even touched stone, merchants and townsfolk pressed tight along the quay. As a returning passenger handed the first transoceanic mailbag down to the dock, a roar went up loud enough to drown the cranes—the long-severed ocean lanes were open once more."
+ titanic.3.f: "On the quay a postal clerk took the first sack of overseas mail. Before he could sign for it, someone behind him asked when the post would close for the return voyage."
  oscar_wilde_events.1.t: "A Playwright on Trial"
  oscar_wilde_events.1.wilde: "A court has sentenced the acclaimed playwright #V [SCOPE.sCharacter('oscar_wilde').GetFullName]#! to imprisonment over a relationship with another man. Theatre companies and literary circles have petitioned the government for an immediate release, condemning the ruling as an assault on postwar civil liberty."
  psychology_events.5.t: "Inside the Sleep Clinic"
@@ -64,3 +64,4 @@
  cristo_redentor.1.t: "Rebuilding Christ the Redeemer"
  cristo_redentor.1.d: "#yellow Catholic associations#! in [SCOPE.sState('rio_state').GetName] have collected donations to rebuild Christ the Redeemer. Some donors want the money spent on relief and have asked the authorities to settle its use."
  cristo_redentor.1.f: "A fundraiser passed round an old photograph of the summit. A woman in the back row turned it over and wrote down how many meals the kitchen served each day."
+ titanic.3.d2: "The [SCOPE.GetRootScope.GetCountry.GetCustom('dynamic_titanic')], built in the shipyards of [SCOPE.sState('titanic_state').GetName], has completed her maiden voyage. Her capacity for passengers and mail will help restore #O scheduled ocean services#!."

@@ -317,7 +317,7 @@
  ffpa_sc_tt_v2_journal_ended:0 "The associated Compact status or international situation has concluded."
  ffpa_sc_tt_v2_leave_effect:0 "End Compact sanctions, membership benefits, voting rights, headquarters tenure, temporary domestic policies and legislative support. Existing loans remain payable."
  ffpa_sc_tt_v2_withdrawal_cost:0 "Readmission is barred for #N 60 months#!."
- ffpa_sc_tt_v2_early_exit:0 "#N Breach of hosting obligations#! costs a further #N 10%#! prestige for 24 months. The Council may seek sanctions for 60 months while the host remains a member."
+ ffpa_sc_tt_v2_early_exit:0 "#N Breach of hosting obligations#! costs a further #N 10%#! prestige for 24 months.\nThe Council may seek sanctions for 60 months while the host remains a member."
  ffpa_sc_v2_withdrawal_fallout_modifier:0 "Loss of Credibility after Withdrawal"
  ffpa_sc_v2_withdrawal_fallout_modifier_desc:0 "#lore Trading partners question whether we will honour our remaining obligations, damaging our standing and our trade.#!"
  ffpa_sc_tt_v2_leave:0 "Must currently be a member of the Survivors Compact."
@@ -936,6 +936,6 @@
  ffpa_sc_v2_rules_migration:0 "$ffpa_sc_tt_v2_migration_a$\n$ffpa_sc_tt_v2_migration_b$"
  ffpa_sc_v2_rules_security:0 "$ffpa_sc_tt_v2_security_a$\n$ffpa_sc_tt_v2_security_b$"
 
- ffpa_sc_tt_v2_withdrawal_relations:0 "Relations with each Council member #N −25#!, with other Major and Great Power members #N −15#!."
- ffpa_sc_tt_v2_withdrawal_credibility:0 "Credibility falls by #N 15#! if a Council member leaves or by #N 8#! for any other Major or Great Power."
+ ffpa_sc_tt_v2_withdrawal_relations:0 "Relations with each Council member #N −25#!\nRelations with other Major and Great Power members #N −15#!"
+ ffpa_sc_tt_v2_withdrawal_credibility:0 "Council member leaves  ·  Credibility #N −15#!\nOther Major or Great Power leaves  ·  Credibility #N −8#!"
  ffpa_sc_tt_v2_drive_cooldown:0 "Cannot invoke the charter again for #V 12 months#!."

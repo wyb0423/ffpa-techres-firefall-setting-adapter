@@ -317,7 +317,7 @@
  ffpa_sc_tt_v2_journal_ended:0 "对应协定身份或国际局势已结束。"
  ffpa_sc_tt_v2_leave_effect:0 "解除协定制裁，失去会员待遇、表决权和总部。国内临时政策及立法推力终止，已签贷款仍须偿还。"
  ffpa_sc_tt_v2_withdrawal_cost:0 "#N 60 个月#!内不得重新入会。"
- ffpa_sc_tt_v2_early_exit:0 "#N 总部承办违约#!使威望再降 #N 10%#!，持续 24 个月。理事会可在 60 个月内对仍在会内的违约国提请制裁。"
+ ffpa_sc_tt_v2_early_exit:0 "#N 总部承办违约#!使威望再降 #N 10%#!，持续 24 个月。\n理事会可在 60 个月内对仍在会内的违约国提请制裁。"
  ffpa_sc_v2_withdrawal_fallout_modifier:0 "退约信用损失"
  ffpa_sc_v2_withdrawal_fallout_modifier_desc:0 "#lore 单方退约使贸易伙伴重新审视我国的履约能力，外交声望与对外贸易因而受损。#!"
  ffpa_sc_tt_v2_leave:0 "当前为幸存者协定成员国。"
@@ -936,6 +936,6 @@
  ffpa_sc_v2_rules_migration:0 "$ffpa_sc_tt_v2_migration_a$\n$ffpa_sc_tt_v2_migration_b$"
  ffpa_sc_v2_rules_security:0 "$ffpa_sc_tt_v2_security_a$\n$ffpa_sc_tt_v2_security_b$"
 
- ffpa_sc_tt_v2_withdrawal_relations:0 "与各理事国关系 #N −25#!，与其他主要政权和列强会员关系 #N −15#!。"
- ffpa_sc_tt_v2_withdrawal_credibility:0 "理事国退会使公信力降低 #N 15#! 点，其他主要政权和列强退会则降低 #N 8#! 点。"
+ ffpa_sc_tt_v2_withdrawal_relations:0 "与各理事国关系 #N −25#!\n与其他主要政权和列强会员关系 #N −15#!"
+ ffpa_sc_tt_v2_withdrawal_credibility:0 "理事国退会　公信力 #N −15#!\n其他主要政权或列强退会　公信力 #N −8#!"
  ffpa_sc_tt_v2_drive_cooldown:0 "#V 12 个月#!内不得再次援引。"

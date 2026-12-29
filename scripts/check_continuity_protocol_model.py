@@ -1182,7 +1182,10 @@ def option_presentation():
                 if number == 109 or name in ("ffpa_cp.103.a", "ffpa_cp.111.a", "ffpa_cp.111.b"):
                     assert sum(n.key == "add_modifier" for n in shown) == 1
                 if number == 114:
-                    assert len(hints) == 2 and "15" in loc[hints[0]] and "36" in loc[hints[1]]
+                    assert hints == ["ffpa_cp.114.cost_tt", name + "_tt", name + "_tt_2"]
+                    assert all(amount in loc[hints[0]] for amount in ("0.1%", "£1,000", "£100,000"))
+                    assert "15" in loc[hints[1]] and "36" in loc[hints[2]]
+                    assert "0.1%" not in loc["ffpa_cp.114.f"]
                     assert sum(n.key == "ffpa_cp_do_archive_sync" for n in shown) == 1
     for effect in ("do_archive_sync", "send_support"):
         shown = list(visible(definitions("scripted_effects")[CP + effect].value))

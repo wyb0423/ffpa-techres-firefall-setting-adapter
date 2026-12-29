@@ -59,7 +59,7 @@
 
  ffpa_cp.105.t:0 "First Breach of Expansion Limits"
  ffpa_cp.105.d:0 "The #yellow inspectorate#! has ruled that the diplomatic play we initiated breached the expansion limits in the Hobart Protocol. Civil aid has been suspended. The restrictions remain in force. We must decide whether to withdraw."
- ffpa_cp.105.f:0 "A second breach of the expansion limits within the 120-month record period will result in permanent expulsion."
+ ffpa_cp.105.f:0 "Three empty trucks stood outside the depot when the suspension notice arrived. The manager sent the drivers home and kept their delivery slips."
  ffpa_cp.105.a:0 "Accept the suspension of aid and retain our seat."
  ffpa_cp.105.a_tt:0 "The 36-month suspension of civil aid is already in effect."
  ffpa_cp.105.a_tt_2:0 "Relations with other members have fallen by 30."
@@ -73,7 +73,7 @@
 
  ffpa_cp.106.t:0 "Notice of Permanent Expulsion"
  ffpa_cp.106.d:0 "The #yellow inspectorate#! has confirmed a second breach of the expansion limits. Our expulsion is permanent and the Protocol’s restrictions have been lifted. Our former liaison officers will accept a shipment of records as compensation if we cover verification and transmission costs."
- ffpa_cp.106.f:0 "The notice ends by ruling out reinstatement even if we pay compensation."
+ ffpa_cp.106.f:0 "The liaison officer crossed her name off the duty roster and left a forwarding address."
  ffpa_cp.106.a:0 "Keep the remaining records."
  ffpa_cp.106.a_tt:0 "Expulsion is permanent. Keep the funds and lift restrictions."
  ffpa_cp.106.a_tt_2:0 "Expulsion penalties last 48 months"
@@ -93,8 +93,8 @@
  ffpa_cp.107.b_tt:0 "Contribution points #N -2#!"
 
  ffpa_cp.108.t:0 "A Formal Reservation"
- ffpa_cp.108.d:0 "The #yellow Special Assembly#! adopted a proposal we opposed. The Secretariat asks whether we accept the resolution or intend to withdraw formally. If we leave, we must first sign a truce with the other parties."
- ffpa_cp.108.f:0 "Silence counts as acceptance when the reply period expires."
+ ffpa_cp.108.d:0 "The #yellow Special Assembly#! adopted a proposal we opposed. The Secretariat asks whether we accept the resolution or intend to withdraw formally. If we leave, we must first sign a truce with the other parties. Silence counts as acceptance when the reply period expires."
+ ffpa_cp.108.f:0 "Two draft replies lay side by side in the dispatch office. The operator had already punched the recipient’s name onto the tape."
  ffpa_cp.108.a:0 "Withdraw our objection and carry out the resolution."
  ffpa_cp.108.a_tt:0 "Keep the benefits of the resolution and avoid the penalties for withdrawal."
  ffpa_cp.108.a_tt_2:0 "If the Special Assembly voted for Diplomatic Parity, we may still receive a special invitation from the Survivors Compact if eligible."
@@ -116,7 +116,7 @@
 
  ffpa_cp.110.t:0 "An Invitation to the Bloc"
  ffpa_cp.110.d:0 "[SCOPE.sCountry('ffpa_cp_inviting_leader').GetName] has invited us to join the new power bloc. Acceptance binds us to #O its charter#!. We may defer entry without losing our seat in the Hobart Accord."
- ffpa_cp.110.f:0 "The Hobart Accord and the power bloc keep separate membership rolls."
+ ffpa_cp.110.f:0 "Our delegate produced his Hobart credentials. The clerk knew him by sight, reached for a second register and opened it to a fresh page."
  ffpa_cp.110.a:0 "Accept the invitation and join the bloc."
  ffpa_cp.110.a_tt:0 "Leave any existing power bloc before joining the bloc that invited us."
  ffpa_cp.110.b:0 "Defer entry and keep our seat in the Hobart Accord."
@@ -132,8 +132,8 @@
  ffpa_cp.111.b_tt:0 "Overextension has exceeded 60 for the first time and will not fall"
 
  ffpa_cp.112.t:0 "The Draft Federal Charter"
- ffpa_cp.112.d:0 "[GetGlobalVariable('ffpa_cp_bloc_leader').GetCountry.GetName] has submitted a #O draft federal charter#! and asked each country to reply. We may keep our present status, withdraw peacefully or, if eligible, seek to form the federation ourselves."
- ffpa_cp.112.f:0 "Countries that give no explicit reply will not be incorporated into the federation."
+ ffpa_cp.112.d:0 "[GetGlobalVariable('ffpa_cp_bloc_leader').GetCountry.GetName] has submitted a #O draft federal charter#! and asked each country to reply. We may keep our present status, withdraw peacefully or, if eligible, seek to form the federation ourselves. Countries that give no explicit reply will not be incorporated into the federation."
+ ffpa_cp.112.f:0 "The draft reached the map room with a transparent overlay. Laid across the map, it enclosed several capitals within a single border."
  ffpa_cp.112.a:0 "Keep our present status and continue cooperating."
  ffpa_cp.112.a_tt:0 "We will not be incorporated into the federation."
  ffpa_cp.112.a_tt_2:0 "We retain our seat in the Hobart Accord and, if already a member, our place in the Hobart Economic Community."
@@ -153,7 +153,7 @@
 
  ffpa_cp.113.t:0 "A Special Invitation from the Survivors Compact"
  ffpa_cp.113.d:0 "On receiving the resolution of the Special Assembly, the #yellow Secretariat of the Survivors Compact#! has invited us to join and waived the usual waiting period for readmission. The current charters will bind us as soon as our reply is registered."
- ffpa_cp.113.f:0 "The waiver applies to this invitation alone."
+ ffpa_cp.113.f:0 "The reply form asked for the date of our last withdrawal. Across that box the Secretariat had stamped “Leave blank on this occasion.”"
  ffpa_cp.113.a:0 "Accept the invitation and sign the current charters."
  ffpa_cp.113.a_tt:0 "Clear the readmission cooldown and join the Survivors Compact immediately."
  ffpa_cp.113.a_tt_2:0 "If we are a Major or Great Power, the Compact gains another 3 credibility."
@@ -163,7 +163,7 @@
 
  ffpa_cp.114.t:0 "Request Prewar Records"
  ffpa_cp.114.d:0 "The archive link can carry one collection this session. The #yellow research institute#! wants laboratory records, the #yellow public works department#! needs equipment drawings, and clinics and schools want material on maternal care and vocational training."
- ffpa_cp.114.f:0 "Each transfer costs 0.1% of GDP (£1,000 minimum, £100,000 maximum) and earns 15 contribution points. Access lasts 24 months. The next request opens in 36 months."
+ ffpa_cp.114.f:0 "The operator tested the dedicated line and heard the call sign from the other end. Three catalogues lay on the desk. The transmission slip had room for a single file number."
  ffpa_cp.114.a:0 "Retrieve the laboratory records."
  ffpa_cp.114.a_tt:0 "Contribution points #P +15#!"
  ffpa_cp.114.a_tt_2:0 "Archive synchronisation is available again in 36 months"
@@ -184,3 +184,5 @@
  ffpa_cp.200.works:0 "Build the transoceanic links first."
  ffpa_cp.200.recognize:0 "Send a note recognising the new government."
  ffpa_cp.200.prepare:0 "Withhold recognition and review readiness."
+ ffpa_cp.105.a_tt_3:0 "A second breach of the expansion limits within the 120-month record period will result in permanent expulsion."
+ ffpa_cp.114.cost_tt:0 "Archive fee  ·  #V 0.1%#! of GDP (minimum £1,000, maximum £100,000)."
