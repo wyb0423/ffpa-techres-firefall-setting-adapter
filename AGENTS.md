@@ -18,10 +18,6 @@ CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Communit
 - 首版只拥有 `transnational_activism`、`global_stock_market`、`globalization`、`social_media`、`app_economy` 五个顶层科技覆盖。
 - 已有 0.2.0 按已批准的 B1 方案 1 增加 `international_organizations`、`decolonization`、`neoimperialism` 三项科技覆盖。保留三个布尔 modifier，联合国机制通过独立脚本控制。
 - 覆盖保留科技 ID、贴图和类别。除已批准的两项迁移外，保留上游时代、前置与 AI 权重。本轮将 `international_organizations` 移至时代 4，前置为 `multilateral_alliances` 和 `organized_sports`，协定成立前合格强国研究权重为 4。`neoimperialism` 移至时代 5，前置为 `mass_surveillance` 和 `international_organizations`。上游更新后先比较 Firefall 最终定义和依赖链。
-- 英文和简体中文本地化键必须成对维护，YAML 文件保留 UTF-8 BOM。
-- 参照 `2050-firefall-myflavor/docs/agent-style-guide.md` 第 2 节，只使用原版深色富文本标签。公共页供查阅，本国日志交代可办事项，表决日志简述计票和票约。局势页与开场、结案事件连读，避免重复介绍双方立场。按钮用简短的 `#lore` 说明意图，保留玩家决策所需的条件和代价。
-- 现有及新写事件都按实际分支审稿。简报交代起因、谁有权处理和待决事项，人物见闻与对话留在风味段。首个关键机构名用 `#yellow 卫生部门#!`，核心争点用 `#O 疫苗分配#!`。对立双方同色，避开动态对象和整句。双语核对标签闭合。优先让实际效果分条显示，内部状态和界面同步保持隐藏。
-- 用自然的现代书面语。重要会议可以有分量，普通通告说清结果即可。文书按签发机关的职责写，场景和对话可以独立成段，不要求署名或格言。可以虚构小人物和生活细节。先查接收国、议案成败、当前会员资格和选项效果，不能预设玩家政体、港口、法律或投票结果。两种语言保留相同事实和动态引用。
 - 2026-09-09 已批准增加青霉素、社会民主主义、疫苗接种运动、遗传病筛检、新女权主义、基因工程六项人口适配。五项出生率各 +5%，六项合计净增劳动力比例 10 个百分点、死亡率额外 -4%；保留其他原有效果。数值见 `docs/superpowers/specs/2026-09-09-population-recovery-design.md`。
 - 协定 2.0 以 8 个已研究国际组织的独立合格国家且其中至少 3 个主要列强或列强为成立门槛。霍巴特协约现任成员国不得计入或加入。连续达标 6 个月后由最高威望的合格 AI 发起。全局月脉冲独占时钟。常规届期 36+6 月，紧急轨 3 月，各轨独立清理。每国的外交权重包含附庸折算。
 - 条约只影响当轮。同轨对立买家使卖方强制中立，权重计入总分母。保留 `ztr_is_un_member` 委托 `ffpa_sc_member` 的契约，以及既有核条约与退出锁定期。
@@ -33,6 +29,13 @@ CMF 是第四项硬依赖，ID 为 `com.github.Victoria-3-Modding-Co-op.Communit
 - 界面可见条件通过语义 tooltip 与 `hidden_trigger` 包装。`scripted_progress_bar` 的 `desc` 及其引用必须单行，禁用 `\n`，多行规则用 `#tooltip:` 引用独立键。沿用原生深色卡片（`dark_area`、`entry_bg_simple`、`default_header_bg`、`divider_clean`），避免无背景的纯文本和缺图标的空暗框。
 - `ffpa_sc_v2_refresh_cmf` 等 CMF 视觉同步须放入 `hidden_effect`，防止 `JournalEntry` 宏泄入 `country_event` 选项悬浮窗并截断提示。排名和理事会排序时，在 `hidden_effect` 内先用 `has_global_variable` 检查，再读取 `ffpa_sc_rank_cursor` 等游标。
 - 协定超事件限 `ffpa_sc.101`、`ffpa_sc.112`、`ffpa_sc.114`、`ffpa_sc.116`。霍巴特协约 16 个抉择事件中，超事件限 `ffpa_cp.100`、`ffpa_cp.200`。协定重构见 [协定重构说明](docs/superpowers/specs/2026-12-16-survivor-compact-v2-rework-brief.md)，接口契约见 [2.0 契约](docs/superpowers/plans/2026-12-08-survivor-compact-rework-v2-contracts.md) 与 [冻结契约](docs/superpowers/plans/2026-12-17-survivor-compact-v2-foundation.md)。
+
+## 事件与本地化
+
+- 简体中文和英文键成对维护，保留 UTF-8 BOM。逐一核对调用者、接收国、涉事方和状态变化。复用文字时检查通过、否决、撤销及对象失效等可达路径。避免预设政体、法律、地点或表决结果。
+- 用自然的现代书面语。简报先写起因、权限和待决分歧，通报先写结果与责任归属。场景和对话放在风味段，普通通告无需强加引语。具体分工见[事件与通报](README.md#事件与通报)。
+- 只用原版深色底板支持的标签。关键机构或参与者首次出现时可用 `#yellow`，核心争点用 `#O`。对立双方同色，避开整句与已有格式的动态对象。两种语言分别核对重点词、标签闭合和动态引用。
+- 对照实际效果逐条核实成本、起算点、期限和再次可用时间。优先保留原生效果，内部记账与界面刷新放入 `hidden_effect`。展开共用提示后检查空首行、重复条目和跨作用域引用。纯确认项不得重复执行已生效的变化。
 
 ## 霍巴特协约
 
