@@ -256,9 +256,18 @@ def check_history(layers, flavor):
             assert event_blocks(read(base))[hook] == tokens('{ ' + command + ' }')
             assert actual_text.count(hook + ' = yes') == count
             if flavor:
-                port = flavor / folder / 'zzzz_ffpa_global_ig_compat.txt'
-                bridge = 'ffpa_global_ig_' + key + ' = yes'
-                assert event_blocks(read(port))['REPLACE:' + hook] == tokens('{ ' + bridge + ' }')
+                # Core owns the event dispatch. Flavor adapts its destination.
+                port = flavor / folder / 'zzzzzz_ffpa15_national.txt'
+                target = 'ffpa15_event_' + key
+                assert 'REPLACE:' + hook not in event_blocks(read(flavor / folder / 'zzzz_ffpa_global_ig_compat.txt'))
+                bridge = sources(layers, folder)[Path(folder) / 'zzzzz_ffpa15_groups.txt']
+                assert event_blocks(read(bridge))['REPLACE:' + hook] == tokens('{ ' + target + ' = yes }')
+                dispatch = event_blocks(read(port))['REPLACE:' + target]
+                if key.startswith('has_'):
+                    assert 'ideology:ideology_paternalistic' in dispatch and 'ideology:ideology_ffpa15_royal' in dispatch
+                    assert 'ideology:ideology_republican_paternalistic' not in dispatch
+                else:
+                    assert dispatch == tokens('{ ffpa_global_ig_' + key + ' = yes }')
                 assert not (flavor / rel).exists(), rel
             actual_text = actual_text.replace(hook + ' = yes', command)
         actual = event_blocks(actual_text)
@@ -444,6 +453,8 @@ if __name__ == '__main__':
     cmf = args.cmf_root or args.techres_root.parent / '3385002128'
     if not cmf.is_dir():
         parser.error('CMF not found; pass --cmf-root pointing to the installed mod.')
+    if args.flavor_root and not args.core_root:
+        args.core_root = args.flavor_root.parent / '2050-firefall-core-balance'
     layers = [p for p in (args.game_root,cmf,args.techres_root,args.firefall_root,args.compat_root,args.core_root) if p]
     if args.flavor_root:
         layers.append(args.flavor_root)
