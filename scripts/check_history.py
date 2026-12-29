@@ -64,6 +64,9 @@ def check_formation(layers, firefall):
     base = sources(layers, 'common/on_actions')
     rel = Path('common/on_actions/00_code_on_actions.txt')
     original, patched = read(base[rel]), read(ROOT / rel)
+    marker = '#Abolishing Monarchy\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\t'
+    assert patched.count(marker + 'country_has_monarchy_law = yes') == 1
+    patched = patched.replace(marker + 'country_has_monarchy_law = yes', marker + 'has_law = law_type:law_monarchy')
     # Remove only the historical branches of these shared callbacks.
     parsed = {e.key: e for e in parse(original)}
     edits = []
@@ -236,6 +239,15 @@ def check_history(layers, flavor):
         before = event_blocks(before)
         after = script(patch)
         assert before.keys() == after.keys() - {'namespace'}, rel
+        if rel.name == '1848.txt':
+            hook = 'firefall_event_after_abolition'
+            base = sources(layers, 'common/scripted_effects')[Path('common/scripted_effects/firefall_compat_event_ideologies.txt')]
+            assert event_blocks(read(base))[hook] == tokens('{ }')
+            call = 'hidden_effect = { ' + hook + ' = yes }'
+            assert actual_text.count(call) == actual_text.count('country_has_monarchy_law = yes') == 1
+            assert actual_text.index('country_has_monarchy_law = yes') < actual_text.index('name = 1848.1.a')
+            assert actual_text.index('set_variable = monarchy_stamped_out_var') < actual_text.index(call) < actual_text.index('name = 1848.2.b')
+            actual_text = actual_text.replace(call, '').replace('country_has_monarchy_law = yes', 'has_law = law_type:law_monarchy')
         if rel.name in hooks:
             key, command, count = hooks[rel.name]
             folder = 'common/scripted_triggers' if key.startswith('has_') else 'common/scripted_effects'

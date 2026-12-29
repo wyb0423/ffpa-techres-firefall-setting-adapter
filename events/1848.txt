@@ -17,7 +17,7 @@
 	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 
 	trigger = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		OR = {
 			is_enacting_law = law_type:law_presidential_republic
 			is_enacting_law = law_type:law_parliamentary_republic
@@ -175,6 +175,7 @@
 				set_ideology = ideology:ideology_moderate
 			}
 		}
+		hidden_effect = { firefall_event_after_abolition = yes }
 	}
 	option = {
 		name = 1848.2.b
