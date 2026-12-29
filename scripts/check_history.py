@@ -218,10 +218,24 @@ def check_history(layers, flavor):
         if not before.strip():
             assert rel.name in {'austria_germany_events.txt', 'french_pretenders.txt'}, rel
             before = read(layers[0] / rel)
+        actual_text = read(patch)
+        if rel.name == 'nihilism.txt':
+            # Core shadows the vanilla file when Setting is absent. Check both
+            # copies independently against the game, even with Core loaded.
+            hook = 'firefall_event_nihilist_front = yes'
+            native = 'add_ideology = ideology_anti_clerical'
+            defaults = Path('common/scripted_effects/firefall_compat_event_ideologies.txt')
+            base = sources(layers, 'common/scripted_effects')[defaults]
+            assert event_blocks(read(base))['firefall_event_nihilist_front'] == tokens('{ ' + native + ' }')
+            assert actual_text.count(hook) == 2
+            actual_text = actual_text.replace(hook, native)
+            if hook in before:
+                assert before.count(hook) == 2
+                before = before.replace(hook, native)
+                assert event_blocks(before) == event_blocks(read(layers[0] / rel))
         before = event_blocks(before)
         after = script(patch)
         assert before.keys() == after.keys() - {'namespace'}, rel
-        actual_text = read(patch)
         if rel.name in hooks:
             key, command, count = hooks[rel.name]
             folder = 'common/scripted_triggers' if key.startswith('has_') else 'common/scripted_effects'

@@ -1349,7 +1349,7 @@ nihilism.12 = { #Trade Unions adopt a positive view of state atheism/total separ
 			leader = {
 				set_ideology = ideology:ideology_nihilist
 			}
-			add_ideology = ideology_anti_clerical
+			firefall_event_nihilist_front = yes
 			add_modifier = {
 				name = modifier_academic_worker_unity
 				days = normal_modifier_time
@@ -1387,7 +1387,7 @@ nihilism.12 = { #Trade Unions adopt a positive view of state atheism/total separ
 			}
 		}
 		scope:communist_ig = {
-			add_ideology = ideology_anti_clerical
+			firefall_event_nihilist_front = yes
 			add_modifier = {
 				name = modifier_trade_union_conflicts
 				days = normal_modifier_time
