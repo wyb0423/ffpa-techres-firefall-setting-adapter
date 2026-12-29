@@ -245,8 +245,9 @@ def check_history(layers, flavor):
             assert actual_text.count(hook + ' = yes') == count
             if flavor:
                 port = flavor / folder / 'zzzz_ffpa_global_ig_compat.txt'
-                command = 'ffpa_global_ig_' + key + ' = yes'
-                assert event_blocks(read(port))['REPLACE:' + hook] == tokens('{ ' + command + ' }')
+                bridge = 'ffpa_global_ig_' + key + ' = yes'
+                assert event_blocks(read(port))['REPLACE:' + hook] == tokens('{ ' + bridge + ' }')
+                assert not (flavor / rel).exists(), rel
             actual_text = actual_text.replace(hook + ' = yes', command)
         actual = event_blocks(actual_text)
         for key, e in after.items():
@@ -384,9 +385,12 @@ def check_history(layers, flavor):
                   (isinstance(n.value, list) and any(c.key == 'TEMPLATE' for c in n.value))]
         assert births and all(any(c.key.lower() == 'template' for c in n.value) for n in births), key
     if flavor:
+        # Setting owns every shared historical event path. Compare against the
+        # native upstream file above, independent of Flavor's script bridges.
+        assert not sources([flavor], 'events').keys() & local.keys()
         for name in hooks:
             rel = Path('events') / name
-            assert upstream[rel] == flavor / rel and rel in local
+            assert sources(layers + [ROOT], 'events')[rel] == ROOT / rel
         final_journals = sources(layers + [ROOT], 'common/journal_entries')
         for name in ('ffpa_byzantine_restoration_campaigns', 'ffpa_turkish_reconstruction_programs',
                      'ffpa_usa_politics_v2', 'ffpa_usa_economy_tech_v2',
@@ -400,10 +404,12 @@ def check_history(layers, flavor):
             assert 'on_country_formed' in script(flavor / rel) and not (ROOT / rel).exists()
         greek = Path('common/journal_entries/00_greek_nationalism.txt')
         assert final_journals[greek] == ROOT / greek
-        for provider in (flavor, ROOT):
-            journal = script(provider / greek)['je_greek_nationalism']
-            for gate in ('possible', 'is_shown_when_inactive'):
-                assert contents(child(journal, gate).value) == [('always', '=', 'no')]
+        assert not (flavor / greek).exists()
+        journal = script(ROOT / greek)['je_greek_nationalism']
+        for gate in ('possible', 'is_shown_when_inactive', 'activation_description'):
+            assert contents(child(journal, gate).value) == [('always', '=', 'no')]
+        assert contents(child(child(journal, 'outcome'), 'trigger').value) == [('always', '=', 'yes')]
+        assert 'greece.' not in read(ROOT / greek)
         assert not (ROOT / 'events/ffpa_formation_overrides.txt').exists()
         rel = Path('events/misc_unifications.txt')
         assert sources(layers + [ROOT], 'events')[rel] == flavor / rel
